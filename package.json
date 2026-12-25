@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:pages": "PAGES=1 next build",
     "lint:design": ".claude/skills/impeccable/scripts/impeccable detect app components"
   },
   "dependencies": {
