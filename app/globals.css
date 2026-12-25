@@ -74,12 +74,14 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .arquivos { display: flex; gap: 1rem; }
 .vazio { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--curva); }
 .aula { margin-top: 2.5rem; scroll-margin-top: 1rem; }
-.topicos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.topicos a { display: block; border: 1px solid var(--tinta); padding: .35rem .75rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
-/* a primeira playlist do tópico ocupa a largura toda; as outras, meia */
+.niveis { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.niveis a { display: block; border: 1px solid var(--tinta); padding: .35rem .75rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.topicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.topicos a { display: grid; align-content: start; gap: .25rem; height: 100%; border: 1px solid var(--tinta); padding: .75rem 1rem; text-decoration: none; }
+.topicos a:hover { background: var(--tinta); color: #fff; }
+.topicos span { font-size: .85rem; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 1rem; margin-top: .75rem; }
 .videos figure { margin: 0; min-width: 0; }
-.videos figure:first-child { grid-column: 1 / -1; }
 .videos iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--tinta); }
 .videos figcaption { display: grid; margin-top: .4rem; font-size: .9rem; overflow-wrap: anywhere; }
 

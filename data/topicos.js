@@ -1,0 +1,11 @@
+import { aulas } from "./aulas";
+
+export const graus = [
+  { id: "base", nome: "Base", descricao: "Para começar do zero ou rever o ensino médio." },
+  { id: "vestibular", nome: "Vestibular", descricao: "Aprofundamento e exercícios de vestibular." },
+  { id: "ita", nome: "ITA e IME", descricao: "Voltadas para ITA, IME e outras provas militares." },
+];
+
+const slug = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export const topicos = (materia) => aulas[materia].map((t) => ({ ...t, slug: slug(t.titulo) }));
