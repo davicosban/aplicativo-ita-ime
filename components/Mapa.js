@@ -5,9 +5,6 @@ import { Pico } from "./Pico";
 
 export function Mapa() {
   const { W, H, curvas, curso } = relevo();
-  const rota = [materias[3], materias[0], materias[1], materias[2], materias[4]]
-    .map((m, i) => `${i ? "L" : "M"}${m.x},${m.y}`).join("");
-
   return (
     <div className="mapa">
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -25,7 +22,6 @@ export function Mapa() {
           {Array.from({ length: 9 }, (_, i) => <line key={`v${i}`} x1={i * 200} x2={i * 200} y1="0" y2={H} />)}
           {Array.from({ length: 5 }, (_, i) => <line key={`h${i}`} y1={i * 225} y2={i * 225} x1="0" x2={W} />)}
         </g>
-        <path d={rota} className="rota" />
       </svg>
       <ul className="picos" aria-label="Aulas por matéria">
         {materias.map((m) => (

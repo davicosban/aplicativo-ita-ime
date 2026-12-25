@@ -43,7 +43,6 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .curva.alto { fill: #f1e3c8; }
 .rio { fill: none; stroke: var(--agua); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .grade line { stroke: var(--grade); stroke-opacity: .35; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.rota { fill: none; stroke: var(--estrada); stroke-width: 3; stroke-dasharray: 12 8; vector-effect: non-scaling-stroke; }
 
 /* acompanha o recorte "slice" do SVG para os rótulos ficarem sobre os picos */
 .picos li { position: absolute;
@@ -57,13 +56,12 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .cartela h1 { font-size: clamp(2rem, 3.4vw, 3.25rem); }
 .cartela p { margin: .9rem 0 1.25rem; color: var(--suave); }
 .botao { display: inline-block; background: var(--estrada); color: #fff; font-weight: 700; padding: .8rem 1.35rem; text-decoration: none; }
-.botao:hover { background: var(--tinta); color: #fff; }
-.legenda { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--tinta); font-size: .9rem; display: grid; gap: .5rem; }
-.legenda dt { display: flex; justify-content: center; width: 26px; flex: none; }
-.legenda div { display: flex; gap: .75rem; align-items: center; }
-.simbolo { display: block; width: 26px; }
-.simbolo.trilha { border-top: 3px dashed var(--estrada); }
-
+.botao { border: 2px solid var(--estrada); }
+.botao:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.botao.secundario { background: var(--folha); color: var(--estrada); }
+.botao.secundario:hover { background: var(--tinta); color: #fff; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cartela p.nota { margin: 1rem 0 0; font-size: .9rem; }
 .pagina { max-width: 54rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem; min-height: 60vh; }
 .pagina h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .75rem; }
 .indice { margin-top: 2rem; border-top: 2px solid var(--tinta); }
