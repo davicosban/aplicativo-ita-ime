@@ -2,6 +2,7 @@ import Link from "next/link";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import { BotaoTema } from "@/components/BotaoTema";
+import { Menu } from "@/components/Menu";
 
 export const metadata = {
   title: { default: "Carta ITA–IME: aulas grátis e resoluções", template: "%s · Carta ITA–IME" },
@@ -21,11 +22,7 @@ export default function Layout({ children }) {
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <header className="topo">
           <Link href="/" className="marca">Carta <span>ITA–IME</span></Link>
-          <nav>
-            <Link href="/aulas">Aulas</Link>
-            <Link href="/provas">Provas</Link>
-            <Link href="/resolucoes">Resoluções</Link>
-          </nav>
+          <Menu />
           <div className="ferramentas">
             <Link href="/busca" className="icone" aria-label="Buscar">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

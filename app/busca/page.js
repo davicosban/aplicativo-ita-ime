@@ -1,3 +1,4 @@
+import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
 import { materias } from "@/data/materias";
 import { topicos } from "@/data/topicos";
@@ -14,9 +15,11 @@ export default function Pagina() {
     }))
   );
   return (
-    <div className="pagina">
-      <h1>Busca</h1>
-      <Busca indice={indice} />
-    </div>
+    <>
+      <Faixa x={1420} y={5100} titulo="Busca" />
+      <div className="pagina">
+        <Busca indice={indice} />
+      </div>
+    </>
   );
 }

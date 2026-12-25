@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { materias } from "@/data/materias";
 import { graus, topicos } from "@/data/topicos";
 import { Progresso } from "@/components/Visto";
+import { Faixa } from "@/components/Faixa";
+import { Nivel } from "@/components/Nivel";
+import { Seta } from "@/components/Seta";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => materias.map((m) => ({ materia: m.slug }));
@@ -20,23 +23,51 @@ export default async function Materia({ params }) {
   const materia = await achar(params);
   if (!materia) notFound();
 
+  const quantos = (t, g) => [...t.playlists, ...t.videos].filter((v) => v.grau === g.id).length;
+
   return (
-    <div className="pagina">
-      <h1>{materia.nome}</h1>
-      <p>Escolha um tópico.</p>
-      <ul className="topicos">
-        {topicos(materia.slug).map((t) => (
-          <li key={t.slug}>
-            <Link href={`/aulas/${materia.slug}/${t.slug}`}>
-              <strong>{t.titulo}</strong>
-              <span>
-                {graus.filter((g) => [...t.playlists, ...t.videos].some((v) => v.grau === g.id)).map((g) => g.nome).join(" · ")}
-              </span>
-              <Progresso ids={[...t.videos, ...t.playlists].map((v) => v.id)} />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <Faixa
+        x={materia.x}
+        y={materia.y}
+        titulo={materia.nome}
+        volta={<Link href="/aulas" className="volta"><Seta para="esquerda" />Aulas</Link>}
+      />
+      <div className="pagina">
+        <dl className="legenda">
+          {graus.map((g) => (
+            <div key={g.id}>
+              <dt><Nivel id={g.id} />{g.nome}</dt>
+              <dd>{g.descricao}</dd>
+            </div>
+          ))}
+        </dl>
+        <table className="tabela">
+          <caption className="oculto">Quantidade de aulas e playlists de cada tópico, por nível</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tópico</th>
+              {graus.map((g) => (
+                <th key={g.id} scope="col"><Nivel id={g.id} /><span>{g.nome}</span></th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {topicos(materia.slug).map((t) => (
+              <tr key={t.slug}>
+                <th scope="row">
+                  <Link href={`/aulas/${materia.slug}/${t.slug}`}>{t.titulo}</Link>
+                  <Progresso ids={[...t.videos, ...t.playlists].map((v) => v.id)} />
+                </th>
+                {graus.map((g) => {
+                  const n = quantos(t, g);
+                  return <td key={g.id}>{n || <span className="sem"><span className="oculto">nenhuma</span></span>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

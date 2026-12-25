@@ -1,4 +1,5 @@
 import { resolucoes } from "@/data/resolucoes";
+import { Faixa } from "@/components/Faixa";
 import { materias } from "@/data/materias";
 
 export const metadata = { title: "Resoluções" };
@@ -10,9 +11,11 @@ const arquivo = (u) => (u.startsWith("/") ? process.env.NEXT_PUBLIC_BASE + u : u
 
 export default function Resolucoes() {
   return (
-    <div className="pagina">
-      <h1>Resoluções de prova</h1>
-      <p>Cada resolução é conferida antes de ser publicada.</p>
+    <>
+      <Faixa x={1500} y={2450} titulo="Resoluções de prova">
+        <p>Cada resolução é conferida antes de ser publicada.</p>
+      </Faixa>
+      <div className="pagina">
       <ul className="indice">
         {resolucoes.map((r) => (
           <li key={r.id}>
@@ -28,6 +31,7 @@ export default function Resolucoes() {
           </li>
         ))}
       </ul>
-    </div>
+      </div>
+    </>
   );
 }

@@ -41,6 +41,17 @@ export default function Inicio() {
         </div>
       </section>
 
+      <section className="parada" aria-labelledby="t-provas">
+        <div className="quadro">
+        <h2 id="t-provas">Provas antigas</h2>
+        <p>Provas e gabaritos oficiais do ITA e do IME. No simulado, o relógio marca o tempo da prova e o gabarito só aparece no fim.</p>
+        <div className="acoes">
+          <Link href="/simulado" className="botao">Fazer um simulado</Link>
+          <Link href="/provas" className="botao secundario">Ver as provas</Link>
+        </div>
+        </div>
+      </section>
+
       <section className="parada" aria-labelledby="t-res">
         <div className="quadro">
         <h2 id="t-res">Resoluções de prova</h2>
