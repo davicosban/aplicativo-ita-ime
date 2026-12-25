@@ -34,7 +34,7 @@ export default function Inicio() {
           {materias.map((m) => (
             <li key={m.slug}>
               <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
-              <span>{aulas[m.slug].map((p) => p.titulo).join(" · ") || "playlists em escolha"}</span>
+              <span>{aulas[m.slug].map((p) => p.titulo).join(" · ")}</span>
             </li>
           ))}
         </ul>

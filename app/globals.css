@@ -70,10 +70,12 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .indice { margin-top: 2rem; border-top: 2px solid var(--tinta); }
 .indice li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--tinta); }
 .indice li > a { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 750; font-stretch: 80%; text-decoration: none; }
-.indice li > span { color: var(--suave); }
+.indice li > span { color: var(--suave); max-width: 100%; }
 .arquivos { display: flex; gap: 1rem; }
 .vazio { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--curva); }
-.aula { margin-top: 2.5rem; }
+.aula { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.topicos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.topicos a { display: block; border: 1px solid var(--tinta); padding: .35rem .75rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
 .aula iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--tinta); margin-top: .75rem; }
 
 .rodape { border-top: 2px solid var(--tinta); padding: 1.25rem clamp(1rem, 3vw, 2.5rem); font-size: .875rem; color: var(--suave); }

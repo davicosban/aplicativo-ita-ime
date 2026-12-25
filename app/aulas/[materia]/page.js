@@ -28,8 +28,16 @@ export default async function Materia({ params }) {
           As playlists de {materia.nome} ainda não foram escolhidas. <Link href="/aulas">Ver outras matérias</Link>.
         </p>
       ) : (
-        lista.map((p) => (
-          <section key={p.id} className="aula">
+        <>
+        <nav aria-label="Tópicos">
+          <ul className="topicos">
+            {lista.map((p) => (
+              <li key={p.id}><a href={`#${p.id}`}>{p.titulo}</a></li>
+            ))}
+          </ul>
+        </nav>
+        {lista.map((p) => (
+          <section key={p.id} id={p.id} className="aula">
             <h2>{p.titulo}</h2>
             <p>Canal: {p.canal}</p>
             <iframe
@@ -41,7 +49,8 @@ export default async function Materia({ params }) {
               allowFullScreen
             />
           </section>
-        ))
+        ))}
+        </>
       )}
     </div>
   );
