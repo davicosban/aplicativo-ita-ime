@@ -12,7 +12,8 @@ export default function Aulas() {
       <h1>Aulas por matéria</h1>
       <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       <p>
-        Os tópicos seguem o <a href="https://vestibular.ita.br/programa_2026.pdf">Programa de Matérias 2026 do ITA</a>.
+        Os tópicos seguem o <a href="https://vestibular.ita.br/programa_2026.pdf">Programa de Matérias 2026 do ITA</a> e os assuntos
+        do edital CFG 2026 do IME.
       </p>
       <ul className="indice">
         {materias.map((m) => {

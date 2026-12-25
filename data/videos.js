@@ -430,6 +430,89 @@ export const videos = {
         "min": 133,
         "grau": "ita"
       }
+    ],
+    "Princípio da indução": [
+      {
+        "id": "qDwLVgSx9h4",
+        "nome": "Princípio da Indução Finita (PF) - Teoria dos Números",
+        "canal": "Universo Narrado Militares",
+        "min": 78,
+        "grau": "ita"
+      },
+      {
+        "id": "gJ0OtMNQKoI",
+        "nome": "O Que é PIF? Princípio da Indução Finita para o ITA e IME",
+        "canal": "Bibi Resolve ITA",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "pMyK5G8jFIo",
+        "nome": "IME - Princípio da Indução Finita",
+        "canal": "Universo Narrado Militares",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "Qa6GXQ5dDV0",
+        "nome": "O Princípio de Indução Finita",
+        "canal": "Professor Possani",
+        "min": 23,
+        "grau": "base"
+      }
+    ],
+    "Sistemas de numeração": [
+      {
+        "id": "GZwHl75anxA",
+        "nome": "Bases de Numeração - Teoria dos Números",
+        "canal": "Universo Narrado Militares",
+        "min": 91,
+        "grau": "ita"
+      },
+      {
+        "id": "BJwAV6MKtlI",
+        "nome": "O que é uma Base de Numeração (IME ITA)",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "vf3YpuTJzTY",
+        "nome": "Mudança de Base no IME: bases numéricas e polinômios",
+        "canal": "Prof. Daniel Pereira",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "3lvSP2rUD68",
+        "nome": "Sistemas de Numeração - Mudança de Base",
+        "canal": "Matemático TECA",
+        "min": 24,
+        "grau": "base"
+      }
+    ],
+    "Geometria analítica no espaço": [
+      {
+        "id": "l1J16BI7hT8",
+        "nome": "PAPMEM - Geometria Analítica no Espaço",
+        "canal": "Instituto de Matemática Pura e Aplicada",
+        "min": 67,
+        "grau": "vestibular"
+      },
+      {
+        "id": "n61XO0sfRNo",
+        "nome": "Relações entre retas e planos",
+        "canal": "Leandro Morgado",
+        "min": 32,
+        "grau": "vestibular"
+      },
+      {
+        "id": "qqF7gqAFF1k",
+        "nome": "Posição relativa entre reta e plano",
+        "canal": "Bote Fé na Matemática",
+        "min": 16,
+        "grau": "base"
+      }
     ]
   },
   "fisica": {
@@ -1283,6 +1366,105 @@ export const videos = {
         "nome": "ENEM 2018 - Aula 5 - Química Ambiental",
         "canal": "Química do Amigo",
         "min": 20,
+        "grau": "base"
+      }
+    ],
+    "Isomeria": [
+      {
+        "id": "mOBc0buWW68",
+        "nome": "Química para ITA e IME: Isomeria Óptica",
+        "canal": "Estratégia Militares",
+        "min": 203,
+        "grau": "ita"
+      },
+      {
+        "id": "w4Cs8hM241A",
+        "nome": "ITA 2021 Q58: isomeria e reatividade",
+        "canal": "prof Kaid",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "XPEej6qvFT4",
+        "nome": "ITA e IME: isomeria constitucional e cis/trans",
+        "canal": "Aprendendo Química",
+        "min": 9,
+        "grau": "ita"
+      }
+    ],
+    "Reações orgânicas": [
+      {
+        "id": "uruCxQD5CKQ",
+        "nome": "Comentário da prova IME 2020/2021, 2ª fase",
+        "canal": "FB Militar",
+        "min": 56,
+        "grau": "ita"
+      },
+      {
+        "id": "wXus_hh19Og",
+        "nome": "Reações Orgânicas: prova resolvida (EsPCEx)",
+        "canal": "Gabarita Militar",
+        "min": 17,
+        "grau": "vestibular"
+      },
+      {
+        "id": "-tUrBm4Dfbw",
+        "nome": "Reações orgânicas I",
+        "canal": "Café com química",
+        "min": 39,
+        "grau": "base"
+      },
+      {
+        "id": "l2Ie1i0nwFs",
+        "nome": "Mecanismos de reações orgânicas",
+        "canal": "Aldo Renan",
+        "min": 35,
+        "grau": "base"
+      }
+    ],
+    "Titulometria": [
+      {
+        "id": "8ZXYYTGobzs",
+        "nome": "Titulometria de oxirredução por equivalentes no IME",
+        "canal": "RS Cursos",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "8MByc6uz9u8",
+        "nome": "Questão de titulação do ITA/IME comentada",
+        "canal": "Marcelão da Química",
+        "min": 27,
+        "grau": "ita"
+      },
+      {
+        "id": "jcqcJgD4OO4",
+        "nome": "Revisão de titulação",
+        "canal": "Café com química",
+        "min": 18,
+        "grau": "base"
+      },
+      {
+        "id": "3hN72WpayTc",
+        "nome": "Titulação/titulometria (parte 1 de 4)",
+        "canal": "Marcelão da Química",
+        "min": 13,
+        "grau": "vestibular"
+      }
+    ],
+    "Petróleo": [
+      {
+        "id": "obykQpO5nRU",
+        "nome": "Extração, destilação fracionada e refino do petróleo",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 17,
+        "grau": "base"
+      },
+      {
+        "id": "q-Ya99fXIWU",
+        "nome": "Petróleo: revisão",
+        "canal": "Professor Igor Química",
+        "min": 34,
         "grau": "base"
       }
     ]

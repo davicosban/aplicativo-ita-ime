@@ -117,7 +117,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .progresso { font-size: .85rem; font-weight: 700; }
 button.botao { font: 700 1rem var(--fonte); cursor: pointer; }
 p.acoes { margin-top: 1.25rem; }
-.indice h2 { font-size: 1.6rem; }
+.indice h3 { font-size: 1.35rem; font-stretch: 80%; }
 .indice .arquivos { flex-wrap: wrap; gap: 0 1.25rem; }
 .indice .arquivos a { display: inline-block; padding: .4rem 0; }
 .indice li > .arquivos { flex: 1 1 24rem; color: inherit; }

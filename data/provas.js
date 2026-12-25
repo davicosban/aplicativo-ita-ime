@@ -774,3 +774,368 @@ export const provas = [
     ]
   }
 ];
+
+// Provas e gabaritos do CFG publicados pelo IME. Durações do edital CFG 2026.
+export const siteIme = "https://www.ime.eb.mil.br/";
+export const provasIme = [
+  {
+    "ano": "2025-2026",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova1fase2025OBJETIVA.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova_Discursiva_MATEMATICA_CFG25_26.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova_Discursiva_FISICA_CFG25_26.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova_Discursiva_QUIMICA_CFG25_26.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova_LINGUAS_CFG25_26%201.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Gabarito_FINAL_2025-2026OBJETIVA.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Gabarito_DEFINITIVO_LINGUAS_CFG25_26.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2024-2025",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_Objetiva_24_25.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_-_Matematica_Discursiva2024.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_-_Fisica_Discursiva2024.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_-_Quimica_Discursiva2024.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_-_Portugues_e_Ingles2024.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/GabaritoFINAL20242025.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/Gabarito_FINAL_Port_CFRG20242025.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2023-2024",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Prova_Objetiva_1_FASE.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Matematica_Discursiva.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Fisica_Discursiva.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Quimica_Discursiva.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Portugues_Ingles.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Gabarito_Prova_Objetiva_1_FASE.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Gabarito_Final_Portugues_Ingles.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2022-2023",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaobjetiva2022.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provadiscursivadematematica.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provadiscursivadefisica.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provadiscursivadequimica.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaportuguesingles.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/gabaritooficialbjetiva20222023.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaportuguesinglesgabaritodefinitivo.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2021-2022",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG1fase2021.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021_matematica.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021_fisica.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021_quimica.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021_portugues_ingles.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/GabaritoDEFINITIVO.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021gabaritoportIng.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2020-2021",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_Objetiva_1_FASE.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_discursiva_de_Matematica.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_discursiva_fisica.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_discursiva_quimica_.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_Portugues_Ingles.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Gabarito_Prova_Objetiva_1_FASE.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Gabarito_Portugues_Ingles.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2019-2020",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_PROVA_OBJETIVA_2019_20.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_Prova_discursiva_de_Matematica.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_Prova_discursiva_de_Fisica.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_Prova_discursiva_de_Quimica.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/Prova_de_Portugues_e_Ingles_.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_GABARITO_DEFINITIVO_PROVA_OBJETIVA_2019_20.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/Gabarito_preliminar_Portugues_e_Ingles.pdf"
+      }
+    ]
+  },
+  {
+    "ano": "2018-2019",
+    "provas": [
+      {
+        "id": "fase1",
+        "nome": "1ª fase",
+        "horas": 5,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Prova_Objetiva_2018_2019.pdf"
+      },
+      {
+        "id": "matematica",
+        "nome": "Matemática (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Discursiva_de_Matematica_2018_2019.pdf"
+      },
+      {
+        "id": "fisica",
+        "nome": "Física (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Discursiva_de_Fisica_2018_2019.pdf"
+      },
+      {
+        "id": "quimica",
+        "nome": "Química (2ª fase)",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Discursiva_de_Quimica_2018_2019.pdf"
+      },
+      {
+        "id": "linguas",
+        "nome": "Português e Inglês",
+        "horas": 4,
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Linguas_2018_2019.pdf"
+      }
+    ],
+    "gabaritos": [
+      {
+        "nome": "Gabarito da 1ª fase",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Gabarito_Objetiva_2018_2019.pdf"
+      },
+      {
+        "nome": "Gabarito de Português e Inglês",
+        "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Gabarito_Linguas_2018_2019.pdf"
+      }
+    ]
+  }
+];

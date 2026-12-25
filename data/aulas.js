@@ -1,4 +1,4 @@
-// Playlists por tópico do Programa de Matérias 2026 do ITA (vestibular.ita.br/programa_2026.pdf).
+// Playlists por tópico: Programa de Matérias 2026 do ITA e Anexo C do edital CFG 2026 do IME.
 // Escolhidas pelo título, ainda sem revisão do autor. A primeira de cada tópico é a principal.
 // grau (base, vestibular, ita) é o quanto a playlist avança no conteúdo, julgado pelo título e pelo canal.
 export const aulas = {
@@ -76,6 +76,9 @@ export const aulas = {
       { id: "PLQOJ8nEcf4LEChGEonkKNm163q5VjkduC", grau: "ita", canal: "Gabaritando Com Caio Temponi", nome: "REVISÃO ITA 1º FASE" },
       { id: "PLQOJ8nEcf4LGwSML-emNfJyO6_Z1GcmhH", grau: "ita", canal: "Gabaritando Com Caio Temponi", nome: "REVISÃO ITA 2º FASE" },
     ] },
+    { titulo: "Princípio da indução", nivel: "ita-ime", playlists: [] },
+    { titulo: "Sistemas de numeração", nivel: "ita-ime", playlists: [] },
+    { titulo: "Geometria analítica no espaço", nivel: "ita-ime", playlists: [] },
   ],
   fisica: [
     { titulo: "Física para militares", nivel: "ita-ime", playlists: [
@@ -223,6 +226,10 @@ export const aulas = {
       { id: "PL4If1xXbEdePoF6AF3UojdJCn_FHudcBt", grau: "base", canal: "Café com química, Prof. Michel" },
       { id: "PLpcBumK3Md9sQ0NNI4nFc9weSB2aN_uwA", grau: "ita", canal: "Curto-Circuito Pré-vestibular", nome: "RESOLUÇÃO ITA 2026 | 2ª FASE | QUÍMICA" },
     ] },
+    { titulo: "Isomeria", nivel: "ita-ime", playlists: [] },
+    { titulo: "Reações orgânicas", nivel: "ita-ime", playlists: [] },
+    { titulo: "Titulometria", nivel: "ita-ime", playlists: [] },
+    { titulo: "Petróleo", nivel: "ita-ime", playlists: [] },
   ],
   portugues: [
     { titulo: "Gramática", nivel: "ita-ime", playlists: [
