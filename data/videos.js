@@ -1472,13 +1472,6 @@ export const videos = {
   "portugues": {
     "Gramática": [
       {
-        "id": "DkmpLosofq8",
-        "nome": "[ITA] Aula 1 - Gramática Aplicada",
-        "canal": "Dan Academy",
-        "min": 63,
-        "grau": "ita"
-      },
-      {
         "id": "LyEWuaPin3Q",
         "nome": "Português para ITA e IME - Sintaxe II - Profa. Celina Gil",
         "canal": "Estratégia ENEM e Vestibulares",
@@ -1643,6 +1636,13 @@ export const videos = {
       }
     ],
     "Curso de inglês": [
+      {
+        "id": "DkmpLosofq8",
+        "nome": "[ITA] Aula 1 - Gramática Aplicada",
+        "canal": "Dan Academy",
+        "min": 63,
+        "grau": "ita"
+      },
       {
         "id": "vJFoCUkaHGY",
         "nome": "AULA DE INGLÊS PARA ITA/IME | TEACHER ANDREA BELO",
