@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { Mapa } from "@/components/Mapa";
+import { Pico } from "@/components/Pico";
+import { materias } from "@/data/materias";
+import { aulas } from "@/data/aulas";
+import { resolucoes } from "@/data/resolucoes";
 
 export default function Inicio() {
+  const nome = (slug) => materias.find((m) => m.slug === slug).nome;
+
   return (
+    <>
     <section className="folha" aria-labelledby="titulo">
       <div className="moldura">
         <Mapa />
@@ -17,5 +24,35 @@ export default function Inicio() {
         </div>
       </div>
     </section>
+
+    <div className="trilha">
+      <section className="parada" aria-labelledby="t-aulas">
+        <h2 id="t-aulas">Aulas por matéria</h2>
+        <p>Gratuitas, no player oficial do YouTube.</p>
+        <ul className="indice">
+          {materias.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
+              <span>{aulas[m.slug].map((p) => p.titulo).join(" · ") || "playlists em escolha"}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="parada" aria-labelledby="t-res">
+        <h2 id="t-res">Resoluções de prova</h2>
+        <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
+        <ul className="indice">
+          {resolucoes.map((r) => (
+            <li key={r.id}>
+              <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>
+              <span>{r.publicada ? "publicada" : "em conferência"}</span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/resolucoes" className="botao">Ver as resoluções</Link>
+      </section>
+    </div>
+    </>
   );
 }

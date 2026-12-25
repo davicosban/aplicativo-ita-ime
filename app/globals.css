@@ -63,6 +63,15 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .botao.secundario:hover { background: var(--tinta); color: #fff; }
 .acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .cartela p.nota { margin: 1rem 0 0; font-size: .9rem; }
+/* a rota do mapa continua página abaixo */
+.trilha { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
+.parada { position: relative; padding: 4.5rem 0 1rem 3.5rem; }
+.parada::before { content: ""; position: absolute; left: 11px; top: 0; bottom: -1rem; border-left: 3px dashed var(--estrada); }
+.parada:last-child::before { bottom: auto; height: 5.5rem; }
+.parada::after { content: ""; position: absolute; left: 1px; top: 4.9rem; width: 23px; height: 23px; border-radius: 50%; background: var(--folha); border: 3px solid var(--tinta); }
+.parada h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: .5rem; }
+.parada .indice { margin-bottom: 1.5rem; }
+
 .pagina { max-width: 54rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem; min-height: 60vh; }
 .pagina h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .75rem; }
 .indice { margin-top: 2rem; border-top: 2px solid var(--tinta); }
