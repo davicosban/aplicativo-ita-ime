@@ -1,15 +1,22 @@
 import Link from "next/link";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
+import { BotaoTema } from "@/components/BotaoTema";
 
 export const metadata = {
   title: { default: "Carta ITA–IME: aulas grátis e resoluções", template: "%s · Carta ITA–IME" },
   description: "Aulas gratuitas do YouTube organizadas por matéria e resoluções de provas do ITA e do IME.",
 };
 
+// roda antes da primeira pintura, para a página não piscar em claro
+const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro")`;
+
 export default function Layout({ children }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
+      </head>
       <body>
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <header className="topo">
@@ -17,6 +24,7 @@ export default function Layout({ children }) {
           <nav>
             <Link href="/aulas">Aulas</Link>
             <Link href="/resolucoes">Resoluções</Link>
+            <BotaoTema />
           </nav>
         </header>
         <main id="conteudo">{children}</main>

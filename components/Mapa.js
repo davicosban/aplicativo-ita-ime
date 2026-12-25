@@ -6,7 +6,14 @@ import { Pico } from "./Pico";
 export function Mapa() {
   return (
     <div className="mapa">
-      <img src={`${process.env.NEXT_PUBLIC_BASE}/relevo.svg`} alt="" className="relevo" />
+      <div
+        className="relevo"
+        aria-hidden="true"
+        style={{
+          "--mapa-claro": `url(${process.env.NEXT_PUBLIC_BASE}/relevo.svg)`,
+          "--mapa-escuro": `url(${process.env.NEXT_PUBLIC_BASE}/relevo-escuro.svg)`,
+        }}
+      />
       <ul className="picos" aria-label="Aulas por matéria">
         {materias.map((m) => (
           <li key={m.slug} style={{ "--x": m.x, "--y": m.y }}>
