@@ -18,7 +18,10 @@ export async function generateMetadata({ params }) {
 export default async function Materia({ params }) {
   const materia = await achar(params);
   if (!materia) notFound();
-  const lista = aulas[materia.slug];
+  const lista = aulas[materia.slug].map((p) => ({
+    ...p,
+    ancora: p.titulo.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  }));
 
   return (
     <div className="pagina">
@@ -32,22 +35,31 @@ export default async function Materia({ params }) {
         <nav aria-label="Tópicos">
           <ul className="topicos">
             {lista.map((p) => (
-              <li key={p.id}><a href={`#${p.id}`}>{p.titulo}</a></li>
+              <li key={p.ancora}><a href={`#${p.ancora}`}>{p.titulo}</a></li>
             ))}
           </ul>
         </nav>
         {lista.map((p) => (
-          <section key={p.id} id={p.id} className="aula">
+          <section key={p.ancora} id={p.ancora} className="aula">
             <h2>{p.titulo}</h2>
-            <p>Canal: {p.canal}</p>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(p.id)}`}
-              title={`${p.titulo}, ${p.canal}`}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
+            <div className="videos">
+              {p.playlists.map((v) => (
+                <figure key={v.id}>
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(v.id)}`}
+                    title={`${p.titulo}, ${v.canal}`}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                  />
+                  <figcaption>
+                    {v.nome && <strong>{v.nome}</strong>}
+                    <span>Canal: {v.canal}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </section>
         ))}
         </>
