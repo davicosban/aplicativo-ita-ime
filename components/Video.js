@@ -9,7 +9,10 @@ export function Video({ id, lista, capa, titulo }) {
   if (aberto)
     return (
       <iframe
-        ref={(quadro) => quadro?.focus()}
+        ref={(quadro) => {
+          quadro?.focus();
+          quadro?.scrollIntoView({ block: "nearest" });
+        }}
         src={`https://www.youtube-nocookie.com/embed/${lista ? `videoseries?list=${cod}&` : `${cod}?`}autoplay=1`}
         title={titulo}
         referrerPolicy="strict-origin-when-cross-origin"

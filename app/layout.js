@@ -1,8 +1,11 @@
-import Link from "next/link";
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/besley/wght.css";
+import "@fontsource-variable/besley/wght-italic.css";
+import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
-import { BotaoTema } from "@/components/BotaoTema";
-import { Menu } from "@/components/Menu";
+import "./nautica.css";
+import "./celeste.css";
+import { Site } from "@/components/Site";
 
 export const metadata = {
   title: { default: "Carta ITA–IME: aulas grátis e resoluções", template: "%s · Carta ITA–IME" },
@@ -19,24 +22,7 @@ export default function Layout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>
       <body>
-        <a className="pular" href="#conteudo">Pular para o conteúdo</a>
-        <header className="topo">
-          <Link href="/" className="marca">Carta <span>ITA–IME</span></Link>
-          <Menu />
-          <div className="ferramentas">
-            <Link href="/busca" className="icone" aria-label="Buscar">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.8-3.8" />
-              </svg>
-            </Link>
-            <BotaoTema />
-          </div>
-        </header>
-        <main id="conteudo">{children}</main>
-        <footer className="rodape">
-          Projeto independente, sem vínculo com o ITA ou o IME. Os vídeos de aula pertencem aos seus canais.
-        </footer>
+        <Site>{children}</Site>
       </body>
     </html>
   );

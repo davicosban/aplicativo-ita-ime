@@ -1,5 +1,6 @@
-// endereços do desenho do mapa, com o prefixo do GitHub Pages
-export const relevos = {
-  "--mapa-claro": `url(${process.env.NEXT_PUBLIC_BASE}/relevo.svg)`,
-  "--mapa-escuro": `url(${process.env.NEXT_PUBLIC_BASE}/relevo-escuro.svg)`,
-};
+// endereços dos desenhos de cada carta, com o prefixo do GitHub Pages
+const url = (arquivo) => `url(${process.env.NEXT_PUBLIC_BASE}/${arquivo}.svg)`;
+
+export const relevos = { "--mapa-claro": url("relevo"), "--mapa-escuro": url("relevo-escuro") };
+export const mar = { "--mapa-claro": url("nautica"), "--mapa-escuro": url("nautica-escuro") };
+export const ceu = { "--ceu": url("ceu") };

@@ -1,0 +1,100 @@
+/* Carta Militares: carta náutica. Terra em areia, mar por profundidade, luzes e rota em magenta. */
+:root:has([data-carta="militares"]) {
+  --folha: #f7fbfd;
+  --baixada: #d9ecf6;
+  --tinta: #10212e;
+  --suave: #3f5462;
+  --curva: #8f1a63;
+  --estrada: #8f1a63;
+  --terra: #f0dfae;
+  --titulo: "Besley Variable", Georgia, serif;
+}
+:root[data-tema="escuro"]:has([data-carta="militares"]) {
+  --folha: #08131c;
+  --baixada: #113046;
+  --tinta: #e6ebe6;
+  --suave: #a5b6bf;
+  --curva: #f08fcb;
+  --estrada: #f08fcb;
+  --borda: #6f8794;
+  --sobre-tinta: #08131c;
+  --sobre-estrada: #2b0a1f;
+  --terra: #2c281a;
+}
+[data-carta="militares"] {
+  & h1, & h2 { font-family: var(--titulo); font-stretch: 100%; font-weight: 650; letter-spacing: -.015em; line-height: 1.12; }
+  & .marca { font-family: var(--titulo); font-weight: 700; }
+  & .topo { border-bottom-width: 1px; }
+  /* régua de latitude: a escala preta e branca da margem das cartas náuticas */
+  & .topo::after { content: ""; position: absolute; inset: 100% 0 auto; height: 9px; border-block: 1px solid var(--borda); background: repeating-linear-gradient(90deg, var(--borda) 0 3rem, var(--folha) 3rem 6rem); }
+
+  & .porto { position: relative; isolation: isolate; overflow: hidden; height: max(54vw, 38rem); margin-top: 9px; background: var(--folha); border-bottom: 1px solid var(--borda); }
+  & .agua { position: absolute; z-index: -1; width: 137.5vw; aspect-ratio: 2200 / 1400; left: -18.75vw; top: -15.6vw; background: var(--mapa-claro) 0 0 / 100% 100%; }
+  & .terra { position: absolute; left: clamp(1.25rem, 4vw, 4.5rem); top: clamp(3rem, 8vw, 9rem); width: min(33vw, 36rem); }
+  & .terra h1 { font-size: clamp(2.1rem, 4.1vw, 4.75rem); }
+  & .terra > p { margin: 1.25rem 0 1.75rem; font-size: 1.1rem; }
+  & .terra .secundario { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+  & .terra .secundario:hover { background: var(--tinta); color: var(--sobre-tinta); }
+  & .farois li { position: absolute; left: calc((var(--x) - 300) / 1600 * 100vw); top: calc((var(--y) - 250) / 1600 * 100vw); translate: -1.55rem -50%; }
+  & .farois a { display: flex; align-items: center; gap: .3rem; min-height: 2.75rem; padding: 0 .6rem; font: italic 650 clamp(1.05rem, 1.500vw, 1.6rem) var(--titulo); text-decoration: none; white-space: nowrap; paint-order: stroke; -webkit-text-stroke: 5px var(--folha); }
+  & .farois a:hover, & .farois a:focus-visible { color: var(--estrada); text-decoration: underline; text-decoration-thickness: 2px; }
+
+  & .farol { flex: none; overflow: visible; }
+  & .facho { fill: var(--curva); transform-origin: 12px 18px; transition: scale .25s cubic-bezier(.16, 1, .3, 1); }
+  & a:hover > .farol .facho { scale: 1.35; }
+
+  & .diario { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 4.5rem) 4rem; }
+  & .diario > section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.25rem 3rem; padding: clamp(2.5rem, 5vw, 4.500rem) 0; }
+  & .diario > section + section { border-top: 1px solid var(--borda); }
+  & .diario h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  & .diario .tabela { margin-top: 0; }
+  & .cai { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; background: var(--curva); vertical-align: middle; }
+  & .portos > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; padding: .6rem 0; }
+  & .portos dt { font: 650 1.35rem var(--titulo); }
+  & .portos a { display: inline-block; padding: .35rem 0; }
+  & .portos dd { color: var(--suave); }
+
+  /* páginas internas: o título fica em terra e o mar começa ao lado */
+  & .costa { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; margin-top: 9px; background: var(--terra); border-bottom-width: 1px; }
+  & .costa .placa { justify-self: stretch; align-self: center; max-width: none; padding: 2.5rem 1.5rem 2.5rem max(1.25rem, 50vw - 30.75rem); }
+  & .costa .placa > * { width: auto; background: none; border: 0; padding-inline: 0; margin: 0; }
+  & .costa h1 { max-width: 14em; font-size: clamp(2.1rem, 4.4vw, 3.6rem); overflow-wrap: normal; }
+  & .costa .volta { width: fit-content; }
+  & .costa .volta:hover { color: var(--estrada); }
+  & .mar { position: relative; overflow: hidden; border-left: 2px solid var(--borda); container-type: inline-size; }
+  & .mar .recorte { --l: 1700px; width: var(--l); aspect-ratio: 2200 / 1400; left: calc(50cqw - var(--x) / 2200 * var(--l)); top: calc(clamp(6.5rem, 13vw, 9rem) - var(--y) / 2200 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100%; }
+  & .mar .marco { left: calc(var(--x) / 2200 * 100%); top: calc(var(--y) / 1400 * 100%); background: none; border: 0; }
+  & .mar .farol { width: 3.25rem; height: 3.25rem; }
+
+  & .indice li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 650; font-size: 1.4rem; }
+  & .tabela tbody th { font-family: var(--titulo); font-stretch: 100%; font-weight: 600; font-size: 1.1rem; }
+  & .aula h2 { font-style: italic; }
+}
+:root[data-tema="escuro"] [data-carta="militares"] :is(.agua, .mar .recorte) { background-image: var(--mapa-escuro); }
+
+@media (max-width: 860px) {
+  [data-carta="militares"] {
+    & .porto { height: auto; background: var(--terra); }
+    & .terra { position: static; width: auto; background: var(--terra); padding: 2rem 1.25rem 1.75rem; }
+    & .terra h1 { font-size: clamp(2.1rem, 9.500vw, 3.25rem); }
+    /* recorte x 1010–2110, y 270–1060 da carta */
+    & .farois { position: relative; isolation: isolate; height: calc(790 / 1100 * 100vw); overflow: hidden; border-top: 2px solid var(--borda); }
+    & .agua { width: 200vw; left: calc(-1010 / 1100 * 100vw); top: auto; bottom: calc((1060 - 1400) / 1100 * 100vw); }
+    & .farois li { left: calc((var(--x) - 1010) / 1100 * 100vw); top: calc((var(--y) - 270) / 1100 * 100vw); translate: -1.200rem -50%; }
+    & .farois a { font-size: 1rem; padding: 0 .3rem; }
+    & .farois li:first-child { margin-top: .75rem; }
+    & .farois li:nth-child(3) { margin-top: .75rem; }
+    & .tabela tbody th { font-size: 1rem; hyphens: auto; }
+    & .diario .tabela :is(th, td) { min-width: 0; padding-inline: .15rem; }
+    & .farois .farol { width: 20px; height: 20px; }
+    & .diario > section { grid-template-columns: minmax(0, 1fr); }
+    & .diario .tabela thead th { white-space: normal; font-size: .78rem; }
+    & .costa { grid-template-columns: minmax(0, 1fr); }
+    & .costa .placa { justify-self: stretch; padding: 1.500rem 1.25rem; }
+    & .mar { grid-row: 1; height: 8.500rem; border-left: 0; border-bottom: 2px solid var(--borda); }
+    & .mar .recorte { --l: 1300px; top: calc(4.250rem - var(--y) / 2200 * var(--l)); }
+  }
+}
+@media (max-width: 360px) {
+  [data-carta="militares"] .diario .tabela thead th { font-size: .66rem; }
+}

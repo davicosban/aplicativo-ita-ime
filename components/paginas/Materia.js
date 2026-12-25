@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Progresso } from "@/components/Visto";
+import { Faixa } from "@/components/Faixa";
+import { Nivel } from "@/components/Nivel";
+import { Seta } from "@/components/Seta";
+
+export function Materia({ carta, slug }) {
+  const { base, auloes, topicos } = carta;
+  const materia = carta.materias.find((m) => m.slug === slug);
+  if (!materia) notFound();
+  const lista = topicos(slug);
+  const quantos = (t, g) => [...t.playlists, ...t.videos].filter((v) => v.grau === g.id).length;
+  // coluna só para nível que tem aula
+  const graus = carta.graus.filter((g) => lista.some((t) => quantos(t, g)));
+
+  return (
+    <>
+      <Faixa
+        carta={carta}
+        materia={materia}
+        titulo={materia.nome}
+        volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}
+      />
+      <div className="pagina">
+        <dl className="legenda">
+          {graus.map((g) => (
+            <div key={g.id}>
+              <dt><Nivel id={g.id} carta={carta} />{g.nome}</dt>
+              <dd>{g.descricao}</dd>
+            </div>
+          ))}
+        </dl>
+        <table className="tabela">
+          <caption className="oculto">Quantidade de aulas e playlists de cada tópico, por nível</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tópico</th>
+              {graus.map((g) => (
+                <th key={g.id} scope="col"><Nivel id={g.id} carta={carta} /><span>{g.nome}</span></th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((t) => (
+              <tr key={t.slug}>
+                <th scope="row">
+                  <Link href={`${base}/aulas/${slug}/${t.slug}`}>{t.titulo}</Link>
+                  <Progresso ids={[...t.videos, ...t.playlists].map((v) => v.id)} />
+                </th>
+                {graus.map((g) => {
+                  const n = quantos(t, g);
+                  return <td key={g.id}>{n || <span className="sem"><span className="oculto">nenhuma</span></span>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {auloes[slug]?.length > 0 && (
+          <p className="acoes">
+            <Link href={`${base}/aulas/auloes#${slug}`} className="botao secundario">Aulões de {materia.nome} ({auloes[slug].length})</Link>
+          </p>
+        )}
+      </div>
+    </>
+  );
+}

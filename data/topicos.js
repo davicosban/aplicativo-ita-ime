@@ -7,7 +7,7 @@ export const graus = [
   { id: "ita", nome: "ITA e IME", descricao: "Voltadas para ITA, IME e outras provas militares." },
 ];
 
-const slug = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export const slug = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export const topicos = (materia) =>
   aulas[materia].map((t) => ({ ...t, slug: slug(t.titulo), videos: videos[materia]?.[t.titulo] ?? [] }));

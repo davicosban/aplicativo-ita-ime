@@ -1,9 +1,14 @@
 # Produto
 
 ## O que é
-Site de estudos para os vestibulares do ITA e do IME.
-- Aulas gratuitas do YouTube (ex.: Universo Narrado), no player oficial, organizadas por matéria.
-- Resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).
+Site de estudos em três cartas, cada uma com desenho próprio:
+- **ITA–IME** (`/`): carta topográfica, matérias são picos.
+- **Militares** (`/militares`): carta náutica, matérias são faróis. AFA, EFOMM, Escola Naval e EsPCEx.
+- **Fuvest** (`/fuvest`): carta celeste, matérias são constelações.
+
+O que cada carta tem:
+- Aulas gratuitas do YouTube (ex.: Universo Narrado), no player oficial, organizadas por matéria e nível, mais os Aulões (2 horas ou mais).
+- Só na carta ITA–IME: simulado e resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).
 
 ## Para quem (suposição, a confirmar)
 Vestibulando de ITA/IME no Brasil, que estuda muitas horas por dia, no computador e no celular.
@@ -12,7 +17,7 @@ Vestibulando de ITA/IME no Brasil, que estuda muitas horas por dia, no computado
 Deixar claro em segundos que as aulas são grátis e organizadas por matéria, e levar a pessoa à matéria ou às resoluções.
 
 ## Depois
-Enem, outras escolas militares e vestibulares tradicionais, com um campo de "nível".
+Enem e outros vestibulares tradicionais. Uma carta nova entra em `data/nomes.js` e `data/cartas.js`.
 
 ## Limites
 - Sem números, depoimentos, aprovações ou preços inventados.

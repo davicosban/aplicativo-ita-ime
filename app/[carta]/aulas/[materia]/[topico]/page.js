@@ -1,0 +1,18 @@
+import { Topico } from "@/components/paginas/Topico";
+import { cartas, novas } from "@/data/cartas";
+
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  novas.flatMap((c) => c.materias.flatMap((m) => c.topicos(m.slug).map((t) => ({ carta: c.id, materia: m.slug, topico: t.slug }))));
+
+export async function generateMetadata({ params }) {
+  const { carta, materia, topico } = await params;
+  const m = cartas[carta]?.materias.find((x) => x.slug === materia);
+  const t = m && cartas[carta].topicos(materia).find((x) => x.slug === topico);
+  return { title: t && `${t.titulo} (${m.nome})` };
+}
+
+export default async function Pagina({ params }) {
+  const { carta, materia, topico } = await params;
+  return <Topico carta={cartas[carta]} slug={materia} topico={topico} />;
+}

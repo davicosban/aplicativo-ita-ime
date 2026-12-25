@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { autoras, fuvest } from "@/data/exames";
+import { Constelacao } from "@/components/Constelacao";
+import { ceu } from "@/components/relevos";
+
+export function Fuvest({ carta }) {
+  return (
+    <>
+      <section className="planisferio" aria-labelledby="titulo" style={ceu}>
+        <div className="chamada">
+          <h1 id="titulo">Aulas grátis para a Fuvest</h1>
+          <p>Cada constelação é uma matéria. Escolha uma e veja as aulas, da base à prova.</p>
+          <div className="acoes">
+            <Link href="/fuvest/aulas" className="botao">Ver as aulas grátis</Link>
+            <Link href="/fuvest/provas" className="botao secundario">Ver as provas</Link>
+          </div>
+        </div>
+        <div className="disco">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="99.5" />
+            <circle className="graus" cx="100" cy="100" r="97.5" pathLength="360" />
+            <circle cx="100" cy="100" r="95.5" />
+          </svg>
+          <ul aria-label="Aulas por matéria">
+            {carta.materias.map((m) => (
+              <li key={m.slug} style={{ left: `${m.x}%`, top: `${m.y}%` }}>
+                <Link href={`/fuvest/aulas/${m.slug}`}><Constelacao figura={m.slug} />{m.nome}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="obras" aria-labelledby="t-obras">
+        <h2 id="t-obras">As nove obras obrigatórias</h2>
+        <p>Resumo e análise de cada livro da <a href={fuvest.obras}>lista de 2028</a>.</p>
+        <ol>
+          {carta.topicos("literatura").map((t) => (
+            <li key={t.slug}>
+              <Link href={`/fuvest/aulas/literatura/${t.slug}`}>{t.titulo}</Link>
+              <span>{autoras[t.titulo]}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="dupla">
+        <div>
+          <h2>Provas antigas</h2>
+          <p>O acervo da Fuvest tem as provas e os gabaritos oficiais.</p>
+          <p className="acoes"><Link href="/fuvest/provas" className="botao secundario">Ver as provas</Link></p>
+        </div>
+        <div>
+          <h2>Aulões</h2>
+          <p>Aulas de 2 horas ou mais, para revisar a matéria quase toda de uma vez.</p>
+          <p className="acoes"><Link href="/fuvest/aulas/auloes" className="botao secundario">Ver os aulões</Link></p>
+        </div>
+      </section>
+    </>
+  );
+}

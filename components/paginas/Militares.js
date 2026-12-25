@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { militares } from "@/data/exames";
+import { Farol } from "@/components/Farol";
+import { mar } from "@/components/relevos";
+
+export function Militares({ carta }) {
+  return (
+    <>
+      <section className="porto" aria-labelledby="titulo">
+        <div className="agua" aria-hidden="true" style={mar} />
+        <div className="terra">
+          <h1 id="titulo">Aulas grátis para as provas militares</h1>
+          <p>AFA, EFOMM, Escola Naval e EsPCEx. Escolha um farol: cada um é uma matéria.</p>
+          <div className="acoes">
+            <Link href="/militares/aulas" className="botao">Ver as aulas grátis</Link>
+            <Link href="/militares/provas" className="botao secundario">Ver as provas</Link>
+          </div>
+        </div>
+        <ul className="farois" aria-label="Aulas por matéria">
+          {carta.materias.map((m) => (
+            <li key={m.slug} style={{ "--x": m.x, "--y": m.y }}>
+              <Link href={`/militares/aulas/${m.slug}`}><Farol />{m.nome}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="diario">
+        <section aria-labelledby="t-cai">
+          <h2 id="t-cai">O que cai em cada prova</h2>
+          <div>
+            <table className="tabela">
+              <thead>
+                <tr>
+                  <th scope="col">Matéria</th>
+                  {militares.map((e) => <th key={e.id} scope="col">{e.nome}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {carta.materias.map((m) => (
+                  <tr key={m.slug}>
+                    <th scope="row"><Link href={`/militares/aulas/${m.slug}`}>{m.nome}</Link></th>
+                    {militares.map((e) => (
+                      <td key={e.id}>
+                        {e.materias.includes(m.slug)
+                          ? <span className="cai"><span className="oculto">cai</span></span>
+                          : <span className="sem"><span className="oculto">não cai</span></span>}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="fonte">As quatro também têm redação. Confira sempre no edital do ano.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="t-provas">
+          <h2 id="t-provas">Provas antigas</h2>
+          <dl className="portos">
+            {militares.map((e) => (
+              <div key={e.id}>
+                <dt><a href={e.provas}>{e.nome}</a></dt>
+                <dd>{e.inteiro}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="t-auloes">
+          <h2 id="t-auloes">Aulões</h2>
+          <div>
+            <p>Aulas de 2 horas ou mais, para revisar a matéria quase toda de uma vez.</p>
+            <p className="acoes"><Link href="/militares/aulas/auloes" className="botao secundario">Ver os aulões</Link></p>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
