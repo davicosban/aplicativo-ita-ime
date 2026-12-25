@@ -16,7 +16,7 @@ export function Mapa() {
       />
       <ul className="picos" aria-label="Aulas por matéria">
         {materias.map((m) => (
-          <li key={m.slug} style={{ "--x": m.x, "--y": m.y }}>
+          <li key={m.slug} data-pico={m.slug} style={{ "--x": m.x, "--y": m.y }}>
             <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
           </li>
         ))}
