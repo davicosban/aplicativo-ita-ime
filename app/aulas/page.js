@@ -10,13 +10,16 @@ export default function Aulas() {
     <div className="pagina">
       <h1>Aulas por matéria</h1>
       <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
+      <p>
+        Os tópicos seguem o <a href="https://vestibular.ita.br/programa_2026.pdf">Programa de Matérias 2026 do ITA</a>.
+      </p>
       <ul className="indice">
         {materias.map((m) => {
           const n = aulas[m.slug].length;
           return (
             <li key={m.slug}>
               <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
-              <span>{n ? `${n} ${n > 1 ? "playlists" : "playlist"}` : "playlists em escolha"}</span>
+              <span>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</span>
             </li>
           );
         })}
