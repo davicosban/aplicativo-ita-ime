@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mapa, Fundo } from "@/components/Mapa";
+import { Mapa } from "@/components/Mapa";
 import { Pico } from "@/components/Pico";
 import { materias } from "@/data/materias";
 import { aulas } from "@/data/aulas";
@@ -9,9 +9,10 @@ export default function Inicio() {
   const nome = (slug) => materias.find((m) => m.slug === slug).nome;
 
   return (
-    <>
-    <section className="folha" aria-labelledby="titulo">
-      <div className="moldura">
+    <div className="folha">
+    <div className="moldura">
+    <div className="carta">
+      <section className="abertura" aria-labelledby="titulo">
         <Mapa />
         <div className="cartela">
           <h1 id="titulo">Aulas grátis para ITA e IME, matéria por matéria</h1>
@@ -22,11 +23,8 @@ export default function Inicio() {
           </div>
           <p className="nota">Resoluções de prova do ITA e do IME, em PDF e em vídeo.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div className="continuacao">
-    <Fundo />
     <div className="trilha">
       <section className="parada" aria-labelledby="t-aulas">
         <div className="quadro">
@@ -60,6 +58,7 @@ export default function Inicio() {
       </section>
     </div>
     </div>
-    </>
+    </div>
+    </div>
   );
 }
