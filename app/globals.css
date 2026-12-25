@@ -21,7 +21,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .pular { position: absolute; left: -999px; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--folha); padding: .5rem 1rem; }
 
-.topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; min-height: 4rem; padding: .5rem clamp(1rem, 3vw, 2.5rem); border-bottom: 2px solid var(--tinta); }
+.topo { position: sticky; top: 0; z-index: 5; background: var(--folha); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; min-height: 4rem; padding: .5rem clamp(1rem, 3vw, 2.5rem); border-bottom: 2px solid var(--tinta); }
 .marca { font-stretch: 125%; font-weight: 800; text-decoration: none; font-size: 1.1rem; }
 .marca span { color: var(--curva); }
 .topo nav { display: flex; gap: 1.5rem; font-weight: 600; }
@@ -73,7 +73,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .indice li > span { color: var(--suave); max-width: 100%; }
 .arquivos { display: flex; gap: 1rem; }
 .vazio { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--curva); }
-.aula { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.aula { margin-top: 2.5rem; scroll-margin-top: 5.5rem; }
 .niveis { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .niveis a { display: block; border: 1px solid var(--tinta); padding: .35rem .75rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
 .topicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-top: 1.25rem; }
