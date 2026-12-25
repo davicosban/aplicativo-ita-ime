@@ -6,8 +6,8 @@ const W = 2200, H = 1400, PASSO = 10;
 const COLS = W / PASSO + 1, LINS = H / PASSO + 1;
 const { materias } = cartas.militares;
 
-export const claro = { fundo: "#f7fbfd", raso: ["#e3f1f8", "#c3e2f0", "#c9d9a6"], terra: "#f0dfae", linha: "#1b3140", isobata: "#4f87a3", sonda: "#4b6472", rosa: "#8f1a63" };
-export const escuro = { fundo: "#08131c", raso: ["#0c1f2d", "#113046", "#233623"], terra: "#2c281a", linha: "#8b9a8f", isobata: "#2f5c78", sonda: "#6d8798", rosa: "#c0639b" };
+export const claro = { fundo: "#f7fbfd", raso: ["#e3f1f8", "#c3e2f0", "#c9d9a6"], terra: "#f0dfae", linha: "#1b3140", isobata: "#4f87a3", sonda: "#4b6472" };
+export const escuro = { fundo: "#08131c", raso: ["#0c1f2d", "#113046", "#233623"], terra: "#2c281a", linha: "#8b9a8f", isobata: "#2f5c78", sonda: "#6d8798" };
 
 const costa = (y) => 930 + 62 * Math.sin(y / 128 + 1) + 34 * Math.sin(y / 49) + 14 * Math.sin(y / 19);
 
@@ -23,15 +23,6 @@ function fundura(x, y) {
 
 const caminho = (c) => c.coordinates.flatMap((p) => p.map((anel) =>
   "M" + anel.map(([x, y]) => `${((x - 0.5) * PASSO).toFixed(1)},${((y - 0.5) * PASSO).toFixed(1)}`).join("L") + "Z")).join("");
-
-function rosaDosVentos(cx, cy, r, cor) {
-  const p = (ang, raio) => `${(cx + raio * Math.sin((ang * Math.PI) / 180)).toFixed(1)},${(cy - raio * Math.cos((ang * Math.PI) / 180)).toFixed(1)}`;
-  let marcas = "";
-  for (let a = 0; a < 360; a += 5) marcas += `M${p(a, r)}L${p(a, r - (a % 30 ? (a % 10 ? 5 : 9) : 16))}`;
-  let pontas = "";
-  for (let a = 0; a < 360; a += 90) pontas += `M${p(a, r - 20)}L${p(a + 45, r * 0.16)}L${cx},${cy}Z`;
-  return `<g stroke="${cor}" fill="none"><circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${r - 24}"/><path d="${marcas}"/><path fill="${cor}" d="${pontas}"/></g>`;
-}
 
 export function desenhar(cor) {
   const grade = [];
@@ -55,8 +46,7 @@ export function desenhar(cor) {
   let linhas = "";
   for (let x = 100; x < W; x += 200) linhas += `M${x},0V${H}`;
   for (let y = 50; y < H; y += 200) linhas += `M0,${y}H${W}`;
-  const rota = [materias[2], materias[0], materias[1], materias[3], materias[4], materias[5], materias[6]].map((m, i) => `${i ? "L" : "M"}${m.x},${m.y}`).join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${cor.fundo}"/>${faixas}<path d="${linhas}" stroke="${cor.linha}" stroke-opacity=".22" fill="none"/>${rosaDosVentos(1120, 1010, 96, cor.rosa)}<g fill="${cor.sonda}" font-family="Georgia,serif" font-style="italic" font-size="16" text-anchor="middle">${sondas}</g><path d="${rota}" fill="none" stroke="${cor.rosa}" stroke-width="2.2" stroke-dasharray="16 7 3 7"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${cor.fundo}"/>${faixas}<path d="${linhas}" stroke="${cor.linha}" stroke-opacity=".22" fill="none"/><g fill="${cor.sonda}" font-family="Georgia,serif" font-style="italic" font-size="16" text-anchor="middle">${sondas}</g></svg>`;
   return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
 }

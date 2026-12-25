@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { militares } from "@/data/exames";
 import { Farol } from "@/components/Farol";
+import { Rota, ordem } from "@/components/Rota";
+import { Troca } from "@/components/Troca";
+import { Materias } from "@/components/Materias";
 import { mar } from "@/components/relevos";
 
 export function Militares({ carta }) {
   return (
     <>
       <section className="porto" aria-labelledby="titulo">
-        <div className="agua" aria-hidden="true" style={mar} />
+        <div className="agua" aria-hidden="true" style={mar}><Rota carta="militares" /></div>
         <div className="terra">
           <h1 id="titulo">Aulas grátis para as provas militares</h1>
           <p>AFA, EFOMM, Escola Naval e EsPCEx. Escolha um farol: cada um é uma matéria.</p>
@@ -16,13 +19,13 @@ export function Militares({ carta }) {
             <Link href="/militares/provas" className="botao secundario">Ver as provas</Link>
           </div>
         </div>
-        <ul className="farois" aria-label="Aulas por matéria">
+        <Materias className="farois">
           {carta.materias.map((m) => (
-            <li key={m.slug} style={{ "--x": m.x, "--y": m.y }}>
-              <Link href={`/militares/aulas/${m.slug}`}><Farol />{m.nome}</Link>
+            <li key={m.slug} style={{ "--x": m.x, "--y": m.y, "--i": ordem.militares.indexOf(m.slug) }}>
+              <Link href={`/militares/aulas/${m.slug}`}><Troca nome={`militares-${m.slug}`}><Farol /></Troca>{m.nome}</Link>
             </li>
           ))}
-        </ul>
+        </Materias>
       </section>
 
       <div className="diario">

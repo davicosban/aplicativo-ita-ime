@@ -1,6 +1,8 @@
 import { Constelacao } from "./Constelacao";
 import { Farol } from "./Farol";
 import { Pico } from "./Pico";
+import { Rota } from "./Rota";
+import { Troca } from "./Troca";
 import { ceu, mar, relevos } from "./relevos";
 
 // Abertura das páginas internas. Cada carta abre do seu jeito:
@@ -13,6 +15,7 @@ export function Faixa({ carta, materia, x, y, titulo, volta, children }) {
       {children}
     </div>
   );
+  const nome = materia && `${carta.id}-${materia.slug}`;
   const farol = carta?.id === "militares" && (materia ?? { x: 1400, y: 700 });
 
   if (farol)
@@ -21,7 +24,8 @@ export function Faixa({ carta, materia, x, y, titulo, volta, children }) {
         {placa}
         <div className="mar" aria-hidden="true">
           <div className="recorte" style={{ ...mar, "--x": farol.x, "--y": farol.y }}>
-            {materia && <span className="marco"><Farol /></span>}
+            <Rota carta="militares" />
+            {materia && <span className="marco"><Troca nome={nome}><Farol /></Troca></span>}
           </div>
         </div>
       </header>
@@ -30,7 +34,7 @@ export function Faixa({ carta, materia, x, y, titulo, volta, children }) {
   if (carta?.id === "fuvest")
     return (
       <header className="faixa noite" style={ceu}>
-        <Constelacao figura={materia?.slug} />
+        <Troca nome={nome}><Constelacao figura={materia?.slug} /></Troca>
         {placa}
       </header>
     );
@@ -38,7 +42,8 @@ export function Faixa({ carta, materia, x, y, titulo, volta, children }) {
   return (
     <header className="faixa">
       <div className="recorte" aria-hidden="true" style={{ ...relevos, "--x": materia?.x ?? x, "--y": materia?.y ?? y }}>
-        <span className="marco"><Pico /></span>
+        <Rota carta="ita" />
+        <span className="marco"><Troca nome={nome}><Pico /></Troca></span>
       </div>
       {placa}
     </header>

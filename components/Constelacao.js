@@ -18,7 +18,7 @@ export function Constelacao({ figura = "cruzeiro" }) {
   const estrelas = [...new Map(linhas.flat().map((p) => [p.join(), p])).values()];
   return (
     <svg className="constelacao" viewBox="0 0 100 100" aria-hidden="true">
-      {linhas.map((l, i) => l.length > 1 && <polyline key={i} points={l.join(" ")} />)}
+      {linhas.map((l, i) => l.length > 1 && <polyline key={i} points={l.join(" ")} pathLength="1" />)}
       {estrelas.map(([x, y], i) => <circle key={`${x},${y}`} cx={x} cy={y} r={[4.6, 3, 3.7][i % 3]} />)}
     </svg>
   );

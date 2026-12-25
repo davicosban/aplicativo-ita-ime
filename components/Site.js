@@ -1,13 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLayoutEffect } from "react";
 import { cartaDaPagina, nomes } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
+
+// cartas cuja abertura já tocou nesta visita
+const abertas = new Set();
 
 // Cabeçalho e rodapé: seguem a carta da página aberta.
 export function Site({ children }) {
   const aqui = usePathname().replace(/\/$/, "") || "/";
   const carta = cartaDaPagina(aqui);
+  // a abertura toca uma vez por carta: na primeira vez que a página inicial dela aparece
+  useLayoutEffect(() => {
+    const inicio = aqui === (carta.base || "/");
+    document.documentElement.toggleAttribute("data-abertura", inicio && !abertas.has(carta.id));
+    if (inicio) return () => abertas.add(carta.id);
+  }, [aqui, carta]);
   // o item mais específico vence: em /aulas/auloes acende só "Aulões"
   const aceso = carta.menu.map(([href]) => carta.base + href).filter((h) => aqui === h || aqui.startsWith(`${h}/`)).sort((a, b) => b.length - a.length)[0];
 

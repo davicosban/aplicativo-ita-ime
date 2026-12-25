@@ -5,6 +5,7 @@ import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
 import "./nautica.css";
 import "./celeste.css";
+import "./movimento.css";
 import { Site } from "@/components/Site";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
 };
 
 // roda antes da primeira pintura, para a página não piscar em claro
-const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro")`;
+const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro");document.documentElement.dataset.abertura=""`;
 
 export default function Layout({ children }) {
   return (

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { autoras, fuvest } from "@/data/exames";
 import { Constelacao } from "@/components/Constelacao";
+import { Troca } from "@/components/Troca";
+import { Materias } from "@/components/Materias";
 import { ceu } from "@/components/relevos";
 
 export function Fuvest({ carta }) {
@@ -21,13 +23,13 @@ export function Fuvest({ carta }) {
             <circle className="graus" cx="100" cy="100" r="97.5" pathLength="360" />
             <circle cx="100" cy="100" r="95.5" />
           </svg>
-          <ul aria-label="Aulas por matéria">
-            {carta.materias.map((m) => (
-              <li key={m.slug} style={{ left: `${m.x}%`, top: `${m.y}%` }}>
-                <Link href={`/fuvest/aulas/${m.slug}`}><Constelacao figura={m.slug} />{m.nome}</Link>
+          <Materias>
+            {carta.materias.map((m, i) => (
+              <li key={m.slug} style={{ left: `${m.x}%`, top: `${m.y}%`, "--i": i }}>
+                <Link href={`/fuvest/aulas/${m.slug}`}><Troca nome={`fuvest-${m.slug}`}><Constelacao figura={m.slug} /></Troca>{m.nome}</Link>
               </li>
             ))}
-          </ul>
+          </Materias>
         </div>
       </section>
 

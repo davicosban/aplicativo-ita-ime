@@ -1,0 +1,49 @@
+/* Rota desenhada sobre o mapa: parada, já aparece inteira. */
+.rota { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.tracejado { stroke: var(--estrada); stroke-width: 3; stroke-dasharray: 12 8; vector-effect: non-scaling-stroke; }
+.percurso { stroke: #fff; stroke-width: 40; stroke-dasharray: 1; }
+[data-carta="militares"] .tracejado { stroke-width: 2; stroke-dasharray: 14 6 3 6; }
+.rosa { stroke: var(--curva); }
+.agulha { fill: var(--curva); }
+
+/* a matéria sob o mouse ou o dedo cresce e passa na frente das vizinhas */
+.picos a, .farois a, .disco li a { transition: scale .22s cubic-bezier(.16, 1, .3, 1), background .18s, color .18s; }
+:is(.picos, .farois, .disco) li a:is(:hover, :focus-visible, [data-dedo]) { scale: 1.28; }
+:is(.picos, .farois, .disco) li:has(a:is(:hover, :focus-visible, [data-dedo])) { z-index: 2; }
+.farois a { transform-origin: 1.55rem 50%; } /* o farol não sai do lugar */
+.farois li a:is(:hover, :focus-visible, [data-dedo]) { scale: 1.22; } /* cabe na borda direita */
+
+.visto svg { display: inline-block; margin-right: .4rem; vertical-align: -.1em; stroke-dasharray: 1; }
+.capa img { transition: opacity .25s; }
+
+/* o símbolo da matéria viaja do mapa até o topo da página dela */
+::view-transition { pointer-events: none; }
+::view-transition-group(.simbolo) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-old(.simbolo), ::view-transition-new(.simbolo) { height: 100%; width: 100%; object-fit: contain; animation-duration: .2s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Abertura, uma vez por carta. A rota corre de ponto em ponto e o símbolo responde quando ela chega (--i). */
+  [data-abertura] {
+    & .percurso { animation: percorrer 1.3s cubic-bezier(.45, .05, .35, 1) .15s backwards; }
+    & .picos svg { animation: chegar .45s cubic-bezier(.16, 1, .3, 1) calc(.15s + var(--i) * .26s) backwards; }
+    & .farois .facho { animation: acender .5s cubic-bezier(.16, 1, .3, 1) calc(.2s + var(--i) * .18s) backwards; }
+    & .porto .agulha { animation: nortear 1.8s ease-in-out .15s backwards; }
+    & .disco circle { animation: surgir .4s ease-out calc(var(--i) * .07s) backwards; }
+    & .disco polyline { stroke-dasharray: 1; animation: percorrer .65s cubic-bezier(.16, 1, .3, 1) calc(.25s + var(--i) * .07s) backwards; }
+    & .disco > svg circle { animation: none; }
+  }
+  .visto[data-agora] svg path { animation: percorrer .22s ease-out backwards; }
+  .troca[open] ul { animation: descer .18s cubic-bezier(.16, 1, .3, 1); }
+}
+@keyframes percorrer { from { stroke-dashoffset: 1; } }
+@keyframes chegar { from { scale: .2; opacity: 0; } }
+@keyframes acender { from { scale: 0; opacity: 0; } }
+@keyframes surgir { from { opacity: 0; } }
+@keyframes descer { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+/* a agulha passa do norte e volta, como uma bússola de verdade */
+@keyframes nortear { 0% { rotate: -75deg; } 45% { rotate: 11deg; } 72% { rotate: -4deg; } 100% { rotate: 0deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .picos a, .farois a, .disco li a { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
