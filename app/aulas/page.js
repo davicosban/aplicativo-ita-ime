@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { materias } from "@/data/materias";
-import { aulas } from "@/data/aulas";
+import { topicos } from "@/data/topicos";
+import { Progresso } from "@/components/Visto";
 import { Pico } from "@/components/Pico";
 
 export const metadata = { title: "Aulas" };
@@ -15,11 +16,13 @@ export default function Aulas() {
       </p>
       <ul className="indice">
         {materias.map((m) => {
-          const n = aulas[m.slug].length;
+          const lista = topicos(m.slug);
+          const n = lista.length;
           return (
             <li key={m.slug}>
               <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
               <span>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</span>
+              <Progresso ids={[...new Set(lista.flatMap((t) => [...t.videos, ...t.playlists].map((v) => v.id)))]} />
             </li>
           );
         })}

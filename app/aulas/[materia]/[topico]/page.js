@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { materias } from "@/data/materias";
 import { graus, topicos } from "@/data/topicos";
+import { Progresso, Visto } from "@/components/Visto";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -35,6 +36,7 @@ export default async function Topico({ params }) {
     <div className="pagina">
       <p><Link href={`/aulas/${materia.slug}`}>← {materia.nome}</Link></p>
       <h1>{topico.titulo}</h1>
+      <p><Progresso ids={[...topico.videos, ...topico.playlists].map((v) => v.id)} /></p>
       <nav aria-label="Níveis">
         <ul className="niveis">
           {niveis.map((g) => (
@@ -64,6 +66,7 @@ export default async function Topico({ params }) {
                       {v.nome && <strong>{v.nome}</strong>}
                       <span>Canal: {v.canal}{v.min && ` · ${v.min} min`}</span>
                     </figcaption>
+                    <Visto id={v.id} rotulo={v.nome ?? v.canal} />
                   </figure>
                 ))}
               </div>

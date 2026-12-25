@@ -44,10 +44,11 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .topo { position: sticky; top: 0; z-index: 5; background: var(--folha); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; min-height: 4rem; padding: .5rem clamp(1rem, 3vw, 2.5rem); border-bottom: 2px solid var(--borda); }
 .marca { font-stretch: 125%; font-weight: 800; text-decoration: none; font-size: 1.1rem; }
 .marca span { color: var(--curva); }
-.topo nav { display: flex; align-items: center; gap: 1.5rem; font-weight: 600; }
+.topo nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; font-weight: 600; }
+.ferramentas { display: flex; gap: .5rem; }
 .topo nav a { text-decoration: none; padding: .5rem 0; }
-.tema { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -.5rem; background: none; border: 1px solid var(--borda); color: inherit; cursor: pointer; }
-.tema:hover { color: var(--estrada); border-color: currentColor; }
+.icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid var(--borda); color: inherit; cursor: pointer; }
+.icone:hover { color: var(--estrada); border-color: currentColor; }
 .tema .sol, :root[data-tema="escuro"] .tema .lua { display: none; }
 :root[data-tema="escuro"] .tema .sol { display: block; }
 
@@ -98,7 +99,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .indice li > span { color: var(--suave); max-width: 100%; }
 .arquivos { display: flex; gap: 1rem; }
 .vazio { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--curva); }
-.aula { margin-top: 2.5rem; scroll-margin-top: 5.5rem; }
+.aula { margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
 .niveis { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .niveis a { display: block; border: 1px solid var(--borda); padding: .35rem .75rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
 .topicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-top: 1.25rem; }
@@ -111,6 +112,25 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .videos iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--borda); }
 .videos figcaption { display: grid; margin-top: .4rem; font-size: .9rem; overflow-wrap: anywhere; }
 
+.visto { margin-top: .4rem; min-height: 2.75rem; padding: .35rem .75rem; background: none; border: 1px solid var(--borda); color: inherit; font: 600 .85rem var(--fonte); cursor: pointer; }
+.visto[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
+.progresso { font-size: .85rem; font-weight: 700; }
+button.botao { font: 700 1rem var(--fonte); cursor: pointer; }
+p.acoes { margin-top: 1.25rem; }
+.indice h2 { font-size: 1.6rem; }
+.indice .arquivos { flex-wrap: wrap; gap: 0 1.25rem; }
+.indice .arquivos a { display: inline-block; padding: .4rem 0; }
+.indice li > .arquivos { flex: 1 1 24rem; color: inherit; }
+.achados { flex-basis: 100%; color: var(--suave); font-size: .9rem; }
+.indice .achados li { padding: .15rem 0; border: 0; }
+.simulado, .campo { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; }
+.simulado label { display: grid; gap: .25rem; font-weight: 600; }
+.campo { flex-direction: column; align-items: stretch; gap: .25rem; font-weight: 600; }
+select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha); color: var(--tinta); border: 2px solid var(--borda); font: 1rem var(--fonte); }
+.simulado-ativo { margin-top: 2rem; }
+.simulado-ativo .acoes { margin-top: 1.5rem; }
+.relogio { font-size: clamp(3rem, 14vw, 6rem); font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums; line-height: 1.1; }
+
 .rodape { border-top: 2px solid var(--borda); padding: 1.25rem clamp(1rem, 3vw, 2.5rem); font-size: .875rem; color: var(--suave); }
 
 @media (max-width: 860px) {
@@ -121,7 +141,9 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
   .relevo { width: 153.85cqw; left: -51.92cqw; top: calc(-1600 / 1040 * 100cqw); }
   .picos li { left: calc((var(--x) - 540) / 1040 * 100cqw); top: calc(var(--y) / 1040 * 100cqw); }
   .picos a { font-size: 1rem; gap: .35rem; padding: .25rem .55rem; }
-  .topo nav { gap: 1rem; }
+  /* marca e ícones em cima, links embaixo */
+  .topo nav { order: 3; width: 100%; gap: 1.5rem; margin: 0; }
+  .topo nav a { padding: .25rem 0; }
   .marca { font-size: 1rem; }
   .trilha { padding: 0 .75rem 1.5rem; }
   .parada { padding-left: 2.25rem; }

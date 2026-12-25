@@ -23,9 +23,18 @@ export default function Layout({ children }) {
           <Link href="/" className="marca">Carta <span>ITA–IME</span></Link>
           <nav>
             <Link href="/aulas">Aulas</Link>
+            <Link href="/provas">Provas</Link>
             <Link href="/resolucoes">Resoluções</Link>
-            <BotaoTema />
           </nav>
+          <div className="ferramentas">
+            <Link href="/busca" className="icone" aria-label="Buscar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+            </Link>
+            <BotaoTema />
+          </div>
         </header>
         <main id="conteudo">{children}</main>
         <footer className="rodape">
