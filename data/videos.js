@@ -172,7 +172,7 @@ export const videos = {
         "nome": "Função Exponencial - Teoria",
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 31,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Logaritmos": [
@@ -232,7 +232,7 @@ export const videos = {
         "nome": "Polinômios - Parte 1",
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 33,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Combinatória e probabilidade": [
@@ -730,7 +730,7 @@ export const videos = {
         "nome": "ÓPTICA | FÍSICA - ENEM 2026 | Professor Boaro",
         "canal": "Professor Boaro",
         "min": 66,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Óptica física": [
@@ -891,7 +891,7 @@ export const videos = {
         "nome": "Química - Aula 01 - Substâncias e Métodos de Separação - Antonino",
         "canal": "Estude Para O ENEM",
         "min": 31,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Atomística, tabela periódica e ligações": [
@@ -914,7 +914,7 @@ export const videos = {
         "nome": "O ESSENCIAL SOBRE TABELA PERIÓDICA",
         "canal": "Café com química - Prof Michel",
         "min": 35,
-        "grau": "vestibular"
+        "grau": "base"
       },
       {
         "id": "gU351p5QGTU",
@@ -1154,14 +1154,14 @@ export const videos = {
         "nome": "A melhor aula de QUÍMICA INORGÂNICA que você já viu (amostra grátis Plataforma Assaad)",
         "canal": "Pedro Assaad | ENEM 2027",
         "min": 70,
-        "grau": "vestibular"
+        "grau": "base"
       },
       {
         "id": "iixej-rUTvc",
         "nome": "⚗️ A 𝐔́𝐍𝐈𝐂𝐀 aula de nomenclatura inorgânica que você vai precisar",
         "canal": "Quimica em Alto Nível",
         "min": 21,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Eletroquímica": [
@@ -1276,14 +1276,14 @@ export const videos = {
         "nome": "PROGRAMA 04 - PAPO DE VESTIBULAR - A QUÍMICA E O MEIO AMBIENTE",
         "canal": "Farias Brito",
         "min": 74,
-        "grau": "vestibular"
+        "grau": "base"
       },
       {
         "id": "nMt-KMelDOI",
         "nome": "ENEM 2018 - Aula 5 - Química Ambiental",
         "canal": "Química do Amigo",
         "min": 20,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ]
   },
@@ -1333,7 +1333,7 @@ export const videos = {
         "nome": "Aula de Português: Figuras de linguagem - Profª. Celina Gil - Vestibulares 2020",
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 115,
-        "grau": "vestibular"
+        "grau": "base"
       },
       {
         "id": "DZq92F2xg6c",
@@ -1363,7 +1363,7 @@ export const videos = {
         "nome": "Compreensão e interpretação de texto | Conceitos Básicos de Português",
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 161,
-        "grau": "vestibular"
+        "grau": "base"
       }
     ],
     "Literatura brasileira": [
