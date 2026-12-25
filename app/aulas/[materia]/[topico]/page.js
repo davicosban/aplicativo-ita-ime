@@ -2,12 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { materias } from "@/data/materias";
 import { graus, topicos } from "@/data/topicos";
-import { capas } from "@/data/capas";
-import { Progresso, Visto } from "@/components/Visto";
+import { Progresso } from "@/components/Visto";
 import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
-import { Video } from "@/components/Video";
+import { Videos } from "@/components/Videos";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -69,18 +68,7 @@ export default async function Topico({ params }) {
             {g.grupos.map((grupo) => (
               <div key={grupo.titulo}>
                 <h3>{grupo.titulo}</h3>
-                <div className="videos">
-                  {grupo.itens.map((v) => (
-                    <figure key={v.id}>
-                      <Video id={v.id} lista={grupo.lista} capa={grupo.lista ? capas[v.id] : v.id} titulo={`${v.nome ?? topico.titulo}, ${v.canal}`} />
-                      <figcaption>
-                        <strong>{v.nome ?? topico.titulo}</strong>
-                        <span>{v.canal}{v.min && `, ${v.min} min`}</span>
-                      </figcaption>
-                      <Visto id={v.id} rotulo={v.nome ?? v.canal} />
-                    </figure>
-                  ))}
-                </div>
+                <Videos itens={grupo.itens} lista={grupo.lista} nome={topico.titulo} />
               </div>
             ))}
           </section>

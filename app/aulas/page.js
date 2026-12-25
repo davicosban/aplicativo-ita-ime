@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { materias } from "@/data/materias";
+import { auloes } from "@/data/auloes";
 import { topicos } from "@/data/topicos";
 import { Progresso } from "@/components/Visto";
 import { Faixa } from "@/components/Faixa";
 import { Pico } from "@/components/Pico";
 
 export const metadata = { title: "Aulas" };
+
+const todos = Object.values(auloes).flat();
 
 export default function Aulas() {
   return (
@@ -27,6 +30,12 @@ export default function Aulas() {
               </li>
             );
           })}
+          <li className="linha">
+            <Link href="/aulas/auloes"><Pico />Aulões</Link>
+            <span>{todos.length} aulas</span>
+            <p>Aulas de 2 horas ou mais, separadas por matéria e nível</p>
+            <Progresso ids={todos.map((v) => v.id)} />
+          </li>
         </ul>
         <p className="fonte">
           Os tópicos seguem o <a href="https://vestibular.ita.br/programa_2026.pdf">Programa de Matérias 2026 do ITA</a> e os assuntos

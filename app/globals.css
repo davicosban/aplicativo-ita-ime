@@ -155,7 +155,8 @@ p { max-width: 68ch; }
 .edicoes h3 { font-size: 1.35rem; font-stretch: 80%; font-variant-numeric: tabular-nums; }
 .edicoes ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .edicoes a { display: inline-block; padding: .4rem 0; }
-.aula > div > h3 { margin-top: 1.5rem; font-size: 1.05rem; }
+.tabela + .acoes { margin-top: 2rem; }
+.aula > div > h3 { display: flex; align-items: center; gap: .5rem; margin-top: 1.5rem; font-size: 1.05rem; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2rem 1.25rem; margin-top: .75rem; }
 .videos figure { margin: 0; min-width: 0; }
 .videos iframe, .capa { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--borda); background: var(--baixada); }
@@ -223,5 +224,14 @@ select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha
   .edicoes ul + ul { font-weight: 600; }
   .trilha { padding: 0 .75rem 1.5rem; }
   .parada { padding-left: 2.25rem; }
+}
+/* no celular, capa ao lado do título; com o vídeo aberto, o player usa a largura toda */
+@media (max-width: 600px) {
+  .videos { gap: 1.25rem; }
+  .videos figure:not(:has(iframe)) { display: grid; grid-template: "capa texto" auto "capa visto" 1fr / 43% 1fr; column-gap: .75rem; align-items: start; }
+  .videos .capa { grid-area: capa; }
+  .videos .tocar { width: 2.5rem; height: 2.5rem; }
+  .videos figure:not(:has(iframe)) figcaption { grid-area: texto; margin-top: 0; font-size: .9rem; }
+  .videos .visto { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

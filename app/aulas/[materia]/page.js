@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { materias } from "@/data/materias";
+import { auloes } from "@/data/auloes";
 import { graus, topicos } from "@/data/topicos";
 import { Progresso } from "@/components/Visto";
 import { Faixa } from "@/components/Faixa";
@@ -67,6 +68,9 @@ export default async function Materia({ params }) {
             ))}
           </tbody>
         </table>
+        <p className="acoes">
+          <Link href={`/aulas/auloes#${materia.slug}`} className="botao secundario">Ver {auloes[materia.slug].length} aulões de {materia.nome}</Link>
+        </p>
       </div>
     </>
   );

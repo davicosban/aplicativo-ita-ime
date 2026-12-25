@@ -37,6 +37,10 @@ export default function Inicio() {
               <span>{aulas[m.slug].length} tópicos</span>
             </li>
           ))}
+          <li>
+            <Link href="/aulas/auloes"><Pico />Aulões</Link>
+            <span>2 horas ou mais</span>
+          </li>
         </ul>
         </div>
       </section>
