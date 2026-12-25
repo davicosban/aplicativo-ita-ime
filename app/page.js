@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mapa } from "@/components/Mapa";
+import { Mapa, Fundo } from "@/components/Mapa";
 import { Pico } from "@/components/Pico";
 import { materias } from "@/data/materias";
 import { aulas } from "@/data/aulas";
@@ -25,8 +25,11 @@ export default function Inicio() {
       </div>
     </section>
 
+    <div className="continuacao">
+    <Fundo />
     <div className="trilha">
       <section className="parada" aria-labelledby="t-aulas">
+        <div className="quadro">
         <h2 id="t-aulas">Aulas por matéria</h2>
         <p>Gratuitas, no player oficial do YouTube.</p>
         <ul className="indice">
@@ -37,9 +40,11 @@ export default function Inicio() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <section className="parada" aria-labelledby="t-res">
+        <div className="quadro">
         <h2 id="t-res">Resoluções de prova</h2>
         <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
         <ul className="indice">
@@ -51,7 +56,9 @@ export default function Inicio() {
           ))}
         </ul>
         <Link href="/resolucoes" className="botao">Ver as resoluções</Link>
+        </div>
       </section>
+    </div>
     </div>
     </>
   );

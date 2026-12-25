@@ -67,10 +67,17 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .trilha { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
 .parada { position: relative; padding: 4.5rem 0 1rem 3.5rem; }
 .parada::before { content: ""; position: absolute; left: 11px; top: 0; bottom: -1rem; border-left: 3px dashed var(--estrada); }
-.parada:last-child::before { bottom: auto; height: 5.5rem; }
-.parada::after { content: ""; position: absolute; left: 1px; top: 4.9rem; width: 23px; height: 23px; border-radius: 50%; background: var(--folha); border: 3px solid var(--tinta); }
+.parada:last-child::before { bottom: auto; height: 7rem; }
+.parada::after { content: ""; position: absolute; left: 1px; top: 6.6rem; width: 23px; height: 23px; border-radius: 50%; background: var(--folha); border: 3px solid var(--tinta); }
 .parada h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: .5rem; }
 .parada .indice { margin-bottom: 1.5rem; }
+
+.continuacao { position: relative; isolation: isolate; overflow: hidden; }
+.fundo { position: absolute; inset: 0; z-index: -1; opacity: .7; }
+.fundo svg { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 30rem; }
+.fundo svg:nth-child(odd) { transform: scaleY(-1); }
+.quadro { background: var(--folha); border: 2px solid var(--tinta); padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: 0 18px 40px -12px rgb(19 32 25 / .35); }
+.parada .quadro .indice { border-top-width: 2px; }
 
 .pagina { max-width: 54rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem; min-height: 60vh; }
 .pagina h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .75rem; }
