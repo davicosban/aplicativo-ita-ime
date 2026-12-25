@@ -80,6 +80,7 @@ h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 
 .topicos a { display: grid; align-content: start; gap: .25rem; height: 100%; border: 1px solid var(--tinta); padding: .75rem 1rem; text-decoration: none; }
 .topicos a:hover { background: var(--tinta); color: #fff; }
 .topicos span { font-size: .85rem; }
+.aula h3 { margin-top: 1.25rem; font-size: 1.05rem; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 1rem; margin-top: .75rem; }
 .videos figure { margin: 0; min-width: 0; }
 .videos iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--tinta); }

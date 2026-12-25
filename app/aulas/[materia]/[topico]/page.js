@@ -22,8 +22,14 @@ export default async function Topico({ params }) {
   const { materia, topico } = await achar(params);
   if (!topico) notFound();
   const niveis = graus
-    .map((g) => ({ ...g, videos: topico.playlists.filter((v) => v.grau === g.id) }))
-    .filter((g) => g.videos.length);
+    .map((g) => ({
+      ...g,
+      grupos: [
+        { titulo: "Aulas avulsas", itens: topico.videos.filter((v) => v.grau === g.id) },
+        { titulo: "Playlists", itens: topico.playlists.filter((v) => v.grau === g.id), lista: true },
+      ].filter((x) => x.itens.length),
+    }))
+    .filter((g) => g.grupos.length);
 
   return (
     <div className="pagina">
@@ -40,24 +46,29 @@ export default async function Topico({ params }) {
         <section key={g.id} id={g.id} className="aula">
           <h2>{g.nome}</h2>
           <p>{g.descricao}</p>
-          <div className="videos">
-            {g.videos.map((v) => (
-              <figure key={v.id}>
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(v.id)}`}
-                  title={`${topico.titulo}, ${v.canal}`}
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-                <figcaption>
-                  {v.nome && <strong>{v.nome}</strong>}
-                  <span>Canal: {v.canal}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {g.grupos.map((grupo) => (
+            <div key={grupo.titulo}>
+              <h3>{grupo.titulo}</h3>
+              <div className="videos">
+                {grupo.itens.map((v) => (
+                  <figure key={v.id}>
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${grupo.lista ? "videoseries?list=" : ""}${encodeURIComponent(v.id)}`}
+                      title={`${v.nome ?? topico.titulo}, ${v.canal}`}
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                    />
+                    <figcaption>
+                      {v.nome && <strong>{v.nome}</strong>}
+                      <span>Canal: {v.canal}{v.min && ` · ${v.min} min`}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
       ))}
     </div>

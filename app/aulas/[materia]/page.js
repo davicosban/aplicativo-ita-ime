@@ -29,7 +29,7 @@ export default async function Materia({ params }) {
             <Link href={`/aulas/${materia.slug}/${t.slug}`}>
               <strong>{t.titulo}</strong>
               <span>
-                {graus.filter((g) => t.playlists.some((v) => v.grau === g.id)).map((g) => g.nome).join(" · ")}
+                {graus.filter((g) => [...t.playlists, ...t.videos].some((v) => v.grau === g.id)).map((g) => g.nome).join(" · ")}
               </span>
             </Link>
           </li>
