@@ -11,6 +11,27 @@ const salvo = () => {
   }
 };
 
+// Safari e iPhone, sem View Transition: um círculo da cor nova cobre a tela, o tema troca por baixo e o círculo some
+let terminar = null;
+function espalhar(tema) {
+  const raiz = document.documentElement;
+  const atual = raiz.dataset.tema;
+  aplicar(tema);
+  const cor = getComputedStyle(raiz).getPropertyValue("--folha");
+  aplicar(atual);
+  const luz = document.createElement("div");
+  luz.className = "luz";
+  luz.style.background = cor;
+  document.body.append(luz);
+  const prazos = [setTimeout(() => { aplicar(tema); luz.dataset.some = ""; }, 380), setTimeout(() => terminar?.(), 640)];
+  terminar = () => {
+    prazos.forEach(clearTimeout);
+    aplicar(tema);
+    luz.remove();
+    terminar = null;
+  };
+}
+
 export function BotaoTema() {
   // sem escolha salva, acompanha o aparelho
   useEffect(() => {
@@ -22,17 +43,20 @@ export function BotaoTema() {
   }, []);
 
   const trocar = (e) => {
+    terminar?.(); // outro toque no meio: conclui a troca anterior
     const raiz = document.documentElement;
     const tema = raiz.dataset.tema === "escuro" ? "claro" : "escuro";
     // o tema novo se abre em círculo a partir do botão
-    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const { x, y, width, height } = e.currentTarget.getBoundingClientRect();
       raiz.style.setProperty("--luz-x", `${x + width / 2}px`);
       raiz.style.setProperty("--luz-y", `${y + height / 2}px`);
-      raiz.dataset.rumo = "tema";
-      const t = document.startViewTransition(() => aplicar(tema));
-      t.ready.catch(() => {}); // aba escondida: troca sem animação
-      t.finished.finally(() => raiz.dataset.rumo === "tema" && delete raiz.dataset.rumo);
+      if (document.startViewTransition) {
+        raiz.dataset.rumo = "tema";
+        const t = document.startViewTransition(() => aplicar(tema));
+        t.ready.catch(() => {}); // aba escondida: troca sem animação
+        t.finished.finally(() => raiz.dataset.rumo === "tema" && delete raiz.dataset.rumo);
+      } else espalhar(tema);
     } else aplicar(tema);
     try {
       localStorage.setItem("tema", tema);

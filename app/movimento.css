@@ -79,6 +79,8 @@
 [data-leve] .site { overflow-x: clip; }
 .saindo { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 .saindo > .deslize { position: absolute; left: 0; width: 100%; min-height: 100%; }
+.luz { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: 10; pointer-events: none; animation: raiar .5s cubic-bezier(.5, 0, .2, 1) both; }
+.luz[data-some] { opacity: 0; transition: opacity .24s ease-out; }
 @media (prefers-reduced-motion: reduce) { .saindo { display: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
