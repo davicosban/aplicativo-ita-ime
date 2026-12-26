@@ -13,6 +13,10 @@
 .farois a { transform-origin: 1.55rem 50%; } /* o farol não sai do lugar */
 .farois li a:is(:hover, :focus-visible, [data-dedo]) { scale: 1.22; } /* cabe na borda direita */
 
+/* nas listas, quem cresce é o símbolo da linha */
+.indice li > a > svg { transition: scale .22s cubic-bezier(.16, 1, .3, 1); }
+.indice li > a:is(:hover, :focus-visible, :active) > svg { scale: 1.3; }
+
 .visto svg { display: inline-block; margin-right: .4rem; vertical-align: -.1em; stroke-dasharray: 1; }
 .capa img { transition: opacity .25s; }
 
@@ -20,6 +24,27 @@
 ::view-transition { pointer-events: none; }
 ::view-transition-group(.simbolo) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 ::view-transition-old(.simbolo), ::view-transition-new(.simbolo) { height: 100%; width: 100%; object-fit: contain; animation-duration: .2s; }
+
+/* troca de página: o cabeçalho fica parado, o traço corre até a aba nova e o conteúdo desliza para o lado dela */
+.topo { view-transition-name: topo; }
+::view-transition-group(topo) { z-index: 1; }
+::view-transition-group(aba) { z-index: 2; animation-duration: .35s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-old(aba), ::view-transition-new(aba) { width: 100%; height: 100%; }
+::view-transition-group(.simbolo) { z-index: 1; }
+::view-transition-old(.pagina) { animation: sair .14s ease-in both; }
+::view-transition-new(.pagina) { animation: entrar .36s cubic-bezier(.16, 1, .3, 1) .08s both; }
+:root { --lado: 1; }
+:root[data-rumo="volta"] { --lado: -1; }
+/* do mapa para a matéria: o mapa se aproxima do ponto clicado; na volta, se afasta dele */
+:root[data-rumo="aproxima"]::view-transition-old(.pagina), :root[data-rumo="afasta"]::view-transition-new(.pagina) { transform-origin: var(--mira-x, 50%) var(--mira-y, 20rem); }
+:root[data-rumo="aproxima"]::view-transition-old(.pagina) { animation: aproximar .5s cubic-bezier(.5, 0, .3, 1) both; }
+:root[data-rumo="aproxima"]::view-transition-new(.pagina) { animation: surgir .28s ease-out .27s both; }
+:root[data-rumo="afasta"]::view-transition-old(.pagina) { animation: sair .14s ease-in both; --lado: 0; }
+:root[data-rumo="afasta"]::view-transition-new(.pagina) { animation: afastar .5s cubic-bezier(.16, 1, .3, 1) .06s both; }
+:root:is([data-rumo="aproxima"], [data-rumo="afasta"])::view-transition-group(.simbolo) { animation-duration: .55s; }
+/* outra carta: a folha nova se abre por cima da antiga */
+:root[data-rumo="carta"]::view-transition-old(.pagina) { animation: ficar .55s both; }
+:root[data-rumo="carta"]::view-transition-new(.pagina) { animation: abrir .55s cubic-bezier(.3, 0, .1, 1) both; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Abertura, uma vez por carta. A rota corre de ponto em ponto e o símbolo responde quando ela chega (--i). */
@@ -35,6 +60,12 @@
   .visto[data-agora] svg path { animation: percorrer .22s ease-out backwards; }
   .troca[open] ul { animation: descer .18s cubic-bezier(.16, 1, .3, 1); }
 }
+@keyframes sair { to { opacity: 0; translate: calc(var(--lado) * -1.5rem); } }
+@keyframes entrar { from { opacity: 0; translate: calc(var(--lado) * 3.5rem); } }
+@keyframes aproximar { 50% { opacity: 1; } to { opacity: 0; scale: 3.2; } }
+@keyframes afastar { from { opacity: 0; scale: 2.2; } 50% { opacity: 1; } }
+@keyframes ficar { to { opacity: 1; } }
+@keyframes abrir { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes percorrer { from { stroke-dashoffset: 1; } }
 @keyframes chegar { from { scale: .2; opacity: 0; } }
 @keyframes acender { from { scale: 0; opacity: 0; } }
@@ -44,6 +75,6 @@
 @keyframes nortear { 0% { rotate: -75deg; } 45% { rotate: 11deg; } 72% { rotate: -4deg; } 100% { rotate: 0deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .picos a, .farois a, .disco li a { transition: none; }
+  .picos a, .farois a, .disco li a, .indice li > a > svg { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

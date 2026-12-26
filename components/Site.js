@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
 
@@ -20,6 +20,21 @@ export function Site({ children }) {
   }, [aqui, carta]);
   // o item mais específico vence: em /aulas/auloes acende só "Aulões"
   const aceso = carta.menu.map(([href]) => carta.base + href).filter((h) => aqui === h || aqui.startsWith(`${h}/`)).sort((a, b) => b.length - a.length)[0];
+
+  // para que lado a página nova entra: pela ordem das abas; na mesma aba, entrar é avançar e subir é voltar
+  const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => carta.base + href === aceso);
+  const antes = useRef(null);
+  useLayoutEffect(() => {
+    const a = antes.current;
+    const passo = a && (aba - a.aba || aqui.split("/").length - a.aqui.split("/").length);
+    const mapa = carta.base || "/";
+    const materia = (p) => p.startsWith(`${carta.base}/aulas/`);
+    if (a && a.aqui !== aqui) document.documentElement.dataset.rumo = a.carta !== carta.id ? "carta"
+      : a.aqui === mapa && materia(aqui) ? "aproxima"
+      : aqui === mapa && materia(a.aqui) ? "afasta"
+      : passo < 0 ? "volta" : "vai";
+    antes.current = { aqui, aba, carta: carta.id };
+  }, [aqui, aba, carta]);
 
   return (
     <div className="site" data-carta={carta.id}>
@@ -59,7 +74,9 @@ export function Site({ children }) {
           <BotaoTema />
         </div>
       </header>
-      <main id="conteudo">{children}</main>
+      <ViewTransition key={aqui} enter="pagina" exit="pagina" default="none">
+        <main id="conteudo">{children}</main>
+      </ViewTransition>
       <footer className="rodape">
         <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos de aula pertencem aos seus canais.</p>
         <nav aria-label="Cartas">

@@ -58,8 +58,8 @@ p { max-width: 68ch; }
 .troca a:hover, .troca a[aria-current] { background: var(--baixada); color: var(--tinta); }
 .topo nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; font-weight: 600; }
 .ferramentas { display: flex; gap: .5rem; }
-.topo nav a { text-decoration: none; padding: .5rem 0; border-block: 3px solid transparent; }
-.topo nav a[aria-current] { border-bottom-color: var(--estrada); }
+.topo nav a { text-decoration: none; position: relative; padding: .5rem 0; border-block: 3px solid transparent; }
+.topo nav a[aria-current]::after { content: ""; position: absolute; inset: 100% 0 auto; border-bottom: 3px solid var(--estrada); view-transition-name: aba; }
 .icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid var(--borda); color: inherit; cursor: pointer; }
 .icone:hover { color: var(--estrada); border-color: currentColor; }
 .tema .sol, :root[data-tema="escuro"] .tema .lua { display: none; }
@@ -225,6 +225,7 @@ select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha
   .topo nav a { padding: .25rem 0; }
   .marca { font-size: 1rem; }
   .topo nav a { border-block-width: 2px; }
+  .topo nav a[aria-current]::after { border-width: 2px; }
   .placa { padding-top: 6rem; }
   .recorte { top: calc(3.25rem - (var(--y) + 1600) / 1600 * var(--l)); }
   .indice .linha { grid-template: "nome n" "lista lista" "visto visto" / 1fr auto; gap: .25rem 1rem; padding: 1rem 0; }
