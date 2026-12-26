@@ -544,6 +544,20 @@ export const aulas = {
      "canal": "Descomplica",
      "min": 10,
      "grau": "base"
+    },
+    {
+     "id": "6Z43Bdm6I4c",
+     "nome": "CITOLOGIA - Aula de correção de exercícios!!!",
+     "canal": "Senhor Biologia",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "9FEBzovpxmk",
+     "nome": "25 Exercícios Citologia e Genética - Biologia Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 13,
+     "grau": "vestibular"
     }
    ]
   },
@@ -605,6 +619,27 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 4,
      "grau": "base"
+    },
+    {
+     "id": "lNrHqjnmsE0",
+     "nome": "REVISÃO ENEM 2026 - Live 06 - Núcleo e Síntese Proteica",
+     "canal": "Rennólogia",
+     "min": 67,
+     "grau": "vestibular"
+    },
+    {
+     "id": "HLwDHV_9mHM",
+     "nome": "Biologia - Síntese proteica e Duplicação do DNA - Hora da Verdade FUVEST 2023 - Prof. Bruna Klassa",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 107,
+     "grau": "prova"
+    },
+    {
+     "id": "lLMwy3j1Z1g",
+     "nome": "FUVEST 2018 | 2ª Fase | Questão B5 | Prof. Paulada",
+     "canal": "SE LIGA NA BIO",
+     "min": 16,
+     "grau": "prova"
     }
    ]
   },
@@ -632,6 +667,27 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 26,
      "grau": "vestibular"
+    },
+    {
+     "id": "Dtavm8N9SWg",
+     "nome": "Biologia Fuvest 2ª fase | Genética | GabaritaGeo",
+     "canal": "GabaritaGeo Vestibular",
+     "min": 37,
+     "grau": "prova"
+    },
+    {
+     "id": "MMBlAwX5Dnw",
+     "nome": "Genética é difícil? Não depois dessa aula — tudo que cai na FUVEST explicado fácil",
+     "canal": "GabaritaGeo Vestibular",
+     "min": 24,
+     "grau": "prova"
+    },
+    {
+     "id": "wQbkNdVxk8w",
+     "nome": "SPRINT FINAL FUVEST 2021 - BIOLOGIA - AULA 5: GENÉTICA",
+     "canal": "Link na Bio",
+     "min": 75,
+     "grau": "prova"
     }
    ]
   },
@@ -659,6 +715,13 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 14,
      "grau": "vestibular"
+    },
+    {
+     "id": "z078VFKKaTo",
+     "nome": "REVISÃO FUVEST 1ª FASE – Biologia: 8 questões que mostram o que mais cai (inclui FUVEST 2026)",
+     "canal": "Prof. Tiago Brigido",
+     "min": 18,
+     "grau": "prova"
     }
    ]
   },
@@ -686,6 +749,20 @@ export const aulas = {
      "canal": "Link na Bio",
      "min": 125,
      "grau": "prova"
+    },
+    {
+     "id": "Rr-zQYqRCzo",
+     "nome": "Tudo sobre ECOLOGIA para o ENEM | Prof. Paulo Jubilut",
+     "canal": "Paulo Jubilut",
+     "min": 82,
+     "grau": "vestibular"
+    },
+    {
+     "id": "QrrsP1bj-z8",
+     "nome": "ECOLOGIA NO ENEM - REVISÃO COMPLETA",
+     "canal": "Me Gusta Bio",
+     "min": 85,
+     "grau": "vestibular"
     }
    ]
   },
@@ -713,6 +790,20 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 31,
      "grau": "vestibular"
+    },
+    {
+     "id": "SVaMY36MfRI",
+     "nome": "Tudo de Botânica para o ENEM em 35 minutos",
+     "canal": "Flavio de Falcão",
+     "min": 35,
+     "grau": "vestibular"
+    },
+    {
+     "id": "8kT6Ksusuvk",
+     "nome": "REVISÃO UERJ - BOTÂNICA - PARTE 1 - GRUPOS VEGETAIS E REPRODUÇÃO DAS ANGIOSPERMAS",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 86,
+     "grau": "vestibular"
     }
    ]
   },
@@ -733,6 +824,27 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 9,
      "grau": "vestibular"
+    },
+    {
+     "id": "vQzUDrsWDvU",
+     "nome": "CORDADOS - INTRODUÇÃO - ZOOLOGIA | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 21,
+     "grau": "base"
+    },
+    {
+     "id": "4NODvYsNpOw",
+     "nome": "VERTEBRADOS - CARACTERÍSTICAS E GRUPOS - ZOOLOGIA | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 24,
+     "grau": "base"
+    },
+    {
+     "id": "e2szjjqWblo",
+     "nome": "Filo Cnidaria - Aula Completa sobre Cnidários | ZOOLOGIA",
+     "canal": "Biologia com Prof. Cabelo",
+     "min": 52,
+     "grau": "vestibular"
     }
    ]
   },
@@ -746,6 +858,41 @@ export const aulas = {
      "canal": "Biologia com Samuel Cunha",
      "min": 20,
      "grau": "base"
+    },
+    {
+     "id": "KBaRemG4_s0",
+     "nome": "Resumão: SISTEMA NERVOSO",
+     "canal": "Anatomia e etc. com Natalia Reinecke",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "vFo5TGkqnJM",
+     "nome": "Resumão: SISTEMA ENDÓCRINO",
+     "canal": "Anatomia e etc. com Natalia Reinecke",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "I-OO-4Dhosw",
+     "nome": "SISTEMA NERVOSO - FISIOLOGIA - Aula | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 39,
+     "grau": "base"
+    },
+    {
+     "id": "f8dra4Nuxn8",
+     "nome": "SISTEMA ENDÓCRINO - HORMÔNIOS - FISIOLOGIA - Aula | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 47,
+     "grau": "vestibular"
+    },
+    {
+     "id": "gnBLTPd6avw",
+     "nome": "Introdução ao Sistema Endócrino (ENEM 2027 + didática mágica)",
+     "canal": "Pedro Assaad | ENEM 2027",
+     "min": 28,
+     "grau": "vestibular"
     }
    ]
   },
@@ -772,6 +919,20 @@ export const aulas = {
      "nome": "Doenças causadas por BACTÉRIAS que mais caem no ENEM | Prof. Paulo Jubilut",
      "canal": "Paulo Jubilut",
      "min": 17,
+     "grau": "vestibular"
+    },
+    {
+     "id": "apq2GdeFhBc",
+     "nome": "Aula 21: Vírus/Vacinas/Doenças Virais - Aula de Biologia, ENEM e Vestibulares",
+     "canal": "Biologia com Patrick Gomes",
+     "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "25tIBaPcEn8",
+     "nome": "Aula 05 - Sistema Imune - Imunização Ativa - Vacinas🌿- Biologia",
+     "canal": "Yoyo Vestibular",
+     "min": 16,
      "grau": "vestibular"
     }
    ]
@@ -843,6 +1004,13 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 95,
      "grau": "vestibular"
+    },
+    {
+     "id": "SfoAgpJwF5g",
+     "nome": "HISTÓRIA GERAL #7 ROMA ANTIGA (MONARQUIA, REPÚBLICA E IMPÉRIO).",
+     "canal": "Parabólica",
+     "min": 26,
+     "grau": "base"
     }
    ]
   },
@@ -945,6 +1113,27 @@ export const aulas = {
      "canal": "Toda Matéria",
      "min": 7,
      "grau": "base"
+    },
+    {
+     "id": "bb6d54mQkL0",
+     "nome": "HISTÓRIA GERAL #17 REVOLUÇÃO FRANCESA",
+     "canal": "Parabólica",
+     "min": 27,
+     "grau": "vestibular"
+    },
+    {
+     "id": "03uBF84yozo",
+     "nome": "Cai no Vestibular | História: Revolução industrial, imperialismo e guerra",
+     "canal": "TV Brasil",
+     "min": 11,
+     "grau": "vestibular"
+    },
+    {
+     "id": "laavOBDF2BA",
+     "nome": "As revoluções industriais (1ª, 2ª, 3ª e 4ª) | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 50,
+     "grau": "vestibular"
     }
    ]
   },
@@ -972,6 +1161,34 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 40,
      "grau": "base"
+    },
+    {
+     "id": "N8Iqaafw6E8",
+     "nome": "História para Enem e Vestibulares: Nazifascismo e Segunda Guerra Mundial - Prof. Marco Túlio",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 102,
+     "grau": "vestibular"
+    },
+    {
+     "id": "mHmWRA4Y3lQ",
+     "nome": "História - Guerra Fria (1945-1960) - ENEM UERJ FUVEST UNICAMP",
+     "canal": "Chá de Humanas - Vestibular ENEM e UERJ",
+     "min": 55,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Mtf6rn6kNiM",
+     "nome": "GUERRA FRIA E IMPERIALISMO NA 2ª FASE FUVEST",
+     "canal": "Parabólica",
+     "min": 29,
+     "grau": "prova"
+    },
+    {
+     "id": "sRz6IhXwtGo",
+     "nome": "A GUERRA FRIA na FUVEST",
+     "canal": "Vestibular em cena",
+     "min": 9,
+     "grau": "prova"
     }
    ]
   },
@@ -992,6 +1209,27 @@ export const aulas = {
      "canal": "Prof. A. Terini",
      "min": 38,
      "grau": "base"
+    },
+    {
+     "id": "mBmodHNunrE",
+     "nome": "História | Independência da América Espanhola | Aula nº29 | Profª Letícia | PVSAÇÃO",
+     "canal": "Pré-vestibular social Ação (Pvs Ação)",
+     "min": 21,
+     "grau": "vestibular"
+    },
+    {
+     "id": "47DL0DVy28M",
+     "nome": "DESCOLONIZAÇÃO DA ÁFRICA E DA ÁSIA",
+     "canal": "Parabólica",
+     "min": 15,
+     "grau": "vestibular"
+    },
+    {
+     "id": "DztkLET0vWE",
+     "nome": "Descolonização Afro-asiática | História | Prof. Otto Barreto",
+     "canal": "Proenem - Enem 2027",
+     "min": 29,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1019,6 +1257,13 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "6uO5Ey5MVow",
+     "nome": "BRASIL COLÔNIA | Resumo Completo de 1500 a 1808 (Aula de História)",
+     "canal": "Partiu Universidade",
+     "min": 29,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1046,6 +1291,27 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 57,
      "grau": "vestibular"
+    },
+    {
+     "id": "vy2LFtpdZZ4",
+     "nome": "O SEGUNDO REINADO",
+     "canal": "Parabólica",
+     "min": 64,
+     "grau": "vestibular"
+    },
+    {
+     "id": "PCnz3rM5Me4",
+     "nome": "SEGUNDO REINADO E SISTEMA COLONIAL PARA A 2ª FASE FUVEST",
+     "canal": "Parabólica",
+     "min": 37,
+     "grau": "prova"
+    },
+    {
+     "id": "XPw3UEeLWaI",
+     "nome": "SEGUNDO REINADO - COMO CAI? No ENEM-FUVEST-UNESP",
+     "canal": "Eduardo Baez",
+     "min": 24,
+     "grau": "prova"
     }
    ]
   },
@@ -1080,6 +1346,13 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 66,
      "grau": "vestibular"
+    },
+    {
+     "id": "DL9llZP4a6k",
+     "nome": "ERA VARGAS - Resumo Desenhado",
+     "canal": "HISTORIAR-TE",
+     "min": 14,
+     "grau": "base"
     }
    ]
   },
@@ -1177,6 +1450,20 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo | ",
      "min": 10,
      "grau": "prova"
+    },
+    {
+     "id": "r2nP_S9Milc",
+     "nome": "Geomorfologia: agentes internos do relevo | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 35,
+     "grau": "vestibular"
+    },
+    {
+     "id": "TllxDkWChUo",
+     "nome": "Estrutura geológica do Brasil (Aula completa) | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 20,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1210,6 +1497,27 @@ export const aulas = {
      "nome": "Hidrografia de São Paulo | FUVEST |",
      "canal": "Prof. JeanGrafia | GabaritaGeo | ",
      "min": 17,
+     "grau": "prova"
+    },
+    {
+     "id": "Oge8mx0Pk68",
+     "nome": "Tudo sobre Clima | Aula completa | Todos os principais conceitos |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 62,
+     "grau": "vestibular"
+    },
+    {
+     "id": "LvIHmOwtKt0",
+     "nome": "Intensivão de Geografia - Climatologia - Prof. Saulo Takami",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 104,
+     "grau": "vestibular"
+    },
+    {
+     "id": "8aiyRx_jr_w",
+     "nome": "RESUMÃO CLIMA | UEL 2019 | FUVEST 2019 | O que cai na prova",
+     "canal": "Prof Silvester Geografia",
+     "min": 28,
      "grau": "prova"
     }
    ]
@@ -1258,6 +1566,20 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 44,
      "grau": "base"
+    },
+    {
+     "id": "h39f68Hmx2Y",
+     "nome": "GEOGRAFIA explica: POPULAÇÃO BRASILEIRA (demografia) | Aula completa |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "XfjPDQRZ8v4",
+     "nome": "População Brasileira: Transição Demográfica e Urbanização | Geografia | QUER QUE DESENHE?",
+     "canal": "Descomplica",
+     "min": 10,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1278,6 +1600,20 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo | ",
      "min": 26,
      "grau": "vestibular"
+    },
+    {
+     "id": "g-DEwpP2xuM",
+     "nome": "Urbanização Brasileira Geobrasil",
+     "canal": "Geobrasil",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "MYxVzHFNCuI",
+     "nome": "Urbanização Brasileira: Questão FUVEST Resolvida | Geografia para Vestibulares e ENEM",
+     "canal": "Respeita a Geografia - Concursos",
+     "min": 9,
+     "grau": "prova"
     }
    ]
   },
@@ -1332,6 +1668,13 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 72,
      "grau": "base"
+    },
+    {
+     "id": "b8TlLqb07xs",
+     "nome": "Industrialização Brasileira - Geobrasil",
+     "canal": "Geobrasil",
+     "min": 8,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1359,6 +1702,27 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 28,
      "grau": "base"
+    },
+    {
+     "id": "RC7jhSVL2lM",
+     "nome": "REVISÃO FUVEST 2027| GEOPOLÍTICA com prof. Jeangrafia |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 15,
+     "grau": "prova"
+    },
+    {
+     "id": "0AFlNiKYG0Q",
+     "nome": "Domine o que vai cair de GEOPOLÍTICA na FUVEST em menos de 10 minutos",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "Xg6zSCBE-zY",
+     "nome": "E se cair a GUERRA da UCRÂNIA na FUVEST | Geopolítica",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 12,
+     "grau": "prova"
     }
    ]
   },
@@ -1456,7 +1820,22 @@ export const aulas = {
     "Literatura brasileira",
     "Literatura portuguesa"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "7I7GnGRqnao",
+     "nome": "Escolas Literárias | Linha do Tempo e Resumo",
+     "canal": "Partiu Universidade",
+     "min": 36,
+     "grau": "base"
+    },
+    {
+     "id": "WGZFBePibF0",
+     "nome": "Introdução à Literatura - Linha do Tempo das Escolas Literárias [Prof.  Noslen]",
+     "canal": "Professor Noslen",
+     "min": 23,
+     "grau": "base"
+    }
+   ]
   },
   {
    "titulo": "Redação",
@@ -1908,7 +2287,22 @@ export const aulas = {
    "de": [
     "Curso de inglês"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "zSLrQ-a8KoE",
+     "nome": "Present Perfect: o tempo verbal que REPROVA mais gente na FUVEST! (Aula completa!)",
+     "canal": "GabaritaGeo Vestibular",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "pc7k4B0QhfM",
+     "nome": "Inglês - Revisão FUVEST (1ª fase) | Enem & Vestibulares - CFPOnline",
+     "canal": "FPTV | Fernanda Pessoa TV",
+     "min": 73,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Provas resolvidas",
@@ -1984,6 +2378,20 @@ export const aulas = {
      "canal": "Dr. Renato Palmeira | ENEM Medicina",
      "min": 77,
      "grau": "vestibular"
+    },
+    {
+     "id": "GYISmIglyc8",
+     "nome": "PLATÃO PARA O ENEM",
+     "canal": "Parabólica",
+     "min": 25,
+     "grau": "vestibular"
+    },
+    {
+     "id": "gXTSJUrFFQ0",
+     "nome": "ARISTÓTELES",
+     "canal": "Parabólica",
+     "min": 31,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2011,6 +2419,13 @@ export const aulas = {
      "canal": "Conceito Ilustrado",
      "min": 7,
      "grau": "base"
+    },
+    {
+     "id": "gC-8IlAGRYM",
+     "nome": "KANT PARA O ENEM",
+     "canal": "Parabólica",
+     "min": 17,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2153,6 +2568,34 @@ export const auloes = {
    "canal": "Prof. Guilherme Goulart - Biologia",
    "min": 218,
    "grau": "prova"
+  },
+  {
+   "id": "_MpmLZc2Eag",
+   "nome": "BIOLOGIA CELULAR e GENÉTICA - FUVEST 2027 1ª FASE",
+   "canal": "Prof. Lucas Bio",
+   "min": 140,
+   "grau": "prova"
+  },
+  {
+   "id": "Vf5Sd6nQ0mg",
+   "nome": "ECOLOGIA ENEM: TUDO EM APENAS UMA AULA!",
+   "canal": "Dr. Renato Palmeira | ENEM Medicina",
+   "min": 178,
+   "grau": "vestibular"
+  },
+  {
+   "id": "z_AEXNt6P-M",
+   "nome": "CITOLOGIA no ENEM 2026: Tudo o que Cai (Células, Organelas e Funções)",
+   "canal": "Dr. Renato Palmeira | ENEM Medicina",
+   "min": 148,
+   "grau": "vestibular"
+  },
+  {
+   "id": "zrtjsHp739U",
+   "nome": "SISTEMA IMUNE: A AULA MAIS COMPLETA DO YOUTUBE PARA VESTIBULAR",
+   "canal": "Dr. Renato Palmeira | ENEM Medicina",
+   "min": 143,
+   "grau": "vestibular"
   }
  ],
  "historia": [
@@ -2204,6 +2647,13 @@ export const auloes = {
    "canal": "Estratégia ENEM e Vestibulares",
    "min": 124,
    "grau": "prova"
+  },
+  {
+   "id": "RcND-zBjS7o",
+   "nome": "História para Vestibulares 2022: Grécia e Roma - Prof. Ale Lopes",
+   "canal": "Estratégia ENEM e Vestibulares",
+   "min": 226,
+   "grau": "vestibular"
   }
  ],
  "geografia": [
@@ -2247,6 +2697,20 @@ export const auloes = {
    "nome": "Hora da Verdade FUVEST 2025 1ª FASE - Geografia - Profa. Priscila Lima",
    "canal": "Estratégia ENEM e Vestibulares",
    "min": 125,
+   "grau": "prova"
+  },
+  {
+   "id": "dcVIcN5Rup8",
+   "nome": "AULÃO (FUVEST) -  GEOPOLÍTICA E ATUALIDADES NOS VESTIBULARES (2023/2024)",
+   "canal": "Professor Ricardo Marcílio",
+   "min": 133,
+   "grau": "prova"
+  },
+  {
+   "id": "SYCqhA8XsNA",
+   "nome": "AULÃO FUVEST | TODA A GEOPOLÍTICA |",
+   "canal": "Prof. JeanGrafia | GabaritaGeo |",
+   "min": 158,
    "grau": "prova"
   }
  ],

@@ -256,6 +256,27 @@ export const aulas = {
      "canal": "Universo Narrado Militares",
      "min": 131,
      "grau": "prova"
+    },
+    {
+     "id": "S6h-cs-ULBQ",
+     "nome": "TODAS questões de GEOMETRIA da EsPCEx 2025! | Exercícios Matemática EsPCEx | Nicolas Lazaroto",
+     "canal": "Nicolas Lazaroto",
+     "min": 41,
+     "grau": "prova"
+    },
+    {
+     "id": "rIbIiCnYPDY",
+     "nome": "06   Fundamentos de geometria plana   Questões AFA EFOMM EsPCEx 01 ~ 06",
+     "canal": "Italo Marinho",
+     "min": 26,
+     "grau": "prova"
+    },
+    {
+     "id": "sl5I1v5k3t4",
+     "nome": "LIVE - Geometria Plana - AFA e EsPCEx",
+     "canal": "Prof. Luiz Freitas",
+     "min": 82,
+     "grau": "prova"
     }
    ]
   },
@@ -319,6 +340,13 @@ export const aulas = {
      "nome": "Limites na Escola Naval e EFOMM",
      "canal": "Equaciona Com Paulo Pereira",
      "min": 76,
+     "grau": "prova"
+    },
+    {
+     "id": "K-Inj-O9Ajg",
+     "nome": "Matemática Escola Naval | EN 2017 | Cálculo de limite | Teorema de L'Hopital",
+     "canal": "Professor Rafael Guerra - Concursos Militares",
+     "min": 8,
      "grau": "prova"
     }
    ]
@@ -404,6 +432,20 @@ export const aulas = {
      "nome": "AFA 2026 / 27 Equilíbrio do Corpo Extenso",
      "canal": "Prof Téo Física",
      "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "mOJ5uqMsjNM",
+     "nome": "🔥 A questão mais BONITA (e difícil) de Estática da EsPCEx! ⚙️",
+     "canal": "Felipe Streit",
+     "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "EYC5d1MZmjU",
+     "nome": "IME-ITA-AFA-EFOMM-EN-ESPCEX - CONDIÇÃO DE TOMBAMENTO",
+     "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 11,
      "grau": "prova"
     }
    ]
@@ -1066,6 +1108,20 @@ export const aulas = {
      "canal": "Marcelão da Química",
      "min": 6,
      "grau": "prova"
+    },
+    {
+     "id": "2tzJttNlwcE",
+     "nome": "Concurso Espcex - Química - Ligações Químicas - Prof. Raquel - Monster Concursos",
+     "canal": "Monster Concursos",
+     "min": 34,
+     "grau": "prova"
+    },
+    {
+     "id": "-iDYgW7xrJ4",
+     "nome": "[ESPCEX 2020] - Questão de Estequiometria x distribuição eletrônica x ligação química",
+     "canal": "Química com G",
+     "min": 41,
+     "grau": "prova"
     }
    ]
   },
@@ -1171,6 +1227,27 @@ export const aulas = {
      "canal": "Desbravando a Química com Prof Eva",
      "min": 7,
      "grau": "prova"
+    },
+    {
+     "id": "Ne5qiMz7Gc4",
+     "nome": "Equilíbrio Químico - Escolas militares - Espcex, Ita, Ime",
+     "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 37,
+     "grau": "prova"
+    },
+    {
+     "id": "yqXmK80ZowY",
+     "nome": "Química | EsPCEx Questões comentadas (Deslocamento de Equilíbrio)",
+     "canal": "Estratégia Militares",
+     "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "MTC6NE4I8J8",
+     "nome": "EQUILÍBRIO QUÍMICO - FUVEST, ESPCEX E UERJ",
+     "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 57,
+     "grau": "prova"
     }
    ]
   },
@@ -1201,7 +1278,15 @@ export const aulas = {
    "de": [
     "Radioatividade"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "k2zKeuv55kU",
+     "nome": "Radioatividade para EsPCEx - Prof. Thiago Cardoso",
+     "canal": "Estratégia Militares",
+     "min": 112,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Química orgânica",
@@ -1334,6 +1419,27 @@ export const aulas = {
      "canal": "Hist Satler (historiador)",
      "min": 10,
      "grau": "prova"
+    },
+    {
+     "id": "3jP-GHdJhhc",
+     "nome": "História Geral: Revolução Francesa (ESPCEX)",
+     "canal": "CURSOS UNIPRÉ",
+     "min": 23,
+     "grau": "prova"
+    },
+    {
+     "id": "G5euiDMA3Hc",
+     "nome": "História Geral: Revolução Francesa  (ESPCEX) Parte 2",
+     "canal": "CURSOS UNIPRÉ",
+     "min": 24,
+     "grau": "prova"
+    },
+    {
+     "id": "fD1sfyq_bOY",
+     "nome": "Concurso EsPCEx - História - Revolução Francesa - Monster Concursos - Prof. Brenão",
+     "canal": "Monster Concursos",
+     "min": 58,
+     "grau": "prova"
     }
    ]
   },
@@ -1367,6 +1473,20 @@ export const aulas = {
      "nome": "TUDO DE HISTÓRIA GERAL PRO ENEM 2027 (Século XX, Imperialismo e Guerras)",
      "canal": "Pedro Assaad | ENEM 2027",
      "min": 169,
+     "grau": "vestibular"
+    },
+    {
+     "id": "feHE-lZIqM4",
+     "nome": "História EsPCEX - O Mundo na Primeira Guerra Mundial",
+     "canal": "AFC Educação",
+     "min": 35,
+     "grau": "prova"
+    },
+    {
+     "id": "kCKuP2OqfEs",
+     "nome": "HISTÓRIA GERAL #22 1ª GUERRA MUNDIAL",
+     "canal": "Parabólica",
+     "min": 24,
      "grau": "vestibular"
     }
    ]
@@ -1684,6 +1804,20 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 62,
      "grau": "vestibular"
+    },
+    {
+     "id": "1pfKI5p4Rug",
+     "nome": "A agropecuária mundial - Parte 1 - EsPCEx",
+     "canal": "Geografia com Bretas",
+     "min": 28,
+     "grau": "prova"
+    },
+    {
+     "id": "ng0xuzOBKps",
+     "nome": "ESA - 2021 - Geografia - Agropecuária",
+     "canal": "Triali Concursos",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   },
@@ -1821,6 +1955,20 @@ export const auloes = {
    "nome": "Aula de FUNÇÕES parte 1 - Para EsPCEx, AFA, EFOMM, EsSA, EEAr, EPCAr, etc.",
    "canal": "MATEMÁTICA PARA VENCER",
    "min": 124,
+   "grau": "prova"
+  },
+  {
+   "id": "HwmRTrhRHoE",
+   "nome": "GEOMETRIA PLANA (EsPCEx/MILITARES) - 30 Questões - PARTE 01",
+   "canal": "Super Exatas",
+   "min": 232,
+   "grau": "prova"
+  },
+  {
+   "id": "uYUpMltHpTA",
+   "nome": "Resolvendo TODAS as questões de Limites da Escola Naval (*que eu encontrei) - Cálculo 1",
+   "canal": "Super Exatas",
+   "min": 214,
    "grau": "prova"
   }
  ],
@@ -2057,6 +2205,20 @@ export const auloes = {
    "nome": "Hora da Verdade EsPCEx 2022 - Geografia - Prof. Saulo Takami",
    "canal": "Estratégia Militares",
    "min": 214,
+   "grau": "prova"
+  },
+  {
+   "id": "PcKRydjmTi8",
+   "nome": "Geografia: EsPCEx Industrialização e Agropecuária- Prof. Sérgio Henrique",
+   "canal": "Estratégia Militares",
+   "min": 218,
+   "grau": "prova"
+  },
+  {
+   "id": "9JkuNi4UVy0",
+   "nome": "Concurso Cadete EsPCEx - Aula de Geografia do Brasil - AlfaCon Militares",
+   "canal": "AlfaCon Militares",
+   "min": 138,
    "grau": "prova"
   }
  ],

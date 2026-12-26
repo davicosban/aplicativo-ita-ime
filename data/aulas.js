@@ -275,7 +275,6 @@ export const aulas = {
     ] },
     { titulo: "Curso de inglês", nivel: "ita-ime", playlists: [
       { id: "PLQVUQftDIJQHkPGFjxKKGNptFC0LVzr3Q", grau: "base", canal: "Curso Enem Gratuito" },
-      { id: "PLmwHW-4OBcP5VgXk7YH8MyGLA5btPdTyX", grau: "ita", canal: "Teacher Andrea Belo", nome: "IME e ITA" },
       { id: "PL8vXuI6zmpdi5r_8AR3AtCFmj2RXo5ve0", grau: "base", canal: "Kultivi", nome: "ENEM | Inglês" },
     ] },
     { titulo: "Provas do ITA resolvidas", nivel: "ita-ime", playlists: [

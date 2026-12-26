@@ -247,12 +247,23 @@ select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha
   .trilha { padding: 0 .75rem 1.5rem; }
   .parada { padding-left: 2.25rem; }
 }
+/* sumário da busca: matéria à esquerda, tópicos em linha */
+.sumario section { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--borda); }
+.sumario h2 { font-size: 1.35rem; }
+.sumario ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.sumario a { display: inline-block; padding: .3rem 0; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.sumario a:hover { color: var(--estrada); }
+@media (max-width: 700px) { .sumario section { grid-template-columns: 1fr; } }
 /* no celular, capa ao lado do título; com o vídeo aberto, o player usa a largura toda */
 @media (max-width: 600px) {
   .videos { gap: 1.25rem; }
   .videos figure:not(:has(iframe)) { display: grid; grid-template: "capa texto" auto "capa visto" 1fr / 43% 1fr; column-gap: .75rem; align-items: start; }
   .videos .capa { grid-area: capa; }
-  .videos .tocar { width: 2.5rem; height: 2.5rem; }
+  .site .videos .tocar { width: 2rem; height: 2rem; }
+  [data-carta="fuvest"] .videos .tocar { left: .35rem; bottom: .35rem; }
+  .videos .tocar svg { width: 14px; height: 14px; }
+  .niveis { gap: .35rem; }
+  .niveis a { gap: .3rem; padding-inline: .6rem; font-size: .95rem; }
   .videos figure:not(:has(iframe)) figcaption { grid-area: texto; margin-top: 0; font-size: .9rem; }
   .videos .visto { justify-self: start; }
 }

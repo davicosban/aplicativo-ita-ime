@@ -30,6 +30,20 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 25,
         "grau": "ita"
+      },
+      {
+        "id": "bhysZKQSwGw",
+        "nome": "Resolução de exercícios de conjuntos ( Vestibular)",
+        "canal": "Ensino de Potência",
+        "min": 24,
+        "grau": "vestibular"
+      },
+      {
+        "id": "TlsqGpE7Td8",
+        "nome": "Questões Comentadas: Conjuntos Numéricos - Nível Básico",
+        "canal": "Professor Ferretto | ENEM e Vestibulares",
+        "min": 35,
+        "grau": "vestibular"
       }
     ],
     "Números complexos": [
@@ -60,6 +74,20 @@ export const videos = {
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 41,
         "grau": "ita"
+      },
+      {
+        "id": "c2sDnmD5idU",
+        "nome": "Geometria dos Números Complexos - Exercícios de Vestibular (RAFA#264)",
+        "canal": "Prof Rafael Cancian - Matemática",
+        "min": 42,
+        "grau": "vestibular"
+      },
+      {
+        "id": "BYi8QPhq9-w",
+        "nome": "Números complexos - Forma trigonométrica",
+        "canal": "Videoaula IFC Campus Sombrio",
+        "min": 42,
+        "grau": "vestibular"
       }
     ],
     "Progressão aritmética": [
@@ -83,6 +111,20 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 101,
         "grau": "ita"
+      },
+      {
+        "id": "JPPY0jATPoI",
+        "nome": "LIVE 1 -MATEMÁTICA PARA VESTIBULARES ( SUDESTE) -RESOLVENDO QUESTÕES DA UNICAMP, FUVEST E UERJ",
+        "canal": "Praticando Matemática com Maicon Meneguci",
+        "min": 41,
+        "grau": "vestibular"
+      },
+      {
+        "id": "KuE806Lpgak",
+        "nome": "#Aula [Progressão Aritmética (PA)] 3/3 - Exercícios Vestibulares",
+        "canal": "Gabriel Matemática",
+        "min": 23,
+        "grau": "vestibular"
       }
     ],
     "Progressão geométrica": [
@@ -113,6 +155,20 @@ export const videos = {
         "canal": "Praticando Matemática com Maicon Meneguci",
         "min": 13,
         "grau": "ita"
+      },
+      {
+        "id": "W1c4vhQSoVI",
+        "nome": "Progressão Geométrica PG: Questões Comentadas - Parte 1",
+        "canal": "Professor Ferretto | ENEM e Vestibulares",
+        "min": 39,
+        "grau": "vestibular"
+      },
+      {
+        "id": "bbQEGd5z1Aw",
+        "nome": "PG - Progressão Geométrica: EXERCÍCIOS RESOLVIDOS - Professor Viégas",
+        "canal": "Professor Viégas",
+        "min": 14,
+        "grau": "vestibular"
       }
     ],
     "Funções": [
@@ -143,6 +199,20 @@ export const videos = {
         "canal": "Principia Matemática",
         "min": 18,
         "grau": "base"
+      },
+      {
+        "id": "0nEcyA82VLA",
+        "nome": "⚔️ Duelo de Vestibulares — FUVEST × UNICAMP | MATEMÁTICA: Funções Compostas",
+        "canal": "Matemática&Física",
+        "min": 22,
+        "grau": "vestibular"
+      },
+      {
+        "id": "JZEC2sD3rPo",
+        "nome": "EXERCÍCIO DE FUNÇÕES - SEGUNDA FASE UNICAMP",
+        "canal": "TV Oficina",
+        "min": 15,
+        "grau": "vestibular"
       }
     ],
     "Função exponencial": [
@@ -173,6 +243,20 @@ export const videos = {
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 31,
         "grau": "base"
+      },
+      {
+        "id": "KEzrU0NXm5g",
+        "nome": "Função Exponencial: Questões Comentadas - Parte 1",
+        "canal": "Professor Ferretto | ENEM e Vestibulares",
+        "min": 34,
+        "grau": "vestibular"
+      },
+      {
+        "id": "CFb6-3bR98M",
+        "nome": "Função Exponencial: Questões Comentadas - Parte 2",
+        "canal": "Professor Ferretto | ENEM e Vestibulares",
+        "min": 43,
+        "grau": "vestibular"
       }
     ],
     "Logaritmos": [
@@ -203,6 +287,13 @@ export const videos = {
         "canal": "Principia Matemática",
         "min": 183,
         "grau": "base"
+      },
+      {
+        "id": "ux59TPWr90w",
+        "nome": "Resolução - Exercícios de Vestibulares - Logaritmo",
+        "canal": "Não Divida Por 0",
+        "min": 59,
+        "grau": "vestibular"
       }
     ],
     "Polinômios": [
@@ -233,6 +324,20 @@ export const videos = {
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 33,
         "grau": "base"
+      },
+      {
+        "id": "m7NkgUPh-_E",
+        "nome": "Aula Completa sobre Polinômios - Matemática com o Professor Heraldo",
+        "canal": "Professor Heraldo - Matemática",
+        "min": 60,
+        "grau": "vestibular"
+      },
+      {
+        "id": "OeErK2vwen4",
+        "nome": "DIVISÃO DE POLINÔMIOS - EXERCÍCIOS RESOLVIDOS #1 - Prof. Robson Liers - Mathematicamente",
+        "canal": "Prof. Robson Liers - Mathematicamente",
+        "min": 13,
+        "grau": "vestibular"
       }
     ],
     "Combinatória e probabilidade": [
@@ -323,6 +428,20 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 14,
         "grau": "ita"
+      },
+      {
+        "id": "VEJ1cZFT6YI",
+        "nome": "FUVEST 2019 (2ªF - Q.5) | Trigonometria - Lei dos Senos | Waldemática",
+        "canal": "Waldemática",
+        "min": 23,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ErkUyalFwkE",
+        "nome": "Segunda Fase FUVEST 2021 | Questão M06 | Matemática | Função Trigonométrica",
+        "canal": "Professor Mateca",
+        "min": 14,
+        "grau": "vestibular"
       }
     ],
     "Geometria analítica": [
@@ -353,6 +472,20 @@ export const videos = {
         "canal": "Principia Matemática",
         "min": 172,
         "grau": "base"
+      },
+      {
+        "id": "LlxkBO6q4bM",
+        "nome": "3 QUESTÕES DE GEOMETRIA ANALÍTICA DA FUVEST - Dicas fundamentais.",
+        "canal": "Super Exatas",
+        "min": 61,
+        "grau": "vestibular"
+      },
+      {
+        "id": "WmlpzHYwKYo",
+        "nome": "FUVEST 2023 - Como resolver Geometria Analítica?",
+        "canal": "EDM - Escola de Matemática",
+        "min": 19,
+        "grau": "vestibular"
       }
     ],
     "Geometria plana": [
@@ -383,6 +516,20 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 20,
         "grau": "ita"
+      },
+      {
+        "id": "jMmh47ier2M",
+        "nome": "Área de triângulos - Matemática na Fuvest - Live #07",
+        "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+        "min": 41,
+        "grau": "vestibular"
+      },
+      {
+        "id": "-wrVTWt5DlQ",
+        "nome": "GEOMETRIA PLANA - EXERCÍCIOS DE QUADRILÁTEROS",
+        "canal": "Professor Valentim",
+        "min": 28,
+        "grau": "vestibular"
       }
     ],
     "Geometria espacial": [
@@ -413,6 +560,20 @@ export const videos = {
         "canal": "Professor Carioca | Matemática ITA - IME ",
         "min": 17,
         "grau": "ita"
+      },
+      {
+        "id": "sf9oJ4jJdmQ",
+        "nome": "MEGA REVISÃO DE GEOMETRIA ESPACIAL !! 14 QUESTÕES RESOLVIDAS",
+        "canal": "Praticando Matemática com Maicon Meneguci",
+        "min": 43,
+        "grau": "vestibular"
+      },
+      {
+        "id": "BbwkbiQO9Ug",
+        "nome": "REVISÃO FUVEST - MATEMÁTICA (GEOMETRIA ESPACIAL)",
+        "canal": "Conhecendo a Matemática",
+        "min": 52,
+        "grau": "vestibular"
       }
     ],
     "Revisão ITA e IME": [
@@ -604,6 +765,20 @@ export const videos = {
         "canal": "Universo Narrado",
         "min": 31,
         "grau": "ita"
+      },
+      {
+        "id": "aZLnDKaa0Rk",
+        "nome": "CINEMÁTICA VETORIAL -  FUVEST, UNICAMP, UNESP - EXERCÍCIOS RESOLVIDOS - AULA 5",
+        "canal": "Professor Boaro",
+        "min": 23,
+        "grau": "vestibular"
+      },
+      {
+        "id": "m06yJwnVvPk",
+        "nome": "A questão que sempre cai de Cinemática na Fuvest - Unicamp - Unesp  | FÍSICA | Professor Boaro",
+        "canal": "Professor Boaro",
+        "min": 60,
+        "grau": "vestibular"
       }
     ],
     "Mecânica": [
@@ -634,6 +809,55 @@ export const videos = {
         "canal": "Física Academy",
         "min": 25,
         "grau": "ita"
+      },
+      {
+        "id": "dU14qCv5AuI",
+        "nome": "Física - Leis de Newton",
+        "canal": "Hexag Educacional",
+        "min": 14,
+        "grau": "base"
+      },
+      {
+        "id": "OgTVFIykPEI",
+        "nome": "2ª LEI DE NEWTON | PRINCÍPIO FUNDAMENTAL DA DINÂMICA",
+        "canal": "Dicasdemat Sandro Curió",
+        "min": 15,
+        "grau": "base"
+      },
+      {
+        "id": "pV7KvsH_yEA",
+        "nome": "CONSERVAÇÃO DA ENERGIA MECÂNICA (Cinética + Potencial)",
+        "canal": "Felipe Sampaio - Física",
+        "min": 20,
+        "grau": "base"
+      },
+      {
+        "id": "T6tIfZz1D1U",
+        "nome": "Teorema do IMPULSO e a CONSERVAÇÃO da Quantidade de Movimento | Aula de FÍSICA completa",
+        "canal": "Universo Narrado",
+        "min": 55,
+        "grau": "base"
+      },
+      {
+        "id": "fFW6OLfWMyk",
+        "nome": "TORQUE - EQUILÍBRIO DE UM CORPO EXTENSO (I) - ESTÁTICA - Aula 4 - Prof.  Boaro",
+        "canal": "Professor Boaro",
+        "min": 30,
+        "grau": "base"
+      },
+      {
+        "id": "UZYaZ1JTDpc",
+        "nome": "DINÂMICA -  FUVEST | UNESP | UNICAMP  - Teoria + EXERCÍCIOS  | Professor Boaro  - P3 Cai TODO ANO",
+        "canal": "Professor Boaro",
+        "min": 66,
+        "grau": "vestibular"
+      },
+      {
+        "id": "MhaGUBcAy-Y",
+        "nome": "TRABALHO e ENERGIA MECÂNICA - DINÂMICA - (TEORIA + EXERCÍCIOS) -  REVISÃO 5 - AULA 17",
+        "canal": "Professor Boaro",
+        "min": 69,
+        "grau": "vestibular"
       }
     ],
     "Gravitação": [
@@ -724,6 +948,20 @@ export const videos = {
         "canal": "Caio Bianchi",
         "min": 125,
         "grau": "ita"
+      },
+      {
+        "id": "xHxkxikTwZg",
+        "nome": "HIDROSTÁTICA - EXERCÍCIOS PARA REVISÃO DE FÍSICA - Café com o Professor Boaro.",
+        "canal": "Professor Boaro",
+        "min": 15,
+        "grau": "vestibular"
+      },
+      {
+        "id": "z8bEPoaV8_4",
+        "nome": "HIDROSTÁTICA - EXERCÍCIOS PARA REVISÃO DE FÍSICA - Café com o Professor Boaro.",
+        "canal": "Professor Boaro",
+        "min": 15,
+        "grau": "vestibular"
       }
     ],
     "Termologia": [
@@ -754,6 +992,20 @@ export const videos = {
         "canal": "Caio Bianchi",
         "min": 19,
         "grau": "ita"
+      },
+      {
+        "id": "NRWG69q60vA",
+        "nome": "TROCAS de CALOR - TERMOLOGIA - (TEORIA + EXERCÍCIOS) - #ENEM2020  - AULA 30",
+        "canal": "Professor Boaro",
+        "min": 66,
+        "grau": "vestibular"
+      },
+      {
+        "id": "RttmYUsMC5U",
+        "nome": "Exercícios - Calorimetria e Termodinâmica",
+        "canal": "talladega1231",
+        "min": 37,
+        "grau": "vestibular"
       }
     ],
     "Ondulatória": [
@@ -784,6 +1036,20 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 23,
         "grau": "base"
+      },
+      {
+        "id": "YgR-ha4rbGg",
+        "nome": "ONDULATÓRIA - EXERCÍCIOS PARA REVISÃO DE FÍSICA - Café com o Professor Boaro.",
+        "canal": "Professor Boaro",
+        "min": 8,
+        "grau": "vestibular"
+      },
+      {
+        "id": "wYjlGk-OqhM",
+        "nome": "QUESTÃO 5 ONDULATÓRIA FUVEST",
+        "canal": "Professor Emanuel Macedo",
+        "min": 14,
+        "grau": "vestibular"
       }
     ],
     "Óptica": [
@@ -814,6 +1080,20 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 66,
         "grau": "base"
+      },
+      {
+        "id": "KrXfS7aNo74",
+        "nome": "Física - Óptica Geométrica - Espelhos Esféricos - Exercícios Parte 1.1",
+        "canal": "Anderson Exatas",
+        "min": 46,
+        "grau": "vestibular"
+      },
+      {
+        "id": "-xeOaYzHApw",
+        "nome": "#LIVE #youtubeedu Exercícios de Princípios da Óptica Geométrica e Reflexão da Luz (Espelhos Planos)",
+        "canal": "Assim é fácil física com Prof. Geovane Pessoa",
+        "min": 58,
+        "grau": "vestibular"
       }
     ],
     "Óptica física": [
@@ -867,6 +1147,20 @@ export const videos = {
         "canal": "Física Academy",
         "min": 62,
         "grau": "ita"
+      },
+      {
+        "id": "DnlqYa1pHSI",
+        "nome": "ELETROSTÁTICA  | FUVEST - UNESP - UNICAMP 2023 | Professor Boaro",
+        "canal": "Professor Boaro",
+        "min": 42,
+        "grau": "vestibular"
+      },
+      {
+        "id": "YsHC7xEyXY4",
+        "nome": "Eletrostática 13 -  Fuvest 2018 -  Resolução Detalhada",
+        "canal": "Professor Francisco Flavio - Física",
+        "min": 20,
+        "grau": "vestibular"
       }
     ],
     "Eletrodinâmica": [
@@ -897,6 +1191,20 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 12,
         "grau": "base"
+      },
+      {
+        "id": "TdJXL7JcwoE",
+        "nome": "REVISÃO CIRCUITOS ELÉTRICOS | FUVEST | UNESP | UNICAMP - Professor Boaro - Cai TODO ano",
+        "canal": "Professor Boaro",
+        "min": 61,
+        "grau": "vestibular"
+      },
+      {
+        "id": "y2z7ZO7Z8u4",
+        "nome": "FUVEST - CIRCUITO ELÉTRICO | Você vai aprender!!!",
+        "canal": "Professor Boaro",
+        "min": 11,
+        "grau": "vestibular"
       }
     ],
     "Eletromagnetismo": [
@@ -950,6 +1258,20 @@ export const videos = {
         "canal": "Felipe Pires",
         "min": 120,
         "grau": "ita"
+      },
+      {
+        "id": "CEFV-qmuUEo",
+        "nome": "Efeito Fotoelétrico - Física - Fuvest 2026",
+        "canal": "Prof. Yuri Macedo - Física e Matemática",
+        "min": 8,
+        "grau": "vestibular"
+      },
+      {
+        "id": "Y9b8p408Xj8",
+        "nome": "Aula 08: Efeito Fotoelétrico -- Exercícios",
+        "canal": "Professor Ricardo Explains",
+        "min": 30,
+        "grau": "vestibular"
       }
     ]
   },
@@ -1065,6 +1387,20 @@ export const videos = {
         "canal": "Professor Douglas Gomes",
         "min": 15,
         "grau": "ita"
+      },
+      {
+        "id": "vufJ1z0UCJw",
+        "nome": "Gases - Exercícios Resolvidos",
+        "canal": "Exercitando a Química com Prof. Ricardo Marconato",
+        "min": 43,
+        "grau": "vestibular"
+      },
+      {
+        "id": "brmDZlBHTag",
+        "nome": "Equação Geral dos Gases. Exercícios Resolvidos",
+        "canal": "QUÍMICA ENSINADA",
+        "min": 21,
+        "grau": "vestibular"
       }
     ],
     "Estequiometria": [
@@ -1095,6 +1431,20 @@ export const videos = {
         "canal": "Estratégia Militares",
         "min": 138,
         "grau": "ita"
+      },
+      {
+        "id": "sVjlbNWHquA",
+        "nome": "QUÍMICA - O CÁLCULO ESTEQUIOMÉTRICO - Exercício Resolvido da FUVEST",
+        "canal": "Ronalt Oliveira",
+        "min": 10,
+        "grau": "vestibular"
+      },
+      {
+        "id": "yyxZQPgmHq0",
+        "nome": "FUVEST 2017 - ESTEQUIOMETRIA RESOLVIDA",
+        "canal": "Química Sem Crise - Prof. Daniel Peliçari",
+        "min": 11,
+        "grau": "vestibular"
       }
     ],
     "Soluções e propriedades coligativas": [
@@ -1155,6 +1505,20 @@ export const videos = {
         "canal": "Professor Ricardo Pósitron",
         "min": 18,
         "grau": "ita"
+      },
+      {
+        "id": "joQbc8s6DKE",
+        "nome": "🧪 EQUILÍBRIO QUÍMICO: O QUE É?",
+        "canal": "Professor Gabriel Cabral",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "wCUJQGv9rr8",
+        "nome": "INTRODUÇÃO ao EQUILÍBRIO QUÍMICO: Conceito, Reações Reversíveis e Gráficos | Aula 13 (Química II)",
+        "canal": "Marcelão da Química",
+        "min": 29,
+        "grau": "base"
       }
     ],
     "Termoquímica": [
@@ -1185,6 +1549,20 @@ export const videos = {
         "canal": "Catálise Vestibulares",
         "min": 26,
         "grau": "ita"
+      },
+      {
+        "id": "FWPe0OB5ods",
+        "nome": "Termoquímica: 5 Exercícios Resolvidos Passo a Passo – Parte 1: UERJ, UFPR, EsPCEx, FCMSCSP e FUVEST",
+        "canal": "Prof. Felippe Garcia",
+        "min": 39,
+        "grau": "vestibular"
+      },
+      {
+        "id": "cJwHbZUJiAA",
+        "nome": "TERMOQUMICA LEI DE HESS - TEORIA E EXERCÍCIOS",
+        "canal": "Café com química - Prof Michel",
+        "min": 28,
+        "grau": "vestibular"
       }
     ],
     "Cinética": [
@@ -1215,6 +1593,20 @@ export const videos = {
         "canal": "Impulsiona ITA IME",
         "min": 99,
         "grau": "ita"
+      },
+      {
+        "id": "mNeUOtsbEWI",
+        "nome": "Listão Cinética Química - 17 exercícios resolvidos",
+        "canal": "Exercitando a Química com Prof. Ricardo Marconato",
+        "min": 90,
+        "grau": "vestibular"
+      },
+      {
+        "id": "pFvyuiAylmU",
+        "nome": "Cinética Química: exercícios de velocidade de reação resolvidos | Direto ao Ponto - Química",
+        "canal": "Descomplica",
+        "min": 62,
+        "grau": "vestibular"
       }
     ],
     "Ácidos, bases, sais e óxidos": [
@@ -1305,6 +1697,20 @@ export const videos = {
         "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
         "min": 53,
         "grau": "ita"
+      },
+      {
+        "id": "UPHZckCQRbE",
+        "nome": "REVISÃO DE FUNÇÕES ORGÂNICAS (em Exercícios) - Revisão de Prova - Prof. Marcelão",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 53,
+        "grau": "vestibular"
+      },
+      {
+        "id": "5eyVwuUXp6E",
+        "nome": "FUNÇÕES ORGÂNICAS: Exercícios resolvidos | RESUMO DE QUÍMICA ENEM. Professora Larissa Campos",
+        "canal": "Curso Enem Gratuito",
+        "min": 11,
+        "grau": "vestibular"
       }
     ],
     "Bioquímica": [
@@ -1314,6 +1720,13 @@ export const videos = {
         "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
         "min": 38,
         "grau": "ita"
+      },
+      {
+        "id": "m9plfPbTsC8",
+        "nome": "Vestibular: Biologia - Bioquímica - Lipídios I",
+        "canal": "Bruno Pires",
+        "min": 26,
+        "grau": "vestibular"
       }
     ],
     "Polímeros": [
@@ -1390,6 +1803,34 @@ export const videos = {
         "canal": "Aprendendo Química",
         "min": 9,
         "grau": "ita"
+      },
+      {
+        "id": "42GtqwTYrnc",
+        "nome": "ISOMERIA PLANA",
+        "canal": "Café com química - Prof Michel",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "w4xc02Rau4Q",
+        "nome": "RESUMÃO DE QUÍMICA: ISOMERIA | ProEnem",
+        "canal": "Proenem - Enem 2027",
+        "min": 18,
+        "grau": "base"
+      },
+      {
+        "id": "K0hy5B7rCGs",
+        "nome": "ISOMERIA ESPACIAL  (GEOMÉTRICA E ÓPTICA)",
+        "canal": "QUÍMICA DO MONSTRO",
+        "min": 42,
+        "grau": "base"
+      },
+      {
+        "id": "ztJprBPzYOs",
+        "nome": "Aula Isomeria Plana - Aprenda o MACETE - Resolva questões sem sofrer",
+        "canal": "Prof Alan Borges",
+        "min": 16,
+        "grau": "vestibular"
       }
     ],
     "Reações orgânicas": [
@@ -1420,6 +1861,20 @@ export const videos = {
         "canal": "Aldo Renan",
         "min": 35,
         "grau": "base"
+      },
+      {
+        "id": "UtzUigwdnU0",
+        "nome": "REAÇÕES ORGÂNICAS - ADIÇÃO E ELIMINAÇÃO",
+        "canal": "QUÍMICA DO MONSTRO",
+        "min": 44,
+        "grau": "vestibular"
+      },
+      {
+        "id": "zg1UUm-FDzU",
+        "nome": "REAÇÕES ORGÂNICAS DE SUBSTITUIÇÃO",
+        "canal": "QUÍMICA DO MONSTRO",
+        "min": 30,
+        "grau": "vestibular"
       }
     ],
     "Titulometria": [
@@ -1450,6 +1905,13 @@ export const videos = {
         "canal": "Marcelão da Química",
         "min": 13,
         "grau": "vestibular"
+      },
+      {
+        "id": "_4lfBeZ_Fok",
+        "nome": "TITULAÇÃO ÁCIDO BASE - TEORIA E EXERCÍCIOS",
+        "canal": "QUÍMICA DO MONSTRO",
+        "min": 52,
+        "grau": "vestibular"
       }
     ],
     "Petróleo": [
@@ -1466,6 +1928,20 @@ export const videos = {
         "canal": "Professor Igor Química",
         "min": 34,
         "grau": "base"
+      },
+      {
+        "id": "lzw9Spqhaj8",
+        "nome": "REVISÃO ENEM | PETRÓLEO | VÍDEO 16",
+        "canal": "Café com química - Prof Michel",
+        "min": 18,
+        "grau": "vestibular"
+      },
+      {
+        "id": "D5kTz45t5sI",
+        "nome": "Química - Semana 21: Química orgânica: Hidrocarbonetos (Derivados do petróleo)",
+        "canal": "Pré-Vestibular Cecierj",
+        "min": 21,
+        "grau": "vestibular"
       }
     ]
   },
@@ -1571,6 +2047,13 @@ export const videos = {
         "canal": "Estratégia Militares",
         "min": 168,
         "grau": "ita"
+      },
+      {
+        "id": "N8aCwmWgVyA",
+        "nome": "Trovadorismo - Contexto Histórico [Prof. Noslen]",
+        "canal": "Professor Noslen",
+        "min": 13,
+        "grau": "base"
       }
     ],
     "Redação": [
@@ -1633,6 +2116,20 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 167,
         "grau": "ita"
+      },
+      {
+        "id": "pc7k4B0QhfM",
+        "nome": "Inglês - Revisão FUVEST (1ª fase) | Enem & Vestibulares - CFPOnline",
+        "canal": "FPTV | Fernanda Pessoa TV",
+        "min": 73,
+        "grau": "vestibular"
+      },
+      {
+        "id": "CWGM5PHjy0c",
+        "nome": "COMO RESOLVER QUESTÕES DE VOCABULÁRIO NA PROVA DE INGLÊS DO VESTIBULAR",
+        "canal": "Celso Vieira Jr",
+        "min": 23,
+        "grau": "vestibular"
       }
     ],
     "Curso de inglês": [
