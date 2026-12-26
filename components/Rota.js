@@ -37,7 +37,7 @@ export function Rota({ carta }) {
         <path className="percurso" d={caminho[carta]} pathLength="1" />
       </mask>
       {carta === "militares" && <Rosa cx={1120} cy={1010} r={96} />}
-      <path className="tracejado" d={caminho[carta]} mask="url(#percurso)" />
+      <path className="tracejado" d={caminho[carta]} />
     </svg>
   );
 }

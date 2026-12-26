@@ -3,7 +3,8 @@ import { Farol } from "./Farol";
 import { Pico } from "./Pico";
 import { Rota } from "./Rota";
 import { Troca } from "./Troca";
-import { ceu, mar, relevos } from "./relevos";
+import { Terreno } from "./Terreno";
+import { ceu, mar } from "./relevos";
 
 // Abertura das páginas internas. Cada carta abre do seu jeito:
 // ITA–IME, placa sobre o relevo; Militares, terra com o título e mar ao lado; Fuvest, constelação no céu.
@@ -39,9 +40,11 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
       </header>
     );
 
+  const alvo = materia?.y ?? y;
   return (
     <header className="faixa">
-      <div className="recorte" aria-hidden="true" style={{ ...relevos, "--x": materia?.x ?? x, "--y": materia?.y ?? y }}>
+      <div className="recorte" aria-hidden="true" style={{ "--x": materia?.x ?? x, "--y": alvo }}>
+        <Terreno de={alvo - 200} ate={alvo + 700} />
         <Rota carta="ita" />
         <span className="marco"><Troca nome={nome}><Pico /></Troca></span>
       </div>

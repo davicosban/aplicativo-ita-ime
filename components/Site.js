@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef, ViewTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
 
@@ -39,6 +39,32 @@ export function Site({ children }) {
     document.documentElement.dataset.destino = carta.id;
     antes.current = { aqui, aba, carta: carta.id };
   }, [aqui, aba, carta]);
+
+  // durante a animação o navegador não entrega o clique a nada da página: encerra a animação e repete o clique
+  useEffect(() => {
+    if (!document.startViewTransition) return;
+    const original = document.startViewTransition;
+    let atual = null;
+    document.startViewTransition = function (...args) {
+      const t = (atual = original.apply(document, args));
+      t.ready.catch(() => {}); // interrompida antes de começar
+      t.finished.finally(() => atual === t && (atual = null));
+      return t;
+    };
+    const clicar = (e) => {
+      if (!atual || !e.isTrusted || e.target.closest("a, button, summary, input, select")) return;
+      const { clientX, clientY, ctrlKey, metaKey, shiftKey } = e;
+      const t = atual;
+      t.skipTransition();
+      t.finished.finally(() => requestAnimationFrame(() => document.elementFromPoint(clientX, clientY)?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX, clientY, ctrlKey, metaKey, shiftKey }))));
+    };
+    addEventListener("click", clicar, true);
+    return () => {
+      document.startViewTransition = original;
+      removeEventListener("click", clicar, true);
+    };
+  }, []);
 
   return (
     <div className="site" data-carta={carta.id} onClickCapture={(e) => { seta.current = e.target.closest("[data-para]")?.dataset.para; }}>

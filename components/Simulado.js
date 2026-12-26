@@ -80,10 +80,7 @@ export function Simulado({ carta = "ita" }) {
   return (
     <div className="simulado-ativo">
       <h2>{escolhido} {edicao.ano}, {prova.nome}</h2>
-      <p className="relogio" role="timer" aria-label={acabou ? "Encerrado" : relogio(resta)}>
-        {/* a chave muda com o algarismo: só o que trocou gira */}
-        {acabou ? "Encerrado" : [...relogio(resta)].map((c, i) => <span key={`${i}${c}`}>{c}</span>)}
-      </p>
+      <p className="relogio" role="timer">{acabou ? "Encerrado" : relogio(resta)}</p>
       <p>
         <a href={prova.arquivo ?? pagina} target="_blank" rel="noopener">{prova.arquivo ? "Abrir a prova em PDF" : `Abrir a página de provas: ${new URL(pagina).hostname.replace("www.", "")}`}</a>
         {!prova.arquivo && ` (procure a edição ${edicao.ano})`}

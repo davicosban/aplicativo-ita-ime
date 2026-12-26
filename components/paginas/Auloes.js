@@ -15,7 +15,7 @@ export function Auloes({ carta }) {
         <p>Aulas de 2 horas ou mais, para ver a matéria quase toda de uma vez.</p>
         <Progresso ids={Object.values(auloes).flat().map((v) => v.id)} />
       </Faixa>
-      <div className="pagina">
+      <div className="pagina longa">
         <nav aria-label="Matérias">
           <ul className="niveis">
             {secoes.map((m) => <li key={m.slug}><a href={`#${m.slug}`}>{m.nome}</a></li>)}

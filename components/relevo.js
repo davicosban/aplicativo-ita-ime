@@ -2,8 +2,11 @@ import { contours } from "d3-contour";
 import { materias } from "@/data/materias";
 
 // O relevo passa muito além da primeira tela (y 0–900) para continuar atrás da página toda.
-const W = 1600, Y0 = -1600, H = 8800, PASSO = 10;
-const COLS = W / PASSO + 1, LINS = H / PASSO + 1;
+// É servido em faixas: um desenho só, inteiro, travava a troca de página ao ser repintado.
+export const W = 1600, Y0 = -1600, H = 8800, FAIXA = 800, SOBRA = 8;
+export const FAIXAS = H / FAIXA;
+const PASSO = 10, MARGEM = 40;
+const COLS = W / PASSO + 1;
 
 // morros fora da primeira tela, sem matéria: [x, y, altura, raio]
 const morros = [
@@ -43,10 +46,13 @@ const rio = (y) => {
   return curvaDoRio(y);
 };
 
-export function relevo() {
+export function relevo(n) {
+  // calcula um pouco além da faixa: o fecho das curvas na borda fica fora do quadro
+  const topo = Y0 + n * FAIXA, y0 = topo - MARGEM, altura = FAIXA + 2 * MARGEM;
+  const LINS = altura / PASSO + 1;
   const grade = new Array(COLS * LINS);
   for (let j = 0; j < LINS; j++)
-    for (let i = 0; i < COLS; i++) grade[j * COLS + i] = altitude(i * PASSO, Y0 + j * PASSO);
+    for (let i = 0; i < COLS; i++) grade[j * COLS + i] = altitude(i * PASSO, y0 + j * PASSO);
 
   const niveis = Array.from({ length: 24 }, (_, i) => -0.1 + i * 0.055);
   const curvas = contours().size([COLS, LINS]).thresholds(niveis)(grade).map((c, i) => ({
@@ -54,10 +60,10 @@ export function relevo() {
     nivel: c.value,
     d: c.coordinates
       .flatMap((poligono) => poligono.map((anel) =>
-        "M" + anel.map(([x, y]) => `${((x - 0.5) * PASSO).toFixed(1)},${(Y0 + (y - 0.5) * PASSO).toFixed(1)}`).join("L") + "Z"))
+        "M" + anel.map(([x, y]) => `${((x - 0.5) * PASSO).toFixed(1)},${(y0 + (y - 0.5) * PASSO).toFixed(1)}`).join("L") + "Z"))
       .join(""),
   }));
 
-  const curso = "M" + Array.from({ length: H / 20 + 1 }, (_, i) => `${rio(Y0 + i * 20).toFixed(1)},${Y0 + i * 20}`).join("L");
-  return { W, Y0, H, curvas, curso };
+  const curso = "M" + Array.from({ length: altura / 20 + 1 }, (_, i) => `${rio(y0 + i * 20).toFixed(1)},${y0 + i * 20}`).join("L");
+  return { topo, curvas, curso };
 }

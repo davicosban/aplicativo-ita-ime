@@ -1,4 +1,4 @@
-import { relevo } from "@/components/relevo";
+import { FAIXA, H, relevo, SOBRA, W, Y0 } from "@/components/relevo";
 
 export const claro = { baixada: "#d3e3b6", folha: "#f6f9f3", alto: "#f1e3c8", curva: "#9a5723", agua: "#4a93bd", grade: "#33546e", gradeOpacidade: 0.35 };
 export const escuro = { baixada: "#1a2b1c", folha: "#111a15", alto: "#2a2418", curva: "#a5713f", agua: "#2f6c8f", grade: "#7fa3bd", gradeOpacidade: 0.2 };
@@ -12,8 +12,9 @@ path,line{fill:none;vector-effect:non-scaling-stroke}
 .rio{stroke:${cor.agua};stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 line{stroke:${cor.grade};stroke-opacity:${cor.gradeOpacidade};stroke-width:1}`;
 
-export function desenhar(cor) {
-  const { W, Y0, H, curvas, curso } = relevo();
+export function desenhar(cor, n) {
+  const { topo, curvas, curso } = relevo(n);
+  const alto = FAIXA + SOBRA;
 
   const terreno = curvas.map((c) => {
     const classes = ["curva", c.mestra && "mestra", c.nivel > 0.14 && c.nivel < 0.2 && "mata", c.nivel > 0.6 && c.nivel < 0.66 && "alto"];
@@ -24,6 +25,6 @@ export function desenhar(cor) {
     ...Array.from({ length: Math.ceil(H / 225) }, (_, i) => `<line x1="0" x2="${W}" y1="${(i - 7) * 225}" y2="${(i - 7) * 225}"/>`),
   ].join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${Y0} ${W} ${H}" width="${W}" height="${H}"><style>${estilo(cor)}</style><rect y="${Y0}" width="${W}" height="${H}" fill="${cor.baixada}"/>${terreno}<path class="rio" d="${curso}"/>${grade}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${topo} ${W} ${alto}" width="${W}" height="${alto}"><style>${estilo(cor)}</style><rect y="${topo}" width="${W}" height="${alto}" fill="${cor.baixada}"/>${terreno}<path class="rio" d="${curso}"/>${grade}</svg>`;
   return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
 }

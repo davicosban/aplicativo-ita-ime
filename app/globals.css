@@ -83,10 +83,11 @@ p { max-width: 68ch; }
 .carta { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--borda); container-type: inline-size; background: var(--baixada); }
 .abertura { position: relative; }
 .mapa { position: relative; height: max(56.25cqw, 40rem); }
-.relevo { position: absolute; z-index: -1; left: 0; top: -100cqw; width: 100%; aspect-ratio: 1600 / 8800; background: var(--mapa-claro) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.relevo { position: absolute; z-index: -1; left: 0; top: -100cqw; width: 100%; aspect-ratio: 1600 / 8800; pointer-events: none; }
+.chao { position: absolute; left: 0; width: 100%; background: var(--mapa-claro) 0 0 / 100% 100% no-repeat; }
+:root[data-tema="escuro"] .chao { background-image: var(--mapa-escuro); }
 /* em página comprida o desenho continua espelhado, sem emenda */
-.relevo::after { content: ""; position: absolute; inset: 100% 0 -100%; background: inherit; transform: scaleY(-1); }
-:root[data-tema="escuro"] .relevo { background-image: var(--mapa-escuro); }
+.espelho { position: absolute; inset: 100% 0 -100%; transform: scaleY(-1); }
 .picos li { position: absolute; left: calc(var(--x) / 1600 * 100cqw); top: calc(var(--y) / 1600 * 100cqw); transform: translate(-50%, -50%); }
 .picos a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .35rem .9rem; background: var(--folha); border: 2px solid var(--borda); font-weight: 750; font-stretch: 85%; font-size: 1.15rem; text-decoration: none; white-space: nowrap; transition: background .18s, color .18s; }
 .picos a:is(:hover, :focus-visible, [data-dedo]) { background: var(--tinta); color: var(--folha); }
@@ -115,8 +116,7 @@ p { max-width: 68ch; }
 
 /* páginas internas: um recorte do mapa abre a página */
 .faixa { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; display: grid; align-items: end; min-height: clamp(14rem, 28vw, 19rem); border-bottom: 2px solid var(--borda); background: var(--baixada); }
-.recorte { --l: max(1300px, 130cqw); position: absolute; z-index: -1; width: var(--l); aspect-ratio: 1600 / 8800; left: clamp(100cqw - var(--l), 74cqw - var(--x) / 1600 * var(--l), 0px); top: calc(clamp(6rem, 15cqw, 9rem) - (var(--y) + 1600) / 1600 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100% no-repeat; }
-:root[data-tema="escuro"] .recorte { background-image: var(--mapa-escuro); }
+.recorte { --l: max(1300px, 130cqw); position: absolute; z-index: -1; width: var(--l); aspect-ratio: 1600 / 8800; left: clamp(100cqw - var(--l), 74cqw - var(--x) / 1600 * var(--l), 0px); top: calc(clamp(6rem, 15cqw, 9rem) - (var(--y) + 1600) / 1600 * var(--l)); }
 .marco { position: absolute; left: calc(var(--x) / 1600 * 100%); top: calc((var(--y) + 1600) / 8800 * 100%); translate: -50% -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--folha); border: 2px solid var(--borda); }
 .placa { justify-self: center; width: 100%; max-width: 64rem; padding: 2rem 1.25rem; }
 .placa > * { width: fit-content; background: var(--folha); }
@@ -141,6 +141,8 @@ p { max-width: 68ch; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .aula { margin-top: 3.5rem; scroll-margin-top: 7.5rem; }
 .aula:first-of-type { margin-top: 2.5rem; }
+/* nos Aulões, mais de cem capas: o que está longe da tela só é montado quando chega perto */
+.longa .aula > div { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
 .aula h2 { display: flex; align-items: center; gap: .6rem; font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: .35rem; }
 .nivel { flex: none; color: var(--curva); }
 .niveis { display: flex; flex-wrap: wrap; gap: .5rem; }
