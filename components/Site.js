@@ -24,6 +24,8 @@ export function Site({ children }) {
   // para que lado a página nova entra: pela ordem das abas. Na mesma aba, abrir é "entra" e subir é "sai"; entre vizinhos, vale a seta clicada
   const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => (carta.base + href || "/") === aceso);
   const antes = useRef(null);
+  const folha = useRef(null);
+  const rolagem = useRef(0);
   const seta = useRef(null);
   useLayoutEffect(() => {
     const a = antes.current;
@@ -37,8 +39,29 @@ export function Site({ children }) {
       : nivel ? (nivel < 0 ? "sai" : "entra")
       : seta.current === "esquerda" ? "volta" : "vai";
     document.documentElement.dataset.destino = carta.id;
-    antes.current = { aqui, aba, carta: carta.id };
+    const folhaAntiga = a?.folha;
+    antes.current = { aqui, aba, carta: carta.id, folha: folha.current };
+    // sem View Transition: a página que o React acabou de tirar volta por um instante, só para sair deslizando
+    if (!("leve" in document.documentElement.dataset) || !folhaAntiga || a.aqui === aqui || a.carta !== carta.id) return;
+    const saindo = document.createElement("div");
+    saindo.className = "saindo";
+    saindo.inert = true;
+    folhaAntiga.querySelectorAll("iframe").forEach((v) => v.remove());
+    folhaAntiga.style.top = `${folha.current.offsetTop - rolagem.current}px`;
+    saindo.append(folhaAntiga);
+    folha.current.after(saindo);
+    const tirar = () => saindo.remove();
+    const prazo = setTimeout(tirar, 450);
+    return () => { clearTimeout(prazo); tirar(); };
   }, [aqui, aba, carta]);
+
+  // onde a página estava antes de o Next voltar ao topo
+  useEffect(() => {
+    const anotar = () => { rolagem.current = scrollY; };
+    anotar();
+    addEventListener("scroll", anotar, { passive: true });
+    return () => removeEventListener("scroll", anotar);
+  }, []);
 
   // durante a animação o navegador não entrega o clique a nada da página: encerra a animação e repete o clique
   useEffect(() => {
@@ -117,7 +140,7 @@ export function Site({ children }) {
       </header>
       <ViewTransition key={aqui} enter="pagina" exit="pagina" default="none">
         {/* o rodapé desliza junto: parado, ele cobriria a página que está saindo */}
-        <div className="deslize">
+        <div className="deslize" ref={folha}>
         <main id="conteudo">{children}</main>
       <footer className="rodape">
         <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>

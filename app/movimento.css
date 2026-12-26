@@ -75,7 +75,23 @@
 :root[data-rumo="carta"][data-destino="militares"]::view-transition-new(.pagina) { animation: mare .6s cubic-bezier(.4, 0, .2, 1) both; }
 :root[data-rumo="carta"][data-destino="fuvest"]::view-transition-new(.pagina) { animation: ceu .55s cubic-bezier(.5, 0, .2, 1) both; }
 
+/* Safari e iPhone, sem View Transition: as duas páginas de verdade se movem, sem o navegador guardar foto delas */
+[data-leve] .site { overflow-x: clip; }
+.saindo { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.saindo > .deslize { position: absolute; left: 0; width: 100%; min-height: 100%; }
+@media (prefers-reduced-motion: reduce) { .saindo { display: none; } }
+
 @media (prefers-reduced-motion: no-preference) {
+  [data-leve] {
+    &:is([data-rumo="vai"], [data-rumo="volta"]) .site > .deslize { animation: entrar .38s var(--corre) backwards; }
+    &:is([data-rumo="vai"], [data-rumo="volta"]) .saindo > .deslize { animation: sair .38s var(--corre) forwards; }
+    &:is([data-rumo="entra"], [data-rumo="aproxima"]) .site > .deslize { animation: subir .32s var(--solta) .08s backwards; }
+    &:is([data-rumo="sai"], [data-rumo="afasta"]) .site > .deslize { animation: assentar .32s var(--solta) .08s backwards; }
+    &:is([data-rumo="entra"], [data-rumo="aproxima"], [data-rumo="sai"], [data-rumo="afasta"]) .saindo > .deslize { animation: sumir .13s var(--solta) forwards; }
+    &[data-rumo="carta"] .site > .deslize { animation: abrir .45s cubic-bezier(.3, 0, .1, 1) backwards; }
+    &[data-rumo="carta"][data-destino="militares"] .site > .deslize { animation: mare .6s cubic-bezier(.4, 0, .2, 1) backwards; }
+    &[data-rumo="carta"][data-destino="fuvest"] .site > .deslize { animation: ceu .55s cubic-bezier(.5, 0, .2, 1) backwards; }
+  }
   /* Abertura, uma vez por carta. A rota corre de ponto em ponto e o símbolo responde quando ela chega (--i). */
   [data-abertura] {
     & .tracejado { mask: url(#percurso); } /* a máscara só existe enquanto há o que revelar */
