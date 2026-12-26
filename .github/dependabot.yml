@@ -1,0 +1,17 @@
+# abre um pedido de atualização por mês, com tudo junto; falha de segurança não espera (se os alertas estiverem ligados)
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dependencias:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acoes:
+        patterns: ["*"]

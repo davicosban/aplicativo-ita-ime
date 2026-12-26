@@ -17,7 +17,7 @@ export const metadata = {
 // roda antes da primeira pintura, para a página não piscar em claro.
 // No Safari (e em todo navegador do iPhone) cada View Transition deixa dezenas de MB presos, até o sistema derrubar a página:
 // ali ela fica desligada e "data-leve" faz o deslize com CSS comum
-const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro");document.documentElement.dataset.abertura="";if(/^Apple/.test(navigator.vendor)){document.startViewTransition=undefined;document.documentElement.dataset.leve=""}`;
+const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=/^(claro|escuro)$/.test(t)?t:(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro");document.documentElement.dataset.abertura="";if(/^Apple/.test(navigator.vendor)){document.startViewTransition=undefined;document.documentElement.dataset.leve=""}`;
 
 export default function Layout({ children }) {
   return (

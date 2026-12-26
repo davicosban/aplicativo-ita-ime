@@ -4,6 +4,8 @@ import { graus as grausIta, slug, topicos as topicosIta } from "./topicos";
 import { auloes as auloesIta } from "./auloes";
 import * as mil from "./militares";
 import * as fuv from "./fuvest";
+import mudancas from "./admin.json";
+import { aplicar, conferir } from "./regras";
 
 const militar = /\bAFA\b|EFOMM|EsPCEx|Escola Naval|\bEN\b|militar|EEAR|\bESA\b|EsSA/i;
 const deProva = /\bITA\b|\bIME\b/;
@@ -38,7 +40,8 @@ function montar({ aulas, auloes }, daCarta, fora) {
 
 const [ita, militares, fuvest] = nomes;
 
-export const cartas = {
+// as cartas como estão nos arquivos, antes do que foi mudado em /admin
+export const originais = {
   ita: { ...ita, materias: picos, graus: grausIta, topicos: topicosIta, auloes: auloesIta },
   militares: {
     ...militares,
@@ -74,5 +77,15 @@ export const cartas = {
     ],
   },
 };
+
+export const chaves = Object.fromEntries(Object.values(originais).flatMap((c) =>
+  c.materias.flatMap((m) => c.topicos(m.slug).map((t) => [`${c.id}/${m.slug}/${t.slug}`, c.graus.map((g) => g.id)]))));
+const erros = conferir(mudancas, chaves);
+if (erros.length) throw new Error(`data/admin.json: ${erros.join("; ")}`);
+
+export const cartas = Object.fromEntries(Object.entries(originais).map(([id, c]) => [id, {
+  ...c,
+  topicos: (materia) => c.topicos(materia)?.map((t) => ({ ...t, videos: aplicar(t.videos, mudancas.aulas[`${id}/${materia}/${t.slug}`]) })),
+}]));
 
 export const novas = [cartas.militares, cartas.fuvest];

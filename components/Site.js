@@ -81,6 +81,9 @@ export function Site({ children }) {
     };
   }, []);
 
+  // a página do autor não faz parte de carta nenhuma e não tem link em lugar nenhum
+  if (aqui === "/admin") return <div className="site">{children}</div>;
+
   return (
     <div className="site" data-carta={carta.id} onClickCapture={(e) => { seta.current = e.target.closest("[data-para]")?.dataset.para; }}>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>

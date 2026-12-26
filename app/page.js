@@ -1,5 +1,7 @@
 import Link from "next/link";
+import mudancas from "@/data/admin.json";
 import { cartas } from "@/data/cartas";
+import { textosInicio } from "@/data/regras";
 import { emOrdem } from "@/data/preferidos";
 import { Constelacao } from "@/components/Constelacao";
 import { Nivel } from "@/components/Nivel";
@@ -15,6 +17,7 @@ const serra = Object.fromEntries(["claro", "escuro"].map((tom) => [`--mapa-${tom
 
 const Borda = ({ d }) => <svg className="borda" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>;
 
+const texto = (campo) => mudancas.inicio[campo] ?? textosInicio[campo].padrao;
 const { ita, militares, fuvest } = cartas;
 const exemplo = ita.topicos("fisica").find((t) => t.titulo === "Óptica");
 
@@ -32,9 +35,9 @@ export default function Escolha() {
     <>
       <section className="escolha" aria-labelledby="titulo">
         <div className="proposta">
-          <h1 id="titulo">Aulas grátis do YouTube, reunidas por tópico</h1>
-          <p>Para que estudar para o vestibular seja mais simples, para qualquer pessoa.</p>
-          <p className="convite" id="convite">Qual prova você vai fazer?</p>
+          <h1 id="titulo">{texto("titulo")}</h1>
+          <p>{texto("frase")}</p>
+          <p className="convite" id="convite">{texto("convite")}</p>
         </div>
         <ul className="paisagem" aria-labelledby="convite">
           <li className="do-ceu" style={ceu}>

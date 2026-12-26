@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "build:pages": "PAGES=1 next build",
+    "build:pages": "PAGES=1 next build && node scripts/csp.mjs",
     "lint:design": ".claude/skills/impeccable/scripts/impeccable detect app components"
   },
   "dependencies": {

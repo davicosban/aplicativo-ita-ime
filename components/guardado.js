@@ -35,7 +35,9 @@ export function useGuardado(chave, padrao) {
   const texto = useSyncExternalStore(assinar, () => ler(chave), () => null);
   return useMemo(() => {
     try {
-      return texto ? JSON.parse(texto) : padrao;
+      const valor = texto && JSON.parse(texto);
+      // o que está no navegador pode ter sido mexido: só vale objeto ou lista, como os que o site grava
+      return valor && typeof valor === "object" ? valor : padrao;
     } catch {
       return padrao;
     }
