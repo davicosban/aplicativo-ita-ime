@@ -21,9 +21,19 @@ export function BotaoTema() {
     return () => m.removeEventListener("change", seguir);
   }, []);
 
-  const trocar = () => {
-    const tema = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
-    aplicar(tema);
+  const trocar = (e) => {
+    const raiz = document.documentElement;
+    const tema = raiz.dataset.tema === "escuro" ? "claro" : "escuro";
+    // o tema novo se abre em círculo a partir do botão
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const { x, y, width, height } = e.currentTarget.getBoundingClientRect();
+      raiz.style.setProperty("--luz-x", `${x + width / 2}px`);
+      raiz.style.setProperty("--luz-y", `${y + height / 2}px`);
+      raiz.dataset.rumo = "tema";
+      const t = document.startViewTransition(() => aplicar(tema));
+      t.ready.catch(() => {}); // aba escondida: troca sem animação
+      t.finished.finally(() => raiz.dataset.rumo === "tema" && delete raiz.dataset.rumo);
+    } else aplicar(tema);
     try {
       localStorage.setItem("tema", tema);
     } catch {}

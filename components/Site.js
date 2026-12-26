@@ -21,23 +21,27 @@ export function Site({ children }) {
   // o item mais específico vence: em /aulas/auloes acende só "Aulões"
   const aceso = carta.menu.map(([href]) => carta.base + href || "/").filter((h) => aqui === h || (h !== (carta.base || "/") && aqui.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
 
-  // para que lado a página nova entra: pela ordem das abas; na mesma aba, entrar é avançar e subir é voltar
+  // para que lado a página nova entra: pela ordem das abas. Na mesma aba, abrir é "entra" e subir é "sai"; entre vizinhos, vale a seta clicada
   const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => (carta.base + href || "/") === aceso);
   const antes = useRef(null);
+  const seta = useRef(null);
   useLayoutEffect(() => {
     const a = antes.current;
-    const passo = a && (aba - a.aba || aqui.split("/").length - a.aqui.split("/").length);
+    const nivel = a && aqui.split("/").length - a.aqui.split("/").length;
     const mapa = carta.base || "/";
     const materia = (p) => p.startsWith(`${carta.base}/aulas/`);
     if (a && a.aqui !== aqui) document.documentElement.dataset.rumo = a.carta !== carta.id ? "carta"
       : a.aqui === mapa && materia(aqui) ? "aproxima"
       : aqui === mapa && materia(a.aqui) ? "afasta"
-      : passo < 0 ? "volta" : "vai";
+      : a.aba !== aba ? (aba < a.aba ? "volta" : "vai")
+      : nivel ? (nivel < 0 ? "sai" : "entra")
+      : seta.current === "esquerda" ? "volta" : "vai";
+    document.documentElement.dataset.destino = carta.id;
     antes.current = { aqui, aba, carta: carta.id };
   }, [aqui, aba, carta]);
 
   return (
-    <div className="site" data-carta={carta.id}>
+    <div className="site" data-carta={carta.id} onClickCapture={(e) => { seta.current = e.target.closest("[data-para]")?.dataset.para; }}>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <header className="topo">
         <div className="qual">

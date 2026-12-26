@@ -49,9 +49,26 @@
 :root[data-rumo="afasta"]::view-transition-old(.pagina) { animation: sumir .14s ease-in both; }
 :root[data-rumo="afasta"]::view-transition-new(.pagina) { animation: afastar .5s cubic-bezier(.16, 1, .3, 1) .06s both; }
 :root:is([data-rumo="aproxima"], [data-rumo="afasta"])::view-transition-group(.simbolo) { animation-duration: .55s; }
-/* outra carta: a folha nova se abre por cima da antiga */
+/* abrir um item da lista: a página antiga some, a nova sobe e o nome clicado vira a placa do título; "sai" faz o contrário */
+:root:is([data-rumo="entra"], [data-rumo="sai"])::view-transition-old(.pagina) { animation: sumir .13s ease-in both; }
+:root[data-rumo="entra"]::view-transition-new(.pagina) { animation: subir .42s cubic-bezier(.16, 1, .3, 1) .11s both; }
+:root[data-rumo="sai"]::view-transition-new(.pagina) { animation: assentar .42s cubic-bezier(.16, 1, .3, 1) .11s both; }
+::view-transition-group(.titulo) { z-index: 1; animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(.titulo), ::view-transition-new(.titulo) { width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; }
+::view-transition-old(.titulo) { animation: sumir .16s ease-in both; }
+::view-transition-new(.titulo) { animation: surgir .22s ease-out .12s both; }
+.nome { display: inline-block; }
+/* claro e escuro: o tema novo se espalha a partir do botão */
+:root[data-rumo="tema"] .topo { view-transition-name: none; }
+:root[data-rumo="tema"] .topo nav a[aria-current]::after { view-transition-name: none; }
+:root[data-rumo="tema"]::view-transition-old(root) { display: block; animation: none; }
+:root[data-rumo="tema"]::view-transition-new(root) { animation: raiar .65s cubic-bezier(.5, 0, .2, 1) both; }
+/* outra carta: a folha nova se abre por cima da antiga, cada uma do seu jeito */
 :root[data-rumo="carta"]::view-transition-old(.pagina) { animation: ficar .55s both; }
 :root[data-rumo="carta"]::view-transition-new(.pagina) { animation: abrir .55s cubic-bezier(.3, 0, .1, 1) both; }
+:root[data-rumo="carta"][data-destino="militares"]::view-transition-new(.pagina) { animation: mare .75s cubic-bezier(.4, 0, .2, 1) both; }
+:root[data-rumo="carta"][data-destino="fuvest"]::view-transition-new(.pagina) { animation: ceu .7s cubic-bezier(.5, 0, .2, 1) both; }
+:root[data-rumo="carta"]::view-transition-old(.pagina) { animation-duration: .75s; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Abertura, uma vez por carta. A rota corre de ponto em ponto e o símbolo responde quando ela chega (--i). */
@@ -64,12 +81,66 @@
     & .disco polyline { stroke-dasharray: 1; animation: percorrer .65s cubic-bezier(.16, 1, .3, 1) calc(.25s + var(--i) * .07s) backwards; }
     & .disco > svg circle { animation: none; }
   }
+  /* topo das páginas internas: a rota corre, o farol varre o mar, a constelação se liga.
+     Só quando se chega por uma aba: vindo da lista, o símbolo já está viajando. */
+  :root:is([data-rumo="vai"], [data-rumo="volta"], [data-rumo="carta"]) {
+    & .faixa .percurso { animation: percorrer 1.4s cubic-bezier(.45, .05, .35, 1) .2s backwards; }
+    & .noite polyline { stroke-dasharray: 1; animation: percorrer .8s cubic-bezier(.45, .05, .35, 1) .4s backwards; }
+    & .noite circle { animation: surgir .4s ease-out .3s backwards; }
+  }
+  .mar .facho { animation: varrer 1.1s cubic-bezier(.3, 0, .2, 1) .35s backwards; }
+  .mar .agulha { animation: nortear 1.8s ease-in-out .3s backwards; }
+
+  /* linhas e aulas afloram ao entrar na tela; sem suporte do navegador, ficam paradas e visíveis */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .tabela tbody tr, .indice > li, .edicoes > li, .videos figure:not(:has(iframe)) {
+        animation: aflorar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 4rem;
+      }
+    }
+  }
+
+  /* o player se abre a partir do botão de tocar */
+  .videos iframe { animation: tocar .4s cubic-bezier(.16, 1, .3, 1); }
+  .capa img { transition: opacity .25s, scale .5s cubic-bezier(.16, 1, .3, 1); }
+  .capa:is(:hover, :focus-visible) img { scale: 1.06; }
+  .tocar svg { transition: scale .25s cubic-bezier(.16, 1, .3, 1); }
+  .capa:is(:hover, :focus-visible) .tocar svg { scale: 1.35; }
+
+  /* setas apontam para onde levam; botões cedem ao toque */
+  :is(.volta, .vizinhos a) svg, .icone svg, .niveis svg { transition: translate .2s cubic-bezier(.16, 1, .3, 1), scale .2s cubic-bezier(.16, 1, .3, 1), rotate .35s cubic-bezier(.16, 1, .3, 1); }
+  :is(.volta, [data-para="esquerda"]):is(:hover, :focus-visible) svg { translate: -.3rem; }
+  [data-para="direita"]:is(:hover, :focus-visible) svg { translate: .3rem; }
+  .niveis a:is(:hover, :focus-visible) svg { scale: 1.25; }
+  .icone:is(:hover, :focus-visible) svg { scale: 1.15; }
+  .tema:is(:hover, :focus-visible) svg { rotate: 25deg; }
+  :is(.botao, .icone, .visto, .niveis a) { transition: scale .15s ease-out, background .18s, color .18s; }
+  :is(.botao, .icone, .visto, .niveis a):active { scale: .95; }
+
+  .relogio span { display: inline-block; animation: girar .28s cubic-bezier(.16, 1, .3, 1); }
+  .simulado-ativo h2, .simulado-ativo > :not(h2, .relogio) { animation: aflorar .45s cubic-bezier(.16, 1, .3, 1) .12s backwards; }
   .visto[data-agora] svg path { animation: percorrer .22s ease-out backwards; }
   .troca[open] ul { animation: descer .18s cubic-bezier(.16, 1, .3, 1); }
 }
 @keyframes sair { to { translate: calc(var(--lado) * -100%); } }
 @keyframes entrar { from { translate: calc(var(--lado) * 100%); } }
 @keyframes acompanhar { from { translate: calc(var(--lado) * 100vw); } }
+@keyframes subir { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes assentar { from { opacity: 0; translate: 0 -1.5rem; } }
+@keyframes aflorar { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes girar { from { opacity: 0; translate: 0 -.35em; } }
+@keyframes tocar { from { clip-path: inset(calc(100% - 3.25rem) calc(100% - 3.25rem) 0 0); } to { clip-path: inset(0); } }
+@keyframes varrer { from { rotate: -100deg; scale: .4; } 60% { rotate: 14deg; scale: 1.5; } }
+@keyframes raiar { from { clip-path: circle(0 at var(--luz-x) var(--luz-y)); } to { clip-path: circle(150vmax at var(--luz-x) var(--luz-y)); } }
+@keyframes ceu { from { clip-path: circle(0 at 50% 38vh); } to { clip-path: circle(130vmax at 50% 38vh); } }
+/* a linha d'água sobe ondulando */
+@keyframes mare {
+  from { clip-path: polygon(0 104vh, 14% 100vh, 28% 104vh, 42% 100vh, 57% 104vh, 71% 100vh, 85% 104vh, 100% 100vh, 100% 100%, 0 100%); }
+  50% { clip-path: polygon(0 42vh, 14% 50vh, 28% 42vh, 42% 50vh, 57% 42vh, 71% 50vh, 85% 42vh, 100% 50vh, 100% 100%, 0 100%); }
+  to { clip-path: polygon(0 -4vh, 14% -10vh, 28% -4vh, 42% -10vh, 57% -4vh, 71% -10vh, 85% -4vh, 100% -10vh, 100% 100%, 0 100%); }
+}
 @keyframes sumir { to { opacity: 0; } }
 @keyframes aproximar { 50% { opacity: 1; } to { opacity: 0; scale: 3.2; } }
 @keyframes afastar { from { opacity: 0; scale: 2.2; } 50% { opacity: 1; } }

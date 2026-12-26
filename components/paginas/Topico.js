@@ -34,6 +34,7 @@ export function Topico({ carta, slug, topico: alvo }) {
         carta={carta}
         materia={materia}
         titulo={topico.titulo}
+        nomeTitulo={`titulo-${carta.id}-${slug}-${topico.slug}`}
         volta={<Link href={`${base}/aulas/${slug}`} className="volta"><Seta para="esquerda" />{materia.nome}</Link>}
       >
         <Progresso ids={[...topico.videos, ...topico.playlists].map((v) => v.id)} />

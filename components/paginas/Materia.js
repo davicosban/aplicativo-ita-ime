@@ -4,6 +4,7 @@ import { Progresso } from "@/components/Visto";
 import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
+import { Troca } from "@/components/Troca";
 
 export function Materia({ carta, slug }) {
   const { base, auloes, topicos } = carta;
@@ -20,6 +21,7 @@ export function Materia({ carta, slug }) {
         carta={carta}
         materia={materia}
         titulo={materia.nome}
+        nomeTitulo={`titulo-${carta.id}-${slug}`}
         volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}
       />
       <div className="pagina">
@@ -45,7 +47,7 @@ export function Materia({ carta, slug }) {
             {lista.map((t) => (
               <tr key={t.slug}>
                 <th scope="row">
-                  <Link href={`${base}/aulas/${slug}/${t.slug}`}>{t.titulo}</Link>
+                  <Link href={`${base}/aulas/${slug}/${t.slug}`}><Troca nome={`titulo-${carta.id}-${slug}-${t.slug}`} tipo="titulo"><span className="nome">{t.titulo}</span></Troca></Link>
                   <Progresso ids={[...t.videos, ...t.playlists].map((v) => v.id)} />
                 </th>
                 {graus.map((g) => {

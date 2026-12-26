@@ -7,11 +7,11 @@ import { ceu, mar, relevos } from "./relevos";
 
 // Abertura das páginas internas. Cada carta abre do seu jeito:
 // ITA–IME, placa sobre o relevo; Militares, terra com o título e mar ao lado; Fuvest, constelação no céu.
-export function Faixa({ carta, materia, x, y, titulo, volta, children }) {
+export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, children }) {
   const placa = (
     <div className="placa">
       {volta}
-      <h1>{titulo}</h1>
+      <Troca nome={nomeTitulo} tipo="titulo"><h1>{titulo}</h1></Troca>
       {children}
     </div>
   );

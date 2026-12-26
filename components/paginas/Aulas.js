@@ -19,7 +19,7 @@ export function Aulas({ carta, children }) {
             const n = lista.length;
             return (
               <li key={m.slug} className="linha">
-                <Link href={`${carta.base}/aulas/${m.slug}`}><Troca nome={`${carta.id}-${m.slug}`}><Simbolo carta={carta} materia={m.slug} /></Troca>{m.nome}</Link>
+                <Link href={`${carta.base}/aulas/${m.slug}`}><Troca nome={`${carta.id}-${m.slug}`}><Simbolo carta={carta} materia={m.slug} /></Troca><Troca nome={`titulo-${carta.id}-${m.slug}`} tipo="titulo"><span className="nome">{m.nome}</span></Troca></Link>
                 <span>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</span>
                 <p>{lista.map((t) => t.titulo).join(", ")}</p>
                 <Progresso ids={[...new Set(lista.flatMap((t) => [...t.videos, ...t.playlists].map((v) => v.id)))]} />

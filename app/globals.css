@@ -39,6 +39,8 @@ a:hover { color: var(--estrada); }
 :focus-visible { outline: 3px solid var(--estrada); outline-offset: 3px; }
 ul { list-style: none; }
 h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 800; letter-spacing: -0.005em; }
+/* barra sempre presente: se ela sumisse nas páginas curtas, tudo pularia para o lado na troca de aba */
+html { overflow-y: scroll; }
 .deslize { flex: 1; display: flex; flex-direction: column; background: var(--folha); }
 main { flex: 1; }
 p { max-width: 68ch; }
