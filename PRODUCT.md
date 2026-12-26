@@ -8,7 +8,9 @@ Site de estudos em três cartas, cada uma com desenho próprio:
 
 O que cada carta tem:
 - Aulas gratuitas do YouTube (ex.: Universo Narrado), no player oficial, organizadas por matéria e nível, mais os Aulões (2 horas ou mais).
-- Só na carta ITA–IME: simulado e resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).
+- Simulado cronometrado, com as provas de cada carta (`data/simulados.js`).
+- Termos, privacidade e cookies, e direitos autorais (`data/legal.js`). Atualizar quando o site passar a guardar, enviar ou vender algo.
+- Só na carta ITA–IME: resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).
 
 ## Para quem (suposição, a confirmar)
 Vestibulando de ITA/IME no Brasil, que estuda muitas horas por dia, no computador e no celular.

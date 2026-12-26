@@ -96,5 +96,6 @@
   }
 }
 @media (max-width: 360px) {
+  [data-carta="militares"] .placa h1 { font-size: 2.1rem; }
   [data-carta="militares"] .diario .tabela thead th { font-size: .66rem; }
 }

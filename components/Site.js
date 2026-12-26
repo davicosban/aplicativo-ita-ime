@@ -19,10 +19,10 @@ export function Site({ children }) {
     if (inicio) return () => abertas.add(carta.id);
   }, [aqui, carta]);
   // o item mais específico vence: em /aulas/auloes acende só "Aulões"
-  const aceso = carta.menu.map(([href]) => carta.base + href).filter((h) => aqui === h || aqui.startsWith(`${h}/`)).sort((a, b) => b.length - a.length)[0];
+  const aceso = carta.menu.map(([href]) => carta.base + href || "/").filter((h) => aqui === h || (h !== (carta.base || "/") && aqui.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
 
   // para que lado a página nova entra: pela ordem das abas; na mesma aba, entrar é avançar e subir é voltar
-  const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => carta.base + href === aceso);
+  const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => (carta.base + href || "/") === aceso);
   const antes = useRef(null);
   useLayoutEffect(() => {
     const a = antes.current;
@@ -40,13 +40,17 @@ export function Site({ children }) {
     <div className="site" data-carta={carta.id}>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <header className="topo">
+        <div className="qual">
+        <Link href={carta.base || "/"} className="marca" title="Ir para o início desta carta">
+          <span>Carta <b>{carta.nome}</b></span>
+        </Link>
         <details key={aqui} className="troca" onKeyDown={(e) => {
           if (e.key !== "Escape" || !e.currentTarget.open) return;
           e.currentTarget.open = false;
           e.currentTarget.firstElementChild.focus();
         }} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}>
-          <summary className="marca">
-            <span className="oculto">Trocar de carta. Aberta: </span>Carta <span>{carta.nome}</span>
+          <summary title="Trocar de carta">
+            <span className="oculto">Trocar de carta</span>
             <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
           </summary>
           <ul>
@@ -59,10 +63,17 @@ export function Site({ children }) {
             ))}
           </ul>
         </details>
+        </div>
         <nav aria-label="Principal">
-          {carta.menu.map(([href, nome]) => (
-            <Link key={href} href={carta.base + href} aria-current={aceso === carta.base + href ? (aqui === aceso ? "page" : "true") : undefined}>{nome}</Link>
-          ))}
+          {carta.menu.map(([caminho, nome]) => {
+            const href = carta.base + caminho || "/";
+            return (
+              <Link key={href} href={href} className={caminho ? undefined : "inicio"} aria-current={aceso === href ? (aqui === aceso ? "page" : "true") : undefined}>
+                {!caminho && <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4Z" /></svg>}
+                <span>{nome}</span>
+              </Link>
+            );
+          })}
         </nav>
         <div className="ferramentas">
           <Link href={`${carta.base}/busca`} className="icone" aria-label="Buscar">
@@ -78,9 +89,15 @@ export function Site({ children }) {
         <main id="conteudo">{children}</main>
       </ViewTransition>
       <footer className="rodape">
-        <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos de aula pertencem aos seus canais.</p>
+        <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>
         <nav aria-label="Cartas">
           {nomes.map((c) => <Link key={c.id} href={c.base || "/"}>Carta {c.nome}</Link>)}
+        </nav>
+        <nav aria-label="Avisos legais">
+          <Link href={`${carta.base}/termos`}>Termos de uso</Link>
+          <Link href={`${carta.base}/privacidade`}>Privacidade</Link>
+          <Link href={`${carta.base}/privacidade#cookies`}>Cookies</Link>
+          <Link href={`${carta.base}/direitos-autorais`}>Direitos autorais</Link>
         </nav>
       </footer>
     </div>

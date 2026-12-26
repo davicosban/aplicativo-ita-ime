@@ -46,12 +46,15 @@ p { max-width: 68ch; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--folha); padding: .5rem 1rem; }
 
 .topo { position: sticky; top: 0; z-index: 5; background: var(--folha); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; min-height: 4rem; padding: .5rem clamp(1rem, 3vw, 2.5rem); border-bottom: 2px solid var(--borda); }
-.marca { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-stretch: 125%; font-weight: 800; font-size: 1.1rem; cursor: pointer; list-style: none; }
-.marca::-webkit-details-marker { display: none; }
-.marca > span:not(.oculto) { color: var(--curva); }
-.marca > svg { margin-left: .25rem; transition: rotate .18s; }
-.troca[open] .marca > svg { rotate: 180deg; }
-.troca { position: relative; }
+.marca { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-stretch: 125%; font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+.marca b { color: var(--curva); font-weight: inherit; }
+.marca:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.qual { position: relative; display: flex; align-items: center; }
+.troca summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer; list-style: none; }
+.troca summary::-webkit-details-marker { display: none; }
+.troca summary:hover { background: var(--baixada); }
+.troca summary svg { transition: rotate .18s; }
+.troca[open] summary svg { rotate: 180deg; }
 .troca ul { position: absolute; left: 0; top: calc(100% + .5rem); z-index: 6; width: max-content; max-width: calc(100vw - 2rem); background: var(--folha); border: 2px solid var(--borda); box-shadow: 0 18px 40px -12px var(--sombra); }
 .troca a { display: grid; padding: .7rem 1.25rem; text-decoration: none; color: var(--suave); }
 .troca a strong { color: var(--tinta); font-size: 1.1rem; }
@@ -59,8 +62,9 @@ p { max-width: 68ch; }
 .topo nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; font-weight: 600; }
 .ferramentas { display: flex; gap: .5rem; }
 .topo nav a { text-decoration: none; position: relative; padding: .5rem 0; border-block: 3px solid transparent; }
+.topo .inicio { display: flex; align-items: center; gap: .35rem; }
 .topo nav a[aria-current]::after { content: ""; position: absolute; inset: 100% 0 auto; border-bottom: 3px solid var(--estrada); view-transition-name: aba; }
-.icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid var(--borda); color: inherit; cursor: pointer; }
+.icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid var(--borda); border-radius: 50%; color: inherit; cursor: pointer; }
 .icone:hover { color: var(--estrada); border-color: currentColor; }
 .tema .sol, :root[data-tema="escuro"] .tema .lua { display: none; }
 :root[data-tema="escuro"] .tema .sol { display: block; }
@@ -195,7 +199,8 @@ p + .acoes { margin-top: 1.25rem; }
 .achados { flex-basis: 100%; color: var(--suave); font-size: .9rem; }
 .indice .achados li { padding: .15rem 0; border: 0; }
 .simulado, .campo { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; }
-.simulado label { display: grid; gap: .25rem; font-weight: 600; }
+.simulado label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; max-width: 100%; font-weight: 600; }
+.simulado select { max-width: 100%; }
 .campo { flex-direction: column; align-items: stretch; gap: .25rem; font-weight: 600; }
 select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha); color: var(--tinta); border: 2px solid var(--borda); font: 1rem var(--fonte); }
 .simulado-ativo { margin-top: 2rem; }
@@ -253,3 +258,19 @@ select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha
   .videos iframe { width: auto; max-width: 100%; height: calc(100dvh - 1rem); margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 460px) {
+  /* cinco abas em uma linha: o início fica só com o desenho da casa */
+  .topo nav { gap: .5rem; justify-content: space-between; font-size: .95rem; }
+  .topo .inicio { justify-content: center; min-width: 2rem; }
+  .topo .inicio span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 340px) {
+  .topo nav { font-size: .86rem; }
+  .topo { column-gap: 0; }
+  .topo .marca { font-size: .92rem; }
+  .troca summary { width: 2rem; }
+  .ferramentas { gap: .25rem; }
+}
+.legal section { max-width: 44rem; margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
+.legal h2 { margin-bottom: .75rem; font-size: 1.6rem; }
+.legal p + p { margin-top: .85rem; }

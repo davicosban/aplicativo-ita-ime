@@ -1,5 +1,6 @@
 import { cartas } from "@/data/cartas";
 import { fuvest, militares } from "@/data/exames";
+import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
 
 export const metadata = { title: "Provas antigas" };
@@ -15,6 +16,7 @@ export default async function Pagina({ params }) {
         <p>{carta.id === "fuvest" ? "Direto do acervo da Fuvest." : "Direto do site de cada escola."}</p>
       </Faixa>
       <div className="pagina">
+        <p><Link href={`${carta.base}/simulado`} className="botao">Fazer um simulado com relógio</Link></p>
         <ul className="indice">
           {linhas.map((l) => (
             <li key={l.href} className="linha">
