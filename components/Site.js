@@ -32,10 +32,11 @@ export function Site({ children }) {
     const a = antes.current;
     const nivel = a && aqui.split("/").length - a.aqui.split("/").length;
     const mapa = carta.base || "/";
-    const materia = (p) => p.startsWith(`${carta.base}/aulas/`);
+    // só há zoom para a matéria tocada no próprio mapa; por outro caminho (Aulões, tabela, voltar do navegador) a página desliza
+    const mirada = (p) => document.documentElement.dataset.mira?.endsWith(p);
     if (a && a.aqui !== aqui) document.documentElement.dataset.rumo = a.carta !== carta.id ? "carta"
-      : a.aqui === mapa && materia(aqui) ? "aproxima"
-      : aqui === mapa && materia(a.aqui) ? "afasta"
+      : a.aqui === mapa && mirada(aqui) ? "aproxima"
+      : aqui === mapa && mirada(a.aqui) ? "afasta"
       : a.aba !== aba ? (aba < a.aba ? "volta" : "vai")
       : nivel ? (nivel < 0 ? "sai" : "entra")
       : seta.current === "esquerda" ? "volta" : "vai";

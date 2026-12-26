@@ -31,6 +31,7 @@ export function Materias({ className, children }) {
     const alvo = (link.querySelector("svg") ?? link).getBoundingClientRect();
     const folha = document.getElementById("conteudo").getBoundingClientRect();
     const raiz = document.documentElement.style;
+    document.documentElement.dataset.mira = link.pathname.replace(/\/$/, "");
     raiz.setProperty("--mira-x", `${alvo.x + alvo.width / 2 - folha.x}px`);
     raiz.setProperty("--mira-y", `${alvo.y + alvo.height / 2 - folha.y}px`);
     // mergulho da Fuvest: o símbolo tocado vai para o meio da tela e fica grande
