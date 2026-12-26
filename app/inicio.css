@@ -1,0 +1,100 @@
+/* Página inicial: a proposta de um lado e, do outro, uma paisagem só. O céu é a Fuvest, a serra é o ITA–IME, o mar é Militares. */
+.escolha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(calc(100svh - 4rem), 52rem); border-bottom: 2px solid var(--borda); }
+.proposta { align-self: center; padding: 2.5rem clamp(1.25rem, 3.5vw, 3.5rem); }
+.proposta h1 { font-size: clamp(2.5rem, 4.9vw, 4.75rem); line-height: 1; }
+.proposta p { margin-top: 1.25rem; max-width: 30ch; font-size: 1.2rem; line-height: 1.45; color: var(--suave); }
+.proposta .convite { margin-top: 2.25rem; font-weight: 700; color: var(--tinta); }
+
+.paisagem { display: flex; flex-direction: column; border-left: 2px solid var(--borda); overflow: hidden; }
+.paisagem li { --alto: 5.5rem; position: relative; isolation: isolate; flex: 1 1 0; min-height: 9.5rem; }
+/* o desenho sobe além da faixa e invade a de cima, recortado pela crista ou pela costa */
+.paisagem li::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.paisagem li:not(.do-ceu)::before { top: calc(var(--alto) * -1); mask: var(--recorte) top / 100% var(--alto) no-repeat, linear-gradient(#000 0 0) 0 calc(var(--alto) - 1px) / 100% 100% no-repeat; }
+.do-ceu::before { background: #121c62 var(--ceu) 40% 30% / 1100px auto; }
+.da-serra::before { background: var(--mapa-claro) 70% 26% / 1150px auto; }
+.do-mar::before { background: var(--mapa-claro) 32% 40% / 1500px auto; }
+:root[data-tema="escuro"] :is(.da-serra, .do-mar)::before { background-image: var(--mapa-escuro); }
+.borda { position: absolute; z-index: -1; left: 0; bottom: 100%; width: 100%; height: var(--alto); overflow: visible; pointer-events: none; }
+.borda path { fill: none; stroke: var(--traco); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.da-serra { --traco: #9a5723; }
+.do-mar { --traco: #10212e; }
+:root[data-tema="escuro"] .da-serra { --traco: #dba46b; }
+:root[data-tema="escuro"] .do-mar { --traco: #6f8794; }
+
+.paisagem a { position: relative; display: flex; align-items: center; gap: 1.25rem; height: 100%; padding: 1rem clamp(1.25rem, 3vw, 2.75rem); text-decoration: none; color: inherit; }
+.paisagem a:focus-visible { outline-offset: -8px; outline-color: currentColor; }
+.letreiro { display: grid; gap: .15rem; transform-origin: 0 50%; }
+.letreiro strong { font-size: clamp(2.1rem, 3.6vw, 3.4rem); line-height: 1.05; }
+.letreiro > span { font-weight: 600; }
+.do-ceu { color: #fff; }
+.do-ceu strong { font-family: "Jost Variable", "Century Gothic", sans-serif; font-weight: 600; letter-spacing: -.02em; }
+.da-serra .letreiro { padding: .6rem 1.1rem .7rem; background: var(--folha); border: 2px solid var(--borda); }
+.da-serra strong { font-stretch: 75%; font-weight: 800; }
+.do-mar { color: #10212e; }
+.do-mar strong { font-family: "Besley Variable", Georgia, serif; font-style: italic; font-weight: 650; }
+.do-mar .letreiro { padding: .6rem 1.1rem .7rem; background: #f0dfae; border: 2px solid #10212e; border-radius: 2.2rem 1.6rem 2.6rem 1.8rem; }
+:root[data-tema="escuro"] .do-mar { color: #e6ebe6; }
+:root[data-tema="escuro"] .do-mar .letreiro { background: #2c281a; border-color: #6f8794; }
+.figuras { display: flex; gap: clamp(1rem, 3vw, 2.75rem); margin-left: auto; }
+.paisagem .figuras + svg:last-child { margin-left: 0; }
+.do-ceu .figuras svg { width: clamp(3.25rem, 5.5vw, 5.25rem); height: auto; overflow: visible; fill: #ffd95a; }
+.do-ceu .figuras polyline { fill: none; stroke: #ffd95a; stroke-width: 1.8; stroke-opacity: .75; }
+.do-ceu .figuras svg:nth-child(2) { translate: 0 -1.25rem; }
+.paisagem a > svg:last-child { flex: none; margin-left: auto; width: 2.25rem; height: 2.25rem; }
+
+.porque { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(1.5rem, 5vw, 5rem); max-width: 80rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.25rem, 3.5vw, 3.5rem); }
+.porque h2, .por-dentro h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.porque p { font-size: 1.15rem; line-height: 1.6; max-width: 58ch; }
+.porque p + p { margin-top: 1.1rem; }
+
+/* os três níveis sobem de verdade, como uma encosta */
+.por-dentro { background: var(--baixada); border-block: 2px solid var(--borda); padding: clamp(3rem, 6vw, 5rem) max(clamp(1.25rem, 3.5vw, 3.5rem), 50vw - 36.5rem); }
+.por-dentro > p { margin-top: .75rem; font-size: 1.15rem; }
+.por-dentro ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+.por-dentro li:nth-child(1) { margin-top: 7rem; }
+.por-dentro li:nth-child(2) { margin-top: 3.5rem; }
+.por-dentro h3 { display: flex; align-items: center; gap: .5rem; padding-top: .8rem; border-top: 3px solid var(--curva); font-size: 1.35rem; font-weight: 800; font-stretch: 75%; }
+.por-dentro h3 svg { color: var(--curva); }
+.por-dentro li > p { min-height: 3.1em; }
+.por-dentro .capa { background: var(--folha); }
+
+@media (hover: hover) and (pointer: fine) {
+  .paisagem li { transition: flex-grow .45s var(--solta); }
+  .paisagem li:hover { flex-grow: 1.35; }
+  .letreiro, .paisagem a > svg:last-child { transition: scale .3s var(--solta), translate .3s var(--solta); }
+  .paisagem a:hover { color: inherit; }
+  .paisagem a:hover .letreiro { scale: 1.08; }
+  .paisagem a:hover > svg:last-child { translate: .5rem; }
+}
+.paisagem a:active .letreiro { scale: 1.05; }
+
+@media (max-width: 860px) {
+  .escolha { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .proposta { padding: 1.75rem 1.25rem 1.5rem; }
+  .proposta h1 { font-size: clamp(2.3rem, 10.5vw, 3.75rem); }
+  .proposta p { margin-top: .8rem; max-width: 34ch; font-size: 1.1rem; }
+  .proposta .convite { margin-top: 1.1rem; }
+  .paisagem { border-left: 0; border-top: 2px solid var(--borda); }
+  .paisagem li { --alto: 3.25rem; flex: none; min-height: 9.25rem; }
+  .paisagem a { min-height: 9.25rem; }
+  .do-ceu .figuras { gap: .9rem; }
+  .do-ceu .figuras svg { width: 2.75rem; }
+  .do-ceu .figuras svg:nth-child(3) { display: none; }
+  .do-ceu a { padding-bottom: 3rem; }
+  .da-serra a { padding-bottom: 2.75rem; }
+  .porque { grid-template-columns: minmax(0, 1fr); }
+  .por-dentro ol { grid-template-columns: minmax(0, 1fr); }
+  .por-dentro li:nth-child(n) { margin-top: 0; }
+  .por-dentro li > p { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* abertura: a serra se ergue e o mar enche, uma vez por visita */
+  [data-abertura] {
+    & .da-serra { animation: erguer .8s var(--solta) .05s backwards; }
+    & .do-mar { animation: erguer .8s var(--solta) .2s backwards; }
+    & .do-ceu .figuras circle { animation: surgir .4s var(--solta) .3s backwards; }
+    & .do-ceu .figuras polyline { stroke-dasharray: 1; animation: percorrer .7s var(--solta) .45s backwards; }
+  }
+}
+@keyframes erguer { from { translate: 0 calc(var(--alto) * .8); } }

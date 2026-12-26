@@ -2,9 +2,13 @@
 
 ## O que é
 Site de estudos em três cartas, cada uma com desenho próprio:
-- **ITA–IME** (`/`): carta topográfica, matérias são picos.
+- **ITA–IME** (`/ita`): carta topográfica, matérias são picos.
 - **Militares** (`/militares`): carta náutica, matérias são faróis. AFA, EFOMM, Escola Naval e EsPCEx.
 - **Fuvest** (`/fuvest`): carta celeste, matérias são constelações.
+
+A página inicial (`/`) explica a proposta e leva à carta: uma paisagem com céu (Fuvest), serra (ITA–IME) e mar (Militares).
+
+Proposta: reunir por tópico as aulas gratuitas do YouTube, para que estudar para o vestibular fique mais simples e fácil para qualquer pessoa.
 
 O que cada carta tem:
 - Aulas gratuitas do YouTube (ex.: Universo Narrado), no player oficial, organizadas por matéria e nível, mais os Aulões (2 horas ou mais).

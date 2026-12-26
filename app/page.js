@@ -1,79 +1,99 @@
 import Link from "next/link";
-import { Mapa } from "@/components/Mapa";
-import { Pico } from "@/components/Pico";
-import { materias } from "@/data/materias";
-import { aulas } from "@/data/aulas";
-import { resolucoes } from "@/data/resolucoes";
+import { cartas } from "@/data/cartas";
+import { emOrdem } from "@/data/preferidos";
+import { Constelacao } from "@/components/Constelacao";
+import { Nivel } from "@/components/Nivel";
+import { Seta } from "@/components/Seta";
+import { Videos } from "@/components/Videos";
+import { ceu, mar } from "@/components/relevos";
 
-export default function Inicio() {
-  const nome = (slug) => materias.find((m) => m.slug === slug).nome;
+// silhuetas que separam as faixas, numa caixa 1000 x 100
+const crista = "M0 70C40 62 70 40 110 44S180 74 230 66 320 14 372 8 450 52 498 56 590 30 640 34 700 60 742 50 820 2 866 6 950 48 1000 58";
+const costa = "M0 34C60 22 120 30 170 46S280 74 350 62 470 26 550 34 680 72 770 66 900 30 1000 40";
+const recorte = (d) => ({ "--recorte": `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='${d}V101H0Z'/></svg>`)}")` });
+const serra = Object.fromEntries(["claro", "escuro"].map((tom) => [`--mapa-${tom}`, `url(${process.env.NEXT_PUBLIC_BASE}/relevo/${tom}-2.svg)`]));
+
+const Borda = ({ d }) => <svg className="borda" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>;
+
+const { ita, militares, fuvest } = cartas;
+const exemplo = ita.topicos("fisica").find((t) => t.titulo === "Óptica");
+
+export default function Escolha() {
+  const todas = new Set();
+  let topicos = 0;
+  for (const c of Object.values(cartas))
+    for (const m of c.materias)
+      for (const t of c.topicos(m.slug)) {
+        topicos++;
+        t.videos.forEach((v) => todas.add(v.id));
+      }
 
   return (
-    <div className="folha">
-    <div className="moldura">
-    <div className="carta">
-      <section className="abertura" aria-labelledby="titulo">
-        <Mapa />
-        <div className="cartela">
-          <h1 id="titulo">Aulas grátis para ITA e IME, matéria por matéria</h1>
-          <p>Escolha um pico no mapa. As aulas são vídeos do YouTube, no player oficial.</p>
-          <div className="acoes">
-            <Link href="/aulas" className="botao">Ver as aulas grátis</Link>
-            <Link href="/resolucoes" className="botao secundario">Ver as resoluções</Link>
-          </div>
-          <p className="nota">Resoluções de prova do ITA e do IME, em PDF e em vídeo.</p>
+    <>
+      <section className="escolha" aria-labelledby="titulo">
+        <div className="proposta">
+          <h1 id="titulo">Aulas grátis do YouTube, reunidas por tópico</h1>
+          <p>Para que estudar para o vestibular seja mais simples, para qualquer pessoa.</p>
+          <p className="convite" id="convite">Qual prova você vai fazer?</p>
         </div>
-      </section>
-
-    <div className="trilha">
-      <section className="parada" aria-labelledby="t-aulas">
-        <div className="quadro">
-        <h2 id="t-aulas">Aulas por matéria</h2>
-        <p>Gratuitas, no player oficial do YouTube.</p>
-        <ul className="indice">
-          {materias.map((m) => (
-            <li key={m.slug}>
-              <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
-              <span>{aulas[m.slug].length} tópicos</span>
-            </li>
-          ))}
-          <li>
-            <Link href="/aulas/auloes"><Pico />Aulões</Link>
-            <span>2 horas ou mais</span>
+        <ul className="paisagem" aria-labelledby="convite">
+          <li className="do-ceu" style={ceu}>
+            <Link href={fuvest.inicio}>
+              <span className="letreiro"><strong>Fuvest</strong><span>{fuvest.resumo}</span></span>
+              <span className="figuras" aria-hidden="true">{["matematica", "biologia", "geografia"].map((f) => <Constelacao key={f} figura={f} />)}</span>
+              <Seta para="direita" />
+            </Link>
+          </li>
+          <li className="da-serra" style={{ ...serra, ...recorte(crista) }}>
+            <Link href={ita.inicio}>
+              <Borda d={crista} />
+              <span className="letreiro"><strong>ITA–IME</strong><span>Engenharia no ITA e no IME</span></span>
+              <Seta para="direita" />
+            </Link>
+          </li>
+          <li className="do-mar" style={{ ...mar, ...recorte(costa) }}>
+            <Link href={militares.inicio}>
+              <Borda d={costa} />
+              <span className="letreiro"><strong>Militares</strong><span>{militares.resumo}</span></span>
+              <Seta para="direita" />
+            </Link>
           </li>
         </ul>
+      </section>
+
+      <section className="porque" aria-labelledby="t-porque">
+        <h2 id="t-porque">As aulas já existem. Difícil é achar a certa.</h2>
+        <div>
+          <p>O YouTube tem aula grátis de quase tudo o que cai no vestibular, espalhada em centenas de canais. Quem estuda sozinho gasta tempo procurando e nem sempre sabe por onde começar.</p>
+          <p>Aqui elas estão separadas por prova, matéria e tópico. São {todas.size.toLocaleString("pt-BR")} aulas avulsas em {topicos} tópicos, além das playlists. Você escolhe o assunto e começa a assistir, sem cadastro.</p>
+          <p>Cada carta também tem aulões de 2 horas ou mais, provas antigas e um simulado com relógio.</p>
         </div>
       </section>
 
-      <section className="parada" aria-labelledby="t-provas">
-        <div className="quadro">
-        <h2 id="t-provas">Provas antigas</h2>
-        <p>Provas e gabaritos oficiais do ITA e do IME. No simulado, o relógio marca o tempo da prova e o gabarito só aparece no fim.</p>
-        <div className="acoes">
-          <Link href="/simulado" className="botao">Fazer um simulado</Link>
-          <Link href="/provas" className="botao secundario">Ver as provas</Link>
-        </div>
-        </div>
+      <section className="por-dentro" aria-labelledby="t-dentro">
+        <h2 id="t-dentro">Um tópico por dentro: {exemplo.titulo}, em Física</h2>
+        <p>Cada tópico sobe em três níveis. Comece pela base ou vá direto para o nível da prova.</p>
+        <ol>
+          {ita.graus.map((g) => {
+            const aulas = emOrdem(exemplo.videos.filter((v) => v.grau === g.id));
+            return (
+              <li key={g.id}>
+                <h3><Nivel id={g.id} carta={ita} />{g.nome}</h3>
+                <p>{g.descricao}</p>
+                <Videos itens={aulas.slice(0, 1)} />
+              </li>
+            );
+          })}
+        </ol>
+        <Link href={`/aulas/fisica/${exemplo.slug}`} className="botao">Ver todas as aulas de {exemplo.titulo}</Link>
       </section>
 
-      <section className="parada" aria-labelledby="t-res">
-        <div className="quadro">
-        <h2 id="t-res">Resoluções de prova</h2>
-        <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
-        <ul className="indice">
-          {resolucoes.map((r) => (
-            <li key={r.id}>
-              <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>
-              <span>{r.publicada ? "publicada" : "em conferência"}</span>
-            </li>
-          ))}
-        </ul>
-        <Link href="/resolucoes" className="botao">Ver as resoluções</Link>
+      <section className="porque" aria-labelledby="t-canais">
+        <h2 id="t-canais">O crédito é de quem dá a aula</h2>
+        <div>
+          <p>Os vídeos tocam no player oficial do YouTube, com o nome do canal. As visualizações e a monetização vão para o dono de cada canal.</p>
         </div>
       </section>
-    </div>
-    </div>
-    </div>
-    </div>
+    </>
   );
 }

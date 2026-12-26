@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
-import { cartaDaPagina, nomes } from "@/data/nomes";
+import { cartaDaPagina, nomes, rota } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
 import { animarLeve } from "./leve";
 
@@ -15,15 +15,15 @@ export function Site({ children }) {
   const carta = cartaDaPagina(aqui);
   // a abertura toca uma vez por carta: na primeira vez que a página inicial dela aparece
   useLayoutEffect(() => {
-    const inicio = aqui === (carta.base || "/");
+    const inicio = aqui === carta.inicio;
     document.documentElement.toggleAttribute("data-abertura", inicio && !abertas.has(carta.id));
     if (inicio) return () => abertas.add(carta.id);
   }, [aqui, carta]);
   // o item mais específico vence: em /aulas/auloes acende só "Aulões"
-  const aceso = carta.menu.map(([href]) => carta.base + href || "/").filter((h) => aqui === h || (h !== (carta.base || "/") && aqui.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
+  const aceso = carta.menu.map(([caminho]) => rota(carta, caminho)).filter((h) => aqui === h || (h !== carta.inicio && aqui.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
 
   // para que lado a página nova entra: pela ordem das abas. Na mesma aba, abrir é "entra" e subir é "sai"; entre vizinhos, vale a seta clicada
-  const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([href]) => (carta.base + href || "/") === aceso);
+  const aba = aqui.endsWith("/busca") ? carta.menu.length : carta.menu.findIndex(([caminho]) => rota(carta, caminho) === aceso);
   const antes = useRef(null);
   const folha = useRef(null);
   const rolagem = useRef(0);
@@ -31,7 +31,7 @@ export function Site({ children }) {
   useLayoutEffect(() => {
     const a = antes.current;
     const nivel = a && aqui.split("/").length - a.aqui.split("/").length;
-    const mapa = carta.base || "/";
+    const mapa = carta.inicio;
     // só há zoom para a matéria tocada no próprio mapa; por outro caminho (Aulões, tabela, voltar do navegador) a página desliza
     const mirada = (p) => document.documentElement.dataset.mira?.endsWith(p);
     if (a && a.aqui !== aqui) document.documentElement.dataset.rumo = a.carta !== carta.id ? "carta"
@@ -86,10 +86,10 @@ export function Site({ children }) {
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <header className="topo">
         <div className="qual">
-        <Link href={carta.base || "/"} className="marca" title="Ir para o início desta carta">
-          <span>Carta <b>{carta.nome}</b></span>
+        <Link href={carta.inicio} className="marca" title={carta.nome && "Ir para o início desta carta"}>
+          <span>{carta.nome ? <>Carta <b>{carta.nome}</b></> : <>Cartas <b>de estudo</b></>}</span>
         </Link>
-        <details key={aqui} className="troca" onKeyDown={(e) => {
+        {carta.nome && <details key={aqui} className="troca" onKeyDown={(e) => {
           if (e.key !== "Escape" || !e.currentTarget.open) return;
           e.currentTarget.open = false;
           e.currentTarget.firstElementChild.focus();
@@ -101,17 +101,18 @@ export function Site({ children }) {
           <ul>
             {nomes.map((c) => (
               <li key={c.id}>
-                <Link href={c.base || "/"} aria-current={aqui === (c.base || "/") ? "page" : c === carta ? "true" : undefined}>
+                <Link href={c.inicio} aria-current={aqui === c.inicio ? "page" : c === carta ? "true" : undefined}>
                   <strong>Carta {c.nome}</strong>{c.resumo}
                 </Link>
               </li>
             ))}
+            <li><Link href="/"><strong>Todas as cartas</strong>Página inicial do site</Link></li>
           </ul>
-        </details>
+        </details>}
         </div>
-        <nav aria-label="Principal">
+        {carta.nome && <nav aria-label="Principal">
           {carta.menu.map(([caminho, nome]) => {
-            const href = carta.base + caminho || "/";
+            const href = rota(carta, caminho);
             return (
               <Link key={href} href={href} className={caminho ? undefined : "inicio"} aria-current={aceso === href ? (aqui === aceso ? "page" : "true") : undefined}>
                 {!caminho && <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4Z" /></svg>}
@@ -119,14 +120,14 @@ export function Site({ children }) {
               </Link>
             );
           })}
-        </nav>
+        </nav>}
         <div className="ferramentas">
-          <Link href={`${carta.base}/busca`} className="icone" aria-label="Buscar">
+          {carta.nome && <Link href={`${carta.base}/busca`} className="icone" aria-label="Buscar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.8-3.8" />
             </svg>
-          </Link>
+          </Link>}
           <BotaoTema />
         </div>
       </header>
@@ -137,7 +138,8 @@ export function Site({ children }) {
       <footer className="rodape">
         <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>
         <nav aria-label="Cartas">
-          {nomes.map((c) => <Link key={c.id} href={c.base || "/"}>Carta {c.nome}</Link>)}
+          {carta.nome && <Link href="/">Todas as cartas</Link>}
+          {nomes.map((c) => <Link key={c.id} href={c.inicio}>Carta {c.nome}</Link>)}
         </nav>
         <nav aria-label="Avisos legais">
           <Link href={`${carta.base}/termos`}>Termos de uso</Link>

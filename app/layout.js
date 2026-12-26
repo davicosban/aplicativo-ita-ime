@@ -5,12 +5,13 @@ import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
 import "./nautica.css";
 import "./celeste.css";
+import "./inicio.css";
 import "./movimento.css";
 import { Site } from "@/components/Site";
 
 export const metadata = {
-  title: { default: "Carta ITA–IME: aulas grátis e resoluções", template: "%s · Carta ITA–IME" },
-  description: "Aulas gratuitas do YouTube organizadas por matéria e resoluções de provas do ITA e do IME.",
+  title: { default: "Cartas de estudo: aulas grátis para o vestibular", template: "%s · Carta ITA–IME" },
+  description: "Aulas gratuitas do YouTube reunidas por tópico, da base à prova, para ITA, IME, provas militares e Fuvest.",
 };
 
 // roda antes da primeira pintura, para a página não piscar em claro.

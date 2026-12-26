@@ -1,0 +1,84 @@
+import Link from "next/link";
+import { Mapa } from "@/components/Mapa";
+import { Pico } from "@/components/Pico";
+import { materias } from "@/data/materias";
+import { aulas } from "@/data/aulas";
+import { resolucoes } from "@/data/resolucoes";
+
+export const metadata = {
+  title: { absolute: "Carta ITA–IME: aulas grátis e resoluções" },
+  description: "Aulas gratuitas do YouTube organizadas por matéria e resoluções de provas do ITA e do IME.",
+};
+
+export default function Inicio() {
+  const nome = (slug) => materias.find((m) => m.slug === slug).nome;
+
+  return (
+    <div className="folha">
+    <div className="moldura">
+    <div className="carta">
+      <section className="abertura" aria-labelledby="titulo">
+        <Mapa />
+        <div className="cartela">
+          <h1 id="titulo">Aulas grátis para ITA e IME, matéria por matéria</h1>
+          <p>Escolha um pico no mapa. As aulas são vídeos do YouTube, no player oficial.</p>
+          <div className="acoes">
+            <Link href="/aulas" className="botao">Ver as aulas grátis</Link>
+            <Link href="/resolucoes" className="botao secundario">Ver as resoluções</Link>
+          </div>
+          <p className="nota">Resoluções de prova do ITA e do IME, em PDF e em vídeo.</p>
+        </div>
+      </section>
+
+    <div className="trilha">
+      <section className="parada" aria-labelledby="t-aulas">
+        <div className="quadro">
+        <h2 id="t-aulas">Aulas por matéria</h2>
+        <p>Gratuitas, no player oficial do YouTube.</p>
+        <ul className="indice">
+          {materias.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/aulas/${m.slug}`}><Pico />{m.nome}</Link>
+              <span>{aulas[m.slug].length} tópicos</span>
+            </li>
+          ))}
+          <li>
+            <Link href="/aulas/auloes"><Pico />Aulões</Link>
+            <span>2 horas ou mais</span>
+          </li>
+        </ul>
+        </div>
+      </section>
+
+      <section className="parada" aria-labelledby="t-provas">
+        <div className="quadro">
+        <h2 id="t-provas">Provas antigas</h2>
+        <p>Provas e gabaritos oficiais do ITA e do IME. No simulado, o relógio marca o tempo da prova e o gabarito só aparece no fim.</p>
+        <div className="acoes">
+          <Link href="/simulado" className="botao">Fazer um simulado</Link>
+          <Link href="/provas" className="botao secundario">Ver as provas</Link>
+        </div>
+        </div>
+      </section>
+
+      <section className="parada" aria-labelledby="t-res">
+        <div className="quadro">
+        <h2 id="t-res">Resoluções de prova</h2>
+        <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
+        <ul className="indice">
+          {resolucoes.map((r) => (
+            <li key={r.id}>
+              <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>
+              <span>{r.publicada ? "publicada" : "em conferência"}</span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/resolucoes" className="botao">Ver as resoluções</Link>
+        </div>
+      </section>
+    </div>
+    </div>
+    </div>
+    </div>
+  );
+}
