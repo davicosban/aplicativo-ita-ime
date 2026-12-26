@@ -1,5 +1,5 @@
 /* Carta Fuvest: carta celeste. Céu em azul-cobalto, linhas e botões em amarelo, tudo arredondado. */
-:root:has([data-carta="fuvest"]) {
+:root:has(.site[data-carta="fuvest"]), .saindo[data-carta="fuvest"] {
   --folha: #fbfcff;
   --baixada: #e3e8fb;
   --tinta: #121c62;
@@ -9,7 +9,7 @@
   --sol: #ffd95a;
   --titulo: "Jost Variable", "Century Gothic", sans-serif;
 }
-:root[data-tema="escuro"]:has([data-carta="fuvest"]) {
+:root[data-tema="escuro"]:has(.site[data-carta="fuvest"]), :root[data-tema="escuro"] .saindo[data-carta="fuvest"] {
   --folha: #0a0e27;
   --baixada: #1a2154;
   --tinta: #e9ecff;

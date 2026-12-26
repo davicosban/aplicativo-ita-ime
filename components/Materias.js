@@ -33,6 +33,16 @@ export function Materias({ className, children }) {
     const raiz = document.documentElement.style;
     raiz.setProperty("--mira-x", `${alvo.x + alvo.width / 2 - folha.x}px`);
     raiz.setProperty("--mira-y", `${alvo.y + alvo.height / 2 - folha.y}px`);
+    // mergulho da Fuvest: o símbolo tocado vai para o meio da tela e fica grande
+    const grande = Math.min(innerWidth, innerHeight) * 0.6;
+    const meio = [innerWidth / 2, innerHeight * 0.5];
+    const medidas = {
+      "--de-x": alvo.x, "--de-y": alvo.y, "--de-l": alvo.width,
+      "--meio-x": meio[0] - grande / 2, "--meio-y": meio[1] - grande / 2, "--meio-l": grande,
+      "--vai-x": meio[0] - alvo.x - alvo.width / 2, "--vai-y": meio[1] - alvo.y - alvo.height / 2,
+    };
+    for (const [nome, v] of Object.entries(medidas)) raiz.setProperty(nome, `${v}px`);
+    raiz.setProperty("--zoom", grande / alvo.width);
   };
   return <ul ref={lista} onClick={mirar} className={className} aria-label="Aulas por matéria">{children}</ul>;
 }

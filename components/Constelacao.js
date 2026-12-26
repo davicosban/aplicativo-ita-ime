@@ -13,11 +13,11 @@ const figuras = {
   cruzeiro: [[[50, 8], [54, 90]], [[14, 44], [86, 36]], [[68, 60]]],
 };
 
-export function Constelacao({ figura = "cruzeiro" }) {
+export function Constelacao({ figura = "cruzeiro", ...resto }) {
   const linhas = figuras[figura];
   const estrelas = [...new Map(linhas.flat().map((p) => [p.join(), p])).values()];
   return (
-    <svg className="constelacao" viewBox="0 0 100 100" aria-hidden="true">
+    <svg className="constelacao" viewBox="0 0 100 100" aria-hidden="true" {...resto}>
       {linhas.map((l, i) => l.length > 1 && <polyline key={i} points={l.join(" ")} pathLength="1" />)}
       {estrelas.map(([x, y], i) => <circle key={`${x},${y}`} cx={x} cy={y} r={[4.6, 3, 3.7][i % 3]} />)}
     </svg>

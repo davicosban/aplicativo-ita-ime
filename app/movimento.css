@@ -55,6 +55,12 @@
 :root[data-rumo="afasta"]::view-transition-old(.pagina) { animation: sumir .14s var(--solta) both; }
 :root[data-rumo="afasta"]::view-transition-new(.pagina) { animation: afastar .4s var(--solta) .04s both; }
 :root:is([data-rumo="aproxima"], [data-rumo="afasta"])::view-transition-group(.simbolo) { animation-duration: .42s; }
+/* Fuvest: mergulho até a constelação tocada, que enche o meio da tela e depois se encaixa no topo da página */
+:root[data-rumo="aproxima"][data-destino="fuvest"] {
+  &::view-transition-old(.pagina) { animation: imergir .72s both; }
+  &::view-transition-new(.pagina) { animation: surgir .24s ease-out .36s both; }
+  &::view-transition-group(.simbolo) { animation: constelar .72s both; }
+}
 /* abrir um item da lista: a página antiga some, a nova sobe e o nome clicado vira a placa do título; "sai" faz o contrário */
 :root:is([data-rumo="entra"], [data-rumo="sai"])::view-transition-old(.pagina) { animation: sumir .13s var(--solta) both; }
 :root[data-rumo="entra"]::view-transition-new(.pagina) { animation: subir .32s var(--solta) .08s both; }
@@ -77,7 +83,11 @@
 
 /* Safari e iPhone, sem View Transition: as duas páginas de verdade se movem, sem o navegador guardar foto delas */
 [data-leve] .site { overflow-x: clip; }
-.saindo { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.saindo, .voando { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.saindo { color: var(--tinta); font-family: var(--fonte); }
+.saindo > .deslize * { animation: none !important; } /* nada recomeça na página que sai */
+.voando { z-index: 2; }
+[data-rumo="carta"] .saindo { z-index: -1; } /* a carta nova se abre por cima */
 .saindo > .deslize { position: absolute; left: 0; width: 100%; min-height: 100%; }
 .luz { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: 10; pointer-events: none; animation: raiar .5s cubic-bezier(.5, 0, .2, 1) both; }
 .luz[data-some] { opacity: 0; transition: opacity .24s ease-out; }
@@ -87,9 +97,14 @@
   [data-leve] {
     &:is([data-rumo="vai"], [data-rumo="volta"]) .site > .deslize { animation: entrar .38s var(--corre) backwards; }
     &:is([data-rumo="vai"], [data-rumo="volta"]) .saindo > .deslize { animation: sair .38s var(--corre) forwards; }
-    &:is([data-rumo="entra"], [data-rumo="aproxima"]) .site > .deslize { animation: subir .32s var(--solta) .08s backwards; }
-    &:is([data-rumo="sai"], [data-rumo="afasta"]) .site > .deslize { animation: assentar .32s var(--solta) .08s backwards; }
-    &:is([data-rumo="entra"], [data-rumo="aproxima"], [data-rumo="sai"], [data-rumo="afasta"]) .saindo > .deslize { animation: sumir .13s var(--solta) forwards; }
+    &[data-rumo="entra"] .site > .deslize { animation: subir .32s var(--solta) .08s backwards; }
+    &[data-rumo="sai"] .site > .deslize { animation: assentar .32s var(--solta) .08s backwards; }
+    &[data-rumo="aproxima"] .saindo > .deslize { transform-origin: var(--mira-x, 50%) var(--mira-y, 20rem); animation: mergulhar .4s cubic-bezier(.5, 0, .3, 1) forwards; }
+    &[data-rumo="aproxima"] .site > .deslize { animation: surgir .22s var(--solta) .1s backwards; }
+    &[data-rumo="aproxima"][data-destino="fuvest"] .saindo > .deslize { animation: imergir .72s forwards, sumir .24s ease-out .36s forwards; }
+    &[data-rumo="aproxima"][data-destino="fuvest"] .site > .deslize { animation: none; }
+    &[data-rumo="afasta"] .site > .deslize { transform-origin: var(--mira-x, 50%) var(--mira-y, 20rem); animation: emergir .4s var(--solta) .04s backwards; }
+    &:is([data-rumo="entra"], [data-rumo="sai"], [data-rumo="afasta"]) .saindo > .deslize { animation: sumir .13s var(--solta) forwards; }
     &[data-rumo="carta"] .site > .deslize { animation: abrir .45s cubic-bezier(.3, 0, .1, 1) backwards; }
     &[data-rumo="carta"][data-destino="militares"] .site > .deslize { animation: mare .6s cubic-bezier(.4, 0, .2, 1) backwards; }
     &[data-rumo="carta"][data-destino="fuvest"] .site > .deslize { animation: ceu .55s cubic-bezier(.5, 0, .2, 1) backwards; }
@@ -159,6 +174,17 @@
 @keyframes sumir { to { opacity: 0; } }
 @keyframes aproximar { 50% { opacity: 1; } to { opacity: 0; scale: 3.2; } }
 @keyframes afastar { from { opacity: 0; scale: 2.2; } 50% { opacity: 1; } }
+/* no Safari o mapa cresce menos: ampliado demais, ele também gasta memória */
+@keyframes mergulhar { 50% { opacity: 1; } to { opacity: 0; scale: 2; } }
+@keyframes emergir { from { opacity: 0; scale: 1.7; } 50% { opacity: 1; } }
+@keyframes imergir {
+  from { animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  58%, to { translate: var(--vai-x) var(--vai-y); scale: var(--zoom); }
+}
+@keyframes constelar {
+  from { transform: translate(var(--de-x), var(--de-y)); width: var(--de-l); height: var(--de-l); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  58% { transform: translate(var(--meio-x), var(--meio-y)); width: var(--meio-l); height: var(--meio-l); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+}
 @keyframes ficar { to { opacity: 1; } }
 @keyframes abrir { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes percorrer { from { stroke-dashoffset: 1; } }

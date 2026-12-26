@@ -1,4 +1,4 @@
-:root {
+:root, .saindo {
   --folha: #f6f9f3;
   --baixada: #d3e3b6;
   --tinta: #132019;
@@ -15,7 +15,7 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* carta noturna: para estudar com a luz apagada */
-:root[data-tema="escuro"] {
+:root[data-tema="escuro"], :root[data-tema="escuro"] .saindo {
   --folha: #111a15;
   --baixada: #1a2b1c;
   --tinta: #e4ecdf;

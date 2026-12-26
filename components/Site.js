@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
+import { animarLeve } from "./leve";
 
 // cartas cuja abertura já tocou nesta visita
 const abertas = new Set();
@@ -39,20 +40,10 @@ export function Site({ children }) {
       : nivel ? (nivel < 0 ? "sai" : "entra")
       : seta.current === "esquerda" ? "volta" : "vai";
     document.documentElement.dataset.destino = carta.id;
-    const folhaAntiga = a?.folha;
-    antes.current = { aqui, aba, carta: carta.id, folha: folha.current };
-    // sem View Transition: a página que o React acabou de tirar volta por um instante, só para sair deslizando
-    if (!("leve" in document.documentElement.dataset) || !folhaAntiga || a.aqui === aqui || a.carta !== carta.id) return;
-    const saindo = document.createElement("div");
-    saindo.className = "saindo";
-    saindo.inert = true;
-    folhaAntiga.querySelectorAll("iframe").forEach((v) => v.remove());
-    folhaAntiga.style.top = `${folha.current.offsetTop - rolagem.current}px`;
-    saindo.append(folhaAntiga);
-    folha.current.after(saindo);
-    const tirar = () => saindo.remove();
-    const prazo = setTimeout(tirar, 450);
-    return () => { clearTimeout(prazo); tirar(); };
+    const traco = document.querySelector(".topo nav a[aria-current]");
+    antes.current = { aqui, aba, carta: carta.id, folha: folha.current, traco };
+    if (!("leve" in document.documentElement.dataset) || !a?.folha || a.aqui === aqui) return;
+    return animarLeve({ velha: a.folha, nova: folha.current, rolagem: rolagem.current, rumo: document.documentElement.dataset.rumo, carta: a.carta, abaVelha: a.traco, abaNova: traco });
   }, [aqui, aba, carta]);
 
   // onde a página estava antes de o Next voltar ao topo

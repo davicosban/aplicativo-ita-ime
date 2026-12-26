@@ -1,5 +1,5 @@
 /* Carta Militares: carta náutica. Terra em areia, mar por profundidade, luzes e rota em magenta. */
-:root:has([data-carta="militares"]) {
+:root:has(.site[data-carta="militares"]), .saindo[data-carta="militares"] {
   --folha: #f7fbfd;
   --baixada: #d9ecf6;
   --tinta: #10212e;
@@ -9,7 +9,7 @@
   --terra: #f0dfae;
   --titulo: "Besley Variable", Georgia, serif;
 }
-:root[data-tema="escuro"]:has([data-carta="militares"]) {
+:root[data-tema="escuro"]:has(.site[data-carta="militares"]), :root[data-tema="escuro"] .saindo[data-carta="militares"] {
   --folha: #08131c;
   --baixada: #113046;
   --tinta: #e6ebe6;
