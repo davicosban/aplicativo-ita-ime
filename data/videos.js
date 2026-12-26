@@ -44,6 +44,27 @@ export const videos = {
         "canal": "Professor Ferretto | ENEM e Vestibulares",
         "min": 35,
         "grau": "vestibular"
+      },
+      {
+        "id": "0ASXVCqL62g",
+        "nome": "ITA 2027 - PRIMEIRA questão de CONJUNTOS difícil da vida!",
+        "canal": "Universo Narrado Militares",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "F4sjzp1yKlc",
+        "nome": "ITA - Teoria dos conjuntos - Resolução de Problema - Prof. Micael Carinhanha",
+        "canal": "Games of the Exacts - GOTE",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "PRfEdcAXWd0",
+        "nome": "Aula avançado 01 04 2021   Conjuntos",
+        "canal": "Cícero Demétrio",
+        "min": 96,
+        "grau": "ita"
       }
     ],
     "Números complexos": [
@@ -88,6 +109,41 @@ export const videos = {
         "canal": "Videoaula IFC Campus Sombrio",
         "min": 42,
         "grau": "vestibular"
+      },
+      {
+        "id": "JDarzy0X_8M",
+        "nome": "Números Complexos - IME 2015/2016 - Discursiva - 3ª Questão",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "ED003DkBtgE",
+        "nome": "[IME DISCURSIVA 2021 - COMPLEXOS] - MÉTODO ALUNO E MÉTODO RAIZ ( TRANSFORMADA TRIGONOMÉTRICA )",
+        "canal": "Geometria Raiz",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "IYz8AtCJ30s",
+        "nome": "IME 2020 | Questão 6 Segunda Fase Matemática | Complexos e Trigonometria - Hard",
+        "canal": "Professor Mateca",
+        "min": 23,
+        "grau": "ita"
+      },
+      {
+        "id": "5--ZIigC7PQ",
+        "nome": "IME 2020 | Questão 2 | Segunda Fase | Números Complexos",
+        "canal": "Professor Mateca",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "iLFGDXDs1qg",
+        "nome": "IME 2022-2023 | Segunda Fase | Questão 4 | Números Complexos",
+        "canal": "PWMontoaneli",
+        "min": 11,
+        "grau": "ita"
       }
     ],
     "Progressão aritmética": [
@@ -125,6 +181,20 @@ export const videos = {
         "canal": "Gabriel Matemática",
         "min": 23,
         "grau": "vestibular"
+      },
+      {
+        "id": "KRH-D6w98KQ",
+        "nome": "Progressão Aritmética nível IME-ITA",
+        "canal": "QED",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "xW2ker9Ut0w",
+        "nome": "🎯 Resolução de Questão do ITA: Progressão Aritmética e Geométrica | Matemática para o Vestibular 🧮",
+        "canal": "ParteOm",
+        "min": 19,
+        "grau": "ita"
       }
     ],
     "Progressão geométrica": [
@@ -169,6 +239,20 @@ export const videos = {
         "canal": "Professor Viégas",
         "min": 14,
         "grau": "vestibular"
+      },
+      {
+        "id": "va3QZ2JDHFE",
+        "nome": "Uma das melhores questões de PA e PG do ITA",
+        "canal": "Quartel Das Exatas",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "9imsPlOR6Xw",
+        "nome": "(ITA) Questão incrível misturando soma e produto de P.G com logaritmos e exponenciais",
+        "canal": "De boas com o ITA",
+        "min": 16,
+        "grau": "ita"
       }
     ],
     "Funções": [
@@ -213,6 +297,48 @@ export const videos = {
         "canal": "TV Oficina",
         "min": 15,
         "grau": "vestibular"
+      },
+      {
+        "id": "vlGCdIMU_A0",
+        "nome": "QUESTÃO INSANA (Equações Funcionais DA ÍNDIA) - Matemática ITA IME",
+        "canal": "Cosseno",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "YCbYu3HoB5U",
+        "nome": "Tipologia de Funções no ITA +Equação funcional exponencial de Cauchy - Marlon Miguel",
+        "canal": "Marlon Miguel",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "IMo8a6vTni0",
+        "nome": "Escola Naval 2004 - Inequação Modular - 3 Métodos #escolanaval #ime #ita",
+        "canal": "Matemática Robusta com André Martins",
+        "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "m66kgQqqVvk",
+        "nome": "Inequação, Função Modular e Função Quadrática - ITA 2017 - OBJETIVA - Questão 7",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "UwVwV48YaTs",
+        "nome": "DESIGUALDADE DE CAUCHY SCHWARZ + DESIGUALDADE DE NESBITT PARA OLIMPÍADAS. COMPLETO!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 27,
+        "grau": "ita"
+      },
+      {
+        "id": "da1prIpZniQ",
+        "nome": "Desigualdades – Aula 6 – Desigualdade das Médias Aritmética e Geométrica (MA-MG)",
+        "canal": "Programa de Iniciação Cientifica da OBMEP",
+        "min": 20,
+        "grau": "ita"
       }
     ],
     "Função exponencial": [
@@ -257,6 +383,27 @@ export const videos = {
         "canal": "Professor Ferretto | ENEM e Vestibulares",
         "min": 43,
         "grau": "vestibular"
+      },
+      {
+        "id": "AKJeH1bGmD0",
+        "nome": "ITA 2003 - FUNÇÃO EXPONENCIAL EM ALTO NÍVEL!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 6,
+        "grau": "ita"
+      },
+      {
+        "id": "JVRSm-SL5hQ",
+        "nome": "IME 2014 - Questão 9 - Exponencial",
+        "canal": "Professor Carioca | Matemática ITA - IME",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "MPPMoYo_bNA",
+        "nome": "EQUAÇÃO ALOPRADA - Trigonometria e Log NO EXPOENTE - Matemática ITA IME",
+        "canal": "Cosseno",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Logaritmos": [
@@ -294,6 +441,34 @@ export const videos = {
         "canal": "Não Divida Por 0",
         "min": 59,
         "grau": "vestibular"
+      },
+      {
+        "id": "fj1m8Q6TVBs",
+        "nome": "QUESTÃO 02 – VESTIBULAR IME – 2015 – MATEMÁTICA – LOGARITMO – RESOLVIDA",
+        "canal": "Joselias Silva",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "7445_bxUzEs",
+        "nome": "ITA 2020 | Resolução da Questão 41 | Logaritmo | Prof. Léo Stellet",
+        "canal": "Hora da Matemática com Léo Stellet",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "hn6PYPsQ2tQ",
+        "nome": "[PASSO a PASSO] Questão do IME de LOGARITMO - Rápido e fácil.",
+        "canal": "MATEMÁTICA com Tiago Berto",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "Zh83r9eRSh0",
+        "nome": "Logaritmos e Polinômios [ITA 2014, Discursiva, Questão 22]",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 11,
+        "grau": "ita"
       }
     ],
     "Polinômios": [
@@ -338,6 +513,34 @@ export const videos = {
         "canal": "Prof. Robson Liers - Mathematicamente",
         "min": 13,
         "grau": "vestibular"
+      },
+      {
+        "id": "C7aeHaBUHHo",
+        "nome": "MATEMÁTICA-IME-ITA-UTILIZANDO A RELAÇÃO ENTRE AS MÉDIAS EM QUESTÕES DE POLINÔMIOS-FÁBRICA D",
+        "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "cZ84nEFnvzQ",
+        "nome": "Questão de polinômios do ITA de 1997, uma das mais difíceis da história do ITA",
+        "canal": "Tutor Militar",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "MnQW09ukO64",
+        "nome": "Equação Polinomial e Logaritmos (IME, 2013, Segunda Fase, Questão 1)",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "QRlXS8Cqx9w",
+        "nome": "ITA - 2020 - 1ª Fase - Questão 48 - POLINÔMIOS E EQUAÇÕES POLINOMIAIS",
+        "canal": "Professor Marcos Miguel",
+        "min": 21,
+        "grau": "ita"
       }
     ],
     "Combinatória e probabilidade": [
@@ -368,6 +571,62 @@ export const videos = {
         "canal": "Principia Matemática",
         "min": 21,
         "grau": "base"
+      },
+      {
+        "id": "zkZleftKzIM",
+        "nome": "Análise Combinatória para provas MILITARES (só questão INDECENTE)",
+        "canal": "Universo Narrado Militares",
+        "min": 135,
+        "grau": "ita"
+      },
+      {
+        "id": "cZDW7-drrfM",
+        "nome": "COMBINATÓRIA NÍVEL IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 99,
+        "grau": "ita"
+      },
+      {
+        "id": "POQUHo0kZgA",
+        "nome": "Princípio da Inclusão e da Exclusão | Aula de Matemática - Análise Combinatória p/ IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "fzuRiFJF07w",
+        "nome": "Permutação Caótica | Aula de Matemática - Análise Combinatória p/ IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 22,
+        "grau": "ita"
+      },
+      {
+        "id": "OgCd9xsYhLY",
+        "nome": "A questão mais DIFÍCIL do ITA - 2a Fase Matemática - Questão 03",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "BmEjlCTSIQA",
+        "nome": "Questão de PROBABILIDADE INFINITA no ITA 2027",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "rc4wCFL3YCk",
+        "nome": "Problema de Probabilidade do ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "1g3Ox-6Kr4w",
+        "nome": "PROBABILIDADE: RESOLUÇÃO DE QUESTÕES ITA/IME | MATEMÁTICA | prof. Jesus",
+        "canal": "Determinante  Online",
+        "min": 29,
+        "grau": "ita"
       }
     ],
     "Matrizes, determinantes e sistemas": [
@@ -397,6 +656,48 @@ export const videos = {
         "nome": "ITA   Se não tiver a manha, nem vem! Matriz + Determinante",
         "canal": "Universo Narrado Militares",
         "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "iv8YNa_jXMQ",
+        "nome": "🔴 DETERMINANTE DE VANDERMONDE",
+        "canal": "Equaciona Com Paulo Pereira",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "dYc7d9nDlok",
+        "nome": "DETERMINANTE DE VANDERMONDE",
+        "canal": "Prof. MURAKAMI - MATEMÁTICA RAPIDOLA",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "GkPSm5aIoHA",
+        "nome": "IME 2020 | Questão 5 | Segunda Fase | Matrizes",
+        "canal": "Professor Mateca",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "UlJR-EbyXnE",
+        "nome": "Matriz para AFA, EFOMM, ESPCEX, IME, ITA, ESCOLA NAVAL e BOMBEIROS - Exercícios AVANÇADOS resolvidos",
+        "canal": "Leonardo Chucrute",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "Pb18mvWch14",
+        "nome": "Matrizes e Sistemas Lineares [ITA 2014, Objetiva, Questão 9]",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "5Wf-gCO7b9E",
+        "nome": "Determinantes: Teorema de JACOBI - Regra de CHIÓ - Matriz de VANDERMONDE - Aula 4",
+        "canal": "Bizuu do LEDÚ",
+        "min": 50,
         "grau": "ita"
       }
     ],
@@ -442,6 +743,41 @@ export const videos = {
         "canal": "Professor Mateca",
         "min": 14,
         "grau": "vestibular"
+      },
+      {
+        "id": "xrB_3oVxSuc",
+        "nome": "TRIGONOMETRIA #11 - ITA/IME/OLIMPÍADAS - 4 QUESTÕES DIFÍCEIS!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 33,
+        "grau": "ita"
+      },
+      {
+        "id": "ZAq1AlpjpIs",
+        "nome": "TRIGONOMETRIA #9 - ITA/IME - 3 QUESTÕES PESADAS!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 68,
+        "grau": "ita"
+      },
+      {
+        "id": "XxbcpZjN0yI",
+        "nome": "TRIGONOMETRIA #6 - ITA/IME - FATORAÇÃO E MANIPULAÇÕES TRIGONOMÉTRICAS",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "jYzw1UbXHU0",
+        "nome": "TRIGONOMETRIA #3 - ITA/IME - FATORAÇÃO E PROSTAFÉRESE",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "opPe3MMGRuU",
+        "nome": "Essa transformação você nunca viu - Trigonometria para IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 6,
+        "grau": "ita"
       }
     ],
     "Geometria analítica": [
@@ -486,6 +822,41 @@ export const videos = {
         "canal": "EDM - Escola de Matemática",
         "min": 19,
         "grau": "vestibular"
+      },
+      {
+        "id": "8efquW0nSY4",
+        "nome": "Questão CABULOSA de Cônicas no IME 2027 - Q09",
+        "canal": "Universo Narrado Militares",
+        "min": 27,
+        "grau": "ita"
+      },
+      {
+        "id": "RidH2lhGSxg",
+        "nome": "REVISÃO IME E ITA - GEOMETRIA ANALÍTICA - CÔNICAS - ELIPSE",
+        "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+        "min": 24,
+        "grau": "ita"
+      },
+      {
+        "id": "RgOgzdNj4Qk",
+        "nome": "Geometria analítica - Prova IME - Bizu - Retas Tangentes a Circunferência (8/45)",
+        "canal": "Matematica Passo a Passo!",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "0d0y0SsNuVw",
+        "nome": "Geometria Analítica IV: Cônicas - Aula Completa para os principais Concursos Militares!",
+        "canal": "William Canellas",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "Hia7F4pv6Zw",
+        "nome": "Geometria Analítica ITA/IME (10) - Tangência por Distância",
+        "canal": "Virando Olímpico",
+        "min": 12,
+        "grau": "ita"
       }
     ],
     "Geometria plana": [
@@ -530,6 +901,62 @@ export const videos = {
         "canal": "Professor Valentim",
         "min": 28,
         "grau": "vestibular"
+      },
+      {
+        "id": "xjpJUfPr638",
+        "nome": "Desafio TRETA de Geometria do IME",
+        "canal": "Universo Narrado Militares",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "MWcstFbu4ns",
+        "nome": "ITA- Pontos notáveis de um triângulo - Circunferência - Resolução Militar - Professor Sacramento",
+        "canal": "Plantão do Matemático com Professor Sacramento",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "MHMKfpSqevQ",
+        "nome": "ITA 2027 (2ª Fase) | Questão 08 - Matemática: Geometria Plana",
+        "canal": "Pedro Lucas",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "NhP5eneMmLA",
+        "nome": "SINISTRA! Geometria Plana - Quadrilátero Inscritível - Teorema de Ptolomeu",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "UrsziBEe46g",
+        "nome": "Teorema de PONCELET (Demonstração e Aplicação) | GEOMETRIA | Prof. Cristiano Marcell",
+        "canal": "Matemática com Cristiano Marcell",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "ZBJ8ctbam_w",
+        "nome": "Geometria - Aula 63 - Teorema de Menelaus",
+        "canal": "Programa de Iniciação Cientifica da OBMEP",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "FUQesA0-NwY",
+        "nome": "Geometria - Aula 66 - Teorema de Ceva",
+        "canal": "Programa de Iniciação Cientifica da OBMEP",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "o-Xk16zD-lc",
+        "nome": "Geometria ( Quadrilateros Inscritiveis I - Continuação ) Nivel 3",
+        "canal": "Polos Olímpicos de Treinamento Intensivo",
+        "min": 97,
+        "grau": "ita"
       }
     ],
     "Geometria espacial": [
@@ -574,6 +1001,41 @@ export const videos = {
         "canal": "Conhecendo a Matemática",
         "min": 52,
         "grau": "vestibular"
+      },
+      {
+        "id": "8G922onIWlw",
+        "nome": "GEOMETRIA ESPACIAL NO IME É DÍFICIL?",
+        "canal": "Geometria Raiz",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "1kVNvgzNGYo",
+        "nome": "IME 2009 - Questão 7 - Geometria Espacial",
+        "canal": "Professor Carioca | Matemática ITA - IME",
+        "min": 40,
+        "grau": "ita"
+      },
+      {
+        "id": "EJzxHKnbOOg",
+        "nome": "Volume de uma Pirâmide [IME-2014, Objetiva, Questão 8]",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "rDemhI6Q_4w",
+        "nome": "Prova do ITA 2020 2021, questão 08, matemática 2a fase",
+        "canal": "MATEMÁTICA PARA VENCER",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "ep5icsa60cY",
+        "nome": "ITA 2026 - Essa pegou os distraídos! Geometria Espacial",
+        "canal": "Universo Narrado Militares",
+        "min": 11,
+        "grau": "ita"
       }
     ],
     "Revisão ITA e IME": [
@@ -589,6 +1051,62 @@ export const videos = {
         "nome": "EQUAÇÕES e FUNÇÕES NÍVEL IME ITA",
         "canal": "Universo Narrado Militares",
         "min": 133,
+        "grau": "ita"
+      },
+      {
+        "id": "ipm24tPqYSc",
+        "nome": "UN Resolve - IME 2026 - 2A FASE - MATEMÁTICA",
+        "canal": "Universo Narrado Militares",
+        "min": 227,
+        "grau": "ita"
+      },
+      {
+        "id": "XhjkfsTKY54",
+        "nome": "Resolução da Prova do IME 2ª Fase - Matemática",
+        "canal": "Estratégia ENEM e Vestibulares",
+        "min": 192,
+        "grau": "ita"
+      },
+      {
+        "id": "RxKvEvwJY3E",
+        "nome": "UN Resolve - IME Matemática 2a Fase",
+        "canal": "Universo Narrado Militares",
+        "min": 94,
+        "grau": "ita"
+      },
+      {
+        "id": "FOoTbbGAp2k",
+        "nome": "Gabarito IME 2ª Fase 2026: correção de prova ao vivo - Matemática",
+        "canal": "Estratégia Militares",
+        "min": 158,
+        "grau": "ita"
+      },
+      {
+        "id": "pxWRApuVieM",
+        "nome": "Matemática - Resolução ITA 2017 DISCURSIVAS (aula 1) - Vagner Figueira",
+        "canal": "Kuadro Oficial",
+        "min": 47,
+        "grau": "ita"
+      },
+      {
+        "id": "JAxNHm13K50",
+        "nome": "Matemática - Resolução ITA 2017 DISCURSIVAS (aula 2) - Vagner Figueira",
+        "canal": "Kuadro Oficial",
+        "min": 49,
+        "grau": "ita"
+      },
+      {
+        "id": "GLhbUb5kUh8",
+        "nome": "UN Resolve - Matemática - ITA 2025/2026",
+        "canal": "Universo Narrado Militares",
+        "min": 127,
+        "grau": "ita"
+      },
+      {
+        "id": "50vM5_jt-6o",
+        "nome": "Questão mais difícil do IME",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
         "grau": "ita"
       }
     ],
@@ -620,6 +1138,34 @@ export const videos = {
         "canal": "Professor Possani",
         "min": 23,
         "grau": "base"
+      },
+      {
+        "id": "WUnTdLeiEus",
+        "nome": "PRINCÍPIO DA INDUÇÃO FINITA IME 2004-2005",
+        "canal": "MATEMÁTICA E AVIÕES",
+        "min": 28,
+        "grau": "ita"
+      },
+      {
+        "id": "XICUIDv7UGo",
+        "nome": "MA 12 - INDUÇÃO FINITA - DIVISIBILIDADE CABULOSA",
+        "canal": "MATEMÁTICA com Prof. Cláudio Teodista",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "89WxeZ88CEU",
+        "nome": "INDUÇÃO FINITA - DESIGUALDADE DE BERNOULLI",
+        "canal": "MATEMÁTICA com Prof. Cláudio Teodista",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "j4CPHW1KOKM",
+        "nome": "INDUÇÃO FINITA - Desigualdade - Como modelar a prova por indução matemática - Passo a passo",
+        "canal": "Matemática com Professor Alan Rangel",
+        "min": 19,
+        "grau": "ita"
       }
     ],
     "Sistemas de numeração": [
@@ -650,6 +1196,41 @@ export const videos = {
         "canal": "Matemático TECA",
         "min": 24,
         "grau": "base"
+      },
+      {
+        "id": "qktqI_h3QPY",
+        "nome": "Introdução à Congruência Modular - Aula de Teoria dos Números p IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "jGrAcmUlvXE",
+        "nome": "Propriedades Importantes de Congruência Modular   Aula de Teoria dos Números p  IME ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "gKRzRx2G4Lo",
+        "nome": "ITA - Problema de SINISTRO de MMC | Aula de Teoria dos Números p/ IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "ZMQu_og7uwI",
+        "nome": "Teorema Fundamental da Aritmética   Aula de Teoria dos Números p  IME ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "96kmR9uNOjI",
+        "nome": "VÍDEO 234 — DIOFANTINA NÃO LINEAR  & CONGRUÊNCIA MODULAR (ITA/IME/OLIMPÍADAS/PROFMAT)",
+        "canal": "Fabrício Maia - Ensaios Matemáticos",
+        "min": 15,
+        "grau": "ita"
       }
     ],
     "Geometria analítica no espaço": [
@@ -673,6 +1254,41 @@ export const videos = {
         "canal": "Bote Fé na Matemática",
         "min": 16,
         "grau": "base"
+      },
+      {
+        "id": "ocbkjFO1RP4",
+        "nome": "EQUAÇÃO DO PLANO DETERMINADA POR UM PONTO E DOIS VETORES - CÁLCULO VETORIAL E GEOMETRIA ANALÍTICA",
+        "canal": "BOTE FÉ NA MATEMÁTICA",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "gza2qnuREZQ",
+        "nome": "EQUAÇÃO DE UM PLANO # 03",
+        "canal": "Prof. MURAKAMI - MATEMÁTICA RAPIDOLA",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "asZqzjoyzjE",
+        "nome": "Distância Entre Duas Retas Reversas",
+        "canal": "Paulo Sérgio Costa Lino",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "tktPBwiNHwc",
+        "nome": "Geometria Analítica - Distância entre retas reversas",
+        "canal": "MatemaTDIC",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "g3KfY_ay0L4",
+        "nome": "(EFOMM 2021) Ângulo entre 2 vetores no R³ Geometria Analítica Vetorial",
+        "canal": "De boas com o ITA",
+        "min": 9,
+        "grau": "ita"
       }
     ]
   },
@@ -705,6 +1321,41 @@ export const videos = {
         "canal": "Físicadu",
         "min": 16,
         "grau": "ita"
+      },
+      {
+        "id": "hUiDLvHZtJQ",
+        "nome": "🚀 Resolução Completa da Prova de Física do ITA 2027",
+        "canal": "Caio Bianchi",
+        "min": 130,
+        "grau": "ita"
+      },
+      {
+        "id": "0-a3Ar2ZHEw",
+        "nome": "UN Resolve - ITA 2025/2026 - Física",
+        "canal": "Universo Narrado Militares",
+        "min": 121,
+        "grau": "ita"
+      },
+      {
+        "id": "FE6_eC-WCqM",
+        "nome": "UN RESOLVE ITA FASE 01 FÍSICA",
+        "canal": "Universo Narrado Militares",
+        "min": 133,
+        "grau": "ita"
+      },
+      {
+        "id": "-p1x0OmGK64",
+        "nome": "Gabarito IME 2ª Fase 2026: correção de prova ao vivo - Física",
+        "canal": "Estratégia Militares",
+        "min": 194,
+        "grau": "ita"
+      },
+      {
+        "id": "b-gwAdYv8xI",
+        "nome": "IME 2019 - Questão 03 - Discursiva",
+        "canal": "Edward Física",
+        "min": 24,
+        "grau": "ita"
       }
     ],
     "Medidas e análise dimensional": [
@@ -735,6 +1386,20 @@ export const videos = {
         "canal": "À Luz da Física",
         "min": 10,
         "grau": "vestibular"
+      },
+      {
+        "id": "Zk4ddu2vFJU",
+        "nome": "Análise Dimensional para IME/ITA 🔥",
+        "canal": "Universo Narrado Militares",
+        "min": 85,
+        "grau": "ita"
+      },
+      {
+        "id": "oPQ3XRkw-4M",
+        "nome": "ITA 2020: Não Erre Mais Análise Dimensional em Provas Militares",
+        "canal": "Brainstorm sem Limites – Prof. Telmo",
+        "min": 13,
+        "grau": "ita"
       }
     ],
     "Cinemática": [
@@ -779,6 +1444,27 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 60,
         "grau": "vestibular"
+      },
+      {
+        "id": "jESABYGQIXw",
+        "nome": "SARAEVA - IME ITA - Questões MAIS DIFÍCEIS - Cinemática (parte II)",
+        "canal": "Faz a Questão",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "OgOX3z5FhKg",
+        "nome": "Revisão /Aprofundamento de CINEMÁTICA para o ITA",
+        "canal": "Catálise Vestibulares",
+        "min": 87,
+        "grau": "ita"
+      },
+      {
+        "id": "14TVfC2kxJo",
+        "nome": "LANÇAMENTO OBLÍQUO E CONSERVAÇÃO DA QUANTIDADE DE MOVIMENTO | FÍSICA MILITARES",
+        "canal": "Universo Narrado",
+        "min": 32,
+        "grau": "ita"
       }
     ],
     "Mecânica": [
@@ -858,6 +1544,55 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 69,
         "grau": "vestibular"
+      },
+      {
+        "id": "ymE-xVFj6HI",
+        "nome": "Vínculos geométricos sem desenhar [física para escolas militares] (AFA/ESPCEX/EFOMM/EN/IME/ITA)",
+        "canal": "Físicadu",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "VtZIEDzsbkA",
+        "nome": "Equilíbrio de corpo extenso para ITA/IME",
+        "canal": "Universo Narrado Militares",
+        "min": 69,
+        "grau": "ita"
+      },
+      {
+        "id": "EcqDVxbwE60",
+        "nome": "(Saraeva/Questão144) - Equilíbrio de um corpo extenso - Nível ITA/IME",
+        "canal": "Desenvolvendo Inteligência",
+        "min": 33,
+        "grau": "ita"
+      },
+      {
+        "id": "uBYUlMruF-E",
+        "nome": "SARAEVA - DINÂMICA - Nível ITA/IME",
+        "canal": "Física Academy",
+        "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "eB9LTshhezk",
+        "nome": "Questão 21 | ITA FÍSICA 2014 Resolução",
+        "canal": "Universo Narrado Militares",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "FNZUIrSX15U",
+        "nome": "Questão 09 | ITA FÍSICA 2014 Resolução",
+        "canal": "Universo Narrado Militares",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "fM5EdAJTomM",
+        "nome": "Sempre existe atrito em rolamento? [Física nível ITA / IME / olimpíadas]",
+        "canal": "Físicadu",
+        "min": 10,
+        "grau": "ita"
       }
     ],
     "Gravitação": [
@@ -888,6 +1623,20 @@ export const videos = {
         "canal": "Universo Narrado",
         "min": 90,
         "grau": "vestibular"
+      },
+      {
+        "id": "p4PuzyLfz4U",
+        "nome": "A Reta Elíptica - Quando o ITA arregaça em Gravitação",
+        "canal": "Virando Olímpico",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "a_ixbTRJolo",
+        "nome": "GABARITTO | ITA 2022 | QUESTÃO 5 | FÍSICA | Gravitação e Leis de Newton",
+        "canal": "Apenas um Hobby",
+        "min": 10,
+        "grau": "ita"
       }
     ],
     "Movimento harmônico simples": [
@@ -918,6 +1667,48 @@ export const videos = {
         "canal": "Universo Narrado",
         "min": 67,
         "grau": "vestibular"
+      },
+      {
+        "id": "gw5BPz8oUQQ",
+        "nome": "SARAEVA - MHS & DILATAÇÃO TÉRMICA - Nível ITA/IME",
+        "canal": "Física Academy",
+        "min": 23,
+        "grau": "ita"
+      },
+      {
+        "id": "SqqoVBfd3-o",
+        "nome": "MHS para IME/ITA (Resolução de Exercícios): parte 01 de 02",
+        "canal": "Universo Narrado Militares",
+        "min": 106,
+        "grau": "ita"
+      },
+      {
+        "id": "zaXqS6DDODQ",
+        "nome": "Física: MHS em Nível IME/ITA (composição de 2 MHS)",
+        "canal": "Universo Narrado",
+        "min": 36,
+        "grau": "ita"
+      },
+      {
+        "id": "ywHl31plLDE",
+        "nome": "MHS (Movimento Harmônico Simples) - Modos normais de vibração [Física IME/ITA/olimpíadas]",
+        "canal": "Físicadu",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "vXe0c8NlTsw",
+        "nome": "TUDO sobre PÊNDULO em UMA equação! #HARD!!!",
+        "canal": "Universo Narrado",
+        "min": 30,
+        "grau": "ita"
+      },
+      {
+        "id": "Zt4c56A1LIE",
+        "nome": "Como achar o perídodo mínimo do pêndulo físico [Problema resolvido]",
+        "canal": "Ian Diaz Física",
+        "min": 27,
+        "grau": "ita"
       }
     ],
     "Hidrostática": [
@@ -962,6 +1753,34 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 15,
         "grau": "vestibular"
+      },
+      {
+        "id": "EQejmZV1YVY",
+        "nome": "Questão 5  - ITA (2021) - Hidrodinâmica e Princípio de Bernoulli",
+        "canal": "Newtomanicos",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "4u2OE3hi_Sc",
+        "nome": "ITA 2020 - 2ª Fase - Questão 02",
+        "canal": "Edward Física",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "-kAbZxUbmJY",
+        "nome": "IME 2022 - Física - Discursiva - Questão 01",
+        "canal": "Edward Física",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "P3aZLIWYEnU",
+        "nome": "REVISE DENSIDADE, EMPUXO E GEOMETRIA EM UMA SÓ QUESTÃO DO IME!",
+        "canal": "Brainstorm sem Limites – Prof. Telmo",
+        "min": 14,
+        "grau": "ita"
       }
     ],
     "Termologia": [
@@ -1006,6 +1825,41 @@ export const videos = {
         "canal": "talladega1231",
         "min": 37,
         "grau": "vestibular"
+      },
+      {
+        "id": "AjuCyRiNV_s",
+        "nome": "#MILITAR2020 - 1ª LEI da TERMODINÂMICA - TEORIA + EXERCÍCIOS ( Cai TODO ano!)",
+        "canal": "Professor Boaro",
+        "min": 69,
+        "grau": "ita"
+      },
+      {
+        "id": "KrgGp2MftCE",
+        "nome": "Dilatação / Conservação da Energia ITA 2014",
+        "canal": "Luiz Lopes",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "UFQfLxyTv8U",
+        "nome": "IME 2010 - Física - Segunda fase - Questão 06",
+        "canal": "Tio PhiLL exatas",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "Vcjqmzd26E8",
+        "nome": "🔥 Desvendando a Lei de Fourier com uma questão do IME!",
+        "canal": "Física e Matemática na Veia",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "zK_3KrwhEaE",
+        "nome": "ESTUDO DOS GASES RUMO AO ITA",
+        "canal": "ALGO A MAIS",
+        "min": 31,
+        "grau": "ita"
       }
     ],
     "Ondulatória": [
@@ -1050,6 +1904,13 @@ export const videos = {
         "canal": "Professor Emanuel Macedo",
         "min": 14,
         "grau": "vestibular"
+      },
+      {
+        "id": "lPKPcD0KaEA",
+        "nome": "INTERFERÊNCIA de ONDAS como você NUNCA VIU (Desafios INSANOS para IME/ITA)",
+        "canal": "Universo Narrado Militares",
+        "min": 92,
+        "grau": "ita"
       }
     ],
     "Óptica": [
@@ -1094,6 +1955,34 @@ export const videos = {
         "canal": "Assim é fácil física com Prof. Geovane Pessoa",
         "min": 58,
         "grau": "vestibular"
+      },
+      {
+        "id": "iAsNILEajYQ",
+        "nome": "DESAFIO DE FÍSICA [óptica geométrica] - OLIMPÍADA DA RUSSIA (2013): problema muito difícil de lentes",
+        "canal": "Físicadu",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "7wk5L7JrkUw",
+        "nome": "A questão mais difícil da AFA 2020",
+        "canal": "Físicadu",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "Ea6inOzVvXg",
+        "nome": "ITA 2019 Vestibular Fase 1 Questão 04",
+        "canal": "Professor Douglas Gomes",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "f0oAAM8db_U",
+        "nome": "LENTES E ESPELHOS: QUESTÃO DO ITA 2022 PASSO A PASSO",
+        "canal": "Brainstorm sem Limites – Prof. Telmo",
+        "min": 7,
+        "grau": "ita"
       }
     ],
     "Óptica física": [
@@ -1116,6 +2005,48 @@ export const videos = {
         "nome": "Aulão trindade ITA IME OLIMPIADA Optica física AULÃO",
         "canal": "Felipe Pires",
         "min": 156,
+        "grau": "ita"
+      },
+      {
+        "id": "hiuTYfRGcYU",
+        "nome": "O experimento da FENDA SIMPLES (Difração para IME/ITA)",
+        "canal": "Universo Narrado Militares",
+        "min": 111,
+        "grau": "ita"
+      },
+      {
+        "id": "79F2JdtLyBg",
+        "nome": "Difração com interferência (Fraunhofer) | ITA IME AFA",
+        "canal": "Professor Douglas Gomes",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "AQ2Bi17OZWc",
+        "nome": "QUESTÃO 10 | RESOLUÇÃO ITA 2021 | INTERFERÊNCIA E EXPERIMENTO DE YOUNG",
+        "canal": "Universo Narrado",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "QOim_kCPRW8",
+        "nome": "Experimento de Young na água + Caminho Óptico - Problema do ITA",
+        "canal": "M&B Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "IViyqU2L9Ew",
+        "nome": "Interferência em filmes finos / Interferômetro de Michelson",
+        "canal": "Lucio Dorneles",
+        "min": 46,
+        "grau": "ita"
+      },
+      {
+        "id": "mZogTJjCcSQ",
+        "nome": "Espessura mínima de uma película delgada para minimizar a reflexão de uma lente",
+        "canal": "De boas com o ITA",
+        "min": 10,
         "grau": "ita"
       }
     ],
@@ -1161,6 +2092,34 @@ export const videos = {
         "canal": "Professor Francisco Flavio - Física",
         "min": 20,
         "grau": "vestibular"
+      },
+      {
+        "id": "Lq3paIAtCTI",
+        "nome": "Desafio de FÍSICA - Campo Elétrico e LEI de Gauss!",
+        "canal": "Universo Narrado",
+        "min": 25,
+        "grau": "ita"
+      },
+      {
+        "id": "4CpUZt1HyA8",
+        "nome": "Lei de Coulomb (ITA) - prof. Romulo Piris",
+        "canal": "Determinante  Online",
+        "min": 52,
+        "grau": "ita"
+      },
+      {
+        "id": "2fBiU5BvlUY",
+        "nome": "Fluxo Elétrico e Lei de Gauss - Questão Resolvida",
+        "canal": "Física Academy",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "td1vvMCepFo",
+        "nome": "Física | Resolução Questão 16 | IME 2021/2022 | Eletrostática e Dinâmica",
+        "canal": "Física em Conexão",
+        "min": 21,
+        "grau": "ita"
       }
     ],
     "Eletrodinâmica": [
@@ -1205,6 +2164,41 @@ export const videos = {
         "canal": "Professor Boaro",
         "min": 11,
         "grau": "vestibular"
+      },
+      {
+        "id": "I0qi6qliTI4",
+        "nome": "O DODECAEDRO de RESISTORES - Mais do que Simetria! - Física ITA IME",
+        "canal": "Cosseno",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "KcSbCTK-y_c",
+        "nome": "Questao110 A - [Circuitos Elétricos para IME ITA parte 2]   - Renato Brito",
+        "canal": "Física Com Renato Brito",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "ErjqcEiGdPc",
+        "nome": "Curso de Circuitos Eletricos para Fuvest, Unicamp, Unifesp, ITA, IME, AFA, EN] Parte 1",
+        "canal": "Física Com Renato Brito",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "yiSI-CXeLkI",
+        "nome": "Revisão IME | Física | Circuitos Elétricos",
+        "canal": "Guilherme Cetrangolo",
+        "min": 53,
+        "grau": "ita"
+      },
+      {
+        "id": "rckgOT1RLIg",
+        "nome": "Circuitos no ITA (média aritmética e harmônica)",
+        "canal": "Físicadu",
+        "min": 9,
+        "grau": "ita"
       }
     ],
     "Eletromagnetismo": [
@@ -1235,6 +2229,34 @@ export const videos = {
         "canal": "Física Com Renato Brito",
         "min": 118,
         "grau": "vestibular"
+      },
+      {
+        "id": "JpouIv_R-lk",
+        "nome": "Um dos assuntos mais DIFÍCEIS do ITA (Indução Eletromagnética)!!!",
+        "canal": "Universo Narrado Militares",
+        "min": 93,
+        "grau": "ita"
+      },
+      {
+        "id": "-9QkXCi6QWo",
+        "nome": "Momento de DIPOLO MAGNÉTICO (Aula de Física para ITA/IME)",
+        "canal": "Universo Narrado",
+        "min": 41,
+        "grau": "ita"
+      },
+      {
+        "id": "SMoqqs4E8I8",
+        "nome": "Problema dificílimo de magnetismo envolvendo mecânica e eletricidade. Física para ITA e olimpíadas.",
+        "canal": "Físicadu",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "oMrXr7G_ZM8",
+        "nome": "Questão 14 - (ITA 2020)  - Lei de Ampére",
+        "canal": "Newtomanicos",
+        "min": 27,
+        "grau": "ita"
       }
     ],
     "Física moderna": [
@@ -1272,6 +2294,41 @@ export const videos = {
         "canal": "Professor Ricardo Explains",
         "min": 30,
         "grau": "vestibular"
+      },
+      {
+        "id": "LaQOnZqap3Y",
+        "nome": "🚀 RELATIVIDADE Nível ITA: ENTENDA FINALMENTE (Aula Aberta para o ITA)",
+        "canal": "Caio Bianchi",
+        "min": 129,
+        "grau": "ita"
+      },
+      {
+        "id": "QQXovRG3jZc",
+        "nome": "REVISÃO FÍSICA: ITA | FÍSICA MODERNA: RELATIVIDADE ESPECIAL + @Físicadu",
+        "canal": "Universo Narrado",
+        "min": 95,
+        "grau": "ita"
+      },
+      {
+        "id": "nu_pw6CSsk0",
+        "nome": "A questão + DIFÍCIL do ITA!!! (Efeito Doppler Relativístico)",
+        "canal": "Universo Narrado",
+        "min": 38,
+        "grau": "ita"
+      },
+      {
+        "id": "IcZpb6ALviY",
+        "nome": "Cinemática Relativistica no ITA - Questão 10, segunda fase ITA FÍSICA 2026",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "qvGs7IQrqzM",
+        "nome": "Questão INSANA de Relatividade no ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
       }
     ]
   },
@@ -1297,6 +2354,27 @@ export const videos = {
         "canal": "Estude Para O ENEM",
         "min": 31,
         "grau": "base"
+      },
+      {
+        "id": "GCSdAE582wE",
+        "nome": "Lec 03 - Explicação completa - diagrama de fase - pressão temperatura",
+        "canal": "Química Máxima",
+        "min": 24,
+        "grau": "ita"
+      },
+      {
+        "id": "g2obKZXLchU",
+        "nome": "Aula 02 (Parte 1) As Equações de Clapeyron e Clausius-Clapeyron",
+        "canal": "YouThermo",
+        "min": 30,
+        "grau": "ita"
+      },
+      {
+        "id": "t7-BuW2KhMM",
+        "nome": "Transformação de fases - Equação de Clausius-Clapeyron",
+        "canal": "Química sem Grillo",
+        "min": 6,
+        "grau": "ita"
       }
     ],
     "Atomística, tabela periódica e ligações": [
@@ -1327,6 +2405,48 @@ export const videos = {
         "canal": "Kuadro Oficial",
         "min": 40,
         "grau": "vestibular"
+      },
+      {
+        "id": "gwDAfSsU7jY",
+        "nome": "Teoria do Orbital Molecular PARTE 1 - ITA/IME - Por ÉDER",
+        "canal": "DESOBNUBILANDO",
+        "min": 42,
+        "grau": "ita"
+      },
+      {
+        "id": "D5o3xGI6wvg",
+        "nome": "TEORIA DO ORBITAL MOLECULAR PARA ITA/IME - PARTE II",
+        "canal": "DESOBNUBILANDO",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "1epa6YWSOro",
+        "nome": "Estruturas Cristalinas - ITA/IME (Parte 2)",
+        "canal": "Professor Tchê",
+        "min": 47,
+        "grau": "ita"
+      },
+      {
+        "id": "8_sJ9x-hJ-E",
+        "nome": "Estruturas Cristalinas - ITA/IME (Parte 3)",
+        "canal": "Professor Tchê",
+        "min": 29,
+        "grau": "ita"
+      },
+      {
+        "id": "SsaNDi-ylHU",
+        "nome": "ITA-IME – Hibridização",
+        "canal": "Professor Canto – Química",
+        "min": 24,
+        "grau": "ita"
+      },
+      {
+        "id": "S0LQ8R9HgXM",
+        "nome": "Modelo Atômico de Bohr: IME / ITA - Parte 1",
+        "canal": "Professor Emanuel Abreu",
+        "min": 29,
+        "grau": "ita"
       }
     ],
     "Radioatividade": [
@@ -1357,6 +2477,20 @@ export const videos = {
         "canal": "Café com química - Prof Michel",
         "min": 28,
         "grau": "vestibular"
+      },
+      {
+        "id": "e_StSuU9GQE",
+        "nome": "Radioatividade para ITA/IME - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 191,
+        "grau": "ita"
+      },
+      {
+        "id": "a97MmADr88g",
+        "nome": "Questão IME/2013 - Decaimento radioativo",
+        "canal": "A tal da Química",
+        "min": 10,
+        "grau": "ita"
       }
     ],
     "Gases": [
@@ -1401,6 +2535,34 @@ export const videos = {
         "canal": "QUÍMICA ENSINADA",
         "min": 21,
         "grau": "vestibular"
+      },
+      {
+        "id": "F01A2n4KPVQ",
+        "nome": "🧪 (ITA) Um recipiente contendo gás hidrogênio (H2) é mantido à temperatura constante de 0 °C...",
+        "canal": "Química com Eltonlins",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "dTf0bsSXblo",
+        "nome": "#ita 2027 questão 34 | Gases reais e equação de van der Waals",
+        "canal": "prof Kaid",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "akWqRP3bplc",
+        "nome": "Química - ITA 2018 - Questão 26 (Termoquímica e gases reais)",
+        "canal": "Prof. Richard Vilhena",
+        "min": 6,
+        "grau": "ita"
+      },
+      {
+        "id": "Hi-3fEUSQNg",
+        "nome": "Misturas gasosas",
+        "canal": "Eduardo Laschuk",
+        "min": 86,
+        "grau": "ita"
       }
     ],
     "Estequiometria": [
@@ -1445,6 +2607,27 @@ export const videos = {
         "canal": "Química Sem Crise - Prof. Daniel Peliçari",
         "min": 11,
         "grau": "vestibular"
+      },
+      {
+        "id": "JOWLQu6D_Iw",
+        "nome": "A Questão de Química Mais Terrível da História do ITA!",
+        "canal": "Poliedro Educação",
+        "min": 27,
+        "grau": "ita"
+      },
+      {
+        "id": "rOT11OATt2g",
+        "nome": "ITA 2025: A questão de Química mais difícil desde o básico.",
+        "canal": "ITATOPICS",
+        "min": 71,
+        "grau": "ita"
+      },
+      {
+        "id": "9YYfZgnRNRA",
+        "nome": "Questão ITA/2009 - Estequiometria",
+        "canal": "A tal da Química",
+        "min": 13,
+        "grau": "ita"
       }
     ],
     "Soluções e propriedades coligativas": [
@@ -1475,6 +2658,20 @@ export const videos = {
         "canal": "Farias Brito",
         "min": 64,
         "grau": "vestibular"
+      },
+      {
+        "id": "cY7Bho73k2M",
+        "nome": "IME 2020/2021 - Discursiva - Resolução Questão 04 (Efeito Ebulioscópico)",
+        "canal": "Quimiquês",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "p8w5Ub6mbdM",
+        "nome": "Resolução IME 24|25|Química|Questão 33 Para uma solução aquosa contendo sacarose em m kg de água a",
+        "canal": "LFResolve",
+        "min": 20,
+        "grau": "ita"
       }
     ],
     "Equilíbrio químico e iônico": [
@@ -1519,6 +2716,41 @@ export const videos = {
         "canal": "Marcelão da Química",
         "min": 29,
         "grau": "base"
+      },
+      {
+        "id": "N56bKPjvBgs",
+        "nome": "Química | Ita - Ime | Solução Tampão - prof. Fabiano",
+        "canal": "Determinante  Online",
+        "min": 38,
+        "grau": "ita"
+      },
+      {
+        "id": "dowVUv_7KnE",
+        "nome": "[Desafio] pH de Solução de Ácido Fraco e Base Fraca [ITA/IME]",
+        "canal": "Prof Thiago Cardoso",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "EFBlBaLqXoo",
+        "nome": "Revisão ITA - Equilíbrio Químico - Parte 3 | #RFQ",
+        "canal": "Catálise Vestibulares",
+        "min": 31,
+        "grau": "ita"
+      },
+      {
+        "id": "xCrnBUZOMgc",
+        "nome": "ITA 2020 - Questão 01 - QUÍMICA - 2ª Fase - Tema: EQUILÍBRIO QUÍMICO",
+        "canal": "Marcelão da Química",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "aZgZ2DnZ5YQ",
+        "nome": "(ITA) N₂O₄ ⇔  2 NO₂ | Equilíbrio Químico ¦ QED",
+        "canal": "QED",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Termoquímica": [
@@ -1563,6 +2795,34 @@ export const videos = {
         "canal": "Café com química - Prof Michel",
         "min": 28,
         "grau": "vestibular"
+      },
+      {
+        "id": "xaKM3tMQzrk",
+        "nome": "Aprendendo termodinâmica com questões |  Revisão 100% ITA - 1ª FASE - Química - Eduardo Walneide",
+        "canal": "Kuadro Oficial",
+        "min": 48,
+        "grau": "ita"
+      },
+      {
+        "id": "fd1Kh4HYyGM",
+        "nome": "Termodinâmica química para UFS, ITA e IME (aula 7): Primeira lei da termodinâmica. Cap. calorífica.",
+        "canal": "Química Sergipe",
+        "min": 24,
+        "grau": "ita"
+      },
+      {
+        "id": "Nu3fQvLfCjA",
+        "nome": "IME 2021 - TERMOQUÍMICA, REVISÃO E QUESTÕES DE NÍVEL AVANÇADO I Prof Luiz Sampaio",
+        "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+        "min": 40,
+        "grau": "ita"
+      },
+      {
+        "id": "-Jw5RPRfpmE",
+        "nome": "Termodinâmica para segunda fase do ITA e IME",
+        "canal": "Atalho para Passar com Jean Pegoraro",
+        "min": 11,
+        "grau": "ita"
       }
     ],
     "Cinética": [
@@ -1607,6 +2867,20 @@ export const videos = {
         "canal": "Descomplica",
         "min": 62,
         "grau": "vestibular"
+      },
+      {
+        "id": "LWckOnEHcxs",
+        "nome": "Questão Química NÍVEL INSANO (ITA) 😱 | Cinética Química",
+        "canal": "ITATOPICS",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "LfrxdrdLkWg",
+        "nome": "Questão IME/2016 - Cinética Química",
+        "canal": "A tal da Química",
+        "min": 7,
+        "grau": "ita"
       }
     ],
     "Ácidos, bases, sais e óxidos": [
@@ -1637,6 +2911,27 @@ export const videos = {
         "canal": "Quimica em Alto Nível",
         "min": 21,
         "grau": "base"
+      },
+      {
+        "id": "RdBjzXbwn8o",
+        "nome": "ITA-2015/2016 | Química | Questão 01 | Teorias ácido base",
+        "canal": "Prof. Lucas Fagundes Bizu da Química",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "0gMW5lKzN-8",
+        "nome": "Questão ITA/2016 - Teoria ácido-base",
+        "canal": "A tal da Química",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "PAZV7YaamvQ",
+        "nome": "Questão ITA/2009 - Reações Inorgânicas (2)",
+        "canal": "A tal da Química",
+        "min": 16,
+        "grau": "ita"
       }
     ],
     "Eletroquímica": [
@@ -1666,6 +2961,34 @@ export const videos = {
         "nome": "QUÍMICA PARA FUVEST, IME, ITA E ESPCEX - ELETROQUÍMICA",
         "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
         "min": 113,
+        "grau": "ita"
+      },
+      {
+        "id": "mC-cgTxB_FQ",
+        "nome": "Eletroquímica para o ITA e IME: Usando a equação de Nernst",
+        "canal": "Química Sergipe",
+        "min": 26,
+        "grau": "ita"
+      },
+      {
+        "id": "AqabzpfnaNo",
+        "nome": "Eletroquímica para o ITA e IME: Usando a equação de Nernst (parte II)",
+        "canal": "Química Sergipe",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "-8dQ55yeUQU",
+        "nome": "Eletroquímica para ITA/IME/ESPCEX: Aplicação da Equação de Nernst",
+        "canal": "Professor Emanuel Abreu",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "qp8uw234TaE",
+        "nome": "ITA 2027 | 2ª Fase | Química | Questão 10",
+        "canal": "Curto-Circuito Pré-vestibular",
+        "min": 45,
         "grau": "ita"
       }
     ],
@@ -1711,6 +3034,27 @@ export const videos = {
         "canal": "Curso Enem Gratuito",
         "min": 11,
         "grau": "vestibular"
+      },
+      {
+        "id": "EplBObwKA0M",
+        "nome": "Resolução de prova ITA 2017: Química",
+        "canal": "Estratégia ENEM e Vestibulares",
+        "min": 216,
+        "grau": "ita"
+      },
+      {
+        "id": "j7G-4cuvfiQ",
+        "nome": "Resolução de prova ITA 2018: Química",
+        "canal": "Estratégia ENEM e Vestibulares",
+        "min": 215,
+        "grau": "ita"
+      },
+      {
+        "id": "hbvpNmGEXF0",
+        "nome": "Revisão de véspera IME 2023 (1ª Fase) / Aulão de Química com o Prof. Amós",
+        "canal": "Catálise Vestibulares",
+        "min": 121,
+        "grau": "ita"
       }
     ],
     "Bioquímica": [
@@ -1727,6 +3071,27 @@ export const videos = {
         "canal": "Bruno Pires",
         "min": 26,
         "grau": "vestibular"
+      },
+      {
+        "id": "SfbvQOA0UqY",
+        "nome": "Propriedades ácido base de aminoácidos e o ponto isoelétrico",
+        "canal": "Cinthia Rodrigues Melo",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "6uJKn4BBv9Y",
+        "nome": "Proteínas parte II - Titulação de aminoácidos",
+        "canal": "Biologia com prof. Ricardo Salviano",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "VmbS9_NXQcM",
+        "nome": "Aula AMINOÁCIDOS: Estrutura, Classificação, Propriedades e Ponto Isoelétrico ) pKa",
+        "canal": "Professor Fabricio Valverde",
+        "min": 55,
+        "grau": "ita"
       }
     ],
     "Polímeros": [
@@ -1757,6 +3122,20 @@ export const videos = {
         "canal": "Marcelão da Química",
         "min": 36,
         "grau": "vestibular"
+      },
+      {
+        "id": "B5jFsSF2nxI",
+        "nome": "Questão ITA/2018 - Polímeros",
+        "canal": "A tal da Química",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "71MS3oKa01M",
+        "nome": "Questão ITA/2015 - Polímeros",
+        "canal": "A tal da Química",
+        "min": 6,
+        "grau": "ita"
       }
     ],
     "Química ambiental": [
@@ -1831,6 +3210,27 @@ export const videos = {
         "canal": "Prof Alan Borges",
         "min": 16,
         "grau": "vestibular"
+      },
+      {
+        "id": "giDBMBjt8To",
+        "nome": "Questão IME/2015 - Isomeria",
+        "canal": "A tal da Química",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "poBN7BrXu90",
+        "nome": "Bela Questão de Isomeria do IME 2020",
+        "canal": "Prof Thiago Cardoso",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "RzM2jG-nIA0",
+        "nome": "ITA e IME Isomeria Constitucional e Isomeria cis/trans  Química Orgânica Módulo 04  Questão 07",
+        "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Reações orgânicas": [
@@ -1875,6 +3275,48 @@ export const videos = {
         "canal": "QUÍMICA DO MONSTRO",
         "min": 30,
         "grau": "vestibular"
+      },
+      {
+        "id": "n4igZTDxoyY",
+        "nome": "Reações de Substituição Nucleofílica | ITA-IME | Prof. Rafael",
+        "canal": "Determinante  Online",
+        "min": 62,
+        "grau": "ita"
+      },
+      {
+        "id": "5yiD4Q7uB9o",
+        "nome": "SN1, SN2, E1, E2 | Resolução de Exercícios | Química Orgânica",
+        "canal": "Química de CÓ",
+        "min": 89,
+        "grau": "ita"
+      },
+      {
+        "id": "rE-8PC-xpzo",
+        "nome": "Química Orgânica: Substituição Nucleofílica (SN1 e SN2).",
+        "canal": "Química de CÓ",
+        "min": 57,
+        "grau": "ita"
+      },
+      {
+        "id": "UQjNKYRQGy4",
+        "nome": "MegaQuímica #1 Reações de Substituição Nucleofílica (Completa! - mecanismo SN1/SN2)",
+        "canal": "Universidade da Química",
+        "min": 44,
+        "grau": "ita"
+      },
+      {
+        "id": "LFap5LlTnfI",
+        "nome": "Questão comentada IME/2019 (Reações orgânicas)",
+        "canal": "Química com Victaum",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "5LR-fHadWDA",
+        "nome": "Substituição Eletrofílica Aromática – Parte 1 //// Mecanismos de Reações Orgânicas",
+        "canal": "F9H1B5",
+        "min": 29,
+        "grau": "ita"
       }
     ],
     "Titulometria": [
@@ -1912,6 +3354,20 @@ export const videos = {
         "canal": "QUÍMICA DO MONSTRO",
         "min": 52,
         "grau": "vestibular"
+      },
+      {
+        "id": "NqNCYY6Ijw8",
+        "nome": "(ITA RESOLUÇÃO) Uma amostra de um ácido dicarboxílico com 0,104 g de massa é neutralizada com....",
+        "canal": "Química com Eltonlins",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "q26WkFOdbN8",
+        "nome": "Cálculo de pH AVANÇADO • ITA • IME • Medicina",
+        "canal": "Professor Canto – Química",
+        "min": 20,
+        "grau": "ita"
       }
     ],
     "Petróleo": [
@@ -1942,6 +3398,13 @@ export const videos = {
         "canal": "Pré-Vestibular Cecierj",
         "min": 21,
         "grau": "vestibular"
+      },
+      {
+        "id": "T61lOC772TQ",
+        "nome": "QUÍMICA ORGÂNICA PARA ENEM-ITA-IME: OCTANAGEM da Gasolina- POR ÉDER",
+        "canal": "DESOBNUBILANDO",
+        "min": 15,
+        "grau": "ita"
       }
     ]
   },
@@ -1967,6 +3430,20 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 64,
         "grau": "ita"
+      },
+      {
+        "id": "6hKWMHziXJo",
+        "nome": "Português - Resolução ITA 2015  - Profª Erica Herédia",
+        "canal": "Kuadro Oficial",
+        "min": 45,
+        "grau": "ita"
+      },
+      {
+        "id": "h36-d_RER6U",
+        "nome": "Gabarito ITA 2ª Fase 2025: correção de prova ao vivo. Linguagens",
+        "canal": "Estratégia Militares",
+        "min": 116,
+        "grau": "ita"
       }
     ],
     "Sintaxe": [
@@ -1975,6 +3452,20 @@ export const videos = {
         "nome": "Português para ITA e IME - Sintaxe II - Profa. Celina Gil",
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 65,
+        "grau": "ita"
+      },
+      {
+        "id": "VqJupR_saXc",
+        "nome": "IME-ITA-AFA-EFOMM-EN -EEAR - PERÍODO COMPOSTO POR SUBORDINAÇÃO - PROFS MARINA E ADOLFO",
+        "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+        "min": 69,
+        "grau": "ita"
+      },
+      {
+        "id": "0phg_Nd12rg",
+        "nome": "Exercícios de análise sintática: de fácil a difícil (Parte 2)",
+        "canal": "Estratégia ENEM e Vestibulares",
+        "min": 166,
         "grau": "ita"
       }
     ],
@@ -1992,6 +3483,13 @@ export const videos = {
         "canal": "Português com Letícia",
         "min": 11,
         "grau": "base"
+      },
+      {
+        "id": "ptngZFhSFRE",
+        "nome": "FIGURAS DE LINGUAGEM: RESOLUÇÃO DE EXERCÍCIOS - ITA, VUNESP, FUNCAB, MACKENZIE E UFU - Profa. Pamba",
+        "canal": "Professora Pamba",
+        "min": 18,
+        "grau": "ita"
       }
     ],
     "Interpretação de texto": [
@@ -2015,6 +3513,27 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 161,
         "grau": "base"
+      },
+      {
+        "id": "WybxooaqdbI",
+        "nome": "Português - Hora da Verdade ITA 2022",
+        "canal": "Estratégia Militares",
+        "min": 166,
+        "grau": "ita"
+      },
+      {
+        "id": "X9q0Um07sZ8",
+        "nome": "Revisão ITA/IME Português - Resolução ITA 2019 - Erica Herédia (Aula 1)",
+        "canal": "Kuadro Oficial",
+        "min": 48,
+        "grau": "ita"
+      },
+      {
+        "id": "Ey4-iBM2wyU",
+        "nome": "Simulado Nacional ITA | Resoluções | 1ª fase | Português | Leitura do texto",
+        "canal": "Poliedro Educação",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Literatura brasileira": [
@@ -2037,6 +3556,13 @@ export const videos = {
         "nome": "Literatura para ITA e IME - Prof. Celina Gil",
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 164,
+        "grau": "ita"
+      },
+      {
+        "id": "rVY3ArTD5KQ",
+        "nome": "Simulado Nacional ITA | Resoluções | 1ª fase | Literatura | Questão 30",
+        "canal": "Poliedro Educação",
+        "min": 7,
         "grau": "ita"
       }
     ],
@@ -2083,6 +3609,34 @@ export const videos = {
         "nome": "Aspectos textuais redação IME/ITA",
         "canal": "Estratagema - Preparatório de Redação",
         "min": 52,
+        "grau": "ita"
+      },
+      {
+        "id": "ZgvAYIT1vmI",
+        "nome": "FB COMENTA - ITA 2026 - 2ª FASE - REDAÇÃO - PROFº SOUSA NUNES E DANIEL VICTOR",
+        "canal": "FB Militar",
+        "min": 23,
+        "grau": "ita"
+      },
+      {
+        "id": "w06RYEbPu54",
+        "nome": "ITA 2024: MODELO DE REDAÇÃO NOTA MÁXIMA!",
+        "canal": "Corrija-me - Redação",
+        "min": 26,
+        "grau": "ita"
+      },
+      {
+        "id": "MvT4AKXlvzI",
+        "nome": "As Melhores Redações do ITA",
+        "canal": "Catálise Vestibulares",
+        "min": 72,
+        "grau": "ita"
+      },
+      {
+        "id": "ipDOa82iFtc",
+        "nome": "Desvendando a redação do vestibular ITA 2023: Dicas e estratégias",
+        "canal": "Corrija-me - Redação",
+        "min": 40,
         "grau": "ita"
       }
     ]
@@ -2196,6 +3750,34 @@ export const videos = {
         "nome": "Revisão ITA/IME - Resolução ITA 2019 1ª Fase - Ana Catarina Hemann (Aula 1)",
         "canal": "Kuadro Oficial",
         "min": 35,
+        "grau": "ita"
+      },
+      {
+        "id": "V16_2EYE3Fs",
+        "nome": "Inglês - Resolução ITA 2016 - Ana Catarina Hemann",
+        "canal": "Kuadro Oficial",
+        "min": 46,
+        "grau": "ita"
+      },
+      {
+        "id": "8BdEA-d_c8c",
+        "nome": "Inglês - Resolução Comentada IME 2017/2018 - 2ª fase (aula 2) - Profª Ana Catarina Hemann",
+        "canal": "Kuadro Oficial",
+        "min": 43,
+        "grau": "ita"
+      },
+      {
+        "id": "o4edFdYODYk",
+        "nome": "ITA/2025 - Vídeo 2/5 - Resolução da prova de inglês - Interpretação de texto",
+        "canal": "English with Purpose by Leonardo Jordão",
+        "min": 35,
+        "grau": "ita"
+      },
+      {
+        "id": "sIZEFJflS-I",
+        "nome": "Inglês [ITA-2013, Questões de 1 a 4]",
+        "canal": "Matemática com Demóclis Rocha",
+        "min": 8,
         "grau": "ita"
       }
     ]

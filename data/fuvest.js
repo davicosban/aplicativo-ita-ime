@@ -10,7 +10,50 @@ export const aulas = {
     "Função exponencial",
     "Logaritmos"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "RPYQVqjZ5_I",
+     "nome": "FUVEST 2021 | Revisão de Função (Matemática) | 20 QUESTÕES RESOLVIDAS",
+     "canal": "Guilherme Cetrangolo",
+     "min": 118,
+     "grau": "prova"
+    },
+    {
+     "id": "HLRZOFCokro",
+     "nome": "TUDO DE FUNÇÕES PARA A FUVEST",
+     "canal": "Jef  Portela",
+     "min": 56,
+     "grau": "prova"
+    },
+    {
+     "id": "KYDBD5lhzFM",
+     "nome": "Uma questão difícil | FUVEST 2023 | Questão M02 | Resolução Segunda Fase Matemática",
+     "canal": "Professor Mateca",
+     "min": 21,
+     "grau": "prova"
+    },
+    {
+     "id": "nq1_DROHj14",
+     "nome": "FUVEST 2022 | Resolução M02 | Segunda Fase | Matemática - Função Por Partes",
+     "canal": "Professor Mateca",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "hQj_k499Mac",
+     "nome": "(FUVEST/2026) -  Função modular - Segunda fase.",
+     "canal": "Desenvolvendo Inteligência",
+     "min": 20,
+     "grau": "prova"
+    },
+    {
+     "id": "GQzTfQxPmps",
+     "nome": "FUVEST 2023 - 2ª FASE - QUESTÃO 03 - Considerando 𝐴 = {1,2,3,4} e 𝐵 = {1,2,3,4,5,6}, a)",
+     "canal": "Ricardo Semerene – Matemática",
+     "min": 24,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Progressões",
@@ -18,7 +61,36 @@ export const aulas = {
     "Progressão aritmética",
     "Progressão geométrica"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "62DgTV_tq5s",
+     "nome": "FUVEST 2020 | Questão M01 | Segunda Fase Matemática | PA",
+     "canal": "Professor Mateca",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "BYCBI0aeBIc",
+     "nome": "VESTIBULAR FUVEST 2025 - 2A FASE - QUESTÃO 5 - PROGRESSÃO ARITMÉTICA #fuvest #discursivas #2afase",
+     "canal": "Matemática com Gui Marques",
+     "min": 20,
+     "grau": "prova"
+    },
+    {
+     "id": "bHcvjLFKS5Y",
+     "nome": "FUVEST - 2ª Fase (2012) | PROGRESSÃO ARITMÉTICA (P.A.) | Q. 15 (Interdisciplinar) | Waldemática",
+     "canal": "Waldemática",
+     "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "tOJCOSa9NLU",
+     "nome": "(FUVEST) Questão 12 - Progressões",
+     "canal": "Eu sei quem faz",
+     "min": 12,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Trigonometria",
@@ -31,6 +103,27 @@ export const aulas = {
      "nome": "Geometria com Trigonometria na FUVEST. Matemática com Rafa Jesus",
      "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
      "min": 27,
+     "grau": "prova"
+    },
+    {
+     "id": "tk-EWZjVBFU",
+     "nome": "A questão + Dificil da FUVEST",
+     "canal": "Universo Narrado",
+     "min": 54,
+     "grau": "prova"
+    },
+    {
+     "id": "6dJXfoar12E",
+     "nome": "Fuvest 2027: 2ª Fase [01] Geometria Analítica e Trigonometria. Matemática.",
+     "canal": "João Diniz / Matemática",
+     "min": 40,
+     "grau": "prova"
+    },
+    {
+     "id": "pI8t9Tl63tU",
+     "nome": "QUESTÃO DE TRIGONOMETRIA DA FUVEST! APRENDA A RESOLVER - EXERCÍCIO RESOLVIDO #18 | Prof. Rafa Jesus",
+     "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+     "min": 11,
      "grau": "prova"
     }
    ]
@@ -68,6 +161,20 @@ export const aulas = {
      "canal": "Professor Mateca",
      "min": 14,
      "grau": "prova"
+    },
+    {
+     "id": "ALKFgMx7F38",
+     "nome": "SEGUNDA FASE FUVEST | Matemática  - Análise Combinatória",
+     "canal": "A Menina da Matemática",
+     "min": 27,
+     "grau": "prova"
+    },
+    {
+     "id": "8WAC997JlPA",
+     "nome": "FUVEST 2019 (1ªF - Q.55) | Probabilidade e Análise Combinatória | Waldemática",
+     "canal": "Waldemática",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -76,7 +183,36 @@ export const aulas = {
    "de": [
     "Matrizes, determinantes e sistemas"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "tKdjk9QShtc",
+     "nome": "Segunda Fase FUVEST 2021 | Questão M03 | Matemática | Discussão Sistema Linear 2x2",
+     "canal": "Professor Mateca",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "sDyr7pwdvAo",
+     "nome": "Fuvest 2021 2ª Fase - É dado o sistema linear em que p e q são números reais",
+     "canal": "Matemática Mastigada",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "Aa_Dk0KD4h8",
+     "nome": "SISTEMAS LINEARES (3e3i) - Resolução | Fuvest - Problema de Montagem do Sistema | Vídeo 3 de 3",
+     "canal": "Waldemática",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "KUEt4vHef9A",
+     "nome": "Resolução questão FUVEST 2016 - Sistemas Lineares",
+     "canal": "Pedro Kalile",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Geometria plana",
@@ -89,6 +225,34 @@ export const aulas = {
      "nome": "GEOMETRIA PLANA FUVEST - DO BÁSICO AO AVANÇADO",
      "canal": "Maior Que Zero Fuvest",
      "min": 109,
+     "grau": "prova"
+    },
+    {
+     "id": "ZE-w-aSESVI",
+     "nome": "REVISÃO FUVEST 2ª FASE - GEOMETRIA PLANA PARTE 1",
+     "canal": "Conhecendo a Matemática",
+     "min": 25,
+     "grau": "prova"
+    },
+    {
+     "id": "ajzND-Cfzog",
+     "nome": "FUVEST 2020 | 2ª Fase | M04 | Prova A | Geometria Plana & Trigonometria",
+     "canal": "Mestre Giba - Aulas de Matemática",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "V3kZo7WzKQI",
+     "nome": "Questão da FUVEST de geometria plana com TRIGONOMETRIA! Consegue resolver?",
+     "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "SKNftO_JAzs",
+     "nome": "Resolução - Questão M01 - Fuvest 2021 - Segunda Fase - Geometria Plana",
+     "canal": "Juliana Aparecida",
+     "min": 7,
      "grau": "prova"
     }
    ]
@@ -105,6 +269,48 @@ export const aulas = {
      "canal": "Jef  Portela ",
      "min": 50,
      "grau": "prova"
+    },
+    {
+     "id": "lWdBVLmUW5A",
+     "nome": "FUVEST 2022 | Resolução M04 | Segunda Fase | Matemática - Geometria Espacial",
+     "canal": "Professor Mateca",
+     "min": 20,
+     "grau": "prova"
+    },
+    {
+     "id": "cn4urYdJI_8",
+     "nome": "FUVEST 2013 | Questão M05 | Segunda Fase Matemática (Geometria Espacial)",
+     "canal": "Professor Mateca",
+     "min": 17,
+     "grau": "prova"
+    },
+    {
+     "id": "7OxyUuAeCSU",
+     "nome": "FUVEST 2012 Questão M04 Segunda Fase Matemática Geometria Espacial",
+     "canal": "Professor Mateca",
+     "min": 15,
+     "grau": "prova"
+    },
+    {
+     "id": "fbDx6TUla7k",
+     "nome": "FUVEST 2017 - 2ª Fase - Geometria Espacial e Inequação Polinomial (Caixa sem Tampa)",
+     "canal": "Waldemática",
+     "min": 17,
+     "grau": "prova"
+    },
+    {
+     "id": "UkTlcpzBhs8",
+     "nome": "CONSEGUE ESSA? OCTAEDRO - Geometria Espacial - FUVEST Segunda Fase",
+     "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+     "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "f3RPx3xdAws",
+     "nome": "FUVEST 2015 - 2ª Fase | TRIGONOMETRIA e GEOMETRIA Espacial | Resolução DETALHADA",
+     "canal": "Waldemática",
+     "min": 21,
+     "grau": "prova"
     }
    ]
   },
@@ -120,6 +326,20 @@ export const aulas = {
      "canal": "Matemáticos Anônimos",
      "min": 56,
      "grau": "prova"
+    },
+    {
+     "id": "NNC312gMyio",
+     "nome": "FUVEST 2022 | Resolução M05 | Segunda Fase | Matemática - Geometria Analítica",
+     "canal": "Professor Mateca",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "MAKLfSRT6_c",
+     "nome": "FUVEST 2017 (2ª Fase) - Resolução - Geometria Analítica",
+     "canal": "Waldemática",
+     "min": 20,
+     "grau": "prova"
     }
    ]
   },
@@ -129,7 +349,43 @@ export const aulas = {
     "Polinômios",
     "Números complexos"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "JP4iEbrGCdA",
+     "nome": "FUVEST 2013 - Segunda fase - Questão M.6 - Polinômios é números complexos",
+     "canal": "Gean Júnior Amorim",
+     "min": 33,
+     "grau": "prova"
+    },
+    {
+     "id": "jGQ5CsHpeOk",
+     "nome": "Uma questão de números complexos da Fuvest.",
+     "canal": "Reginaldo Filho - Tutor de exatas.",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "3P_TV86zQz0",
+     "nome": "M06 FUVEST 𝘚𝘦𝘨𝘶𝘯𝘥𝘢 𝘍𝘢𝘴𝘦 Matemática 2023 (números complexos)",
+     "canal": "QED",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "WgAUCbj111U",
+     "nome": "Operações COMPLEXAS FUVEST 2015 - Matemática M04 - Números Complexos - 2ªfase3°dia - Aulas A+",
+     "canal": "Aulas A+",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "OtwZy3BuOLQ",
+     "nome": "Questão 4 Números complexos: FUVEST 2011 segunda fase",
+     "canal": "Desenvolvendo Inteligência",
+     "min": 32,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Provas resolvidas",
@@ -175,6 +431,41 @@ export const aulas = {
      "nome": "UN Resolve - FUVEST 2a fase | Matemática",
      "canal": "Universo Narrado",
      "min": 71,
+     "grau": "prova"
+    },
+    {
+     "id": "qWFFy45vQRY",
+     "nome": "Questões + DIFÍCEIS da FUVEST",
+     "canal": "Universo Narrado",
+     "min": 40,
+     "grau": "prova"
+    },
+    {
+     "id": "5WRU078fCEI",
+     "nome": "Resolução FUVEST 2023 2ª FASE | Parte 1| Matemática | Prof. Gabs ✅",
+     "canal": "Prof Gabs",
+     "min": 103,
+     "grau": "prova"
+    },
+    {
+     "id": "1bXMHyj0V8I",
+     "nome": "Resolução FUVEST 2024 - 2ª FASE | Matemática | Dissecando Provas",
+     "canal": "Prof. Gabriel Gonzalez - Vestibular",
+     "min": 82,
+     "grau": "prova"
+    },
+    {
+     "id": "C1MnRDukDfA",
+     "nome": "AULÃO FUVEST SEGUNDA FASE - MATEMÁTICA",
+     "canal": "Matemáticos Anônimos",
+     "min": 84,
+     "grau": "prova"
+    },
+    {
+     "id": "XTfkyMhLKFY",
+     "nome": "CORREÇÃO FUVEST SEGUNDA FASE 2027 - MATEMÁTICA",
+     "canal": "Matemáticos Anônimos",
+     "min": 136,
      "grau": "prova"
     }
    ]
@@ -222,6 +513,27 @@ export const aulas = {
      "canal": "Professor Boaro",
      "min": 61,
      "grau": "prova"
+    },
+    {
+     "id": "hBQm9Xd2rNs",
+     "nome": "Revisão: FÍSICA | FUVEST 2ª Fase",
+     "canal": "Universo Narrado",
+     "min": 86,
+     "grau": "prova"
+    },
+    {
+     "id": "0fJ0J64NdB8",
+     "nome": "DINÂMICA | FUVEST - UNESP - UNCAMP | Professor Boaro",
+     "canal": "Professor Boaro",
+     "min": 56,
+     "grau": "prova"
+    },
+    {
+     "id": "RfAF7m6cBk0",
+     "nome": "DINÂMICA - FUVEST | UNESP | UNICAMP - Parte 3 - Teoria + Exerc. | Professor Boaro - Cai TOOODO ano",
+     "canal": "Professor Boaro",
+     "min": 51,
+     "grau": "prova"
     }
    ]
   },
@@ -242,6 +554,48 @@ export const aulas = {
      "canal": "Professor Boaro",
      "min": 56,
      "grau": "vestibular"
+    },
+    {
+     "id": "xiP__EbPrhM",
+     "nome": "Física Resolvida - Vídeo Aula: Questão/Exercício Fuvest 2013 - Colisão, pressão e energia cinética",
+     "canal": "Prof. Carlos Leandro - Física Resolvida",
+     "min": 24,
+     "grau": "prova"
+    },
+    {
+     "id": "K_PLOfRe9OM",
+     "nome": "Energia e quantidade de movimento - FUVEST - Física Passo a Passo",
+     "canal": "Física Passo a Passo com Jeferson Felix",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "u1GM_YQW7kA",
+     "nome": "🟢 FÍSICA / FUVEST 2026 / QUESTÃO F04 / 2ª FASE / O Homem-Aranha está na parede do 7º andar de um ...",
+     "canal": "Professora Laís Corrêa",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "3KWVdxKl1Qs",
+     "nome": "FÍSICA - Questão da FUVEST/SP - ENERGIA MECÂNICA",
+     "canal": "Estúdio de Física",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "fXAYQU1Yz9A",
+     "nome": "FUVEST 1a fase: questão conceitual de colisão",
+     "canal": "Física Resolve",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "sJANYTVYy9E",
+     "nome": "RESOLUÇÃO Fuvest 2023 | Física - Choque elástico/inelástico | Vestibulando",
+     "canal": "Vestibulando",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   },
@@ -250,14 +604,72 @@ export const aulas = {
    "de": [
     "Hidrostática"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "wYALuX0hYHc",
+     "nome": "FUVEST/SP - FÍSICA - HIDROSTÁTICA ( EMPUXO)",
+     "canal": "Estúdio de Física",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "uj0NxooWygE",
+     "nome": "[Questão Comentada] - FUVEST 2016 - Tema: HIDROSTÁTICA - EMPUXO",
+     "canal": "Estação 14 : Escola de Exatas",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "_oJlnBksYzQ",
+     "nome": "🔴 FÍSICA / FUVEST 2024 / 2ª FASE / QUESTÃO F02 / No manual de instalação de um filtro de torneira...",
+     "canal": "Professora Laís Corrêa",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "EDIRyGUqZhY",
+     "nome": "Pressão e Força - Fuvest - Física Passo a Passo",
+     "canal": "Física Passo a Passo com Jeferson Felix",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Termologia",
    "de": [
     "Termologia"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "jD6_-dJKQ9I",
+     "nome": "Termologia Aplicada: O Guia Definitivo para Fuvest Unicamp e Unesp | Professor  Boaro",
+     "canal": "Professor Boaro",
+     "min": 61,
+     "grau": "prova"
+    },
+    {
+     "id": "LxTgPAOWQ08",
+     "nome": "FUVEST 2021 - QUESTÃO 02 - Física (2ª Fase) | Forças, Pressão e Termologia",
+     "canal": "Física com Samuca",
+     "min": 19,
+     "grau": "prova"
+    },
+    {
+     "id": "oDbdhcFbX2k",
+     "nome": "Fuvest 2020   2ª Fase   Transformação adiabática Energia Interna Pressão e Temperatura",
+     "canal": "DaLuz Aulas",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "NXXLoukL-Hs",
+     "nome": "Fluxo de calor - Fuvest - Física Passo a Passo",
+     "canal": "Física Passo a Passo com Jeferson Felix",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Ondas",
@@ -265,14 +677,86 @@ export const aulas = {
     "Ondulatória",
     "Movimento harmônico simples"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "sU3GCJX19Sk",
+     "nome": "🟢 FÍSICA / FUVEST 2026 / QUESTÃO F06 / 2ª FASE / A Terra recebe energia do Sol principalmente  ...",
+     "canal": "Professora Laís Corrêa",
+     "min": 19,
+     "grau": "prova"
+    },
+    {
+     "id": "YrzQ1AT79gI",
+     "nome": "🔵 FÍSICA / FUVEST 2025 / QUESTÃO F04 / 2ª FASE / PROVA A / Ondas sísmicas são ondas que se ...",
+     "canal": "Professora Laís Corrêa",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "3g4cFVBnokE",
+     "nome": "FUVEST 2019 discursiva de física questão 6, Experimento com cuba de um ondas",
+     "canal": "Remo Noronha Física e Matemática",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "g2D29gAYrC4",
+     "nome": "Resolução FUVEST 2026 (Física): Ondulatória — comprimento de onda",
+     "canal": "Professor Filatte",
+     "min": 9,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Óptica",
    "de": [
     "Óptica"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "TKYJM3LvHF0",
+     "nome": "FUVEST 2023/2 - 2ª fase - Q2 - O telescópio espacial James Webb lançado em 2021 é, em muito sentidos",
+     "canal": "Prof Gabs",
+     "min": 21,
+     "grau": "prova"
+    },
+    {
+     "id": "BeF__q1VMEY",
+     "nome": "FUVEST | 2a fase | óptica geométrica | semelhança de triângulos",
+     "canal": "Física Diferente",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "4uYCm9BYLPw",
+     "nome": "FUVEST 2010 - Q89 - Uma determinada montagem óptica é composta por um anteparo, uma máscara com",
+     "canal": "Prof Gabs",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "qb3TqpByza4",
+     "nome": "A FUVEST COBROU A FÍSICA DAS CÂMERAS DOS SMARTPHONES! | Questão 60",
+     "canal": "Minds - Um curso de Física",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "12e0xgYpJaI",
+     "nome": "Me pediram: Questão da FUVEST de 1998 sobre refração",
+     "canal": "João Caribé",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "GcjHAI4z22Y",
+     "nome": "Fuvest 2020 - Física - Questão 76 - Óptica (Poder de Resolução)",
+     "canal": "Acertou Passou",
+     "min": 11,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Eletrostática",
@@ -293,6 +777,20 @@ export const aulas = {
      "canal": "Professor Boaro",
      "min": 60,
      "grau": "prova"
+    },
+    {
+     "id": "cxqXNSqPU5o",
+     "nome": "FUVEST 2022 2a FASE - ELETROSTÁTICA E DINÂMICA - QUESTÃO RESOLVIDA",
+     "canal": "professor biga",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "0CKcJr_zN1U",
+     "nome": "FÍSICA FUVEST 2022 2a FASE - ELETROSTÁTICA - QUESTÃO RESOLVIDA",
+     "canal": "professor biga",
+     "min": 11,
+     "grau": "prova"
     }
    ]
   },
@@ -302,14 +800,65 @@ export const aulas = {
     "Eletrodinâmica",
     "Eletromagnetismo"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "EQnAgQgT0T0",
+     "nome": "REVISÃO - FÍSICA - FORÇA MAGNÉTICA - SEGUNDA FASE - FUVEST",
+     "canal": "Matemática com Samuca",
+     "min": 80,
+     "grau": "prova"
+    },
+    {
+     "id": "iw34qgsmpU4",
+     "nome": "FUVEST - 2017 - 1° FASE - QUESTÃO 62",
+     "canal": "ABC da FÍSICA",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "WGdHZNqF0zQ",
+     "nome": "FUVEST 2017   Eletromagnetismo",
+     "canal": "Física com Ítalo Feitosa",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Física moderna",
    "de": [
     "Física moderna"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "Wa1AzQlQEqE",
+     "nome": "RESOLUÇÃO DA QUESTÃO 6 – FUVEST 2ª FASE (FÍSICA) 2026 FÍSICA MODERNA",
+     "canal": "Física para Vestibulares",
+     "min": 20,
+     "grau": "prova"
+    },
+    {
+     "id": "0aKMm-pyWyI",
+     "nome": "🟢 FÍSICA / FUVEST 2026 / QUESTÃO F02 / 2ª FASE / Um dos decaimentos radioativos mais relevantes  ...",
+     "canal": "Professora Laís Corrêa",
+     "min": 17,
+     "grau": "prova"
+    },
+    {
+     "id": "m8ov93_Av0Q",
+     "nome": "Fuvest 2020 - 2ªFase: Decaimento de Núcleos , Aniquilação Pósitron Elétron",
+     "canal": "DaLuz Aulas",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "OLMggByiEfQ",
+     "nome": "Resolução FUVEST 2026 (Física): Em 1905, Albert Einstein propôs que a luz, um tipo de radiação…",
+     "canal": "Professor Filatte",
+     "min": 11,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Provas resolvidas",
@@ -363,6 +912,41 @@ export const aulas = {
      "canal": "Professor Boaro",
      "min": 94,
      "grau": "prova"
+    },
+    {
+     "id": "Zx_aCj4cCfs",
+     "nome": "FUVEST 2022 Segunda Fase | Resolução de Física  🐧 Professor Pinguim",
+     "canal": "Professor Pinguim | Física",
+     "min": 66,
+     "grau": "prova"
+    },
+    {
+     "id": "vrq5HvMlwTk",
+     "nome": "🟢 FÍSICA / FUVEST 2026 / 2ª  FASE / TODAS AS QUESTÕES DE FÍSICA  / COMPLETO",
+     "canal": "Professora Laís Corrêa",
+     "min": 82,
+     "grau": "prova"
+    },
+    {
+     "id": "p6AJY01m_9Q",
+     "nome": "🔴 FÍSICA / FUVEST 2024 / 2ª  FASE / TODAS AS QUESTÕES DE FÍSICA  / COMPLETO",
+     "canal": "Professora Laís Corrêa",
+     "min": 74,
+     "grau": "prova"
+    },
+    {
+     "id": "U90gmPnogDo",
+     "nome": "Fuvest 2024 2ª Fase | RESOLUÇÃO",
+     "canal": "Fisiquei",
+     "min": 77,
+     "grau": "prova"
+    },
+    {
+     "id": "sx13AXIAKMg",
+     "nome": "Resolução 2ª Fase - FUVEST 2027 (Física)",
+     "canal": "Prof. Ricci",
+     "min": 35,
+     "grau": "prova"
     }
    ]
   }
@@ -374,14 +958,58 @@ export const aulas = {
     "Atomística, tabela periódica e ligações",
     "Matéria e separação de misturas"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "qAAmEp0F6Rk",
+     "nome": "RESOLUÇÃO FUVEST 2027 2ª FASE – Ligações Químicas e Princípio de Le Chatelier | Questão 5",
+     "canal": "Professor Fabricio Valverde",
+     "min": 24,
+     "grau": "prova"
+    },
+    {
+     "id": "gvbjsLMyx1U",
+     "nome": "Geometria Molecular #ENEM #FUVEST #Vestibular",
+     "canal": "Suprema Química",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "dbRwjeYPlt0",
+     "nome": "RESOLUÇÃO FUVEST (1 FASE ) - LIGAÇÕES QUÍMICAS",
+     "canal": "Café com química - Prof Michel",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "ZnBCk6-M84k",
+     "nome": "RESOLUÇÃO FUVEST (1 FASE ) - FORÇAS INTERMOLECULARES",
+     "canal": "Café com química - Prof Michel",
+     "min": 6,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Funções inorgânicas",
    "de": [
     "Ácidos, bases, sais e óxidos"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "MuSoOotcyHY",
+     "nome": "✅ FUVEST TOP 7 ASSUNTOS QUE MAIS CAEM NAS PROVAS - Aula 7 - As Reações Inorgânicas",
+     "canal": "Tutorial de Química com Professor Everson",
+     "min": 15,
+     "grau": "prova"
+    },
+    {
+     "id": "r_Mjtd_sgh8",
+     "nome": "EXERCÍCIO FUVEST - REAÇÕES INORGÂNICAS",
+     "canal": "Hércules Dourado",
+     "min": 12,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Estequiometria e gases",
@@ -389,7 +1017,36 @@ export const aulas = {
     "Estequiometria",
     "Gases"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "22TMZtH9ES0",
+     "nome": "Questão FUVEST - ESTEQUIOMETRIA NA FUVEST 2026: 2 QUESTÕES RESOLVIDAS",
+     "canal": "Professor Fabricio Valverde",
+     "min": 20,
+     "grau": "prova"
+    },
+    {
+     "id": "tf3NwNxNtBg",
+     "nome": "Questão FUVEST/2022 - Estequiometria",
+     "canal": "A tal da Química",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "8B0vhkI1kOg",
+     "nome": "Questão FUVEST/2011 - Gases (2)",
+     "canal": "A tal da Química",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "fktt3fxT2pc",
+     "nome": "FUVEST | 2026 | QUESTÃO 01 (2ª FASE): Óxido de Cálcio, Estequiometria de CO₂ e Cinética Química",
+     "canal": "QUIMÁTICA | PROF. RAFAEL IZIDORO",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Soluções",
@@ -404,6 +1061,34 @@ export const aulas = {
      "canal": "Química Arcadas",
      "min": 48,
      "grau": "prova"
+    },
+    {
+     "id": "wNbnEwcknIQ",
+     "nome": "EXERCÍCIOS SOBRE SOLUÇÕES: (Fuvest) A efervescência observada, ao se abrir uma garrafa ....",
+     "canal": "Química com Eltonlins",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "ArxPNvtR8H0",
+     "nome": "Questão FUVEST/2020 - Concentração de Soluções",
+     "canal": "A tal da Química",
+     "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "GmgoZbbcceY",
+     "nome": "Questão FUVEST/2023 - Titulação",
+     "canal": "A tal da Química",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "yNggXGCFzGA",
+     "nome": "Questão FUVEST/2016 - Concentração de Soluções",
+     "canal": "A tal da Química",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -413,7 +1098,36 @@ export const aulas = {
     "Termoquímica",
     "Cinética"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "vW7NlVQovBQ",
+     "nome": "Revisão 2019 - FUVEST e UNICAMP - Segunda fase - Aula 06 - Termoquímica",
+     "canal": "Química do Amigo",
+     "min": 32,
+     "grau": "prova"
+    },
+    {
+     "id": "pyafZyfPARo",
+     "nome": "RESOLUÇÃO FUVEST 2027 2ª FASE – CINÉTICA QUÍMICA E TERMOQUÍMICA | Questão 1",
+     "canal": "Professor Fabricio Valverde",
+     "min": 23,
+     "grau": "prova"
+    },
+    {
+     "id": "f3pp1759QKw",
+     "nome": "EXERCÍCIOS FUVEST 2014: TERMOQUÍMICA, ESTEQUIOMETRIA, CINÉTICA E ORGÂNICA. DICAS LEGAIS. VEM COMIGO.",
+     "canal": "Claudia Regina Quimica",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "R_Ysj52QQ5A",
+     "nome": "Questão FUVEST/2024 - Termoquímica",
+     "canal": "A tal da Química",
+     "min": 6,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Equilíbrio químico",
@@ -434,6 +1148,20 @@ export const aulas = {
      "canal": "QuimicoTv",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "FWrCR-On4SI",
+     "nome": "FUVEST - Equilíbrio Químico",
+     "canal": "Professor Gabriel Cabral",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "yUUOVym_a2Y",
+     "nome": "Equilíbrio químico explicado com questão da Fuvest.",
+     "canal": "Química com Vinicius",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   },
@@ -442,7 +1170,50 @@ export const aulas = {
    "de": [
     "Eletroquímica"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "BEgQg4OBn78",
+     "nome": "Revisão 2019 - FUVEST e UNICAMP - Segunda fase - Aula 05 - Eletroquímica",
+     "canal": "Química do Amigo",
+     "min": 45,
+     "grau": "prova"
+    },
+    {
+     "id": "y4UD2MZ2EKA",
+     "nome": "RESOLUÇÃO FUVEST 2027 2ª FASE – ELETRÓLISE AQUOSA | Questão 2",
+     "canal": "Professor Fabricio Valverde",
+     "min": 31,
+     "grau": "prova"
+    },
+    {
+     "id": "32L2A_EjVDY",
+     "nome": "Prova da Fuvest 2018 Segunda Fase Resolução da Específica de Química Questão 3 Pilhas em Série",
+     "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
+     "min": 21,
+     "grau": "prova"
+    },
+    {
+     "id": "njEQVB7H1kw",
+     "nome": "QUESTÃO COMENTADA FUVEST/2018 (Eletroquímica)",
+     "canal": "Química com Victaum",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "-e-HOJv3ebc",
+     "nome": "Questão FUVEST/2014 - Eletroquímica",
+     "canal": "A tal da Química",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "ztu2q6C7jCw",
+     "nome": "FUVEST 2023 Segunda Fase Química Questão 5 - Eletroquímica (Pilhas)",
+     "canal": "Prof. Marcos Autuori",
+     "min": 15,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Química orgânica",
@@ -466,6 +1237,34 @@ export const aulas = {
      "canal": "Aulas A+",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "_PrU3YS3xoQ",
+     "nome": "RESOLUÇÃO FUVEST 2027 2ª FASE – HIDROGENAÇÃO CATALÍTICA E ESTEQUIOMETRIA | Questão 4",
+     "canal": "Professor Fabricio Valverde",
+     "min": 38,
+     "grau": "prova"
+    },
+    {
+     "id": "jCyAA2JOSXA",
+     "nome": "Questão FUVEST  2026 - Açafrão - Determinação do Teor de Safranal por Extração Líquido-Líquido",
+     "canal": "Professor Fabricio Valverde",
+     "min": 34,
+     "grau": "prova"
+    },
+    {
+     "id": "xC6z3AH3yN0",
+     "nome": "Simulado de Revisão de Química para a Segunda Fase da Fuvest Reações Orgânicas Regra de Markovnikov",
+     "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
+     "min": 21,
+     "grau": "prova"
+    },
+    {
+     "id": "0C9MZZknVhg",
+     "nome": "Questão comentada FUVEST/2020 segunda fase (Química orgânica)",
+     "canal": "Química com Victaum",
+     "min": 15,
+     "grau": "prova"
     }
    ]
   },
@@ -475,7 +1274,15 @@ export const aulas = {
     "Química ambiental",
     "Petróleo"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "mtk0WbWE2dA",
+     "nome": "Chuva ácida na FUVEST 2ºFase 2022",
+     "canal": "Aqui Tem Química",
+     "min": 12,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Provas resolvidas",
@@ -521,6 +1328,48 @@ export const aulas = {
      "nome": "Resolução da Prova de Química da FUVEST 2020 - 1ª Fase - Professor Prazeres",
      "canal": "Professor Prazeres",
      "min": 44,
+     "grau": "prova"
+    },
+    {
+     "id": "pvZtzWeqDhc",
+     "nome": "REVISÃO FUVEST | Segunda Fase | Química",
+     "canal": "Professor Igor Química",
+     "min": 138,
+     "grau": "prova"
+    },
+    {
+     "id": "4qV4bzmxoYw",
+     "nome": "Hora da Verdade FUVEST 2026 2ª FASE - Química - Prof. Guilherme Alves",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 113,
+     "grau": "prova"
+    },
+    {
+     "id": "ra2_gXZq6t8",
+     "nome": "CORREÇÃO | FUVEST 2024 | Química",
+     "canal": "Professor Igor Química",
+     "min": 93,
+     "grau": "prova"
+    },
+    {
+     "id": "Sd4R0N2BPOk",
+     "nome": "📝 FUVEST 2025 2ªFASE – QUÍMICA – RESOLUÇÃO DETALHADA",
+     "canal": "Gabriel Chaves - Química pra Valer",
+     "min": 151,
+     "grau": "prova"
+    },
+    {
+     "id": "qkdm2a8nJuI",
+     "nome": "Química - Resolução Fuvest 2018 (2ª fase)  - Markan Filho",
+     "canal": "Kuadro Oficial",
+     "min": 50,
+     "grau": "prova"
+    },
+    {
+     "id": "GG0mN-tO2oM",
+     "nome": "Fuvest 2027 - Segunda fase. Resolução de Química",
+     "canal": "Prof. Francisco Malva - Química",
+     "min": 105,
      "grau": "prova"
     }
    ]
@@ -592,6 +1441,20 @@ export const aulas = {
      "canal": "Paulo Jubilut",
      "min": 26,
      "grau": "vestibular"
+    },
+    {
+     "id": "u_616TNNGY0",
+     "nome": "Dicas de BIOLOGIA (Fotossíntese) - FUVEST",
+     "canal": "CAEP Interativo",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "JqkUPucrhBM",
+     "nome": "FUVEST 2019 | 2ª Fase | Questão B5 | Prof. Paulada",
+     "canal": "SE LIGA NA BIO",
+     "min": 8,
+     "grau": "prova"
     }
    ]
   },
@@ -688,6 +1551,13 @@ export const aulas = {
      "canal": "Link na Bio",
      "min": 75,
      "grau": "prova"
+    },
+    {
+     "id": "16mqL7EIrnU",
+     "nome": "Questão de Genética - Genética Mendeliana (FUVEST SP) (2)",
+     "canal": "Biologames",
+     "min": 6,
+     "grau": "prova"
     }
    ]
   },
@@ -721,6 +1591,20 @@ export const aulas = {
      "nome": "REVISÃO FUVEST 1ª FASE – Biologia: 8 questões que mostram o que mais cai (inclui FUVEST 2026)",
      "canal": "Prof. Tiago Brigido",
      "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "BAtQ-VmoFiQ",
+     "nome": "EXERCÍCIO RESOLVIDO - EVOLUÇÃO (FUVEST)",
+     "canal": "Prof. Pedro Vendramini",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "0RJN3Nn9X3g",
+     "nome": "EXERCÍCIO RESOLVIDO - DARWINISMO (FUVEST)",
+     "canal": "Prof. Pedro Vendramini",
+     "min": 6,
      "grau": "prova"
     }
    ]
@@ -763,6 +1647,20 @@ export const aulas = {
      "canal": "Me Gusta Bio",
      "min": 85,
      "grau": "vestibular"
+    },
+    {
+     "id": "IuaQGewnJAM",
+     "nome": "ECOLOGIA e DOENÇAS - FUVEST 2027",
+     "canal": "Prof. Lucas Bio",
+     "min": 194,
+     "grau": "prova"
+    },
+    {
+     "id": "m_n-ZR5G_aY",
+     "nome": "EXERCÍCIO RESOLVIDO - ECOLOGIA (FUVEST)",
+     "canal": "Prof. Pedro Vendramini",
+     "min": 6,
+     "grau": "prova"
     }
    ]
   },
@@ -804,6 +1702,20 @@ export const aulas = {
      "canal": "QUIBIO com Vitor Considera",
      "min": 86,
      "grau": "vestibular"
+    },
+    {
+     "id": "aKZtrXhrcrI",
+     "nome": "FUVEST 2021 - 1ª Fase (Prova V) - Questão 31 - Considere três espécies de plantas (X, Y e Z) e suas",
+     "canal": "BIOUNIVERSO1",
+     "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "Z2dnlx2F1Bg",
+     "nome": "FUVEST 2021 - 1ª Fase (primeira fase) - Prova V - Questão 31 (#31) - Vegetais, botânica, cladograma",
+     "canal": "Biologia com o Prof. Gleidson",
+     "min": 8,
+     "grau": "prova"
     }
    ]
   },
@@ -893,6 +1805,27 @@ export const aulas = {
      "canal": "Pedro Assaad | ENEM 2027",
      "min": 28,
      "grau": "vestibular"
+    },
+    {
+     "id": "UsEvTfXTlqk",
+     "nome": "FISIOLOGIA HUMANA e EVOLUÇÃO - FUVEST 2027",
+     "canal": "Prof. Lucas Bio",
+     "min": 195,
+     "grau": "prova"
+    },
+    {
+     "id": "0UPbwsSERsQ",
+     "nome": "Resumão do Vitão - Fisiologia Humana - Ciclo Menstrual - Conteúdo + 7 Exercícios ENEM UERJ FUVEST",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 34,
+     "grau": "prova"
+    },
+    {
+     "id": "cpjofmv-2yQ",
+     "nome": "BIOLOGIA FUVEST 2: fisiologia humana e ecologia | em 22 minutos",
+     "canal": "Rota Sem Cursinho - ENEM e Concursos Nível Médio",
+     "min": 22,
+     "grau": "prova"
     }
    ]
   },
@@ -934,6 +1867,34 @@ export const aulas = {
      "canal": "Yoyo Vestibular",
      "min": 16,
      "grau": "vestibular"
+    },
+    {
+     "id": "GupFDZX3Vf0",
+     "nome": "As doenças que a FUVEST mais cobra e como acertar todas as questões",
+     "canal": "GabaritaGeo Vestibular",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "-ZU_2qZEML0",
+     "nome": "FUVEST 2026 - A vacina contra adengue co-desenvolvida pelo Brasil a Qdenga começou a ser oferecida",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "7RcOcMxBkOA",
+     "nome": "FUVEST 2026 - Após a confirmação da primeira morte humana por gripe aviária nos Estados Unidos",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "KGop1yVjw7Q",
+     "nome": "FUVEST 2026 - IMUNIZAÇÃO DE REBANHO - BIOLOPES",
+     "canal": "biolopes",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   },
@@ -975,6 +1936,48 @@ export const aulas = {
      "canal": "Prof. Guilherme Goulart - Biologia",
      "min": 99,
      "grau": "prova"
+    },
+    {
+     "id": "DF1CIi5NEN4",
+     "nome": "A NOVA FUVEST mudou: resolvemos o Simulado 2 de Biologia questão por questão",
+     "canal": "BIOATP",
+     "min": 144,
+     "grau": "prova"
+    },
+    {
+     "id": "kv9YLx8tjPc",
+     "nome": "CORREÇÃO FUVEST 2027",
+     "canal": "BIOATP",
+     "min": 109,
+     "grau": "prova"
+    },
+    {
+     "id": "1xpX_sydZkM",
+     "nome": "Resolução 2ª Fase FUVEST 2020",
+     "canal": "Me Gusta Bio",
+     "min": 71,
+     "grau": "prova"
+    },
+    {
+     "id": "xi2cQS0N1xg",
+     "nome": "Resolução Comentada FUVEST 2024 Segunda Fase - BIOLOGIA",
+     "canal": "Biologia com Claudio Porto",
+     "min": 42,
+     "grau": "prova"
+    },
+    {
+     "id": "kL_uiC4IW4o",
+     "nome": "Resolução da 2ª Fase da Fuvest 2023 - Biologia com Pâm",
+     "canal": "Pro das Pros",
+     "min": 36,
+     "grau": "prova"
+    },
+    {
+     "id": "xg6jSggKq_8",
+     "nome": "BIOLOGIA MAIS - FUVEST 2019 - 2ª FASE (RESOLUÇÃO COMENTADA)",
+     "canal": "Fernando Belan",
+     "min": 44,
+     "grau": "prova"
     }
    ]
   }
@@ -1011,6 +2014,20 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 26,
      "grau": "base"
+    },
+    {
+     "id": "T-wxxlWVOBQ",
+     "nome": "História Antiga e Moderna para FUVEST 2ª FASE - Prof. Ale Lopes",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 164,
+     "grau": "prova"
+    },
+    {
+     "id": "gP_fgnHwio4",
+     "nome": "Questão 1 História Usp (Fuvest) 2013 - Triunvirato",
+     "canal": "Canal História",
+     "min": 14,
+     "grau": "prova"
     }
    ]
   },
@@ -1052,6 +2069,13 @@ export const aulas = {
      "canal": "História Online",
      "min": 10,
      "grau": "prova"
+    },
+    {
+     "id": "bswQBOhAPK4",
+     "nome": "FUVEST 2ª Fase: Como Resolver Questões Dissertativas de História | Tema: Feudalismo",
+     "canal": "História Online",
+     "min": 24,
+     "grau": "prova"
     }
    ]
   },
@@ -1086,6 +2110,13 @@ export const aulas = {
      "canal": "Profe Alê Lopes I Repertório e Humanidades",
      "min": 74,
      "grau": "vestibular"
+    },
+    {
+     "id": "Hn5d6gEyGcY",
+     "nome": "Resumo América Colonial, África e Idade Moderna (1400-1700) (História para Fuvest - Segunda Fase)",
+     "canal": "Rafael Deangelo",
+     "min": 143,
+     "grau": "prova"
     }
    ]
   },
@@ -1134,6 +2165,20 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 50,
      "grau": "vestibular"
+    },
+    {
+     "id": "Ijb8wyKpQ8Q",
+     "nome": "REVISÃO | HISTÓRIA PARA A FUVEST | REVOLUÇÃO INDUSTRIAL",
+     "canal": "Professor Baglini",
+     "min": 150,
+     "grau": "prova"
+    },
+    {
+     "id": "Gqfm2jrA-Qg",
+     "nome": "Questão 4 história Usp Fuvest 2013 - Destino Manifesto",
+     "canal": "Canal História",
+     "min": 19,
+     "grau": "prova"
     }
    ]
   },
@@ -1189,6 +2234,20 @@ export const aulas = {
      "canal": "Vestibular em cena",
      "min": 9,
      "grau": "prova"
+    },
+    {
+     "id": "6_AaTwo2uhQ",
+     "nome": "FUVEST 2ª Fase: Como Resolver Questões Dissertativas de História | Tema: 2ª Guerra Mundial",
+     "canal": "História Online",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "bgl6S_vlLpM",
+     "nome": "Questão 5 história Usp Fuvest 2013 - Revolução dos Cravos",
+     "canal": "Canal História",
+     "min": 19,
+     "grau": "prova"
     }
    ]
   },
@@ -1230,6 +2289,34 @@ export const aulas = {
      "canal": "Proenem - Enem 2027",
      "min": 29,
      "grau": "vestibular"
+    },
+    {
+     "id": "Rf3d4dDfVVc",
+     "nome": "HISTÓRIA DA AMÉRICA NA FUVEST | REVISÃO FUVEST HISTÓRIA",
+     "canal": "Historizando",
+     "min": 28,
+     "grau": "prova"
+    },
+    {
+     "id": "sQ4NZC3aDxU",
+     "nome": "Fuvest 2026 - Revisão de História para o vestibular: Colonização da América",
+     "canal": "História Online",
+     "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "CeqqMmLMiHo",
+     "nome": "AMÉRICA LATINA - TRANSFORMAÇÕES NO SÉC. XX - FUVEST / UNICAMP [#03] | Terra Negra História",
+     "canal": "Terra Negra",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "Lum8PHggp9k",
+     "nome": "Reta Final FUVEST - História da América",
+     "canal": "Eduardo Baez",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -1264,6 +2351,20 @@ export const aulas = {
      "canal": "Partiu Universidade",
      "min": 29,
      "grau": "vestibular"
+    },
+    {
+     "id": "bUh1Amxf-kY",
+     "nome": "FUVEST - Os limites territoriais da América portuguesa",
+     "canal": "Prof. André - História em Casa",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "m_ws041dVTo",
+     "nome": "CORRIGINDO A FUVEST #1 | Fuvest 2021 – 2ª Fase (H06) | Brasil Colonial e Economia",
+     "canal": "officina_jotacoral",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -1353,6 +2454,27 @@ export const aulas = {
      "canal": "HISTORIAR-TE",
      "min": 14,
      "grau": "base"
+    },
+    {
+     "id": "FpPZ6baau7s",
+     "nome": "SEGUNDA FASE FUVEST | HISTÓRIA | ERA VARGAS",
+     "canal": "Profe Alê Lopes I Repertório e Humanidades",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "_8SUZ5TeoQc",
+     "nome": "FUVEST - República brasileira e a imagem feminina",
+     "canal": "Prof. André - História em Casa",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "rkZDABz1n98",
+     "nome": "Reta Final - FUVEST - História do Brasil",
+     "canal": "Eduardo Baez",
+     "min": 28,
+     "grau": "prova"
     }
    ]
   },
@@ -1386,6 +2508,41 @@ export const aulas = {
      "nome": "RESOLUÇÃO FUVEST 2023 | História | Gabarito Comentado Primeira Fase",
      "canal": "Prof. Bruno Medeiros - História",
      "min": 41,
+     "grau": "prova"
+    },
+    {
+     "id": "e1nfedjMlmo",
+     "nome": "FUVEST 2026 - 2ª Fase | Resolução de  História",
+     "canal": "História é Vida",
+     "min": 50,
+     "grau": "prova"
+    },
+    {
+     "id": "-7L46pk5yyA",
+     "nome": "Hora da Verdade FUVEST 2023 2ª Fase - História - Prof. Ale Lopes",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 123,
+     "grau": "prova"
+    },
+    {
+     "id": "vzkUcakj-jQ",
+     "nome": "FUVEST 2ª FASE: REVISÃO HISTÓRIA (a mais completa do Youtube)",
+     "canal": "Prof. Vareta Geo Raiz",
+     "min": 40,
+     "grau": "prova"
+    },
+    {
+     "id": "gF7STN6aYz4",
+     "nome": "Como Gabaritar História Geral na Fuvest 2027",
+     "canal": "História Online",
+     "min": 99,
+     "grau": "prova"
+    },
+    {
+     "id": "pO8GCUavdX8",
+     "nome": "Vestibular 2ª fase: Fuvest e Unesp (História Geral)",
+     "canal": "História Online",
+     "min": 77,
      "grau": "prova"
     }
    ]
@@ -1464,6 +2621,27 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 20,
      "grau": "vestibular"
+    },
+    {
+     "id": "Yj7fxOYblVc",
+     "nome": "RELEVO DE SÃO PAULO COM JEANGRAFIA | FUVEST | GEOGRAFIA|",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 19,
+     "grau": "prova"
+    },
+    {
+     "id": "y85EDeIUnPQ",
+     "nome": "Fuvest 2ª fase 2027 | Geografia | Relevo de São Paulo | GabaritaGeo",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 23,
+     "grau": "prova"
+    },
+    {
+     "id": "9VwqcbXl9gc",
+     "nome": "Vulcanismo - FUVEST 2008 - Q_007",
+     "canal": "4QUATROS",
+     "min": 11,
+     "grau": "prova"
     }
    ]
   },
@@ -1580,6 +2758,13 @@ export const aulas = {
      "canal": "Descomplica",
      "min": 10,
      "grau": "vestibular"
+    },
+    {
+     "id": "2e3zGoAapcU",
+     "nome": "MIGRAÇÕES INTERNAS - FUVEST / UNICAMP [#20] | Terra Negra",
+     "canal": "Terra Negra",
+     "min": 12,
+     "grau": "prova"
     }
    ]
   },
@@ -1675,6 +2860,13 @@ export const aulas = {
      "canal": "Geobrasil",
      "min": 8,
      "grau": "vestibular"
+    },
+    {
+     "id": "NmirJ0AgQ7o",
+     "nome": "Fuvest 2025 | Industrialização | GabaritaGeo",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   },
@@ -1757,6 +2949,55 @@ export const aulas = {
      "canal": "ObjetivoOficial",
      "min": 21,
      "grau": "prova"
+    },
+    {
+     "id": "nuFPosJVjOo",
+     "nome": "REVISÃO FUVEST 2ª FASE (GEOGRAFIA) | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 31,
+     "grau": "prova"
+    },
+    {
+     "id": "_y1pSP_8FB0",
+     "nome": "FUVEST 2027 2ª FASE - Revisão de Geografia - Prof. Priscila Lima",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 106,
+     "grau": "prova"
+    },
+    {
+     "id": "LBZMaMXELW8",
+     "nome": "FUVEST 2027 2ª FASE - Revisão de Geografia - Prof. Thiga",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 123,
+     "grau": "prova"
+    },
+    {
+     "id": "WdpJDb1_5Ds",
+     "nome": "Geografia - Fuvest - 2ª fase",
+     "canal": "Stoodi",
+     "min": 97,
+     "grau": "prova"
+    },
+    {
+     "id": "f0nZj6RWOkE",
+     "nome": "REVISÃO FUVEST 2ª FASE- GEOGRAFIA - Canal Geografia em Tudo - Prof. eli_geo",
+     "canal": "Geografia em Tudo",
+     "min": 48,
+     "grau": "prova"
+    },
+    {
+     "id": "5KrLEVOo0XI",
+     "nome": "Correção FUVEST 2027 2ª fase: GEOGRAFIA resolvida questão por questão",
+     "canal": "Respeita a Geografia - Concursos",
+     "min": 27,
+     "grau": "prova"
+    },
+    {
+     "id": "6j44y_rYhhQ",
+     "nome": "FUVEST 2026  -  2ª FASE:  CORREÇÃO DAS QUESTÕES DE GEOGRAFIA",
+     "canal": "Mais humanidades",
+     "min": 39,
+     "grau": "prova"
     }
    ]
   }
@@ -1781,6 +3022,27 @@ export const aulas = {
      "nome": "REVISÃOZONA DE GRAMÁTICA PARA VOCÊ MANDAR BEM NOS VESTIBULARES TRADICIONAIS (FUVEST, VUNESP, UERJ)",
      "canal": "Autoria Linguagem - Resolução de questões ",
      "min": 56,
+     "grau": "prova"
+    },
+    {
+     "id": "G0EoKb0iFAY",
+     "nome": "Revisão FUVEST 2026 - Para gabaritar Língua Portuguesa",
+     "canal": "Redação e Gramática com a Taciana e Lívia",
+     "min": 53,
+     "grau": "prova"
+    },
+    {
+     "id": "D8bFUFECefQ",
+     "nome": "Fuvest 2026 - Gabaritando a 2ª fase",
+     "canal": "Redação e Gramática com a Taciana e Lívia",
+     "min": 40,
+     "grau": "prova"
+    },
+    {
+     "id": "BQWL_ACRRz4",
+     "nome": "Como resolver questão discursiva da 2ª fase da FUVEST",
+     "canal": "Redação e Gramática com a Taciana e Lívia",
+     "min": 33,
      "grau": "prova"
     }
    ]
@@ -1811,6 +3073,27 @@ export const aulas = {
      "canal": "Palavrizar",
      "min": 70,
      "grau": "prova"
+    },
+    {
+     "id": "y3S4zj_ccWk",
+     "nome": "2ª fase Fuvest, Unesp e Unicamp | Como escrever a resposta discursiva completa e perfeita",
+     "canal": "Redação e Gramática com a Taciana e Lívia",
+     "min": 44,
+     "grau": "prova"
+    },
+    {
+     "id": "8bykrb6nh2g",
+     "nome": "Salva Vidas 2027 - Aula 1 de Linguagens Fuvest 2ª fase - AULA ABERTA",
+     "canal": "Palavrizar",
+     "min": 93,
+     "grau": "prova"
+    },
+    {
+     "id": "BKQlDzQvdxE",
+     "nome": "RdG Microaula nº 009 - Questão em Foco: interpretação de texto na Fuvest 2017",
+     "canal": "Redação em Gotas",
+     "min": 12,
+     "grau": "prova"
     }
    ]
   },
@@ -1834,6 +3117,20 @@ export const aulas = {
      "canal": "Professor Noslen",
      "min": 23,
      "grau": "base"
+    },
+    {
+     "id": "BIPRSftQrUQ",
+     "nome": "Previsão Fuvest 2016 - Literatura",
+     "canal": "Hexag Educacional",
+     "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "m3cLJkLoLV0",
+     "nome": "Dicas FUVEST 2019 - 2ª Fase - Literatura (Parte 2)",
+     "canal": "ObjetivoOficial",
+     "min": 19,
+     "grau": "prova"
     }
    ]
   },
@@ -1890,6 +3187,20 @@ export const aulas = {
      "nome": "Redação da FUVEST | Aprenda em 10 minutos | GabaritaGeo",
      "canal": "GabaritaGeo Vestibular",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "MAuhoklpkEQ",
+     "nome": "REVISÃO FUVEST 2ª FASE | GEOGRAFIA E REDAÇÃO | GABARITAGEO",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 139,
+     "grau": "prova"
+    },
+    {
+     "id": "Auaam_91M5g",
+     "nome": "Redação na Fuvest - Português para Vestibular",
+     "canal": "Portugues para Vestibular",
+     "min": 18,
      "grau": "prova"
     }
    ]
@@ -2349,6 +3660,13 @@ export const aulas = {
      "canal": "Mediários",
      "min": 25,
      "grau": "prova"
+    },
+    {
+     "id": "l8fBdFstAzI",
+     "nome": "COMO RESOLVER A FUVEST 2024 - INGLÊS",
+     "canal": "Celso Vieira Jr",
+     "min": 58,
+     "grau": "prova"
     }
    ]
   }
@@ -2392,6 +3710,13 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 31,
      "grau": "vestibular"
+    },
+    {
+     "id": "NcKst40OYFg",
+     "nome": "FUVEST 2027: REVISÃO COMPLETA DE FILOSOFIA ANTIGA",
+     "canal": "Mapa De Estudo",
+     "min": 23,
+     "grau": "prova"
     }
    ]
   },
@@ -2426,6 +3751,13 @@ export const aulas = {
      "canal": "Parabólica",
      "min": 17,
      "grau": "vestibular"
+    },
+    {
+     "id": "092OkUMrILQ",
+     "nome": "FUVEST 2027: TUDO SOBRE FILOSOFIA MEDIEVAL E MODERNA",
+     "canal": "Mapa De Estudo",
+     "min": 24,
+     "grau": "prova"
     }
    ]
   },
@@ -2453,6 +3785,20 @@ export const aulas = {
      "canal": "Sociales Entelekia",
      "min": 80,
      "grau": "vestibular"
+    },
+    {
+     "id": "48MbdnBQbpM",
+     "nome": "Correção do Simulado Oficial FUVEST 2027 - História e Sociologia - profª Alê Lopes",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 119,
+     "grau": "prova"
+    },
+    {
+     "id": "BvonBqRjJeo",
+     "nome": "Correção do 2º Simulado Oficial FUVEST 2027 - História e Sociologia - Prof. Alê",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 110,
+     "grau": "prova"
     }
    ]
   },
@@ -2596,6 +3942,20 @@ export const auloes = {
    "canal": "Dr. Renato Palmeira | ENEM Medicina",
    "min": 143,
    "grau": "vestibular"
+  },
+  {
+   "id": "uvgOU-l9TL0",
+   "nome": "👊 REVISÃO: VESTIBULAR FUVEST 2027",
+   "canal": "Prof. Guilherme Goulart - Biologia",
+   "min": 116,
+   "grau": "prova"
+  },
+  {
+   "id": "pBROZnKoCkY",
+   "nome": "FUVEST 2027 2ª FASE - Revisão de Biologia - Prof. Bruna Klassa",
+   "canal": "Estratégia ENEM e Vestibulares",
+   "min": 117,
+   "grau": "prova"
   }
  ],
  "historia": [
@@ -2727,6 +4087,13 @@ export const auloes = {
    "nome": "Revisão Português - Hora da Verdade FUVEST 2022 1ª Fase",
    "canal": "Estratégia ENEM e Vestibulares",
    "min": 192,
+   "grau": "prova"
+  },
+  {
+   "id": "qT_z1dOx4xo",
+   "nome": "REVISÃO FUVEST 2027 2ª FASE - Redação +Literatura  + Linguagens",
+   "canal": "Autoria Linguagem - Resolução de questões",
+   "min": 127,
    "grau": "prova"
   }
  ],
