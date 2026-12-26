@@ -17,7 +17,7 @@ export const legal = {
         "**As visualizações e a monetização são do dono do canal, não do autor deste site.** As visualizações são contadas pelo YouTube no vídeo original, conforme as regras dele. A receita de anúncios, quando existe, é dividida entre o canal e o YouTube. O autor deste site não recebe nada por ela.",
         "Os vídeos são abertos a todos. Não cobramos para assistir, não bloqueamos os anúncios do YouTube e não vendemos acesso às aulas.",
         "Aparecer aqui não significa que o canal apoia, patrocina ou tem parceria com este site. O dono do canal pode impedir a exibição fora do YouTube nas opções do vídeo ou [pedir a retirada](/direitos-autorais).",
-        "Ao abrir um vídeo, você também aceita os [Termos de Serviço do YouTube](https://www.youtube.com/t/terms).",
+        "Ao usar este site, você também concorda com os [Termos de Serviço do YouTube](https://www.youtube.com/t/terms).",
       ]],
       ["Provas, nomes e marcas", [
         "As provas e os gabaritos ficam nos sites oficiais; aqui há apenas links. ITA, IME, AFA, EFOMM, Escola Naval, EsPCEx, Fuvest, USP e YouTube são nomes de seus donos, citados só para identificar cada prova ou serviço. Não temos vínculo com nenhum deles.",

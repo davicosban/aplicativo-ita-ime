@@ -86,8 +86,9 @@ export function Site({ children }) {
         </div>
       </header>
       <ViewTransition key={aqui} enter="pagina" exit="pagina" default="none">
+        {/* o rodapé desliza junto: parado, ele cobriria a página que está saindo */}
+        <div className="deslize">
         <main id="conteudo">{children}</main>
-      </ViewTransition>
       <footer className="rodape">
         <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>
         <nav aria-label="Cartas">
@@ -100,6 +101,8 @@ export function Site({ children }) {
           <Link href={`${carta.base}/direitos-autorais`}>Direitos autorais</Link>
         </nav>
       </footer>
+        </div>
+      </ViewTransition>
     </div>
   );
 }

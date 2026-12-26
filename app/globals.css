@@ -39,6 +39,7 @@ a:hover { color: var(--estrada); }
 :focus-visible { outline: 3px solid var(--estrada); outline-offset: 3px; }
 ul { list-style: none; }
 h1, h2 { line-height: 1.05; text-wrap: balance; font-stretch: 75%; font-weight: 800; letter-spacing: -0.005em; }
+.deslize { flex: 1; display: flex; flex-direction: column; background: var(--folha); }
 main { flex: 1; }
 p { max-width: 68ch; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
