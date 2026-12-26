@@ -65,6 +65,27 @@ export const videos = {
         "canal": "Cícero Demétrio",
         "min": 96,
         "grau": "ita"
+      },
+      {
+        "id": "JJ2et5wIrhY",
+        "nome": "CONJUNTOS | Lista de questões resolvidas ao vivo",
+        "canal": "Universo Narrado Militares",
+        "min": 137,
+        "grau": "ita"
+      },
+      {
+        "id": "MfvpcDaVNMw",
+        "nome": "Conjuntos + Combinatória - IME",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "NSQF2kP6s3U",
+        "nome": "Números reais para ITA/IME",
+        "canal": "Estratégia Militares",
+        "min": 235,
+        "grau": "ita"
       }
     ],
     "Números complexos": [
@@ -144,6 +165,55 @@ export const videos = {
         "canal": "PWMontoaneli",
         "min": 11,
         "grau": "ita"
+      },
+      {
+        "id": "RA-ck0oDfuw",
+        "nome": "Lista insana de Números Complexos",
+        "canal": "Universo Narrado Militares",
+        "min": 106,
+        "grau": "ita"
+      },
+      {
+        "id": "EIeN32jnjqc",
+        "nome": "Complexos e Geometria - Números Complexos",
+        "canal": "Universo Narrado Militares",
+        "min": 84,
+        "grau": "ita"
+      },
+      {
+        "id": "4UvZSVHMIBE",
+        "nome": "Leis de DeMoivre - Números Complexos",
+        "canal": "Universo Narrado Militares",
+        "min": 93,
+        "grau": "ita"
+      },
+      {
+        "id": "OuqFtu30QUE",
+        "nome": "Números Complexos no ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 50,
+        "grau": "ita"
+      },
+      {
+        "id": "GkHjYQYIVt0",
+        "nome": "Forma Trigonomérica - Números Complexos",
+        "canal": "Universo Narrado Militares",
+        "min": 97,
+        "grau": "ita"
+      },
+      {
+        "id": "sZ5jaF23nD8",
+        "nome": "QUESTÃO DO JEE 2022 - NÚMEROS COMPLEXOS DE MANEIRA GENIAL - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "LKiNK3kuY-M",
+        "nome": "REVISÃO ITA 2º FASE - Questão INÉDITA de Complexos e Forma Geométrica",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 6,
+        "grau": "ita"
       }
     ],
     "Progressão aritmética": [
@@ -194,6 +264,20 @@ export const videos = {
         "nome": "🎯 Resolução de Questão do ITA: Progressão Aritmética e Geométrica | Matemática para o Vestibular 🧮",
         "canal": "ParteOm",
         "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "1u2ZP59_yF4",
+        "nome": "“Ah, PA é fácil…” Pff - Problema do IME",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "GPmItgQfYAQ",
+        "nome": "IME 2017 - Q. 11 - P.A. e P. G.",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 7,
         "grau": "ita"
       }
     ],
@@ -252,6 +336,20 @@ export const videos = {
         "nome": "(ITA) Questão incrível misturando soma e produto de P.G com logaritmos e exponenciais",
         "canal": "De boas com o ITA",
         "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "WAW5CBvYIPE",
+        "nome": "Progressão Geométrica: Só exercícios MILITARES",
+        "canal": "Universo Narrado Militares",
+        "min": 96,
+        "grau": "ita"
+      },
+      {
+        "id": "SpgAan5clz0",
+        "nome": "Progressões Aritméticas e Geométrica - Equações",
+        "canal": "Universo Narrado Militares",
+        "min": 22,
         "grau": "ita"
       }
     ],
@@ -339,6 +437,41 @@ export const videos = {
         "canal": "Programa de Iniciação Cientifica da OBMEP",
         "min": 20,
         "grau": "ita"
+      },
+      {
+        "id": "6Hl8soy2p2c",
+        "nome": "Equações e Funções Nível Militares",
+        "canal": "Universo Narrado Militares",
+        "min": 105,
+        "grau": "ita"
+      },
+      {
+        "id": "7FxJyBjJMK0",
+        "nome": "Equações e Funções para provas MILITARES (IME e ITA)",
+        "canal": "Universo Narrado Militares",
+        "min": 112,
+        "grau": "ita"
+      },
+      {
+        "id": "RRkxzVj_cTo",
+        "nome": "Funções para ITA/IME",
+        "canal": "Estratégia Militares",
+        "min": 219,
+        "grau": "ita"
+      },
+      {
+        "id": "Y63UTaHhH_M",
+        "nome": "Solução com VISÃO ALÉM DO ALCANCE! Funções",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "Wg0aW_s7js0",
+        "nome": "QUESTÃO NÍVEL ITA/IME - CÁLCULO + FUNÇÕES - SOLUÇÃO GRÁFICA GENIAL!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 17,
+        "grau": "ita"
       }
     ],
     "Função exponencial": [
@@ -404,6 +537,20 @@ export const videos = {
         "canal": "Cosseno",
         "min": 8,
         "grau": "ita"
+      },
+      {
+        "id": "SAVDJUD8d_Y",
+        "nome": "ITA 2013 - EQUAÇÃO EXPONENCIAL EM ALTO NÍVEL",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 6,
+        "grau": "ita"
+      },
+      {
+        "id": "A9xHwQCgJIg",
+        "nome": "Questões de Equações, Funções e Inequações exponenciais #1 - ITA, ESPCEX e EEAR.",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 12,
+        "grau": "ita"
       }
     ],
     "Logaritmos": [
@@ -468,6 +615,48 @@ export const videos = {
         "nome": "Logaritmos e Polinômios [ITA 2014, Discursiva, Questão 22]",
         "canal": "Matemática com Demóclis Rocha",
         "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "xHpqm2JTznk",
+        "nome": "Logaritmos e Progressões para Provas Militares",
+        "canal": "Universo Narrado Militares",
+        "min": 110,
+        "grau": "ita"
+      },
+      {
+        "id": "ufxXjfxdZKo",
+        "nome": "Questão COMPLETASSA do IME! Logaritmo e Polinômios!",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "rR3jg_KPK1w",
+        "nome": "A questão mais difícil da história da Escola Naval! Logaritmo CABULOSO!",
+        "canal": "Universo Narrado Militares",
+        "min": 29,
+        "grau": "ita"
+      },
+      {
+        "id": "k6mwjfDl8pM",
+        "nome": "A mais CHATINHA do ITA 2026… Logaritmos",
+        "canal": "Universo Narrado Militares",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "fSRLXdYt1WM",
+        "nome": "IME 2015 - QUESTÃO 2 - LOGARITMOS - INACREDITÁVEL!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "MpFCXxFAVms",
+        "nome": "A QUESTÃO MAIS DIFÍCIL DE LOG - PROCÓPIO x SACRAMENTO.",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 14,
         "grau": "ita"
       }
     ],
@@ -540,6 +729,55 @@ export const videos = {
         "nome": "ITA - 2020 - 1ª Fase - Questão 48 - POLINÔMIOS E EQUAÇÕES POLINOMIAIS",
         "canal": "Professor Marcos Miguel",
         "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "7Oci_jX-mU8",
+        "nome": "Lista cabulosa de Polinômios",
+        "canal": "Universo Narrado Militares",
+        "min": 135,
+        "grau": "ita"
+      },
+      {
+        "id": "iQqqdT5bEzk",
+        "nome": "Polinômios para ITA/IME - Prof. Sandro Davison",
+        "canal": "Estratégia Militares",
+        "min": 218,
+        "grau": "ita"
+      },
+      {
+        "id": "4i1c5Ju65is",
+        "nome": "Polinômio de Grau 7 no ITA 2027 - Q04",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "Up6-RRO8lGE",
+        "nome": "Desafio SINISTRO de Polinômios - ITA 2026",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "yT-SAEAL46M",
+        "nome": "O ITA caprichou nos POLINÔMIOS",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "_bklrLDbAEg",
+        "nome": "Polinômios no ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "wBcF3GwzqJs",
+        "nome": "ITA 2019 Q1 ou... IME 2013 Q1??? RELAÇÕES DE GIRARD DE MANEIRA GENIAL!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 7,
         "grau": "ita"
       }
     ],
@@ -627,6 +865,69 @@ export const videos = {
         "canal": "Determinante  Online",
         "min": 29,
         "grau": "ita"
+      },
+      {
+        "id": "bb-x3iuGl1c",
+        "nome": "Análise Combinatória e Probabilidades para IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 62,
+        "grau": "ita"
+      },
+      {
+        "id": "8RYTti0mATg",
+        "nome": "Combinatória e Binômio de Newton para IME/ITA (Aula de Matemática)",
+        "canal": "Universo Narrado Militares",
+        "min": 69,
+        "grau": "ita"
+      },
+      {
+        "id": "XCZVdQpu4jM",
+        "nome": "Análise Combinatória - Permutação Caótica",
+        "canal": "Universo Narrado Militares",
+        "min": 74,
+        "grau": "ita"
+      },
+      {
+        "id": "eiG2cCTLLew",
+        "nome": "Aula INSANA de PROBABILIDADE nível MILITARES",
+        "canal": "Universo Narrado Militares",
+        "min": 114,
+        "grau": "ita"
+      },
+      {
+        "id": "Ff_T0tq6ETM",
+        "nome": "Combinatória + Funções! Número de funções sobrejetoras",
+        "canal": "Universo Narrado Militares",
+        "min": 22,
+        "grau": "ita"
+      },
+      {
+        "id": "JQ-VnCK7hcw",
+        "nome": "Um problema de combinatória que ressucita até defunto",
+        "canal": "Universo Narrado Militares",
+        "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "O-AO9EU_6ZQ",
+        "nome": "FUI DESAFIADO PELO LORENZO A RESOLVER IME 2010. A questão do pipoqueiro de análise combinatória.",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "ZB_vCZzsgSw",
+        "nome": "🆘 Questões de Análise Combinatória #14 - Questão MUITO DIFÍCIL do ITA de Binômio de Newton!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "V3RKpMb7-VE",
+        "nome": "Binômio de Newton e Triângulo de Pascal para ITA e IME: Entenda a relação entre eles",
+        "canal": "Universo Narrado Militares",
+        "min": 77,
+        "grau": "ita"
       }
     ],
     "Matrizes, determinantes e sistemas": [
@@ -698,6 +999,55 @@ export const videos = {
         "nome": "Determinantes: Teorema de JACOBI - Regra de CHIÓ - Matriz de VANDERMONDE - Aula 4",
         "canal": "Bizuu do LEDÚ",
         "min": 50,
+        "grau": "ita"
+      },
+      {
+        "id": "4UGHwmZqjRI",
+        "nome": "Matrizes e Determinantes p/ provas MILITARES parte 02",
+        "canal": "Universo Narrado Militares",
+        "min": 118,
+        "grau": "ita"
+      },
+      {
+        "id": "Vovr88P_vLY",
+        "nome": "Transformação braba de Matrizes no ITA 2027",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "2MpX91TFHNA",
+        "nome": "ITA 2026 - Potência nervosa de matrizes",
+        "canal": "Universo Narrado Militares",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "Kw7dWaYIxT8",
+        "nome": "IME - Definição de “PENSAR FORA DA CAIXA” - Matrizes",
+        "canal": "Universo Narrado Militares",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "05M7UMjy3dQ",
+        "nome": "Matrizes no IME   Elevar a 2029",
+        "canal": "Universo Narrado Militares",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "aP1Jc6OmzdI",
+        "nome": "QUESTÃO INÉDITA DE MATRIZES - ITA/IME - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "h3AVhVuPZtI",
+        "nome": "IME 2017 - Q. 9 - SISTEMAS - SOLUÇÃO GENIAL!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 8,
         "grau": "ita"
       }
     ],
@@ -778,6 +1128,62 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 6,
         "grau": "ita"
+      },
+      {
+        "id": "SZjxXjWmEWU",
+        "nome": "Trigonometria INSANA no ITA!",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "IIiJZMaO9cc",
+        "nome": "ITA 1979 - Desenterra!!! Trigonometria Estralando!",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "7sMXEV9Gj9Y",
+        "nome": "IME - Trigonometria por COMPLEXOS? Que loucura",
+        "canal": "Universo Narrado Militares",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "UQNehcDMUfA",
+        "nome": "Solução tirada do $#! Trigonometria e Números Complexos",
+        "canal": "Universo Narrado Militares",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "T88FQ6gMq68",
+        "nome": "TRIGONOMETRIA #17 - QUESTÃO NÍVEL 2° FASE ITA/IME INÉDITA!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "iOT793aUDpo",
+        "nome": "TRIGONOMETRIA #7 - ITA/IME - EQUAÇÃO DO 2° GRAU COM TRIGONOMETRIA",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "yb9nEpUQwSI",
+        "nome": "REVISÃO ITA 2º FASE - Questão INCRÍVEL de Trigonometria e Prostaférese",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 6,
+        "grau": "ita"
+      },
+      {
+        "id": "_XCv1a0FZP4",
+        "nome": "TRIGONOMETRIA #0 - TODA TEORIA!!!! - COMPLETO!!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 91,
+        "grau": "ita"
       }
     ],
     "Geometria analítica": [
@@ -856,6 +1262,34 @@ export const videos = {
         "nome": "Geometria Analítica ITA/IME (10) - Tangência por Distância",
         "canal": "Virando Olímpico",
         "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "_k37luwfT70",
+        "nome": "Lugares Geométricos - Geometria Analítica",
+        "canal": "Universo Narrado Militares",
+        "min": 102,
+        "grau": "ita"
+      },
+      {
+        "id": "zGmV1TgyPDs",
+        "nome": "ITA 2026: Analítica, Plana e Trigonometria - TUDO JUNTO!",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "znsKEoEyiJ4",
+        "nome": "Questão do IME | Geometria Analítica",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "T7AsgpmnHX0",
+        "nome": "Geometria Analítica no ITA: como resolver rápido!",
+        "canal": "Estratégia Militares",
+        "min": 23,
         "grau": "ita"
       }
     ],
@@ -957,6 +1391,48 @@ export const videos = {
         "canal": "Polos Olímpicos de Treinamento Intensivo",
         "min": 97,
         "grau": "ita"
+      },
+      {
+        "id": "U5IcYelcaIc",
+        "nome": "Destruindo com a Geometria Plana",
+        "canal": "Universo Narrado Militares",
+        "min": 98,
+        "grau": "ita"
+      },
+      {
+        "id": "CImjKOQ0KVE",
+        "nome": "Exercícios de Geometria Plana para provas militares",
+        "canal": "Universo Narrado Militares",
+        "min": 86,
+        "grau": "ita"
+      },
+      {
+        "id": "gUx_simRNTM",
+        "nome": "IME - Desafio completo de GEOMETRIA PLANA!",
+        "canal": "Universo Narrado Militares",
+        "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "dpuLFLpANcY",
+        "nome": "Desafio cheio de detalhes! Geometria Plana!",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "BfW4lQ30rBc",
+        "nome": "REVISÃO ITA 2º FASE - Questão de Geometria (Medianas)",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "BNGpYS7D6Vo",
+        "nome": "USAMO - CEVA TRIGONOMÉTRICO - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 9,
+        "grau": "ita"
       }
     ],
     "Geometria espacial": [
@@ -1036,6 +1512,48 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 11,
         "grau": "ita"
+      },
+      {
+        "id": "WTPaVk9WXt8",
+        "nome": "Geometria analítica + Geometria espacial Parte 01/02",
+        "canal": "Universo Narrado Militares",
+        "min": 101,
+        "grau": "ita"
+      },
+      {
+        "id": "SIwuF4QvHkU",
+        "nome": "Geometria ESPACIAL no ITA 2027",
+        "canal": "Universo Narrado Militares",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "2ydlEpqePn0",
+        "nome": "ITA também traz Geometria Espacial! Desafio da Pirâmide!!!",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "4vkF4anp4z8",
+        "nome": "NESSA O IME INOVOU! Geometria Espacial + Plana!",
+        "canal": "Universo Narrado Militares",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "bOVsSC28sSQ",
+        "nome": "JAPÃO 2001 - QUESTÃO NÍVEL ITA-IME DE GEOMETRIA - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 6,
+        "grau": "ita"
+      },
+      {
+        "id": "4ne-JAgvuGc",
+        "nome": "GEOMETRIA ESPACIAL DA TCHECA-ESLOVÁQUIA 1959 - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 14,
+        "grau": "ita"
       }
     ],
     "Revisão ITA e IME": [
@@ -1108,6 +1626,83 @@ export const videos = {
         "canal": "Universo Narrado Militares",
         "min": 13,
         "grau": "ita"
+      },
+      {
+        "id": "bTADzqTK4-8",
+        "nome": "Revisão ITA 2023 | Física e Matemática",
+        "canal": "Universo Narrado Militares",
+        "min": 233,
+        "grau": "ita"
+      },
+      {
+        "id": "-eUJbkvYyvE",
+        "nome": "REVISÃO ITA/IME COM QUESTÕES INÉDITAS - CAIO TEMPONI",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 117,
+        "grau": "ita"
+      },
+      {
+        "id": "g1GTNjIAMh4",
+        "nome": "REVISÃO IME 2021 - 5 QUESTÕES + PARTICIPAÇÃO DE MÁRIO LIMA (INTERMAT)",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 71,
+        "grau": "ita"
+      },
+      {
+        "id": "wCH1klKPylg",
+        "nome": "Questão MAIS DIFÍCIL! - ITA 2025",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "a8PvEyRoAx0",
+        "nome": "A questão MAIS DIFÍCIL do IME 2027 - Q07",
+        "canal": "Universo Narrado Militares",
+        "min": 22,
+        "grau": "ita"
+      },
+      {
+        "id": "rtjrmRrsX3k",
+        "nome": "Gabarito IME 2022 - 2ª fase: correção de Matemática",
+        "canal": "Estratégia Militares",
+        "min": 180,
+        "grau": "ita"
+      },
+      {
+        "id": "LO-fQFg53og",
+        "nome": "PREMONIÇÃO - OPERAÇÃO URCA - IME 2024 - Matemática - Prof. Cicero Thiago",
+        "canal": "Estratégia Militares",
+        "min": 218,
+        "grau": "ita"
+      },
+      {
+        "id": "1cQqdjRQGjc",
+        "nome": "Revisão Bolsas Integrais ITA-IME 2027 - Matemática — Prof.º Victor So",
+        "canal": "Estratégia Militares",
+        "min": 93,
+        "grau": "ita"
+      },
+      {
+        "id": "6GqaY1cjLVk",
+        "nome": "Revisão Bolsas Integrais ITA-IME 2027 - Matemática — Prof.º Cícero Thiago",
+        "canal": "Estratégia Militares",
+        "min": 92,
+        "grau": "ita"
+      },
+      {
+        "id": "DE5CB88NTCE",
+        "nome": "Premonição ITA 1ª Fase 2026 - Matemática I — Prof.º Victor So",
+        "canal": "Estratégia Militares",
+        "min": 98,
+        "grau": "ita"
+      },
+      {
+        "id": "Bgq1nULdYA4",
+        "nome": "Temas quentes de Matemática para IME 2ª Fase - 1/2",
+        "canal": "Estratégia Militares",
+        "min": 130,
+        "grau": "ita"
       }
     ],
     "Princípio da indução": [
@@ -1165,6 +1760,20 @@ export const videos = {
         "nome": "INDUÇÃO FINITA - Desigualdade - Como modelar a prova por indução matemática - Passo a passo",
         "canal": "Matemática com Professor Alan Rangel",
         "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "EuBk6YFiud4",
+        "nome": "Princípio da Indução Finita - Números primos de Fermat. CUIDADO!!!",
+        "canal": "Gabaritando Com Caio Temponi",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "DXI5FMGx7WE",
+        "nome": "Dicas do Guga: o segredo por trás do Princípio de Indução Finita (PIF)",
+        "canal": "Estratégia Militares",
+        "min": 23,
         "grau": "ita"
       }
     ],
@@ -1230,6 +1839,27 @@ export const videos = {
         "nome": "VÍDEO 234 — DIOFANTINA NÃO LINEAR  & CONGRUÊNCIA MODULAR (ITA/IME/OLIMPÍADAS/PROFMAT)",
         "canal": "Fabrício Maia - Ensaios Matemáticos",
         "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "CVbvtBXyHrg",
+        "nome": "Bases de Numeração - Teoria dos Números",
+        "canal": "Universo Narrado Militares",
+        "min": 117,
+        "grau": "ita"
+      },
+      {
+        "id": "zejTPkHkGzk",
+        "nome": "Desafio SINISTRO de conversão de bases   Aula de Teoria dos Números p  IME ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "zwRr2UqPmAU",
+        "nome": "IME   Questão DESTRUIDORA de BASES DE NUMERAÇÃO   Aula de Teoria dos Números p  IME ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
         "grau": "ita"
       }
     ],
@@ -1356,6 +1986,69 @@ export const videos = {
         "canal": "Edward Física",
         "min": 24,
         "grau": "ita"
+      },
+      {
+        "id": "KcEH-8zx4kI",
+        "nome": "UN Resolve - IME 2026 - 2A FASE - FÍSICA",
+        "canal": "Universo Narrado Militares",
+        "min": 212,
+        "grau": "ita"
+      },
+      {
+        "id": "FOmqzwxgsTg",
+        "nome": "Resolução do IME 2025 | Prova de FÍSICA - Fase 01 | UN Resolve 2025",
+        "canal": "Universo Narrado Militares",
+        "min": 173,
+        "grau": "ita"
+      },
+      {
+        "id": "w-AmyGR4axk",
+        "nome": "Premonição ITA 1ª Fase 2026 - Física I — Prof.º Toni Burgatto",
+        "canal": "Estratégia Militares",
+        "min": 104,
+        "grau": "ita"
+      },
+      {
+        "id": "R9jcsw9G5A0",
+        "nome": "Premonição ITA 1ª Fase 2026 - Física III — Prof.º Ivan Guilhon",
+        "canal": "Estratégia Militares",
+        "min": 108,
+        "grau": "ita"
+      },
+      {
+        "id": "GeRTgVRpO2c",
+        "nome": "Premonição ITA 1ª Fase 2026 - Física II — Prof.º Toni Burgatto",
+        "canal": "Estratégia Militares",
+        "min": 98,
+        "grau": "ita"
+      },
+      {
+        "id": "S-eI3c5NblU",
+        "nome": "Hora da Verdade ITA 2023: 2ª Fase - Física",
+        "canal": "Estratégia Militares",
+        "min": 202,
+        "grau": "ita"
+      },
+      {
+        "id": "J8H8UzRIua8",
+        "nome": "Gabarito IME 2ª Fase 2025: correção de prova ao vivo. Física",
+        "canal": "Estratégia Militares",
+        "min": 149,
+        "grau": "ita"
+      },
+      {
+        "id": "q5THc1aWvJA",
+        "nome": "Hora da Verdade ITA - Física",
+        "canal": "Estratégia Militares",
+        "min": 158,
+        "grau": "ita"
+      },
+      {
+        "id": "996aZK4zVx8",
+        "nome": "Questão CAPCIOSA do ITA 2027 (FÍSICA)",
+        "canal": "Universo Narrado Militares",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Medidas e análise dimensional": [
@@ -1464,6 +2157,41 @@ export const videos = {
         "nome": "LANÇAMENTO OBLÍQUO E CONSERVAÇÃO DA QUANTIDADE DE MOVIMENTO | FÍSICA MILITARES",
         "canal": "Universo Narrado",
         "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "sbjNFavnOtg",
+        "nome": "CINEMÁTICA NÍVEL MILITARES",
+        "canal": "Universo Narrado Militares",
+        "min": 84,
+        "grau": "ita"
+      },
+      {
+        "id": "k-XvpRvnO3Y",
+        "nome": "Questão INSANA de Cinemática — solução GENIAL no final 😱",
+        "canal": "Universo Narrado Militares",
+        "min": 24,
+        "grau": "ita"
+      },
+      {
+        "id": "SDCp5wxbE10",
+        "nome": "Desafio russo brabíssimo de cinemática",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "3Erex1l3jcA",
+        "nome": "DESAFIO de VETORES: Como DESVIAR do ASTEROIDE? - FÍSICA para ITA/IME/Olimpíadas",
+        "canal": "Caio Bianchi",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "y2PG-1C_9bo",
+        "nome": "Física para AFA, EN, EFFOM, ITA e IME - Cinemática Vetorial - Prof. Toni Burgatto",
+        "canal": "Estratégia Militares",
+        "min": 211,
         "grau": "ita"
       }
     ],
@@ -1593,6 +2321,62 @@ export const videos = {
         "canal": "Físicadu",
         "min": 10,
         "grau": "ita"
+      },
+      {
+        "id": "D8bi9W9JBxc",
+        "nome": "Leis de Newton do ITA e do IME",
+        "canal": "Universo Narrado Militares",
+        "min": 90,
+        "grau": "ita"
+      },
+      {
+        "id": "QyyOlnEZy_c",
+        "nome": "ESTÁTICA no ITA - Resolução de Questões",
+        "canal": "Universo Narrado Militares",
+        "min": 98,
+        "grau": "ita"
+      },
+      {
+        "id": "k9PIfM8R_38",
+        "nome": "🎯 Tudo sobre REFERENCIAIS NÃO INERCIAIS (Aula Aberta para IME/ITA/Olimpíadas)",
+        "canal": "Caio Bianchi",
+        "min": 115,
+        "grau": "ita"
+      },
+      {
+        "id": "gR_0GIk5UHc",
+        "nome": "Revisão ITA Reta Final 🔥 | Aula 1 - Colisões",
+        "canal": "Caio Bianchi",
+        "min": 140,
+        "grau": "ita"
+      },
+      {
+        "id": "pIMCO6t8Rl8",
+        "nome": "Movimento COM RESISTÊNCIA DO AR",
+        "canal": "Universo Narrado Militares",
+        "min": 83,
+        "grau": "ita"
+      },
+      {
+        "id": "jcvqV5Vg2zY",
+        "nome": "Caiu a CURVA CATENÁRIA na prova do IME de FÍSICA!",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "ImYeyk28GaA",
+        "nome": "A questão + LINDA do IME: Balde Girando (Física | Militares)",
+        "canal": "Universo Narrado",
+        "min": 18,
+        "grau": "ita"
+      },
+      {
+        "id": "RcDbkSS2tq4",
+        "nome": "Problema com RESISTÊNCIA do AR (Física e Cálculo Diferencial e Integral)",
+        "canal": "Universo Narrado Militares",
+        "min": 21,
+        "grau": "ita"
       }
     ],
     "Gravitação": [
@@ -1636,6 +2420,41 @@ export const videos = {
         "nome": "GABARITTO | ITA 2022 | QUESTÃO 5 | FÍSICA | Gravitação e Leis de Newton",
         "canal": "Apenas um Hobby",
         "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "3pCwVl5IpMo",
+        "nome": "Resolvendo questões de GRAVITAÇÃO do ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 104,
+        "grau": "ita"
+      },
+      {
+        "id": "NGuMVAP-lT8",
+        "nome": "Gravitação em nível ITA/IME: energia total em órbitas elípticas",
+        "canal": "Universo Narrado Militares",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "zNNRtf5tSa0",
+        "nome": "A profunda relação entre gravidade e cônicas",
+        "canal": "Universo Narrado Militares",
+        "min": 22,
+        "grau": "ita"
+      },
+      {
+        "id": "NGhQa0VhHvk",
+        "nome": "E se você caísse em um TÚNEL que atravessa a TERRA? (Aula de FÍSICA)",
+        "canal": "Caio Bianchi",
+        "min": 22,
+        "grau": "ita"
+      },
+      {
+        "id": "2fdWdK6OAz0",
+        "nome": "Gravitação e Centro de Massa no ITA - Questão 04, segunda fase ITA FÍSICA 2026",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
         "grau": "ita"
       }
     ],
@@ -1709,6 +2528,55 @@ export const videos = {
         "canal": "Ian Diaz Física",
         "min": 27,
         "grau": "ita"
+      },
+      {
+        "id": "yU9Mft0LB3U",
+        "nome": "⚡ MHS NÍVEL ITA: Aula Aberta com Questões de ALTO NÍVEL",
+        "canal": "Caio Bianchi",
+        "min": 108,
+        "grau": "ita"
+      },
+      {
+        "id": "mKW9-EIH7No",
+        "nome": "☠️ A questão MAIS DIFÍCIL do ITA (MHS INSANO) - Considere duas situacoes: (i) uma particula A de mas",
+        "canal": "Caio Bianchi",
+        "min": 36,
+        "grau": "ita"
+      },
+      {
+        "id": "voZzq0hHxhQ",
+        "nome": "MHS para IME/ITA (parte 02 de 02)",
+        "canal": "Universo Narrado Militares",
+        "min": 127,
+        "grau": "ita"
+      },
+      {
+        "id": "NrGgoF099iA",
+        "nome": "Equações Horárias do MHS Movimento Harmônico Simples nível IME ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "rlmnPlbhfAI",
+        "nome": "MHS OCULTO NA PROVA DO IME!",
+        "canal": "Universo Narrado Militares",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "JjF1m4nfhY4",
+        "nome": "Questão de MHS com ATRITO no IME!",
+        "canal": "Universo Narrado Militares",
+        "min": 17,
+        "grau": "ita"
+      },
+      {
+        "id": "4ZmuT_Lh5B0",
+        "nome": "Física pra AFA, EFOMM, EN, ITA, IME 2022 - MHS - Prof. João Maldonado",
+        "canal": "Estratégia Militares",
+        "min": 207,
+        "grau": "ita"
       }
     ],
     "Hidrostática": [
@@ -1780,6 +2648,27 @@ export const videos = {
         "nome": "REVISE DENSIDADE, EMPUXO E GEOMETRIA EM UMA SÓ QUESTÃO DO IME!",
         "canal": "Brainstorm sem Limites – Prof. Telmo",
         "min": 14,
+        "grau": "ita"
+      },
+      {
+        "id": "f-Jjbd-oSGs",
+        "nome": "Hidrodinâmica para ITA/IME",
+        "canal": "Universo Narrado Militares",
+        "min": 99,
+        "grau": "ita"
+      },
+      {
+        "id": "2Hq7jCU5clo",
+        "nome": "Questão MOLE de Física do ITA 2026 (HIDROSTÁTICA)",
+        "canal": "Universo Narrado Militares",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "ARrAIDvP3zc",
+        "nome": "UTI da Física: Hidrodinâmica - Prof. Vinícius Fulconi",
+        "canal": "Estratégia Militares",
+        "min": 63,
         "grau": "ita"
       }
     ],
@@ -1860,6 +2749,48 @@ export const videos = {
         "canal": "ALGO A MAIS",
         "min": 31,
         "grau": "ita"
+      },
+      {
+        "id": "Wrez4Ch0MAM",
+        "nome": "Questões de Termodinâmica do ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 99,
+        "grau": "ita"
+      },
+      {
+        "id": "mXl6IgPgnPs",
+        "nome": "Questão Mais DIFERENCIADA do ITA 2026 (Uma Máquina Térmica INSANA)!!",
+        "canal": "Universo Narrado Militares",
+        "min": 25,
+        "grau": "ita"
+      },
+      {
+        "id": "bQmNpNYkOnw",
+        "nome": "Questão CLÁSSICA de calorimetria no ITA!",
+        "canal": "Universo Narrado Militares",
+        "min": 9,
+        "grau": "ita"
+      },
+      {
+        "id": "_iokgP6Cq0g",
+        "nome": "Calorimetria + Física MODERNA no ITA!!!",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "bvCsO5swaCM",
+        "nome": "Termometria e Dilatometria | Física para AFA, EN, EFOMM, ITA e IME 2022",
+        "canal": "Estratégia Militares",
+        "min": 208,
+        "grau": "ita"
+      },
+      {
+        "id": "hSMbx9rR8Zs",
+        "nome": "🔥Termometria e Dilatação Como Nunca Viu! (Aula Completa do ZERO ao INFINITO)",
+        "canal": "Caio Bianchi",
+        "min": 96,
+        "grau": "ita"
       }
     ],
     "Ondulatória": [
@@ -1910,6 +2841,34 @@ export const videos = {
         "nome": "INTERFERÊNCIA de ONDAS como você NUNCA VIU (Desafios INSANOS para IME/ITA)",
         "canal": "Universo Narrado Militares",
         "min": 92,
+        "grau": "ita"
+      },
+      {
+        "id": "XfQNALcTL8c",
+        "nome": "Som e Acústica nível IME/ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 109,
+        "grau": "ita"
+      },
+      {
+        "id": "My_cWnxOTy0",
+        "nome": "♒Revisão TRANSCENDENTAL de Ondulatória (Resolução de Exercícios de ALTO NÍVEL)",
+        "canal": "Caio Bianchi",
+        "min": 77,
+        "grau": "ita"
+      },
+      {
+        "id": "i1dHaAGFaGQ",
+        "nome": "87% dos candidatos erraram essa questão do ITA (+ aula COMPLETA de ondulatória)",
+        "canal": "Caio Bianchi",
+        "min": 55,
+        "grau": "ita"
+      },
+      {
+        "id": "D3P9RcB4Q9Q",
+        "nome": "A MATEMÁTICA da INTERFERÊNCIA das ONDAS (Trigonometria Avançada)",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
         "grau": "ita"
       }
     ],
@@ -1983,6 +2942,41 @@ export const videos = {
         "canal": "Brainstorm sem Limites – Prof. Telmo",
         "min": 7,
         "grau": "ita"
+      },
+      {
+        "id": "0M0gglupkSA",
+        "nome": "TUDO SOBRE ESPELHOS! – Questões nível ITA/IME AO VIVO",
+        "canal": "Universo Narrado Militares",
+        "min": 92,
+        "grau": "ita"
+      },
+      {
+        "id": "L27JZNFJdR8",
+        "nome": "Questões INSANAS de Lentes para o IME/ITA - Mais questões FOCADAS!",
+        "canal": "Universo Narrado Militares",
+        "min": 98,
+        "grau": "ita"
+      },
+      {
+        "id": "ockJjWl_mNI",
+        "nome": "🪞 REFLEXÃO DA LUZ E ESPELHOS NÍVEL ITA: Aula Aberta ao Vivo",
+        "canal": "Caio Bianchi",
+        "min": 101,
+        "grau": "ita"
+      },
+      {
+        "id": "eXGvP96evkQ",
+        "nome": "💀 REFRAÇÃO E LENTES NÍVEL PESADO: Aula Aberta para ITA/IME/AFA",
+        "canal": "Caio Bianchi",
+        "min": 89,
+        "grau": "ita"
+      },
+      {
+        "id": "QleQlzeq3eI",
+        "nome": "A Lei da Reflexão Provada com Cálculo (Princípio de Fermat)",
+        "canal": "Caio Bianchi",
+        "min": 16,
+        "grau": "ita"
       }
     ],
     "Óptica física": [
@@ -2047,6 +3041,20 @@ export const videos = {
         "nome": "Espessura mínima de uma película delgada para minimizar a reflexão de uma lente",
         "canal": "De boas com o ITA",
         "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "pM5qfmASyeE",
+        "nome": "ESPELHO DE LOYD: INTERFERÊNCIA + ÓPTICA!!!",
+        "canal": "Universo Narrado Militares",
+        "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "ZXutv-URSqI",
+        "nome": "Rede de DIFRAÇÃO no IME",
+        "canal": "Universo Narrado Militares",
+        "min": 21,
         "grau": "ita"
       }
     ],
@@ -2119,6 +3127,41 @@ export const videos = {
         "nome": "Física | Resolução Questão 16 | IME 2021/2022 | Eletrostática e Dinâmica",
         "canal": "Física em Conexão",
         "min": 21,
+        "grau": "ita"
+      },
+      {
+        "id": "Lwpzur_VAzo",
+        "nome": "Campo e potencial elétrico do ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 95,
+        "grau": "ita"
+      },
+      {
+        "id": "c3EZdIvOp4g",
+        "nome": "Questão BRABA do ITA — Geometria + Eletrostática 😱",
+        "canal": "Universo Narrado Militares",
+        "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "dCNcS5uiK10",
+        "nome": "Desafio de Eletrostática: Resolva SEM a Lei de Coulomb!⚡",
+        "canal": "Caio Bianchi",
+        "min": 7,
+        "grau": "ita"
+      },
+      {
+        "id": "r2c8laljFHM",
+        "nome": "Torque em um DIPOLO ELÉTRICO (Física nível MILITARES - IME/ITA)",
+        "canal": "Universo Narrado",
+        "min": 58,
+        "grau": "ita"
+      },
+      {
+        "id": "AZienklxNj8",
+        "nome": "Desafio OLÍMPICO: MHS + Eletrostática!!!",
+        "canal": "Universo Narrado Militares",
+        "min": 8,
         "grau": "ita"
       }
     ],
@@ -2199,6 +3242,20 @@ export const videos = {
         "canal": "Físicadu",
         "min": 9,
         "grau": "ita"
+      },
+      {
+        "id": "ox8Wn_DII6Q",
+        "nome": "Física para AFA, EN, EFOMM, ITA e IME: Capacitores - Prof. Toni Burgatto",
+        "canal": "Estratégia Militares",
+        "min": 177,
+        "grau": "ita"
+      },
+      {
+        "id": "cTylf6VIsYU",
+        "nome": "⚡Aula COMPLETA de INDUTORES para ITA/IME – Conteúdo RARO que NINGUÉM ENSINA!",
+        "canal": "Caio Bianchi",
+        "min": 124,
+        "grau": "ita"
       }
     ],
     "Eletromagnetismo": [
@@ -2256,6 +3313,41 @@ export const videos = {
         "nome": "Questão 14 - (ITA 2020)  - Lei de Ampére",
         "canal": "Newtomanicos",
         "min": 27,
+        "grau": "ita"
+      },
+      {
+        "id": "kw4mwOYAg5g",
+        "nome": "Revisão ITA Reta Final 🚀 | Aula 3 - Indução Eletromagnética",
+        "canal": "Caio Bianchi",
+        "min": 116,
+        "grau": "ita"
+      },
+      {
+        "id": "3bknl68T13w",
+        "nome": "Você só vai entender INDUÇÃO ELETROMAGNÉTICA de VERDADE depois desse vídeo",
+        "canal": "Universo Narrado Militares",
+        "min": 16,
+        "grau": "ita"
+      },
+      {
+        "id": "rvBsBAzejjQ",
+        "nome": "Questão SOFISTICADA do ITA 2025: Indução Eletromagnética",
+        "canal": "Universo Narrado Militares",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "oO6ATMCRgLk",
+        "nome": "Questão ABSURDA de Eletromagnetismo — sacada MONSTRA na solução",
+        "canal": "Universo Narrado Militares",
+        "min": 15,
+        "grau": "ita"
+      },
+      {
+        "id": "AfDYozn1TyU",
+        "nome": "Questão ESCABROSA de FÍSICA sobre ELETROMAGNETISMO (Nível IME/ITA)",
+        "canal": "Universo Narrado Militares",
+        "min": 18,
         "grau": "ita"
       }
     ],
@@ -2328,6 +3420,27 @@ export const videos = {
         "nome": "Questão INSANA de Relatividade no ITA",
         "canal": "Universo Narrado Militares",
         "min": 12,
+        "grau": "ita"
+      },
+      {
+        "id": "JXXGCq_PFWI",
+        "nome": "TEORIA DA RELATIVIDADE no ITA",
+        "canal": "Universo Narrado Militares",
+        "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "U4WBzg6SfYk",
+        "nome": "Teoria da Relatividade e Fótons no ITA 2025 - Segunda Fase (Prova de FÍSICA)",
+        "canal": "Universo Narrado Militares",
+        "min": 19,
+        "grau": "ita"
+      },
+      {
+        "id": "ENNNDX5XG7w",
+        "nome": "Finalmente Entendi o Princípio da Incerteza de Heisenberg (FÍSICA MODERNA para ITA/IME)",
+        "canal": "Caio Bianchi",
+        "min": 20,
         "grau": "ita"
       }
     ]
@@ -2447,6 +3560,27 @@ export const videos = {
         "canal": "Professor Emanuel Abreu",
         "min": 29,
         "grau": "ita"
+      },
+      {
+        "id": "OscjSZJzw4E",
+        "nome": "Turma Especial: Química - Atomística I - Prof. Luís Cícero",
+        "canal": "Estratégia Militares",
+        "min": 125,
+        "grau": "ita"
+      },
+      {
+        "id": "UXfiKFpNkGI",
+        "nome": "Turma Especial Química: Equações importantes no modelo de Bohr e suas Aplicações",
+        "canal": "Estratégia Militares",
+        "min": 115,
+        "grau": "ita"
+      },
+      {
+        "id": "X5MkX2rUq9s",
+        "nome": "Turma Especial - Química - Átomos e Moléculas",
+        "canal": "Estratégia Militares",
+        "min": 115,
+        "grau": "ita"
       }
     ],
     "Radioatividade": [
@@ -2490,6 +3624,13 @@ export const videos = {
         "nome": "Questão IME/2013 - Decaimento radioativo",
         "canal": "A tal da Química",
         "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "hhc9VjSRFeY",
+        "nome": "Curso Interativo de Química - Cinética das Emissões Radioativas - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 175,
         "grau": "ita"
       }
     ],
@@ -2563,6 +3704,13 @@ export const videos = {
         "canal": "Eduardo Laschuk",
         "min": 86,
         "grau": "ita"
+      },
+      {
+        "id": "NL76EjMkCpE",
+        "nome": "Química para ITA, IME e EsPCEx - Gases - Parte 02 - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 192,
+        "grau": "ita"
       }
     ],
     "Estequiometria": [
@@ -2627,6 +3775,20 @@ export const videos = {
         "nome": "Questão ITA/2009 - Estequiometria",
         "canal": "A tal da Química",
         "min": 13,
+        "grau": "ita"
+      },
+      {
+        "id": "m4h7hewejpw",
+        "nome": "Estequiometria para EsPCEx,  ITA e IME - Princípios - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 112,
+        "grau": "ita"
+      },
+      {
+        "id": "yFNVqYuXfbg",
+        "nome": "Estequiometria para EsPCEx, ITA e IME - Imperfeições nas Reações - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 59,
         "grau": "ita"
       }
     ],
@@ -2932,6 +4094,20 @@ export const videos = {
         "canal": "A tal da Química",
         "min": 16,
         "grau": "ita"
+      },
+      {
+        "id": "6UDwWRRCxV8",
+        "nome": "Sala VIP - Turma Especial - Química Avançada - Reações envolvendo sais, ácidos e bases",
+        "canal": "Estratégia Militares",
+        "min": 148,
+        "grau": "ita"
+      },
+      {
+        "id": "zBLk7nCObVY",
+        "nome": "Sala VIP | Turma Especial | Química Avançada - Sais: caráter, nomenclatura, solubilidade e obtenções",
+        "canal": "Estratégia Militares",
+        "min": 130,
+        "grau": "ita"
       }
     ],
     "Eletroquímica": [
@@ -3054,6 +4230,20 @@ export const videos = {
         "nome": "Revisão de véspera IME 2023 (1ª Fase) / Aulão de Química com o Prof. Amós",
         "canal": "Catálise Vestibulares",
         "min": 121,
+        "grau": "ita"
+      },
+      {
+        "id": "ZajDs4Y_zKY",
+        "nome": "Revisaço de Química Orgânica para o ITA 2ª Fase",
+        "canal": "Estratégia Militares",
+        "min": 182,
+        "grau": "ita"
+      },
+      {
+        "id": "Yr4bM5uD0A0",
+        "nome": "CorujaFlix - Química Orgânica - Prof. Thiago Cardoso",
+        "canal": "Estratégia Militares",
+        "min": 134,
         "grau": "ita"
       }
     ],
@@ -3444,6 +4634,20 @@ export const videos = {
         "canal": "Estratégia Militares",
         "min": 116,
         "grau": "ita"
+      },
+      {
+        "id": "AyjgepWq4eA",
+        "nome": "Projeto de Nivelamento Turma Especial ITA/IME/AFA/EFOMM/EN - Português",
+        "canal": "Estratégia Militares",
+        "min": 170,
+        "grau": "ita"
+      },
+      {
+        "id": "L_O49jJIhaQ",
+        "nome": "Português para ITA e IME - Ortografia - Profa. Celina Gil",
+        "canal": "Estratégia Militares",
+        "min": 64,
+        "grau": "ita"
       }
     ],
     "Sintaxe": [
@@ -3564,6 +4768,20 @@ export const videos = {
         "canal": "Poliedro Educação",
         "min": 7,
         "grau": "ita"
+      },
+      {
+        "id": "zkMa8iBD3qU",
+        "nome": "Literatura para ITA - Prof. Celina Gil",
+        "canal": "Estratégia Militares",
+        "min": 131,
+        "grau": "ita"
+      },
+      {
+        "id": "UAtrcabnT3M",
+        "nome": "Projeto de Nivelamento Turma Especial ITA/IME/AFA/EFOMM/EN - Obras Literárias",
+        "canal": "Estratégia Militares",
+        "min": 121,
+        "grau": "ita"
       }
     ],
     "Literatura portuguesa": [
@@ -3637,6 +4855,20 @@ export const videos = {
         "nome": "Desvendando a redação do vestibular ITA 2023: Dicas e estratégias",
         "canal": "Corrija-me - Redação",
         "min": 40,
+        "grau": "ita"
+      },
+      {
+        "id": "B_nPrZFE7OU",
+        "nome": "Redação para ITA, IME, ESA e EsPCEx - Conclusão - Prof. Celina Gil",
+        "canal": "Estratégia Militares",
+        "min": 202,
+        "grau": "ita"
+      },
+      {
+        "id": "lliIBTmXVbw",
+        "nome": "Redação para ITA, IME, ESA e EsPCEx - Coesão - Prof. Celina Gil",
+        "canal": "Estratégia Militares",
+        "min": 199,
         "grau": "ita"
       }
     ]
@@ -3721,6 +4953,20 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 105,
         "grau": "ita"
+      },
+      {
+        "id": "FrXFR3xqHgc",
+        "nome": "Inglês para ITA - IME: - Prof. Andrea Belo",
+        "canal": "Estratégia Militares",
+        "min": 78,
+        "grau": "ita"
+      },
+      {
+        "id": "5FN7YT282Sc",
+        "nome": "Premonição ITA 1ª Fase 2026 - Inglês — Prof.º Leonardo Pontes",
+        "canal": "Estratégia Militares",
+        "min": 107,
+        "grau": "ita"
       }
     ],
     "Provas do ITA resolvidas": [
@@ -3778,6 +5024,13 @@ export const videos = {
         "nome": "Inglês [ITA-2013, Questões de 1 a 4]",
         "canal": "Matemática com Demóclis Rocha",
         "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "Tlfcs0EXFG4",
+        "nome": "Gabarito ITA 2ª Fase 2026: correção de prova ao vivo. Linguagens",
+        "canal": "Estratégia Militares",
+        "min": 114,
         "grau": "ita"
       }
     ]

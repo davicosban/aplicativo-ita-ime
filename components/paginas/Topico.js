@@ -5,6 +5,7 @@ import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
+import { emOrdem } from "@/data/preferidos";
 
 export function Topico({ carta, slug, topico: alvo }) {
   const { base, graus } = carta;
@@ -16,8 +17,8 @@ export function Topico({ carta, slug, topico: alvo }) {
     .map((g) => ({
       ...g,
       grupos: [
-        { titulo: "Aulas avulsas", itens: topico.videos.filter((v) => v.grau === g.id) },
-        { titulo: "Playlists", itens: topico.playlists.filter((v) => v.grau === g.id), lista: true },
+        { titulo: "Aulas avulsas", itens: emOrdem(topico.videos.filter((v) => v.grau === g.id)) },
+        { titulo: "Playlists", itens: emOrdem(topico.playlists.filter((v) => v.grau === g.id)), lista: true },
       ].filter((x) => x.itens.length),
     }))
     .filter((g) => g.grupos.length);

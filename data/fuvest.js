@@ -1978,6 +1978,20 @@ export const aulas = {
      "canal": "Fernando Belan",
      "min": 44,
      "grau": "prova"
+    },
+    {
+     "id": "uvgOU-l9TL0",
+     "nome": "👊 REVISÃO: VESTIBULAR FUVEST 2027",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 116,
+     "grau": "prova"
+    },
+    {
+     "id": "pBROZnKoCkY",
+     "nome": "FUVEST 2027 2ª FASE - Revisão de Biologia - Prof. Bruna Klassa",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 117,
+     "grau": "prova"
     }
    ]
   }
@@ -3942,20 +3956,6 @@ export const auloes = {
    "canal": "Dr. Renato Palmeira | ENEM Medicina",
    "min": 143,
    "grau": "vestibular"
-  },
-  {
-   "id": "uvgOU-l9TL0",
-   "nome": "👊 REVISÃO: VESTIBULAR FUVEST 2027",
-   "canal": "Prof. Guilherme Goulart - Biologia",
-   "min": 116,
-   "grau": "prova"
-  },
-  {
-   "id": "pBROZnKoCkY",
-   "nome": "FUVEST 2027 2ª FASE - Revisão de Biologia - Prof. Bruna Klassa",
-   "canal": "Estratégia ENEM e Vestibulares",
-   "min": 117,
-   "grau": "prova"
   }
  ],
  "historia": [

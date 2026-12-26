@@ -50,6 +50,20 @@ export const aulas = {
      "canal": "Dr. Elvis Böes",
      "min": 21,
      "grau": "prova"
+    },
+    {
+     "id": "3Th8WSlPNSU",
+     "nome": "Conjuntos Numéricos para ESA e EEAR - Prof. Thiago Esquian",
+     "canal": "Estratégia Militares",
+     "min": 194,
+     "grau": "prova"
+    },
+    {
+     "id": "nHHaWOk9KRQ",
+     "nome": "Revisão COMPLETA para a EsPCEx - Funções, Equações e Matrizes - Parte 1/3",
+     "canal": "Universo Narrado Militares",
+     "min": 120,
+     "grau": "prova"
     }
    ]
   },
@@ -72,6 +86,34 @@ export const aulas = {
      "nome": "Especial EsPCEx: Resolução de Questões sobre Função Exponencial e Logaritmo com o ProfºIsmael Santos",
      "canal": "Estratégia Militares",
      "min": 218,
+     "grau": "prova"
+    },
+    {
+     "id": "q4DNnNJ5bd4",
+     "nome": "Especial EsPCEx: Resolução de Questões sobre Função Exponencial e Logaritmo com o ProfºIsmael Santos",
+     "canal": "Estratégia Militares",
+     "min": 172,
+     "grau": "prova"
+    },
+    {
+     "id": "0w7DL4W-1dU",
+     "nome": "AFA 2018 - Q27 - Questão de logaritmos (MUITO LEGAL)",
+     "canal": "Gabaritando Com Caio Temponi",
+     "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "GZRSHqIniVk",
+     "nome": "Quarentena de Questões de Matemática - Função Exponencial com o Profº Marcos Rodrigo Carneiro",
+     "canal": "Estratégia Militares",
+     "min": 209,
+     "grau": "prova"
+    },
+    {
+     "id": "TYGy0xh0qwE",
+     "nome": "Quarentena de Questões de Matemática: Logaritmos",
+     "canal": "Estratégia Militares",
+     "min": 236,
      "grau": "prova"
     }
    ]
@@ -109,6 +151,27 @@ export const aulas = {
      "nome": "1000QMat | EXTRA - AFA - Progressão Geométrica - Sequências",
      "canal": "Problemas Resolvidos",
      "min": 31,
+     "grau": "prova"
+    },
+    {
+     "id": "RWEPtLso0Zo",
+     "nome": "Matemática para AFA/Escola Naval -  Sequências: progressões aritméticas e geométricas",
+     "canal": "Estratégia Militares",
+     "min": 228,
+     "grau": "prova"
+    },
+    {
+     "id": "NyCuuhUeFuc",
+     "nome": "Sequências Numéricas e Progressões para ESA/EEAR - Prof. Thiago Esquian",
+     "canal": "Estratégia Militares",
+     "min": 204,
+     "grau": "prova"
+    },
+    {
+     "id": "yFf_syigQ8w",
+     "nome": "Quarentena de Questões de Matemática: Sequências, Progressão Aritmética e Progressão Geométrica",
+     "canal": "Estratégia Militares",
+     "min": 224,
      "grau": "prova"
     }
    ]
@@ -167,6 +230,48 @@ export const aulas = {
      "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
      "min": 121,
      "grau": "prova"
+    },
+    {
+     "id": "9C10x3aLlhY",
+     "nome": "TUDO de TRIGONOMETRIA para ESPCEX",
+     "canal": "Universo Narrado Militares",
+     "min": 102,
+     "grau": "prova"
+    },
+    {
+     "id": "lJGHLz9Xzk0",
+     "nome": "Matemática para AFA/Escola Naval - Trigonometria I - Parte II - Prof. Victor So",
+     "canal": "Estratégia Militares",
+     "min": 185,
+     "grau": "prova"
+    },
+    {
+     "id": "1bdPO_KtQxI",
+     "nome": "Trigonometria PESADA na EsPCEx",
+     "canal": "Universo Narrado Militares",
+     "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "swE4JHGwSKQ",
+     "nome": "Trigonometria para EEAR/ESA/ESPCEX parte 2/2 - Prof. Ismael Santos",
+     "canal": "Estratégia Militares",
+     "min": 166,
+     "grau": "prova"
+    },
+    {
+     "id": "SSGparBxOJ0",
+     "nome": "Trigonometria para EEAR/ESA/ESPCEX parte 1/2 - Prof. Ismael Santos",
+     "canal": "Estratégia Militares",
+     "min": 211,
+     "grau": "prova"
+    },
+    {
+     "id": "erBJO_b3RJw",
+     "nome": "Pancadão de Questões: Trigonometria",
+     "canal": "Estratégia Militares",
+     "min": 128,
+     "grau": "prova"
     }
    ]
   },
@@ -209,6 +314,34 @@ export const aulas = {
      "nome": "Escola Naval 2020: Questão 4 - Matemática AZUL | Matrizes",
      "canal": "Questão de Prova",
      "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "Rc0U4_qxP7c",
+     "nome": "Bateria de Questões - Matemática - Matrizes - Prof. Victor So",
+     "canal": "Estratégia Militares",
+     "min": 171,
+     "grau": "prova"
+    },
+    {
+     "id": "eiTKVAHSeG0",
+     "nome": "Tudo o que você precisa saber sobre MATRIZES para a EsPCEx!",
+     "canal": "Estratégia Militares",
+     "min": 19,
+     "grau": "prova"
+    },
+    {
+     "id": "zQpsm3T30Zo",
+     "nome": "Vai Cair- ESA 2022: Matrizes, Determinantes e Sistemas",
+     "canal": "Estratégia Militares",
+     "min": 189,
+     "grau": "prova"
+    },
+    {
+     "id": "Lpmz4aHWpcU",
+     "nome": "Quarentena de Questões de Matemática - Matrizes com o Profº Marcos Rodrigo Carneiro",
+     "canal": "Estratégia Militares",
+     "min": 219,
      "grau": "prova"
     }
    ]
@@ -259,6 +392,27 @@ export const aulas = {
      "nome": "1000QMat | #2 – AFA – Probabilidades",
      "canal": "Problemas Resolvidos",
      "min": 14,
+     "grau": "prova"
+    },
+    {
+     "id": "iytxt0KcNmg",
+     "nome": "Revisão Escola NAVAL - Análise Combinatória",
+     "canal": "Universo Narrado Militares",
+     "min": 89,
+     "grau": "prova"
+    },
+    {
+     "id": "tLMqViAetlk",
+     "nome": "Matemática para AFA/EN - Análise combinatória - Parte 01 - Prof. Victor So",
+     "canal": "Estratégia Militares",
+     "min": 217,
+     "grau": "prova"
+    },
+    {
+     "id": "vsG8dSztu0Y",
+     "nome": "Fatorial EsPCEx - Questão Resolvida com Prof. Xande - Parte 1",
+     "canal": "Estratégia Militares",
+     "min": 24,
      "grau": "prova"
     }
    ]
@@ -317,6 +471,27 @@ export const aulas = {
      "canal": "Italo Marinho",
      "min": 26,
      "grau": "prova"
+    },
+    {
+     "id": "fdv-GgPDqV4",
+     "nome": "Matemática para AFA/Escola Naval - Número Complexos - Parte 02 - Prof. Victor So",
+     "canal": "Estratégia Militares",
+     "min": 210,
+     "grau": "prova"
+    },
+    {
+     "id": "gi_d0yDESWo",
+     "nome": "Matemática para Carreiras Militares 2022: Números Complexos - Parte II - Prof. Ismael Santos",
+     "canal": "Estratégia Militares",
+     "min": 177,
+     "grau": "prova"
+    },
+    {
+     "id": "XOJg6in7rks",
+     "nome": "Números complexos para ESA/EEAR - Prof. Esquian",
+     "canal": "Estratégia Militares",
+     "min": 180,
+     "grau": "prova"
     }
    ]
   },
@@ -359,6 +534,20 @@ export const aulas = {
      "nome": "REVISÃO ESA- POLINÔMIOS (TODAS AS QUESTÕES DO CONCURSO RESOLVIDAS )",
      "canal": "Praticando Matemática com Maicon Meneguci",
      "min": 40,
+     "grau": "prova"
+    },
+    {
+     "id": "az5dvw2_Y5Y",
+     "nome": "Matemática para AFA e Escola Naval - Polinômios  - Prof. Victor So",
+     "canal": "Estratégia Militares",
+     "min": 229,
+     "grau": "prova"
+    },
+    {
+     "id": "Gif6qmSVeLY",
+     "nome": "Questão da EsPCEX 2015 de fatoração, polinômios, agrupamento e trigonometria.",
+     "canal": "Gabaritando Com Caio Temponi",
+     "min": 10,
      "grau": "prova"
     }
    ]
@@ -410,6 +599,27 @@ export const aulas = {
      "canal": "Matemática com Cristiano Marcell",
      "min": 13,
      "grau": "prova"
+    },
+    {
+     "id": "Plbq1tkOKBc",
+     "nome": "Geometria Plana I para EsPCEx e Carreiras Militares - Prof. Thiago Esquian",
+     "canal": "Estratégia Militares",
+     "min": 186,
+     "grau": "prova"
+    },
+    {
+     "id": "hlImD1tTYzo",
+     "nome": "Geometria Plana para EsPCEx, CN e EPCAR - Prof. Xande",
+     "canal": "Estratégia Militares",
+     "min": 237,
+     "grau": "prova"
+    },
+    {
+     "id": "4a2lGy0bu9M",
+     "nome": "EsPCEx - Várias soluções - Geometria Plana!",
+     "canal": "Universo Narrado Militares",
+     "min": 17,
+     "grau": "prova"
     }
    ]
   },
@@ -460,6 +670,27 @@ export const aulas = {
      "canal": "Universo Narrado Militares",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "fKXrmEiA2-w",
+     "nome": "Geometria Espacial de Posição Parte 2/2 - ESA e EsPCEx 2023 - Prof. Ismael Santos",
+     "canal": "Estratégia Militares",
+     "min": 125,
+     "grau": "prova"
+    },
+    {
+     "id": "uLM545xjeqM",
+     "nome": "Geometria Espacial de Posição Parte 1/2 - ESA e EsPCEx 2023 - Prof. Ismael Santos",
+     "canal": "Estratégia Militares",
+     "min": 172,
+     "grau": "prova"
+    },
+    {
+     "id": "Uub3_ZPPfJk",
+     "nome": "VAI CAIR! - ESA 2022: Espacial de Posição",
+     "canal": "Estratégia Militares",
+     "min": 204,
+     "grau": "prova"
     }
    ]
   },
@@ -502,6 +733,13 @@ export const aulas = {
      "nome": "Importante questão de Geometria Analítica - EFOMM/1999",
      "canal": "Prof. Bruno Leal",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "cPISmOLEg_Q",
+     "nome": "Aula de Geometria Analítica",
+     "canal": "Estratégia Militares",
+     "min": 181,
      "grau": "prova"
     }
    ]
@@ -610,6 +848,27 @@ export const aulas = {
      "canal": "Prof Téo Física",
      "min": 15,
      "grau": "prova"
+    },
+    {
+     "id": "E1eq72WHpiI",
+     "nome": "🚀 CINEMÁTICA para AFA: REVISÃO CABULOSA (Aula Aberta)",
+     "canal": "Caio Bianchi",
+     "min": 79,
+     "grau": "prova"
+    },
+    {
+     "id": "HxCwT9lGLII",
+     "nome": "Aula especial de Física para EEAR - Cinemática - Parte I",
+     "canal": "Estratégia Militares",
+     "min": 134,
+     "grau": "prova"
+    },
+    {
+     "id": "fL_9Svfu6e4",
+     "nome": "UTI da Física - Cinemática - Prof. Vinícius Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 127,
+     "grau": "prova"
     }
    ]
   },
@@ -664,6 +923,20 @@ export const aulas = {
      "nome": "Física Escola Naval | EN 2022/2023 | Polias | Leis de Newton | Força de atrito | Tração",
      "canal": "Professor Rafael Guerra - Concursos Militares",
      "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "0nAKQUq8Y90",
+     "nome": "Aula Especial de Física: Leis de Newton e suas Aplicações",
+     "canal": "Estratégia Militares",
+     "min": 103,
+     "grau": "prova"
+    },
+    {
+     "id": "sb-9Lejmp0A",
+     "nome": "Física para Carreiras Militares: Dinâmica - Prof. Vinicius Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 70,
      "grau": "prova"
     }
    ]
@@ -726,6 +999,13 @@ export const aulas = {
      "nome": "Física AFA 2008 | Estática | Plano inclinado | Força elétrica | Força elástica | Equilíbrio",
      "canal": "Professor Rafael Guerra - Concursos Militares",
      "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "UxrsdcCMAhI",
+     "nome": "Estática - Aula 03: Missão Física EEAR com Prof. Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 130,
      "grau": "prova"
     }
    ]
@@ -851,6 +1131,13 @@ export const aulas = {
      "canal": "Estúdio de Física",
      "min": 9,
      "grau": "prova"
+    },
+    {
+     "id": "BjJeW0UmoOE",
+     "nome": "UTI da Física: Quantidade de Movimento",
+     "canal": "Estratégia Militares",
+     "min": 99,
+     "grau": "prova"
     }
    ]
   },
@@ -894,6 +1181,20 @@ export const aulas = {
      "canal": "Isaac Teirson",
      "min": 17,
      "grau": "prova"
+    },
+    {
+     "id": "VvQtiTt4GSY",
+     "nome": "Gravitação e Hidrostática para a EEAR 2024.2 - Aula 03 - Prof. Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 117,
+     "grau": "prova"
+    },
+    {
+     "id": "lx_2LwhMo_A",
+     "nome": "EFOMM 2026 - Duas estrelas de massas M1 e M2 se movem apenas devido à atração gravitacional mútua",
+     "canal": "Caio Bianchi",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -936,6 +1237,13 @@ export const aulas = {
      "nome": "Hidrostática na AFA - Resolvendo com  o Matheus #10",
      "canal": "Matheus da Física",
      "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "em5pBlp14P8",
+     "nome": "UTI da Física: Hidrostática - Prof. Vinícius Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 93,
      "grau": "prova"
     }
    ]
@@ -993,6 +1301,20 @@ export const aulas = {
      "nome": "EFOMM - FÍSICA - CALORIMETRIA - TROCAS DE CALOR",
      "canal": "Estúdio de Física",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "xXs7qKsbHaE",
+     "nome": "Aula Especial de Física: Termologia - Calorimetria",
+     "canal": "Estratégia Militares",
+     "min": 120,
+     "grau": "prova"
+    },
+    {
+     "id": "u1sjbNb1J7I",
+     "nome": "EFOMM 2026 - O ar contido no interior de um arranjo cilindropistão é considerado um gás ideal",
+     "canal": "Caio Bianchi",
+     "min": 9,
      "grau": "prova"
     }
    ]
@@ -1052,6 +1374,27 @@ export const aulas = {
      "canal": "Prof Téo Física",
      "min": 19,
      "grau": "prova"
+    },
+    {
+     "id": "-79mjVNvaJM",
+     "nome": "MHS para Escola Naval e AFA - Parte II - Prof. Vinicius Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 227,
+     "grau": "prova"
+    },
+    {
+     "id": "VsvaE03km2g",
+     "nome": "Aula Especial de Física: Ondas com o Profº Davi",
+     "canal": "Estratégia Militares",
+     "min": 110,
+     "grau": "prova"
+    },
+    {
+     "id": "aoKNbUgLM3g",
+     "nome": "EFOMM 2026 - Duas fontes sonoras pontuais se movem em trajetórias circulares concêntricas de raios",
+     "canal": "Caio Bianchi",
+     "min": 6,
+     "grau": "prova"
     }
    ]
   },
@@ -1102,6 +1445,13 @@ export const aulas = {
      "nome": "#MILITARES2020   PROJETO MILITARES 2020   FÍSICA   AULA 4   ÓPTICA   PARTE 1",
      "canal": "Professor Boaro",
      "min": 35,
+     "grau": "prova"
+    },
+    {
+     "id": "P1ynSMgyp0M",
+     "nome": "Física para Colégio Naval - Óptica Geométrica I - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 198,
      "grau": "prova"
     }
    ]
@@ -1160,6 +1510,13 @@ export const aulas = {
      "canal": "De boas com o ITA",
      "min": 14,
      "grau": "prova"
+    },
+    {
+     "id": "HAwOgSBkzD0",
+     "nome": "Física para EEAR - Eletrostática - Prof. Vinicius Fulconi",
+     "canal": "Estratégia Militares",
+     "min": 210,
+     "grau": "prova"
     }
    ]
   },
@@ -1209,6 +1566,48 @@ export const aulas = {
      "nome": "Física EFOMM 2019 Q27 | No circuito a seguir, o galvanômetro não acusa passagem de corrente",
      "canal": "Física Com Renato Brito",
      "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "OKitGHHeZUA",
+     "nome": "Eletrodinâmica 03 AFA",
+     "canal": "Universo Narrado Militares",
+     "min": 87,
+     "grau": "prova"
+    },
+    {
+     "id": "AWJuY4ww-Kw",
+     "nome": "Eletrodinâmica AFA - Parte 02",
+     "canal": "Universo Narrado Militares",
+     "min": 123,
+     "grau": "prova"
+    },
+    {
+     "id": "2QlqrBugLqs",
+     "nome": "Circuitos Elétricos: Revisão de FÍSICA para a ESPCEX",
+     "canal": "Universo Narrado Militares",
+     "min": 55,
+     "grau": "prova"
+    },
+    {
+     "id": "Bz4F3TorTnE",
+     "nome": "Física para AFA/EN - Geradores e receptores elétricos - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 161,
+     "grau": "prova"
+    },
+    {
+     "id": "p3RPxSfdJUA",
+     "nome": "EFOMM 2026 - Um capacitor plano de placas paralelas, com área Ae distância entre placas d, está comp",
+     "canal": "Caio Bianchi",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "hEwH8opEhho",
+     "nome": "Física para Carreiras Militares: Geradores e receptores elétricos - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 163,
      "grau": "prova"
     }
    ]
@@ -1266,6 +1665,27 @@ export const aulas = {
      "nome": "AFA/SP- FÍSICA - ELETROMAGNETISMO",
      "canal": "Estúdio de Física",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "rJwCRokNMPo",
+     "nome": "Física para AFA/EN - Força Magnética - Parte 01 - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 171,
+     "grau": "prova"
+    },
+    {
+     "id": "afdsaDv62U8",
+     "nome": "Física para AFA/EN - Cargas elétricas e campo magnético. - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 163,
+     "grau": "prova"
+    },
+    {
+     "id": "MO4nJvyLLds",
+     "nome": "Eletromagnetismo e Campo Magnético: Aula de FÍSICA para a AFA",
+     "canal": "Universo Narrado Militares",
+     "min": 95,
      "grau": "prova"
     }
    ]
@@ -1367,6 +1787,41 @@ export const aulas = {
      "canal": "Professor Danilo",
      "min": 128,
      "grau": "prova"
+    },
+    {
+     "id": "8wjKaHCIqrs",
+     "nome": "🪖 REVISÃO COMPLETA de Física para a AFA: Tudo que Você Precisa Dominar",
+     "canal": "Caio Bianchi",
+     "min": 100,
+     "grau": "prova"
+    },
+    {
+     "id": "l2_iOx5_nMQ",
+     "nome": "EsPCEx 2018 - Prova de Física: Correção",
+     "canal": "Estratégia Militares",
+     "min": 97,
+     "grau": "prova"
+    },
+    {
+     "id": "8k9a4Atli6w",
+     "nome": "Premonição - Operação Cadete - AFA 2026 - Física - Prof. Marcio Gordo",
+     "canal": "Estratégia Militares",
+     "min": 205,
+     "grau": "prova"
+    },
+    {
+     "id": "AalQRlEjuZ8",
+     "nome": "Hora da verdade - Operação Cadete - AFA 2026 - Física - Prof. Toni Burgatto",
+     "canal": "Estratégia Militares",
+     "min": 210,
+     "grau": "prova"
+    },
+    {
+     "id": "WYGpGoBDAuk",
+     "nome": "S.O.S EsPCEx - Física",
+     "canal": "Estratégia Militares",
+     "min": 163,
+     "grau": "prova"
     }
    ]
   }
@@ -1433,6 +1888,27 @@ export const aulas = {
      "canal": "Tropa do Arcanjo",
      "min": 37,
      "grau": "prova"
+    },
+    {
+     "id": "JwCjJdNWeDQ",
+     "nome": "Premonição - Operação Cadete - AFA 2025 - Português - Prof. Tiago Omena",
+     "canal": "Estratégia Militares",
+     "min": 207,
+     "grau": "prova"
+    },
+    {
+     "id": "Loqi7TIQ1sI",
+     "nome": "Hora da verdade - Operação Cadete - AFA 2026 - Português - Prof. Tiago Omena",
+     "canal": "Estratégia Militares",
+     "min": 217,
+     "grau": "prova"
+    },
+    {
+     "id": "g_s6jKvFpAk",
+     "nome": "Revisaço de Português para EsPCEx - Parte 1",
+     "canal": "Estratégia Militares",
+     "min": 209,
+     "grau": "prova"
     }
    ]
   },
@@ -1476,6 +1952,20 @@ export const aulas = {
      "canal": "Cesar Annunciato - Teorema Militar",
      "min": 68,
      "grau": "prova"
+    },
+    {
+     "id": "-a4Sr86y26g",
+     "nome": "Português para EAM, ESA e EsPCEx - Sintaxe II - Prof. Fabíola Soares",
+     "canal": "Estratégia Militares",
+     "min": 206,
+     "grau": "prova"
+    },
+    {
+     "id": "VcLjHVeYNl0",
+     "nome": "Reta Final Colégio Naval + Sprint - Sintaxe - Prof. Wagner Santos",
+     "canal": "Estratégia Militares",
+     "min": 206,
+     "grau": "prova"
     }
    ]
   },
@@ -1504,6 +1994,27 @@ export const aulas = {
      "nome": "Semântica e Conceitos Básicos do Português para EEAR 2023.1 - Prof. Wagner Santos",
      "canal": "Estratégia Militares",
      "min": 185,
+     "grau": "prova"
+    },
+    {
+     "id": "iHJdSN-jjoY",
+     "nome": "Semântica e Conceitos Básicos do Português para EEAR 2022.2",
+     "canal": "Estratégia Militares",
+     "min": 183,
+     "grau": "prova"
+    },
+    {
+     "id": "C5C5eIaiKbY",
+     "nome": "Português para AFA/EN - Teoria da Linguagem - Prof. Fabíola Soares",
+     "canal": "Estratégia Militares",
+     "min": 183,
+     "grau": "prova"
+    },
+    {
+     "id": "u1if4A_B10w",
+     "nome": "Teoria da Linguagem - Português para ESA/EsPCEx 2023 - Prof. Fabíola Soares",
+     "canal": "Estratégia Militares",
+     "min": 229,
      "grau": "prova"
     }
    ]
@@ -1540,6 +2051,13 @@ export const aulas = {
      "nome": "Reta Final ESA - Resolução de questões de interpretação de textos | Prof. Aline",
      "canal": "Cesar Annunciato - Teorema Militar",
      "min": 59,
+     "grau": "prova"
+    },
+    {
+     "id": "PZG1nqHR_6k",
+     "nome": "Interpretação de Texto do zero - Aula 1 - Prof. Tiago Omena",
+     "canal": "Estratégia Militares",
+     "min": 98,
      "grau": "prova"
     }
    ]
@@ -1597,6 +2115,34 @@ export const aulas = {
      "nome": "EsPCEx 2026 - Operação Campinas - Hora da Verdade - Literatura com Profª. Luana Signorelli",
      "canal": "Estratégia Militares",
      "min": 69,
+     "grau": "prova"
+    },
+    {
+     "id": "eFeiq6eH3Ko",
+     "nome": "Literatura para ESA e EsPCEx - Prof. Luana Signorelli.",
+     "canal": "Estratégia Militares",
+     "min": 194,
+     "grau": "prova"
+    },
+    {
+     "id": "U5sul5SnA3Q",
+     "nome": "Curso Interativo de Literatura para Carreiras Militares - Realismo e Naturalismo",
+     "canal": "Estratégia Militares",
+     "min": 190,
+     "grau": "prova"
+    },
+    {
+     "id": "2CvI_dtHJH4",
+     "nome": "Literatura para Carreiras Militares: Romantismo - Profa. Luana Signorelli",
+     "canal": "Estratégia Militares",
+     "min": 206,
+     "grau": "prova"
+    },
+    {
+     "id": "fsVA6FDK8TQ",
+     "nome": "Premonição - Operação Sargento - ESA 2026 - Literatura - Profª. Luana Signorelli",
+     "canal": "Estratégia Militares",
+     "min": 143,
      "grau": "prova"
     }
    ]
@@ -1661,6 +2207,20 @@ export const aulas = {
      "nome": "Redação EFOMM: do abstrato ao concreto | Prof. Thalyse Puppin",
      "canal": "Plantel de Dúvidas",
      "min": 55,
+     "grau": "prova"
+    },
+    {
+     "id": "oM5Qj6gtLRo",
+     "nome": "Premonição - Operação Cadete - AFA 2026 - Redação - Profª. Marina Ferreira",
+     "canal": "Estratégia Militares",
+     "min": 154,
+     "grau": "prova"
+    },
+    {
+     "id": "oeViMwNBm3o",
+     "nome": "EsPCEx 2026 - Operação Campinas - Hora da Verdade - Redação com Profª. Marina Ferreira",
+     "canal": "Estratégia Militares",
+     "min": 103,
      "grau": "prova"
     }
    ]
@@ -1777,6 +2337,13 @@ export const aulas = {
      "nome": "Inglês - Interpretação de texto e vocabulário - Concursos Militares (parte 1)",
      "canal": "CURSOS UNIPRÉ",
      "min": 83,
+     "grau": "prova"
+    },
+    {
+     "id": "aO19AG6zFao",
+     "nome": "Inglês para EsPCEx - Prof. Leonardo Pontes",
+     "canal": "Estratégia Militares",
+     "min": 196,
      "grau": "prova"
     }
    ]
@@ -1940,6 +2507,20 @@ export const aulas = {
      "nome": "(EsPCEx) Nox, Ligações Químicas e Distribuição eletrônica do CaWO4",
      "canal": "Estuda Mais",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "pc0ZR-M_s8A",
+     "nome": "Ligações químicas para Colégio Naval - Prof. Thiago Cardoso",
+     "canal": "Estratégia Militares",
+     "min": 216,
+     "grau": "prova"
+    },
+    {
+     "id": "1iPY-jd2ftA",
+     "nome": "Química do zero - Ligações químicas - Prof. Thiago Cardoso",
+     "canal": "Estratégia Militares",
+     "min": 167,
      "grau": "prova"
     }
    ]
@@ -2114,6 +2695,13 @@ export const aulas = {
      "canal": "VINICIUS HOFACKER",
      "min": 14,
      "grau": "prova"
+    },
+    {
+     "id": "3ezqgxLg6iQ",
+     "nome": "Quarentena de Questões: Físico-Química para EsPCEx",
+     "canal": "Estratégia Militares",
+     "min": 196,
+     "grau": "prova"
     }
    ]
   },
@@ -2280,6 +2868,13 @@ export const aulas = {
      "nome": "EsPCEx 2015 Questão 09 Super Revisão de Química Prof  Alexandre Oliveira   Alexandre Oliveira",
      "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "RJsFfT0nvRQ",
+     "nome": "2ª Parte da UTI da Química para EsPCEx com o Profº Thiago Cardoso",
+     "canal": "Estratégia Militares",
+     "min": 200,
      "grau": "prova"
     }
    ]
@@ -2614,6 +3209,27 @@ export const aulas = {
      "canal": "Eu Militar",
      "min": 65,
      "grau": "prova"
+    },
+    {
+     "id": "j59VZEHSMN0",
+     "nome": "História para Carreiras Militares - Brasil Colônia I -  Prof. Marco Túlio",
+     "canal": "Estratégia Militares",
+     "min": 179,
+     "grau": "prova"
+    },
+    {
+     "id": "cRkHQWcKNB0",
+     "nome": "História para EsPCEX 2022: Brasil Colônia II - Prof. Ale Lopes",
+     "canal": "Estratégia Militares",
+     "min": 160,
+     "grau": "prova"
+    },
+    {
+     "id": "rOs26WOJCpY",
+     "nome": "Bateria de Questões de História para Carreiras Militares - Período Colonial - Prof. Marco Túlio",
+     "canal": "Estratégia Militares",
+     "min": 117,
+     "grau": "prova"
     }
    ]
   },
@@ -2668,6 +3284,27 @@ export const aulas = {
      "nome": "Independência do Brasil | Estratégia Militares",
      "canal": "Estratégia Militares",
      "min": 139,
+     "grau": "prova"
+    },
+    {
+     "id": "FignyybTJZ8",
+     "nome": "História para Colégio Naval - Brasil Império II - Prof. Marco Túlio",
+     "canal": "Estratégia Militares",
+     "min": 168,
+     "grau": "prova"
+    },
+    {
+     "id": "V3WyNqttow4",
+     "nome": "História para Colégio Naval - Brasil Império I - Prof. Marco Túlio",
+     "canal": "Estratégia Militares",
+     "min": 169,
+     "grau": "prova"
+    },
+    {
+     "id": "Bg3gbKTx6pQ",
+     "nome": "História para Carreiras Militares - Do período joanino ao período regencial - Prof. Marco Túlio",
+     "canal": "Estratégia Militares",
+     "min": 209,
      "grau": "prova"
     }
    ]
@@ -2795,6 +3432,20 @@ export const aulas = {
      "canal": "Interação preparatório",
      "min": 7,
      "grau": "prova"
+    },
+    {
+     "id": "nZApyHBKVII",
+     "nome": "Geografia para Carreiras Militares 2023/2024: Planeta Terra e Cartografia - Prof. Saulo Takami",
+     "canal": "Estratégia Militares",
+     "min": 122,
+     "grau": "prova"
+    },
+    {
+     "id": "HcS_FKfliY0",
+     "nome": "Geografia para EsPCEx: Orientação e localização - Prof. Priscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 107,
+     "grau": "prova"
     }
    ]
   },
@@ -2849,6 +3500,13 @@ export const aulas = {
      "nome": "Aula gratuita - Teorema Militar: Geologia para Carreiras Militares - Prof. Éder",
      "canal": "Cesar Annunciato - Teorema Militar",
      "min": 69,
+     "grau": "prova"
+    },
+    {
+     "id": "eN_DC7NiVEc",
+     "nome": "Geografia para Carreiras Militares: Relevo - Prof. Saulo Takami",
+     "canal": "Estratégia Militares",
+     "min": 152,
      "grau": "prova"
     }
    ]
@@ -2919,6 +3577,13 @@ export const aulas = {
      "canal": "Estratégia Militares",
      "min": 153,
      "grau": "prova"
+    },
+    {
+     "id": "VGbyaZDh2y8",
+     "nome": "Clima no Brasil e Massas de Ar para a ESA",
+     "canal": "Estratégia Militares",
+     "min": 16,
+     "grau": "prova"
     }
    ]
   },
@@ -2973,6 +3638,20 @@ export const aulas = {
      "nome": "População Brasileira - Parte 1 de 3 - Professor Gênesis - Geografia ESA / EsPCEx / Colégio Naval",
      "canal": "Top Militar",
      "min": 15,
+     "grau": "prova"
+    },
+    {
+     "id": "az_xYUSTdMQ",
+     "nome": "Geografia do Brasil: Aspectos Humanos - Prof. Priscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 180,
+     "grau": "prova"
+    },
+    {
+     "id": "X2jX0VidfoQ",
+     "nome": "Curso Interativo: Urbanização brasileira - Prof. Priscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 133,
      "grau": "prova"
     }
    ]
@@ -3070,6 +3749,13 @@ export const aulas = {
      "canal": "Estratégia Militares",
      "min": 114,
      "grau": "prova"
+    },
+    {
+     "id": "uVBxb1n7Ync",
+     "nome": "Especial ESA 2024 - Formação econômica e Indústria - Prof.ªPriscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 131,
+     "grau": "prova"
     }
    ]
   },
@@ -3138,6 +3824,27 @@ export const aulas = {
      "nome": "COMO ESTUDAR GEOPOLÍTICA PARA ESPCEX E OUTROS VESTIBULARES",
      "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
      "min": 29,
+     "grau": "prova"
+    },
+    {
+     "id": "vM_RiqCu8pQ",
+     "nome": "Missão Geopolítica: Apostas para a EsPCEx 2025 com a Prof.ª Priscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 103,
+     "grau": "prova"
+    },
+    {
+     "id": "NpG53eC7ULg",
+     "nome": "GEOPOLÍTICA para EsPCEx: Estado-Nação e Ordens Mundiais - Prof. Priscila Lima",
+     "canal": "Estratégia Militares",
+     "min": 183,
+     "grau": "prova"
+    },
+    {
+     "id": "F5jMiDXjmlc",
+     "nome": "Geopolítica para a EsPCEx - Parte 1/3 - com Prof.ª Priscila",
+     "canal": "Estratégia Militares",
+     "min": 161,
      "grau": "prova"
     }
    ]
@@ -3493,13 +4200,6 @@ export const auloes = {
    "nome": "Hora da Verdade - Operação Sargento - ESA 2026 - Geografia - Prof. Priscila Lima",
    "canal": "Estratégia Militares",
    "min": 237,
-   "grau": "prova"
-  },
-  {
-   "id": "W4ZZeSSz6-E",
-   "nome": "EsPCEx 2026 - Operação Campinas - Premonição - Geografia com Profª. Priscila Lima",
-   "canal": "Estratégia Militares",
-   "min": 108,
    "grau": "prova"
   }
  ],

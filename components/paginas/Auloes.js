@@ -4,6 +4,7 @@ import { Nivel } from "@/components/Nivel";
 import { Progresso } from "@/components/Visto";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
+import { emOrdem } from "@/data/preferidos";
 
 export function Auloes({ carta }) {
   const { base, auloes, graus } = carta;
@@ -25,7 +26,7 @@ export function Auloes({ carta }) {
           <section key={m.slug} id={m.slug} className="aula">
             <h2>{m.nome}</h2>
             {graus.map((g) => {
-              const itens = auloes[m.slug].filter((v) => v.grau === g.id);
+              const itens = emOrdem(auloes[m.slug].filter((v) => v.grau === g.id));
               return itens.length > 0 && (
                 <div key={g.id}>
                   <h3><Nivel id={g.id} carta={carta} />{g.nome}</h3>

@@ -8,6 +8,7 @@ npm run dev
 ```
 
 - Playlists: `data/aulas.js`
+- Aulas avulsas: `data/videos.js`, `data/militares.js` e `data/fuvest.js`. Ao escolher aulas, dê preferência aos canais de `data/preferidos.js` (Universo Narrado, Universo Narrado Militares, Caio Bianchi, Caio Temponi e Estratégia Militares)
 - Resoluções: `data/resolucoes.js` (só mude `publicada` para `true` depois de conferir)
 - Matérias e posição no mapa: `data/materias.js`
 - Contexto do produto: `PRODUCT.md`
