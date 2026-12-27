@@ -8,8 +8,13 @@ import "./celeste.css";
 import "./inicio.css";
 import "./movimento.css";
 import { Site } from "@/components/Site";
+import { site } from "@/data/endereco";
 
 export const metadata = {
+  metadataBase: new URL(`${site}/`),
+  alternates: { canonical: "./" },
+  openGraph: { siteName: "Cartas de estudo", locale: "pt_BR", type: "website", images: [{ url: `${site}/previa.jpg`, width: 1200, height: 630, alt: "Aulas grátis do YouTube, reunidas por tópico: céu da Fuvest, serra do ITA–IME e mar das provas militares" }] },
+  twitter: { card: "summary_large_image" },
   title: { default: "Cartas de estudo: aulas grátis para o vestibular", template: "%s · Carta ITA–IME" },
   description: "Aulas gratuitas do YouTube reunidas por tópico, da base à prova, para ITA, IME, provas militares e Fuvest.",
 };

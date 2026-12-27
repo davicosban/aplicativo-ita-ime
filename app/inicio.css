@@ -98,3 +98,14 @@
   }
 }
 @keyframes erguer { from { translate: 0 calc(var(--alto) * .8); } }
+
+/* volta ao último tópico: só aparece para quem já abriu algum */
+.continuar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 26rem; margin-top: 1.75rem; padding: .85rem 1.1rem; background: var(--baixada); border: 2px solid var(--borda); text-decoration: none; }
+.continuar > span { min-width: 0; font-size: .95rem; }
+.continuar strong { display: block; font-size: 1.5rem; font-stretch: 75%; font-weight: 800; line-height: 1.15; }
+.continuar small { display: block; font-size: .9rem; }
+.continuar .andamento { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .35rem; }
+.continuar .progresso { font-size: inherit; }
+.continuar svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.continuar:hover { background: var(--tinta); color: var(--folha); }
+@media (max-width: 860px) { .continuar { max-width: none; margin-top: 1rem; } }

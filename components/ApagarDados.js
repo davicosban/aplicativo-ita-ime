@@ -6,8 +6,8 @@ import { gravar } from "./guardado";
 export function ApagarDados() {
   const [feito, setFeito] = useState(false);
   const apagar = () => {
-    if (!confirm("Apagar as aulas marcadas, o simulado em andamento e a escolha de cor deste aparelho?")) return;
-    for (const chave of ["vistos", "tema", "simulado", ...nomes.map((c) => `simulado-${c.id}`)]) {
+    if (!confirm("Apagar as aulas marcadas, o último tópico aberto, o simulado em andamento e a escolha de cor deste aparelho?")) return;
+    for (const chave of ["vistos", "recente", "tema", "simulado", ...nomes.map((c) => `simulado-${c.id}`)]) {
       gravar(chave, null);
       try {
         localStorage.removeItem(chave);

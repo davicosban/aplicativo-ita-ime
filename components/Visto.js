@@ -27,8 +27,8 @@ export function Visto({ id, rotulo }) {
 }
 
 // "3 de 8 assistidas"; antes da primeira marcação não aparece nada
-export function Progresso({ ids }) {
+export function Progresso({ ids, zero }) {
   const vistos = useGuardado("vistos", nenhum);
   const n = ids.filter((id) => vistos.includes(id)).length;
-  return n ? <span className="progresso">{n} de {ids.length} assistidas</span> : null;
+  return n || zero ? <span className="progresso">{n} de {ids.length} assistidas</span> : null;
 }

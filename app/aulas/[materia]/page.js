@@ -1,5 +1,6 @@
 import { Materia } from "@/components/paginas/Materia";
 import { cartas } from "@/data/cartas";
+import { daMateria } from "@/data/descricoes";
 
 const carta = cartas.ita;
 export const dynamicParams = false;
@@ -7,7 +8,7 @@ export const generateStaticParams = () => carta.materias.map((m) => ({ materia: 
 
 export async function generateMetadata({ params }) {
   const { materia } = await params;
-  return { title: carta.materias.find((m) => m.slug === materia)?.nome };
+  return daMateria(carta, carta.materias.find((m) => m.slug === materia)) ?? {};
 }
 
 export default async function Pagina({ params }) {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
+import { Lembrar } from "@/components/Recente";
 import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
@@ -29,8 +30,11 @@ export function Topico({ carta, slug, topico: alvo }) {
     { t: lista[i + 1], para: "direita", rotulo: "Próximo tópico" },
   ].filter((v) => v.t);
 
+  const ids = (t) => [...t.videos, ...t.playlists].map((v) => v.id);
+
   return (
     <>
+      <Lembrar carta={carta.id} slug={slug} topico={topico.slug} titulo={topico.titulo} materia={materia.nome} ids={ids(topico)} idsMateria={[...new Set(lista.flatMap(ids))]} />
       <Faixa
         carta={carta}
         materia={materia}
@@ -38,7 +42,7 @@ export function Topico({ carta, slug, topico: alvo }) {
         nomeTitulo={`titulo-${carta.id}-${slug}-${topico.slug}`}
         volta={<Link href={`${base}/aulas/${slug}`} className="volta"><Seta para="esquerda" />{materia.nome}</Link>}
       >
-        <Progresso ids={[...topico.videos, ...topico.playlists].map((v) => v.id)} />
+        <Progresso ids={ids(topico)} />
       </Faixa>
       <div className="pagina larga">
         <nav aria-label="Níveis">

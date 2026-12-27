@@ -4,6 +4,7 @@ import { cartas } from "@/data/cartas";
 import { textosInicio } from "@/data/regras";
 import { emOrdem } from "@/data/preferidos";
 import { Constelacao } from "@/components/Constelacao";
+import { Continuar } from "@/components/Recente";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
@@ -38,6 +39,7 @@ export default function Escolha() {
           <h1 id="titulo">{texto("titulo")}</h1>
           <p>{texto("frase")}</p>
           <p className="convite" id="convite">{texto("convite")}</p>
+          <Continuar />
         </div>
         <ul className="paisagem" aria-labelledby="convite">
           <li className="do-ceu" style={ceu}>

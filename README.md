@@ -13,6 +13,8 @@ npm run dev
 - Matérias e posição no mapa: `data/materias.js`
 - Segurança: `scripts/csp.mjs` põe a Content Security Policy em cada página no `npm run build:pages`; serviço novo precisa ser liberado ali
 - Área do autor: `/admin` grava `data/admin.json` direto no main, com uma chave do GitHub (sem a chave, a página não faz nada). As regras ficam em `data/regras.js`. Antes de mexer no código, traga o main: ele pode ter mudanças feitas ali
+- Aulas fora do ar: toda segunda, `.github/workflows/aulas.yml` confere os vídeos do site publicado e abre um aviso nas Issues se algum sumiu
+- Prévia do link: `public/previa.jpg`. Endereço do site: `data/endereco.js`
 - Contexto do produto: `PRODUCT.md`
 - Skill de design [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0) em `.claude/skills/impeccable`
 

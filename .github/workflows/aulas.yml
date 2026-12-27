@@ -1,0 +1,37 @@
+name: Conferir aulas fora do ar
+on:
+  schedule:
+    - cron: "23 9 * * 1" # segunda-feira, 6h23 em Brasília
+  workflow_dispatch:
+permissions: {}
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: node scripts/aulas-fora-do-ar.mjs
+      # um aviso só, sempre atualizado; fecha sozinho quando não sobra aula com problema
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITULO: Aulas fora do ar
+        run: |
+          n=$(gh issue list --state open --author "app/github-actions" --limit 50 --json number,title --jq "map(select(.title == \"$TITULO\"))[0].number // empty")
+          if [ -s relatorio.md ]; then
+            if [ -n "$n" ]; then
+              if [ "$(gh issue view "$n" --json body --jq .body)" != "$(cat relatorio.md)" ]; then
+                gh issue edit "$n" --body-file relatorio.md
+                gh issue comment "$n" --body "A lista de aulas fora do ar mudou."
+              fi
+            else
+              gh issue create --title "$TITULO" --body-file relatorio.md
+            fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "Todas as aulas voltaram a abrir."
+          fi

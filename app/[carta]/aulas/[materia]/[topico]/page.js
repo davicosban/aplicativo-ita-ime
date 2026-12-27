@@ -1,5 +1,6 @@
 import { Topico } from "@/components/paginas/Topico";
 import { cartas, novas } from "@/data/cartas";
+import { doTopico } from "@/data/descricoes";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -9,7 +10,7 @@ export async function generateMetadata({ params }) {
   const { carta, materia, topico } = await params;
   const m = cartas[carta]?.materias.find((x) => x.slug === materia);
   const t = m && cartas[carta].topicos(materia).find((x) => x.slug === topico);
-  return { title: t && `${t.titulo} (${m.nome})` };
+  return doTopico(cartas[carta], m, t) ?? {};
 }
 
 export default async function Pagina({ params }) {
