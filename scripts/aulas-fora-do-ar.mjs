@@ -55,5 +55,5 @@ if (duvida > aulas.size * 0.05 || ruins.length > aulas.size * 0.15) throw new Er
 const linhas = ruins.sort((a, b) => a.nome.localeCompare(b.nome)).map((a) =>
   `- \`${a.nome.replace(/[`\s]+/g, " ")}\`: ${a.motivo}. [Abrir no YouTube](${a.url})\n${[...a.paginas].map((p) => `  - ${p}`).join("\n")}`);
 await writeFile("relatorio.md", linhas.length
-  ? `Estas aulas não abrem mais no site. Para tirar uma delas, entre em ${site}/admin/ e abra o tópico indicado. Playlists e aulões ainda não mudam por lá: peça ao Claude.\n\n${linhas.join("\n").slice(0, 60000)}\n`
+  ? `Estas aulas não abrem mais no site. Para tirar uma delas, entre em ${site}/admin/ e abra o tópico ou os aulões da matéria indicada.\n\n${linhas.join("\n").slice(0, 60000)}\n`
   : "");

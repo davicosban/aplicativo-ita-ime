@@ -225,13 +225,6 @@ export const aulas = {
      "grau": "prova"
     },
     {
-     "id": "HtwPok-xldo",
-     "nome": "Como resolver questões de porcentagem? - Matemática ENEM",
-     "canal": "Prof. Laíza - Matemática",
-     "min": 22,
-     "grau": "prova"
-    },
-    {
      "id": "C_E_MJ83Hks",
      "nome": "Matemática | ENEM - Porcentagem e Juros | CURSO GRATUITO COMPLETO",
      "canal": "Kultivi",
@@ -2614,13 +2607,6 @@ export const aulas = {
      "grau": "prova"
     },
     {
-     "id": "Y4TpcvnFapw",
-     "nome": "Química ENEM: Forças Intermoleculares",
-     "canal": "Ohmori Vestibulares",
-     "min": 89,
-     "grau": "prova"
-    },
-    {
      "id": "Q5alsE3_zBM",
      "nome": "Revisão Enem 2020: Forças intermoleculares, misturas e substâncias e Solubilidade",
      "canal": "Química com G",
@@ -4263,13 +4249,6 @@ export const aulas = {
      "grau": "prova"
     },
     {
-     "id": "Thv_il9X9rw",
-     "nome": "ENEM 2019 | Biologia | Organização do Corpo Humano",
-     "canal": "Monster Enem",
-     "min": 35,
-     "grau": "prova"
-    },
-    {
      "id": "BGQMW3_znT0",
      "nome": "Fisiologia Humana ENEM 2026 Completa em 40 Minutos",
      "canal": "Flavio de Falcão",
@@ -4606,13 +4585,6 @@ export const aulas = {
      "id": "cxYWgFK2mvQ",
      "nome": "História | Enem - Idade Média I | CURSO GRATUITO COMPLETO | CURSO GRATUITO COMPLETO",
      "canal": "Kultivi",
-     "min": 26,
-     "grau": "prova"
-    },
-    {
-     "id": "w0MVtDSF4bE",
-     "nome": "RESOLUÇÃO de questões do ENEM sobre GRÉCIA e ROMA (Antiguidade) - Ana Carol Professora",
-     "canal": "Ana Carol Professora",
      "min": 26,
      "grau": "prova"
     },
@@ -5949,13 +5921,6 @@ export const aulas = {
      "nome": "Geopolítica e População Mundial",
      "canal": "Descomplica",
      "min": 46,
-     "grau": "vestibular"
-    },
-    {
-     "id": "UsYe5Tdsg1E",
-     "nome": "Live - Geografia - Teorias Demográficas e Migrações",
-     "canal": "Chá de Humanas - Vestibular ENEM e UERJ",
-     "min": 92,
      "grau": "vestibular"
     },
     {
@@ -7348,13 +7313,6 @@ export const aulas = {
      "grau": "prova"
     },
     {
-     "id": "GlQxptST6yE",
-     "nome": "REVISÃO ENEM: VARIAÇÕES LINGUÍSTICAS - GOURMET | AULA DE 13h30 DA PLATAFORMA DO DESCOMPLICA",
-     "canal": "Descomplica",
-     "min": 65,
-     "grau": "prova"
-    },
-    {
      "id": "zbeMaUNksq8",
      "nome": "Variação Linguística - Português para ENEM e Vestibulares: Resumo - Prof. Wagner Santos",
      "canal": "Estratégia ENEM e Vestibulares",
@@ -8007,13 +7965,6 @@ export const aulas = {
      "grau": "vestibular"
     },
     {
-     "id": "29scuw3EO-g",
-     "nome": "Arte Moderna I: Vanguardas Europeias do séc. XX - H. da Arte (Vestibular UEL)",
-     "canal": "GUSTAVO ABUD PRIEDOLS",
-     "min": 114,
-     "grau": "vestibular"
-    },
-    {
      "id": "Ak163D_Y4mc",
      "nome": "Aula 38 - Literatura Europeia de Vanguarda",
      "canal": "Prof. Jorge Miguel",
@@ -8389,13 +8340,6 @@ export const aulas = {
      "grau": "prova"
     },
     {
-     "id": "Hsi01o4i9dU",
-     "nome": "Inglês | FALSE FRIENDS (Falsos cognatos) | Profª Michelle Ramos",
-     "canal": "Cursinho IFPR Ivaiporã",
-     "min": 51,
-     "grau": "vestibular"
-    },
-    {
      "id": "GN13zwBEWAA",
      "nome": "Aula de Inglês #32: Falsos cognatos e expressões do inglês | Aumente seu vocabulário no idioma",
      "canal": "Fluency Academy",
@@ -8503,13 +8447,6 @@ export const aulas = {
      "grau": "vestibular"
     },
     {
-     "id": "SknYjWljXn0",
-     "nome": "COMO CONJUGAR QUALQUER VERBO EM INGLÊS - AULA 06 PARA INICIANTES - PROFESSOR KENNY",
-     "canal": "PROFESSOR KENNY",
-     "min": 22,
-     "grau": "base"
-    },
-    {
      "id": "RcKaEByU9x0",
      "nome": "GRAMÁTICA DA LÍNGUA INGLESA PARA VESTIBULAR | TEACHER ANDREA BELO",
      "canal": "Teacher Andrea Belo",
@@ -8591,13 +8528,6 @@ export const aulas = {
      "nome": "Estratégias para Interpretação de Textos em Espanhol | AO VIVO",
      "canal": "Aulalivre - Enem e vestibulares",
      "min": 39,
-     "grau": "vestibular"
-    },
-    {
-     "id": "R69DS6geRY0",
-     "nome": "Aula de Espanhol: Leitura e Interpretação de Textos.",
-     "canal": "FB Online",
-     "min": 57,
      "grau": "vestibular"
     },
     {
@@ -8703,13 +8633,6 @@ export const aulas = {
      "nome": "[AULA 05] - Os principais falsos amigos do espanhol | Espanhol Dinâmico",
      "canal": "Espanhol Dinâmico",
      "min": 94,
-     "grau": "vestibular"
-    },
-    {
-     "id": "EetxZ8BFgBc",
-     "nome": "Aula de Espanhol: Falsos Cognatos / Falsos Amigos",
-     "canal": "Profe Celeste López",
-     "min": 57,
      "grau": "vestibular"
     },
     {
