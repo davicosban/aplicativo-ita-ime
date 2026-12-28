@@ -119,3 +119,6 @@
 .conica-nome { fill: var(--tinta); font: 600 26px var(--fonte); }
 .conica .graf-coefs label > span { white-space: nowrap; }
 @media (max-width: 30rem) { .conica-nome { font-size: 40px; } }
+.sim-indice { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.5rem; }
+.sim-indice a { padding: .6rem 0; font-weight: 600; text-underline-offset: .25em; }
+.sim-indice a:hover { color: var(--estrada); }

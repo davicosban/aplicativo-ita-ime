@@ -11,7 +11,7 @@ import { formulasDe } from "@/data/formulas";
 
 const extrasDe = (carta) => [
   ["Tabelas", [["Tabela periódica", "tabela-periodica"], ["Unidades e constantes", "unidades"]]],
-  ["Simulações", [["Gráficos de funções", "graficos"], ["Círculo trigonométrico", "circulo-trigonometrico"], ...(temConicas(carta) ? [["Cônicas", "conicas"]] : []), ["Lançamento oblíquo", "simulacoes#lancamento"], ["Circuito com resistores", "simulacoes#circuito"], ["Lentes e espelhos", "simulacoes#optica"], ["Curva de titulação", "titulacao"]]],
+  ["Simulações", [["Gráficos de funções", "graficos"], ["Círculo trigonométrico", "circulo-trigonometrico"], ...(temConicas(carta) ? [["Cônicas", "conicas"]] : []), ["Lançamento oblíquo", "simulacoes#lancamento"], ["Circuito com resistores", "simulacoes#circuito"], ["Transformações gasosas", "simulacoes#gases"], ["Lentes e espelhos", "simulacoes#optica"], ["Curva de titulação", "titulacao"]]],
 ];
 
 export function Formulas({ carta }) {

@@ -119,7 +119,7 @@ export default function Escolha() {
           <h2 id="t-treino">Depois da aula, a mão na conta</h2>
           <p>São treinos curtos de quase toda matéria, da Matemática ao Inglês. Nos de conta, os números mudam a cada vez. Se errar, você vê a equação base e a conta.</p>
           <p>Todo dia sai um desafio com dez problemas, igual para todo mundo: <Link href={`${enem.base}/aulas/desafio-do-dia`}>Enem</Link>, <Link href={`${fuvest.base}/aulas/desafio-do-dia`}>Fuvest</Link>, <Link href={`${ita.base}/aulas/desafio-do-dia`}>ITA–IME</Link> e <Link href={`${militares.base}/aulas/desafio-do-dia`}>Militares</Link>.</p>
-          <p>E há simulações para mexer: <Link href={`${enem.base}/aulas/formulas/graficos`}>gráficos de funções</Link>, <Link href={`${enem.base}/aulas/formulas/circulo-trigonometrico`}>círculo trigonométrico</Link>, <Link href={`${enem.base}/aulas/formulas/simulacoes`}>lançamento, circuito e lentes</Link>, <Link href={`${enem.base}/aulas/formulas/titulacao`}>titulação</Link> e <Link href={`${enem.base}/aulas/cruzamentos`}>cruzamentos</Link>.</p>
+          <p>E há simulações para mexer: <Link href={`${enem.base}/aulas/formulas/graficos`}>gráficos de funções</Link>, <Link href={`${enem.base}/aulas/formulas/circulo-trigonometrico`}>círculo trigonométrico</Link>, <Link href={`${enem.base}/aulas/formulas/simulacoes`}>lançamento, circuito, gases e lentes</Link>, <Link href={`${enem.base}/aulas/formulas/titulacao`}>titulação</Link> e <Link href={`${enem.base}/aulas/cruzamentos`}>cruzamentos</Link>.</p>
         </div>
         <Amostra />
       </section>

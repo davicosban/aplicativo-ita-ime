@@ -36,3 +36,21 @@ export function circuito({ U, R1, R2, serie }) {
   const i1 = serie ? i : U / R1, i2 = serie ? i : U / R2;
   return { Req, i, i1, i2, U1: R1 * i1, U2: R2 * i2, P1: R1 * i1 * i1, P2: R2 * i2 * i2, P: U * i };
 }
+
+// gás ideal monoatômico: P em 10⁵ Pa, V em litros, então P · V vale 100 J por unidade
+export const transformacoes = [
+  { id: "isobarica", nome: "Isobárica", fixo: "A pressão não muda" },
+  { id: "isotermica", nome: "Isotérmica", fixo: "A temperatura não muda" },
+  { id: "isocorica", nome: "Isocórica", fixo: "O volume não muda" },
+  { id: "adiabatica", nome: "Adiabática", fixo: "Não há troca de calor" },
+];
+export function gas({ tipo, P1, V1, V2, P2, T1 = 300 }) {
+  const g = 5 / 3;
+  const v2 = tipo === "isocorica" ? V1 : V2;
+  const p = (v) => (tipo === "isobarica" ? P1 : tipo === "isotermica" ? (P1 * V1) / v : P1 * (V1 / v) ** g);
+  const p2 = tipo === "isocorica" ? P2 : p(v2);
+  const dU = 150 * (p2 * v2 - P1 * V1);
+  const W = { isobarica: 100 * P1 * (v2 - V1), isotermica: 100 * P1 * V1 * Math.log(v2 / V1), isocorica: 0, adiabatica: -dU }[tipo];
+  return { p, P2: p2, V2: v2, T2: (T1 * p2 * v2) / (P1 * V1), dU: tipo === "isotermica" ? 0 : dU, W, Q: tipo === "adiabatica" ? 0 : dU * (tipo === "isotermica" ? 0 : 1) + W };
+}
+export const topoDe = (x) => [4, 6, 8, 10, 15, 20, 30, 50, 100].find((l) => l >= x * 1.08) ?? 250;
