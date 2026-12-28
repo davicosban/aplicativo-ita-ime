@@ -25,6 +25,7 @@ export function Aulas({ carta, children }) {
               ["Relógio de estudo", "/estudo"],
               ["Anotações", "/anotacoes"],
               ["Fórmulas", "/formulas"],
+              ["Treino de contas", "/treino-de-contas"],
               ["Tabela periódica", "/formulas/tabela-periodica"],
               ["Unidades e constantes", "/formulas/unidades"],
               temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"],

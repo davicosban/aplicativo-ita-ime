@@ -49,6 +49,7 @@ export function FormulasDaMateria({ carta, slug }) {
           </ul>
         </nav>
         {slug === "quimica" && <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link></p>}
+        {slug === "matematica" && <p className="acoes"><Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link></p>}
         {slug === "fisica" && <p className="acoes"><Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link></p>}
         <Treino>
         {parte.temas.map((t) => (
