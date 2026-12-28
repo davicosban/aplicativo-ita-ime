@@ -99,7 +99,7 @@
   & .volta { padding: 0 1.25rem; }
   & .volta:hover { background: #12301f; color: #fff; }
 
-  & .indice li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 750; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
+  & .indice > li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 750; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
   & .tabela tbody th { font-family: var(--titulo); font-stretch: 100%; font-weight: 700; font-size: 1.12rem; }
   & .legenda dt, & .vizinhos strong { font-family: var(--titulo); font-stretch: 100%; }
 }

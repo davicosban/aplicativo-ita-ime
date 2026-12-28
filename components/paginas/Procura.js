@@ -3,19 +3,19 @@ import { Busca } from "@/components/Busca";
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
-  const nome = (v) => [v.nome, v.canal].filter(Boolean).join(" · ");
+  const nome = (v) => [v.nome, v.canal].filter(Boolean).join(", ");
   const indice = [
     ...materias.flatMap((m) => carta.topicos(m.slug).map((t) => ({
       href: `${base}/aulas/${m.slug}/${t.slug}`,
       titulo: t.titulo,
       materia: m.nome,
-      aulas: [...t.videos, ...t.playlists].map(nome),
+      aulas: [...t.videos, ...t.playlists].map((v) => [v.id, nome(v)]),
     }))),
     ...materias.filter((m) => auloes[m.slug]?.length).map((m) => ({
       href: `${base}/aulas/auloes#${m.slug}`,
       titulo: `Aulões de ${m.nome}`,
       materia: m.nome,
-      aulas: auloes[m.slug].map(nome),
+      aulas: auloes[m.slug].map((v) => [v.id, nome(v)]),
     })),
   ];
   return (

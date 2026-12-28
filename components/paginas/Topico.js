@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
 import { Lembrar } from "@/components/Recente";
 import { Faixa } from "@/components/Faixa";
+import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
@@ -31,6 +32,7 @@ export function Topico({ carta, slug, topico: alvo }) {
     { t: lista[i + 1], para: "direita", rotulo: "Próximo tópico" },
   ].filter((v) => v.t);
 
+  const so = (itens) => itens.map(({ id, min }) => ({ id, min }));
   const ids = (t) => [...t.videos, ...t.playlists].map((v) => v.id);
 
   return (
@@ -53,18 +55,20 @@ export function Topico({ carta, slug, topico: alvo }) {
             ))}
           </ul>
         </nav>
+        <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (
-          <section key={g.id} id={g.id} className="aula">
+          <Cabe como="section" de={so(g.grupos.flatMap((x) => x.itens))} key={g.id} id={g.id} className="aula">
             <h2><Nivel id={g.id} carta={carta} />{g.nome}</h2>
             <p>{g.descricao}</p>
             {g.grupos.map((grupo) => (
-              <div key={grupo.titulo}>
+              <Cabe de={so(grupo.itens)} key={grupo.titulo}>
                 <h3>{grupo.titulo}</h3>
                 <Videos itens={grupo.itens} lista={grupo.lista} nome={topico.titulo} />
-              </div>
+              </Cabe>
             ))}
-          </section>
+          </Cabe>
         ))}
+        </Filtro>
         <nav className="vizinhos" aria-label="Outros tópicos">
           {vizinhos.map(({ t, para, rotulo }) => (
             <Link key={para} href={`${base}/aulas/${slug}/${t.slug}`} data-para={para}>

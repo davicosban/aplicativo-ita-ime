@@ -1,3 +1,4 @@
+import { Aula } from "./Filtro";
 import { Video } from "./Video";
 import { Visto } from "./Visto";
 
@@ -8,14 +9,14 @@ export function Videos({ itens, lista, nome }) {
   return (
     <div className="videos">
       {itens.map((v) => (
-        <figure key={v.id}>
+        <Aula key={v.id} v={{ id: v.id, min: v.min }}>
           <Video id={v.id} lista={lista} capa={lista ? v.capa : v.id} titulo={`${v.nome ?? nome}, ${v.canal}`} />
           <figcaption>
             <strong>{v.nome ?? nome}</strong>
             <span>{v.canal}{v.min && `, ${duracao(v.min)}`}</span>
           </figcaption>
           <Visto id={v.id} rotulo={v.nome ?? v.canal} />
-        </figure>
+        </Aula>
       ))}
     </div>
   );

@@ -127,7 +127,7 @@ p { max-width: 68ch; }
 .pagina { max-width: 64rem; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) 1.25rem clamp(3rem, 7vw, 5rem); }
 .indice { margin-top: 1.5rem; border-top: 2px solid var(--borda); }
 .indice li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--borda); }
-.indice li > a { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 750; font-stretch: 80%; text-decoration: none; }
+.indice > li > a { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 750; font-stretch: 80%; text-decoration: none; }
 .indice li > span { color: var(--suave); max-width: 100%; }
 .arquivos { display: flex; gap: 1rem; }
 .vazio { margin-top: 2rem; padding: 1.5rem; border: 2px dashed var(--curva); }
@@ -176,7 +176,7 @@ p { max-width: 68ch; }
 .tabela + .acoes { margin-top: 2rem; }
 .aula > div > h3 { display: flex; align-items: center; gap: .5rem; margin-top: 1.5rem; font-size: 1.05rem; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2rem 1.25rem; margin-top: .75rem; }
-.videos figure { margin: 0; min-width: 0; }
+.videos figure { margin: 0; min-width: 0; scroll-margin-top: 8.75rem; }
 .videos iframe, .capa { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--borda); background: var(--baixada); }
 .capa { position: relative; overflow: hidden; }
 .capa img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -202,7 +202,15 @@ p + .acoes { margin-top: 1.25rem; }
 .indice .arquivos a { display: inline-block; padding: .4rem 0; }
 .indice li > .arquivos { flex: 1 1 24rem; color: inherit; }
 .achados { flex-basis: 100%; color: var(--suave); font-size: .9rem; }
-.indice .achados li { padding: .15rem 0; border: 0; }
+.indice .achados li { padding: 0; border: 0; }
+.indice .achados a { display: inline-block; padding: .35rem 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.indice .achados a:hover { color: var(--estrada); }
+.filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 1rem 0 0; padding: 0; border: 0; }
+.filtro legend { float: left; margin-right: 1.5rem; padding: 0; font-weight: 700; }
+.filtro label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; }
+.filtro input { flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; accent-color: var(--estrada); }
+.filtro p { color: var(--suave); }
+.videos [data-achada] { outline: 3px solid var(--estrada); outline-offset: .5rem; }
 .simulado, .campo { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; }
 .simulado label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; max-width: 100%; font-weight: 600; }
 .simulado select { max-width: 100%; }
