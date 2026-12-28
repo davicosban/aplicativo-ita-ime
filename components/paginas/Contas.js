@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Contas as Treino } from "@/components/Contas";
 import { Faixa } from "@/components/Faixa";
 import { Seta } from "@/components/Seta";
+import { temBiologia } from "@/data/pratica";
 
 const problemas = {
   fisica: ["Treino de Física", "Use g = 10 m/s²."],
@@ -28,6 +29,23 @@ export function Problemas({ carta, slug }) {
           {slug === "quimica" && <Link href={`${carta.base}/aulas/balanceamento`} className="botao secundario">Balanceamento</Link>}
           {slug === "matematica" && <Link href={`${carta.base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
           <Link href={`${carta.base}/aulas/fichas/${slug === "biologia" ? "celula" : slug}`} className="botao secundario">{slug === "biologia" ? "Fichas da célula" : "Fichas das fórmulas"}</Link>
+        </p>
+      </div>
+    </>
+  );
+}
+
+export function Desafio({ carta }) {
+  const base = `${carta.base}/aulas`;
+  return (
+    <>
+      <Faixa carta={carta} x={1060} y={250} titulo="Desafio do dia" volta={<Link href={base} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+        <p>Dez problemas novos por dia. Errou, aparece a equação base e a conta.</p>
+      </Faixa>
+      <div className="pagina">
+        <Treino tipo="desafio" carta={carta.id} />
+        <p className="acoes contas-links">
+          {["matematica", "fisica", "quimica", ...(temBiologia(carta) ? ["biologia"] : [])].map((s) => <Link key={s} href={`${base}/treino-de-${s}`} className="botao secundario">Treino de {carta.materias.find((m) => m.slug === s).nome}</Link>)}
         </p>
       </div>
     </>

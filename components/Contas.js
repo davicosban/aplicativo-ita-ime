@@ -5,10 +5,15 @@ import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
 import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, resposta, rodada } from "@/data/contas";
+import { desafioDe, desafiosValidos, seguidos } from "@/data/desafio";
+import { nomes } from "@/data/nomes";
+import { hojeIso, somar } from "@/data/plano";
 import { Como, Conta } from "./Conta";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
+const vezes = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const porExtenso = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 const minutos = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 const Marca = ({ certa }) => (
@@ -22,8 +27,59 @@ const treinos = {
   fisica: { lista: areas, prefixo: "f-", um: "Problema", varios: "problemas" },
   matematica: { lista: areasMatematica, prefixo: "m-", um: "Problema", varios: "problemas" },
   quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
+  desafio: { lista: [], prefixo: "", um: "Problema", varios: "problemas" },
   biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
 };
+
+const materias = [["Matemática", areasMatematica], ["Física", areas], ["Química", areasQuimica], ["Biologia", areasBiologia]];
+const dias = 14;
+
+// a abertura do desafio: os últimos dias e o botão de hoje
+function Hoje({ carta, comBiologia, comecar }) {
+  const guardado = useGuardado("desafio", vazio);
+  const feitos = useMemo(() => desafiosValidos(guardado)[carta], [guardado, carta]);
+  const [hoje, setHoje] = useState(null);
+  // a página pode ficar aberta de um dia para o outro
+  useEffect(() => {
+    const ver = () => setHoje(hojeIso());
+    ver();
+    document.addEventListener("visibilitychange", ver);
+    return () => document.removeEventListener("visibilitychange", ver);
+  }, []);
+  if (!hoje) return <p role="status" className="espera">Abrindo o desafio…</p>;
+  const feito = feitos[hoje], n = seguidos(feitos, hoje);
+  const ultimos = Array.from({ length: dias }, (_, i) => somar(hoje, i - dias + 1));
+  return (
+    <div className="desafio">
+      <h2>{porExtenso(hoje)}</h2>
+      <p>{feito ? `Feito: ${feito[0]} de ${quantas} em ${minutos(feito[1])}. O próximo sai à meia-noite.` : `Problemas de Matemática, Física${comBiologia ? ", Química e Biologia" : " e Química"}. São os mesmos para todo mundo hoje.`}</p>
+      {Object.keys(feitos).length > 0 && (
+        <>
+          <p className="desafio-seguidos"><strong>{n}</strong> {n === 1 ? "dia seguido" : "dias seguidos"}</p>
+          <ol className="desafio-dias" aria-label={`Acertos nos últimos ${dias} dias`}>
+            {ultimos.map((d) => <li key={d} data-feito={feitos[d] ? "" : undefined}><small>{Number(d.slice(8))}</small><b>{feitos[d] ? feitos[d][0] : <><span aria-hidden="true">–</span><span className="oculto">não feito</span></>}</b></li>)}
+          </ol>
+        </>
+      )}
+      <button type="button" className={`botao${feito ? " secundario" : ""}`} onClick={() => comecar(hoje)}>{feito ? "Refazer sem valer" : "Começar o de hoje"}</button>
+    </div>
+  );
+}
+
+function Mandar({ vez, carta }) {
+  const [aviso, setAviso] = useState("");
+  const mandar = async () => {
+    const quadros = vez.respostas.map((r) => (r.certa ? "🟩" : "🟥")).join("");
+    const texto = `Desafio do dia, ${porExtenso(vez.dia)}, ${nomes.find((c) => c.id === carta).nome}\n${quadros} ${vez.fim.acertos} de ${quantas} em ${minutos(vez.fim.tempo)}\n${location.origin}${location.pathname}`;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text: texto });
+      else { await navigator.clipboard.writeText(texto); setAviso("Copiado: é só colar na conversa."); }
+    } catch (e) {
+      if (e.name !== "AbortError") setAviso("Não deu para copiar neste navegador.");
+    }
+  };
+  return <><button type="button" className="botao secundario" onClick={mandar}>Mandar o resultado</button><span role="status">{aviso}</span></>;
+}
 
 export function Contas({ tipo = "contas", carta }) {
   const { lista: todas, prefixo, um, varios } = treinos[tipo];
@@ -70,10 +126,29 @@ export function Contas({ tipo = "contas", carta }) {
     setAviso("");
     setVez({ id: qual, perguntas: rodada(qual, lista), respostas: [], inicio });
   };
+  // cada carta recebe só as matérias que tem
+  const comBiologia = carta === "fuvest" || carta === "enem";
+  const comecarDesafio = (dia) => {
+    const valem = materias.slice(0, comBiologia ? 4 : 3).map(([nome, l]) => ({ nome, areas: daCarta(l, carta) }));
+    const inicio = Date.now();
+    setAgora(inicio);
+    setTexto("");
+    setAviso("");
+    setVez({ dia, id: "tudo", perguntas: desafioDe(valem, carta, dia), respostas: [], inicio });
+  };
   const seguir = (v) => {
     setTexto("");
     if (v.respostas.length < quantas) return setVez({ ...v, errada: null });
     const marca = { acertos: v.respostas.filter((r) => r.certa).length, tempo: Math.max(1, Math.round((Date.now() - v.inicio) / 1000)) };
+    if (v.dia) {
+      const feitos = desafiosValidos(lerGuardado("desafio"));
+      const valeu = !feitos[carta][v.dia]; // só a primeira vez do dia conta
+      if (valeu) {
+        feitos[carta] = { ...feitos[carta], [v.dia]: [marca.acertos, marca.tempo] };
+        gravar("desafio", feitos);
+      }
+      return setVez({ ...v, errada: null, fim: marca, seguidos: valeu && seguidos(feitos[carta], v.dia) });
+    }
     const antes = contasValidas(lerGuardado("contas"));
     const recorde = marca.acertos > 0 && melhor(antes[prefixo + v.id], marca) === marca;
     if (recorde) gravar("contas", { ...antes, [prefixo + v.id]: marca });
@@ -92,6 +167,7 @@ export function Contas({ tipo = "contas", carta }) {
     else setVez({ ...v, errada: { q, dada } });
   };
 
+  if (!vez && tipo === "desafio") return <Hoje carta={carta} comBiologia={comBiologia} comecar={comecarDesafio} />;
   if (!vez)
     return (
       <form className="contas-inicio" onSubmit={(e) => { e.preventDefault(); comecar(id); }}>
@@ -114,7 +190,7 @@ export function Contas({ tipo = "contas", carta }) {
     return (
       <div className="contas-fim">
         <h2 ref={titulo} tabIndex={-1}>{vez.fim.acertos} de {quantas} em {minutos(vez.fim.tempo)}</h2>
-        <p>{vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
+        <p>{vez.dia ? (vez.seguidos ? `${vezes(vez.seguidos, "dia seguido", "dias seguidos")}. O próximo desafio sai à meia-noite.` : "O de hoje já estava feito: vale a primeira vez.") : vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
         {erradas.length > 0 && (
           <>
             <h3>Para rever</h3>
@@ -124,8 +200,17 @@ export function Contas({ tipo = "contas", carta }) {
           </>
         )}
         <div className="acoes">
-          <button type="button" className="botao" onClick={() => comecar(vez.id)}>Mais {quantas}</button>
-          <button type="button" className="botao secundario" onClick={() => setVez(null)}>Trocar de assunto</button>
+          {vez.dia ? (
+            <>
+              <Mandar vez={vez} carta={carta} />
+              <button type="button" className="botao secundario" onClick={() => setVez(null)}>Ver os últimos dias</button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="botao" onClick={() => comecar(vez.id)}>Mais {quantas}</button>
+              <button type="button" className="botao secundario" onClick={() => setVez(null)}>Trocar de assunto</button>
+            </>
+          )}
         </div>
       </div>
     );
@@ -136,7 +221,7 @@ export function Contas({ tipo = "contas", carta }) {
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
-        <p>{um} {errada ? n : n + 1} de {quantas}</p>
+        <p>{um} {errada ? n : n + 1} de {quantas}{q.materia && `, ${q.materia}`}</p>
         <p role="timer">{minutos(Math.max(0, Math.floor((agora - vez.inicio) / 1000)))}</p>
         <ol aria-hidden="true">
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}

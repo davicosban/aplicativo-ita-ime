@@ -42,3 +42,15 @@
 .contas-erradas .conta-como { grid-column: 1 / -1; margin: .25rem 0; font-size: 1rem; }
 .conta-como sup, .conta-como sub, .conta-errada sup, .conta-resposta sup { font-size: .65em; line-height: 0; }
 .conta-errada strong { white-space: nowrap; }
+.desafio { display: grid; justify-items: start; gap: 1rem; max-width: 46rem; }
+.desafio h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.desafio p { font-size: 1.1rem; }
+.desafio-seguidos strong { font: 750 2rem/1 var(--titulo, var(--fonte)); font-variant-numeric: tabular-nums; }
+.desafio-dias { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: .25rem; width: 100%; margin: 0 0 .5rem; padding: 0; list-style: none; text-align: center; font-variant-numeric: tabular-nums; }
+.desafio-dias small { display: block; color: var(--suave); font-size: .85rem; }
+.desafio-dias b { display: grid; place-items: center; height: 2.4rem; border: 1px solid var(--borda); }
+.desafio-dias li:not([data-feito]) b { color: var(--suave); font-weight: 400; }
+.desafio-dias [data-feito] b { background: var(--tinta); color: var(--folha); }
+[data-carta="enem"] .desafio-dias b { border-radius: .4rem; }
+[data-carta="fuvest"] .desafio-dias b { border-radius: .8rem; }
+@media (max-width: 600px) { .desafio-dias { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem .25rem; } }

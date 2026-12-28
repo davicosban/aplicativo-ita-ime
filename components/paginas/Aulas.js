@@ -18,6 +18,7 @@ export function Aulas({ carta, children }) {
   const grupos = [
     ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
     ["Treinar", [
+      ["Desafio do dia", "/desafio-do-dia"],
       <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
       <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
       ["Treino de contas", "/treino-de-contas"],

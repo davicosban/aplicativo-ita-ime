@@ -50,7 +50,7 @@ export const legal = {
         "Não pedimos nome, e-mail, telefone nem senha. Não usamos ferramentas de estatística, não montamos perfil de ninguém e não vendemos dados. O que você marca no site fica no seu aparelho.",
       ]],
       ["O que fica guardado no seu aparelho", [
-        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o plano de estudos, o modo claro ou escuro, o simulado em andamento, os resultados, o caderno de erros, o tempo de estudo, as anotações, as redações e as fichas que você escreveu, as revisões das fichas, as equações que você balanceou e as suas marcas nos treinos de contas e de problemas. Essas informações não são enviadas a nós e ficam lá até você apagar. Em “Meu progresso”, você pode salvar um arquivo com elas para abrir em outro aparelho; o arquivo também não passa por nós.",
+        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o plano de estudos, o modo claro ou escuro, o simulado em andamento, os resultados, o caderno de erros, o tempo de estudo, as anotações, as redações e as fichas que você escreveu, as revisões das fichas, as equações que você balanceou e as suas marcas nos treinos e no desafio do dia. Essas informações não são enviadas a nós e ficam lá até você apagar. Em “Meu progresso”, você pode salvar um arquivo com elas para abrir em outro aparelho; o arquivo também não passa por nós.",
         "O navegador também guarda uma cópia das páginas do site que você abriu, para elas funcionarem sem internet. O botão abaixo apaga essa cópia junto com o resto.",
         "@apagar",
       ]],

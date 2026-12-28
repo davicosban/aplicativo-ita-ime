@@ -37,6 +37,7 @@ export function Procura({ carta }) {
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
+    { href: `${base}/aulas/desafio-do-dia`, titulo: "Desafio do dia: dez problemas misturados, iguais para todos", materia: "Treino", aulas: [], extra: true },
     { href: `${base}/aulas/balanceamento`, titulo: "Balanceamento de equações: tentativa, oxirredução e iônicas", materia: "Química", aulas: [], extra: true },
     ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : [])].flatMap(([slug, materia, lista]) => [
       { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: problemas curtos com números sorteados`, materia, aulas: [], extra: true },

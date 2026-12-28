@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { desafiosValidos } from "@/data/desafio";
 import { errosValidos, meiaNoite, paraRever } from "@/data/erros";
 import { duracao, estudosValidos } from "@/data/estudo";
 import { fichasValidas, vencidas } from "@/data/fichas";
@@ -18,6 +19,7 @@ export function Hoje({ carta, base, prontos }) {
   const plano = useGuardado(`plano-${carta}`, null);
   const erros = useGuardado("erros", nada);
   const fichas = useGuardado("fichas", vazio);
+  const desafio = useGuardado("desafio", vazio);
   const estudo = useGuardado("estudo", nada);
 
   const itens = useMemo(() => {
@@ -33,10 +35,12 @@ export function Hoje({ carta, base, prontos }) {
     if (f) l.push(["Fichas de memória", `${f} para rever`, "/fichas"]);
     const e = errosValidos(erros).filter((x) => x.carta === carta && paraRever(x, agora)).length;
     if (e) l.push(["Caderno de erros", `${e} para rever`, "/erros"]);
+    const feitos = desafiosValidos(desafio)[carta];
+    if (Object.keys(feitos).length && !feitos[hoje]) l.push(["Desafio do dia", "10 problemas novos", "/desafio-do-dia"]);
     const min = estudosValidos(estudo).filter((x) => x.carta === carta && x.dia >= meiaNoite(agora)).reduce((s, x) => s + x.min, 0);
     if (min) l.push(["Estudado hoje", duracao(min), "/estudo"]);
     return l;
-  }, [agora, recente, plano, erros, fichas, estudo, carta, prontos]);
+  }, [agora, recente, plano, erros, fichas, desafio, estudo, carta, prontos]);
 
   if (!itens.length) return null;
   return (
