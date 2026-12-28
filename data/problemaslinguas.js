@@ -15,7 +15,7 @@ const portugues = [
     ["Entreguei o livro ___ ela.", "a", ["à"], "Pronome pessoal não aceita artigo: a ela, a mim, a você."],
     ["Refiro-me ___ aluna que faltou.", "à", ["a"], "Quem se refere, refere-se a. Com o artigo de aluna: a + a = à."],
     ["Ficaram cara ___ cara.", "a", ["à"], "Expressão com palavra repetida não leva crase: cara a cara, gota a gota."],
-    ["Ele tenta escrever ___ Machado de Assis.", "à", ["a"], "Está subentendido “à moda de”: por isso há crase mesmo antes de nome masculino."],
+    ["Comprou uma cadeira ___ Luís XV.", "à", ["a"], "Está subentendido “à moda de”: por isso há crase mesmo antes de nome masculino."],
     ["Chegamos ___ Bahia de manhã.", "à", ["a"], "Volto da Bahia: se o nome do lugar pede da, na ida há crase."],
     ["Viajaremos ___ Brasília em julho.", "a", ["à"], "Volto de Brasília: se o nome do lugar pede de, na ida não há crase."],
     ["Assistimos ___ peça inteira.", "à", ["a"], "Assistir, no sentido de ver, pede a preposição a: assistir a + a peça."],

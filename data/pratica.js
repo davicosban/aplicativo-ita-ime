@@ -79,6 +79,7 @@ const pares = [
   ["portugues", /literatura|literarias/, "Fichas de obras e autores", "/fichas/obras"],
   ["artes", /literatura|literarias/, "Fichas das escolas literárias", "/fichas/escolas-literarias"],
   ["artes", /literatura|literarias/, "Fichas de obras e autores", "/fichas/obras"],
+  ["biologia", /^genetica/, "Quadro de cruzamentos", "/cruzamentos"],
   ["biologia", /^genetica/, "Problemas de genética", "/treino-de-biologia#genetica"],
   ["biologia", /^(dna|citologia)/, "Problemas de DNA e cromossomos", "/treino-de-biologia#dna"],
   ["biologia", /^(evolucao|ecologia)/, "Problemas de populações e ecologia", "/treino-de-biologia#populacoes"],

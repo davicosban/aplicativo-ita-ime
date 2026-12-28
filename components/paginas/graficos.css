@@ -3,7 +3,7 @@
 .graf-tipos legend { padding: 0 0 .5rem; font-weight: 600; }
 .graf-tipos label { position: relative; cursor: pointer; }
 .graf-tipos input { position: absolute; inset: 0; width: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
-.graf-tipos span { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--borda); font-weight: 600; }
+.graf-tipos label > span { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--borda); font-weight: 600; }
 .graf-tipos label:hover span { border-color: var(--estrada); }
 .graf-tipos input:checked + span { background: var(--tinta); color: var(--folha); border-color: var(--tinta); }
 .graf-tipos input:focus-visible + span { outline: 3px solid var(--estrada); outline-offset: 3px; }
@@ -77,3 +77,26 @@
 .tit-faixa { fill: var(--estrada); opacity: .16; }
 .tit-indicador { display: grid; gap: .25rem; font-weight: 600; }
 .tit-indicador select { width: 100%; min-width: 0; }
+.cruz { display: grid; gap: 1.5rem; }
+.cruz > p { max-width: 65ch; }
+.cruz-pais label > span { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.cruz-resultado { display: grid; gap: 2rem; align-items: start; }
+.cruz-resultado > * { min-width: 0; }
+.cruz-quadro { width: 100%; max-width: 34rem; border-collapse: collapse; table-layout: fixed; }
+.cruz-quadro caption { padding-bottom: .75rem; color: var(--suave); text-align: left; }
+.cruz-quadro :is(th, td) { height: 3.5rem; padding: .25rem; text-align: center; font-weight: 700; }
+.cruz-quadro tbody td { border: 1px solid var(--borda); background: var(--folha); font-weight: 500; }
+.cruz-quadro td[data-marcado] { background: var(--tinta); color: var(--folha); font-weight: 700; }
+.cruz h3 { margin-top: 1.5rem; }
+.cruz-fenotipos { list-style: none; margin: 1rem 0; padding: 0; border-top: 1px solid var(--borda); }
+.cruz-fenotipos li { border-bottom: 1px solid var(--borda); }
+.cruz-fenotipos button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: .5rem .75rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cruz-fenotipos button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.cruz-fenotipos button[aria-pressed="true"] { background: var(--tinta); color: var(--folha); }
+.cruz-fenotipos strong { flex: none; font-variant-numeric: tabular-nums; }
+.cruz-genotipos { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 60rem) { .cruz-resultado { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+@media (max-width: 30rem) { .cruz-quadro :is(th, td) { font-size: .875rem; } }
+.cruz .sim-nota { padding-inline: 0; margin-inline: 0; }
+.cruz h3 { margin-bottom: .5rem; }
+.cruz + .acoes { margin-top: 2.5rem; }
