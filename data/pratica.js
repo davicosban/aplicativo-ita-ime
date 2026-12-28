@@ -21,12 +21,33 @@ const pares = [
   ["quimica", /^(acidos|funcoes-inorganicas)/, "Fichas dos íons", "/fichas/ions"],
   ["portugues", /figuras/, "Fichas das figuras de linguagem", "/fichas/figuras"],
   ["portugues", /^(gramatica|sintaxe|redacao)/, "Fichas dos conectivos", "/fichas/conectivos"],
-  ["redacao", /./, "Fichas dos conectivos", "/fichas/conectivos"],
+  ["redacao", /^(estrutura|introducao|desenvolvimento|conectivos)/, "Fichas dos conectivos", "/fichas/conectivos"],
   ["ingles", /^(leitura|curso)/, "Fichas dos falsos cognatos", "/fichas/falsos-cognatos"],
   ["linguas", /ingles|cognatos/, "Fichas dos falsos cognatos do inglês", "/fichas/falsos-cognatos"],
+  ["ingles", /^(gramatica|curso)/, "Fichas dos verbos irregulares", "/fichas/verbos-irregulares"],
+  ["linguas", /^gramatica-do-ingles/, "Fichas dos verbos irregulares", "/fichas/verbos-irregulares"],
+  ["portugues", /literatura|literarias/, "Fichas das escolas literárias", "/fichas/escolas-literarias"],
+  ["portugues", /literatura|literarias/, "Fichas de obras e autores", "/fichas/obras"],
+  ["artes", /literatura|literarias/, "Fichas das escolas literárias", "/fichas/escolas-literarias"],
+  ["artes", /literatura|literarias/, "Fichas de obras e autores", "/fichas/obras"],
+  ["biologia", /^(citologia|fotossintese|dna)/, "Fichas da célula", "/fichas/celula"],
+  ["biologia", /^(fisiologia|corpo-humano)/, "Fichas dos hormônios", "/fichas/hormonios"],
+  ["biologia", /doencas/, "Fichas das doenças", "/fichas/doencas"],
+  ["geografia", /./, "Fichas dos conceitos de Geografia", "/fichas/geografia"],
+  ["filosofia", /^(filosofia|classicos|etica|cultura)/, "Fichas dos pensadores", "/fichas/pensadores"],
 ];
 
 export const praticaDo = (materia, topico) => pares.filter(([m, t]) => m === materia && t.test(topico)).map(([, , nome, href]) => ({ nome, href }));
 
 // na página da matéria, os baralhos que não são de fórmulas
-export const baralhosDaMateria = { quimica: [["Fichas dos íons", "ions"]], portugues: [["Fichas dos conectivos", "conectivos"], ["Fichas das figuras", "figuras"]], ingles: [["Fichas dos falsos cognatos", "falsos-cognatos"]], linguas: [["Fichas dos falsos cognatos", "falsos-cognatos"]], historia: [["Fichas das datas", "datas"]] };
+export const baralhosDaMateria = {
+  quimica: [["Fichas dos íons", "ions"]],
+  portugues: [["Fichas dos conectivos", "conectivos"], ["Fichas das figuras", "figuras"], ["Escolas literárias", "escolas-literarias"], ["Obras e autores", "obras"]],
+  ingles: [["Fichas dos falsos cognatos", "falsos-cognatos"], ["Fichas dos verbos irregulares", "verbos-irregulares"]],
+  linguas: [["Fichas dos falsos cognatos", "falsos-cognatos"], ["Fichas dos verbos irregulares", "verbos-irregulares"]],
+  historia: [["Fichas das datas", "datas"]],
+  biologia: [["Fichas da célula", "celula"], ["Fichas dos hormônios", "hormonios"], ["Fichas das doenças", "doencas"]],
+  geografia: [["Fichas dos conceitos", "geografia"]],
+  filosofia: [["Fichas dos pensadores", "pensadores"]],
+  artes: [["Escolas literárias", "escolas-literarias"], ["Obras e autores", "obras"]],
+};

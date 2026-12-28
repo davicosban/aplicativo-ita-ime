@@ -18,7 +18,7 @@ export function Fichas({ carta }) {
         <p>Cada ficha volta no dia certo para você não esquecer.</p>
       </Faixa>
       <div className="pagina">
-        <Baralhos base={carta.base} prontos={baralhosDe(carta).map((b) => ({ id: b.id, nome: b.nome, ids: b.fichas.map((f) => f.id) }))} />
+        <Baralhos base={carta.base} prontos={baralhosDe(carta).map((b) => ({ id: b.id, area: b.area, nome: b.nome, ids: b.fichas.map((f) => f.id) }))} />
       </div>
     </>
   );

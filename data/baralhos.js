@@ -2,6 +2,7 @@
 // e das listas abaixo.
 import { elementos } from "./elementos";
 import { formulasDe } from "./formulas";
+import * as listas from "./listas";
 import { temTempo, tempoDe } from "./tempo";
 
 const id = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -44,16 +45,24 @@ const deElementos = () => elementos.filter((e) => comuns.has(e.simbolo) || (fami
 
 const ano = (a) => (a < 0 ? `${-a} a.C.` : String(a));
 
-// baralhos da carta; tex: verso em fórmula, desenhada na montagem do site
+// baralhos da carta; area: título sob o qual aparece na lista; tex: verso em fórmula, desenhada na montagem do site
 export function baralhosDe(carta) {
   const tem = (...slugs) => carta.materias.some((m) => slugs.includes(m.slug));
   return [
-    ...formulasDe(carta).map((m) => ({ id: m.slug, nome: `Fórmulas de ${m.nome}`, pergunta: "Qual é a fórmula?", fichas: m.temas.flatMap((t) => t.formulas.map(({ nome, tex, obs }) => ({ id: id(`${t.titulo} ${nome}`), tema: t.titulo, frente: nome, tex, nota: obs }))) })),
-    tem("quimica") && { id: "elementos", nome: "Símbolos dos elementos", pergunta: "Qual é o elemento?", fichas: deElementos() },
-    tem("quimica") && { id: "ions", nome: "Fórmulas dos íons", pergunta: "Qual é a fórmula do íon?", fichas: simples(ions) },
-    temTempo(carta) && { id: "datas", nome: "Datas de História", pergunta: "Em que ano?", fichas: tempoDe(carta).flatMap((p) => p.anos.flatMap((a) => a.itens.map((f) => ({ id: id(`${a.ano} ${f.titulo}`), frente: f.titulo, verso: ano(a.ano), nota: f.nota })))) },
-    tem("portugues") && { id: "conectivos", nome: "Conectivos", pergunta: "Que sentido indica?", fichas: simples(conectivos) },
-    tem("portugues") && { id: "figuras", nome: "Figuras de linguagem", pergunta: "O que é?", fichas: simples(figuras) },
-    tem("ingles", "linguas") && { id: "falsos-cognatos", nome: "Falsos cognatos do inglês", pergunta: "O que significa?", fichas: simples(cognatos) },
+    ...formulasDe(carta).map((m) => ({ id: m.slug, area: m.nome, nome: `Fórmulas de ${m.nome}`, pergunta: "Qual é a fórmula?", fichas: m.temas.flatMap((t) => t.formulas.map(({ nome, tex, obs }) => ({ id: id(`${t.titulo} ${nome}`), tema: t.titulo, frente: nome, tex, nota: obs }))) })),
+    tem("quimica") && { id: "elementos", area: "Química", nome: "Símbolos dos elementos", pergunta: "Qual é o elemento?", fichas: deElementos() },
+    tem("quimica") && { id: "ions", area: "Química", nome: "Fórmulas dos íons", pergunta: "Qual é a fórmula do íon?", fichas: simples(ions) },
+    temTempo(carta) && { id: "datas", area: "História", nome: "Datas de História", pergunta: "Em que ano?", fichas: tempoDe(carta).flatMap((p) => p.anos.flatMap((a) => a.itens.map((f) => ({ id: id(`${a.ano} ${f.titulo}`), frente: f.titulo, verso: ano(a.ano), nota: f.nota })))) },
+    tem("portugues") && { id: "conectivos", area: "Português", nome: "Conectivos", pergunta: "Que sentido indica?", fichas: simples(conectivos) },
+    tem("portugues") && { id: "figuras", area: "Português", nome: "Figuras de linguagem", pergunta: "O que é?", fichas: simples(figuras) },
+    tem("ingles", "linguas") && { id: "falsos-cognatos", area: "Inglês", nome: "Falsos cognatos do inglês", pergunta: "O que significa?", fichas: simples(cognatos) },
+    tem("ingles", "linguas") && { id: "verbos-irregulares", area: "Inglês", nome: "Verbos irregulares do inglês", pergunta: "Passado e particípio?", fichas: simples(listas.verbos) },
+    tem("biologia") && { id: "celula", area: "Biologia", nome: "Célula e genética", pergunta: "O que faz?", fichas: simples(listas.celula) },
+    tem("biologia") && { id: "hormonios", area: "Biologia", nome: "Hormônios", pergunta: "O que faz?", fichas: simples(listas.hormonios) },
+    tem("biologia") && { id: "doencas", area: "Biologia", nome: "Doenças e transmissão", pergunta: "O que causa e como se pega?", fichas: simples(listas.doencas) },
+    tem("geografia") && { id: "geografia", area: "Geografia", nome: "Conceitos de Geografia", pergunta: "O que é?", fichas: simples(listas.geografia) },
+    tem("filosofia") && { id: "pensadores", area: "Filosofia", nome: "Pensadores", pergunta: "Qual é a ideia principal?", fichas: simples(listas.pensadores) },
+    tem("portugues") && { id: "escolas-literarias", area: "Literatura", nome: "Escolas literárias", pergunta: "O que marca?", fichas: simples(listas.escolas) },
+    tem("portugues") && { id: "obras", area: "Literatura", nome: "Obras e autores", pergunta: "Quem escreveu?", fichas: simples(listas.obras) },
   ].filter(Boolean);
 }

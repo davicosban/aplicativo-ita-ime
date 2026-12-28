@@ -29,14 +29,12 @@ export function LinkFichas({ base, prontos }) {
   return <Link href={`${base}/aulas/fichas`}>{n ? `Rever ${contar(n, "ficha", "fichas")}` : "Fichas de memória"}</Link>;
 }
 
-function Linha({ base, id, nome, ids, vistas, agora }) {
-  const hoje = agora ? vencidas(ids, id, vistas, agora).length : 0;
+function Linha({ base, id, nome, ids, vistas }) {
   const ja = ids.filter((i) => vistas[`${id}/${i}`]).length;
   return (
     <li>
       <Link href={`${base}/aulas/fichas/${id}`}>{nome}</Link>
       <span>{ja ? `${ja} de ${ids.length} vistas` : contar(ids.length, "ficha", "fichas")}</span>
-      {hoje > 0 && <b>{hoje} para rever</b>}
     </li>
   );
 }
@@ -47,6 +45,9 @@ export function Baralhos({ base, prontos }) {
   const [verso, setVerso] = useState("");
   const [aviso, setAviso] = useState("");
   const campo = useRef(null);
+  const todos = [...(minhas.length ? [{ id: "minhas", area: "Suas", nome: "Minhas fichas", ids: minhas.map((f) => f.id) }] : []), ...prontos];
+  const areas = [...new Set(todos.map((b) => b.area))];
+  const hoje = agora ? todos.map((b) => ({ ...b, n: vencidas(b.ids, b.id, vistas, agora).length })).filter((b) => b.n) : [];
   const juntar = (e) => {
     e.preventDefault();
     if (!frente.trim() || !verso.trim()) return setAviso("Preencha a frente e o verso.");
@@ -59,10 +60,20 @@ export function Baralhos({ base, prontos }) {
   };
   return (
     <>
-      <ul className="fichas-baralhos">
-        {prontos.map((b) => <Linha key={b.id} base={base} {...b} vistas={vistas} agora={agora} />)}
-        {minhas.length > 0 && <Linha base={base} id="minhas" nome="Minhas fichas" ids={minhas.map((f) => f.id)} vistas={vistas} agora={agora} />}
-      </ul>
+      {hoje.length > 0 && (
+        <section className="fichas-hoje" aria-labelledby="t-hoje-fichas">
+          <h2 id="t-hoje-fichas">Para rever hoje</h2>
+          <ul>{hoje.map((b) => <li key={b.id}><Link href={`${base}/aulas/fichas/${b.id}`}>{b.nome}<b>{b.n}</b></Link></li>)}</ul>
+        </section>
+      )}
+      <div className="fichas-baralhos">
+        {areas.map((area) => (
+          <section key={area}>
+            <h2>{area}</h2>
+            <ul>{todos.filter((b) => b.area === area).map((b) => <Linha key={b.id} base={base} {...b} vistas={vistas} />)}</ul>
+          </section>
+        ))}
+      </div>
       <section className="parte" aria-labelledby="t-criar">
         <h2 id="t-criar">Criar uma ficha</h2>
         <form className="fichas-criar" onSubmit={juntar}>
