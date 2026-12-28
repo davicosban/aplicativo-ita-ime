@@ -92,6 +92,29 @@
 .placar { margin-top: 1.5rem; }
 .placar > p[role="status"] { max-width: 46rem; line-height: 1.65; }
 .placar > .acoes { margin-top: 1.5rem; }
+/* prova com o relógio */
+#placar:focus { outline: 0; }
+#placar { scroll-margin-top: 7.5rem; }
+.comecar-prova { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem 1.25rem; margin-top: 1.5rem; }
+.comecar-prova p { max-width: 34rem; margin: 0; line-height: 1.55; }
+.comecar-prova p + p { grid-column: 1 / -1; }
+.barra-prova { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; margin-top: 2rem; padding: .7rem 0 max(.7rem, env(safe-area-inset-bottom)); background: var(--folha); border-top: 2px solid var(--tinta); }
+.barra-prova p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0; font-variant-numeric: tabular-nums; }
+.barra-prova p b { font-size: 1.6rem; line-height: 1.2; }
+.barra-prova p b[data-pouco] { color: var(--estrada); }
+.barra-prova > div { display: flex; gap: .6rem; }
+.barra-prova:focus { outline: 0; }
+.numeros a[data-r="marcada"] { box-shadow: inset 0 -.35rem 0 var(--tinta); }
+.prova-resolvida:has(.barra-prova[role="region"]) .questoes details { display: none; }
+@media (max-width: 600px) {
+  .comecar-prova { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .barra-prova[role="region"] { flex-wrap: nowrap; }
+  .barra-prova[role="region"] p { display: grid; font-size: .95rem; }
+  .barra-prova p b { font-size: 1.4rem; }
+  .barra-prova .botao { padding-inline: .75rem; }
+}
+@media (max-width: 360px) { .barra-prova[role="region"] { gap: .5rem; } .barra-prova > div { gap: .35rem; } .barra-prova p b { font-size: 1.2rem; } .barra-prova .botao { padding-inline: .5rem; font-size: .95rem; } }
+.prova-resolvida .responder[data-r="marcada"] .alternativas button[aria-pressed="true"] { background: var(--tinta); color: var(--folha); }
 .ir-materia { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
 .ir-materia a { padding: .6rem 1rem; border: 2px solid var(--tinta); color: inherit; font-weight: 700; text-decoration: none; }
 .ir-materia a:hover { background: var(--tinta); color: var(--folha); }
@@ -113,7 +136,7 @@
 .resolvida .solucao .depois { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
 .depois a { padding: .45rem 0; }
 @media print {
-  .placar, .abas-resolucoes, .questoes summary, .questoes .depois, .responder .acoes { display: none; }
+  .placar, .barra-prova, .abas-resolucoes, .questoes summary, .questoes .depois, .responder .acoes { display: none; }
   .questoes details::details-content { content-visibility: visible; block-size: auto; }
 }
 @media (max-width: 340px) { .prova-resolvida .alternativas .formula { font-size: .92em; } }

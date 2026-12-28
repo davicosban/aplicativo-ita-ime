@@ -101,6 +101,7 @@ export function Simulado({ carta = "ita" }) {
       <p className="termina">
         {tempo(prova.horas)} de prova{agora > 0 && `. Começando agora, termina às ${new Date(agora + prova.horas * 3600000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`}.
       </p>
+      {resolvida && <p className="termina-aqui"><Link href={`/resolucoes/${resolvida.id}`}>Fazer esta prova aqui no site</Link>, com as alternativas na tela e a correção no fim.</p>}
       <ul className="lembretes">
         <li>O link da prova oficial aparece junto do relógio.</li>
         <li>O relógio continua certo se você fechar a página, e dá para pausar.</li>

@@ -21,7 +21,7 @@ export function QuestaoResolvida({ q, materia, prova, solta, contexto = q.texto 
       <p><Texto t={q.enunciado} /></p>
       {q.figura && <Figura nome={q.figura} />}
       {q.itens && <ol className="itens" data-tipo={q.tipo ?? "romanos"}>{q.itens.map((t) => <li key={t}><span><Texto t={t} /></span></li>)}</ol>}
-      <Alternativas prova={prova.id} n={q.n} letra={q.letra} longas={q.alternativas.some(comprida)} caderno={caderno}>
+      <Alternativas prova={prova.id} n={q.n} letra={q.letra} longas={q.alternativas.some(comprida)} caderno={caderno} solta={solta}>
         {q.alternativas.map((a) => <span key={a}><Texto t={a} /></span>)}
       </Alternativas>
       {q.nota && <p className="obs-prova"><Texto t={q.nota} /></p>}

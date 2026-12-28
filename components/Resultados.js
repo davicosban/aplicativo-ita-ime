@@ -4,7 +4,7 @@ import { conferidos } from "@/data/resultados";
 import { gravar, useGuardado } from "./guardado";
 
 const nenhum = [];
-const tempo = (s) => `${Math.floor(s / 3600)} h ${String(Math.round((s % 3600) / 60) % 60).padStart(2, "0")} min`;
+export const tempo = (s) => s < 3570 ? `${Math.max(1, Math.round(s / 60))} min` : `${Math.floor(s / 3600)} h ${String(Math.round((s % 3600) / 60) % 60).padStart(2, "0")} min`;
 const quando = (ms) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "");
 
 export function useResultados() {
