@@ -4,6 +4,7 @@ import { LinkErros } from "@/components/Erros";
 import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
+import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
 
@@ -26,6 +27,7 @@ export function Aulas({ carta, children }) {
               ["Fórmulas", "/formulas"],
               ["Tabela periódica", "/formulas/tabela-periodica"],
               temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"],
+              temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
             ].filter(Boolean).map(([nome, para]) => <li key={para}><Link href={`${carta.base}/aulas${para}`}>{nome}</Link></li>)}
             <li><LinkErros carta={carta.id} base={carta.base} className={null} /></li>
           </ul>

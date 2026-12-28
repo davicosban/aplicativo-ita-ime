@@ -7,6 +7,7 @@ import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Troca } from "@/components/Troca";
 import { formulasDe } from "@/data/formulas";
+import { temRedacao } from "@/data/redacao";
 
 export function Materia({ carta, slug }) {
   const { base, auloes, topicos } = carta;
@@ -66,6 +67,7 @@ export function Materia({ carta, slug }) {
           {auloes[slug]?.length > 0 && <Link href={`${base}/aulas/auloes#${slug}`} className="botao secundario">Aulões de {materia.nome} ({auloes[slug].length})</Link>}
           {temFormulas && <Link href={`${base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {materia.nome}</Link>}
           {slug === "historia" && <Link href={`${base}/aulas/linha-do-tempo`} className="botao secundario">Linha do tempo</Link>}
+          {slug === "redacao" && temRedacao(carta) && <Link href={`${base}/aulas/treino-de-redacao`} className="botao">Treinar com temas do Enem</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
         </p>
       </div>

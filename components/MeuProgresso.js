@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { errosValidos, juntarErros } from "@/data/erros";
 import { estudosValidos, juntarEstudos } from "@/data/estudo";
 import { juntarNotas, notasValidas } from "@/data/notas";
+import { juntarRedacoes, redacoesValidas } from "@/data/redacao";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
 import { LinkErros } from "./Erros";
@@ -72,7 +73,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -81,7 +82,7 @@ function Copia() {
     const arquivo = e.target.files[0];
     e.target.value = "";
     if (!arquivo) return;
-    const copia = arquivo.size < 2e6 && abrirCopia(await arquivo.text());
+    const copia = arquivo.size < 5e6 && abrirCopia(await arquivo.text());
     if (!copia) return setAviso("Este arquivo não é uma cópia feita aqui.");
     // soma, sem apagar o que já está no aparelho; plano só entra onde não há um
     const juntos = [...new Set([...vistosValidos(vistos), ...copia.vistos])];
@@ -90,6 +91,7 @@ function Copia() {
     gravar("erros", juntarErros(errosValidos(lerGuardado("erros")), copia.erros));
     gravar("estudo", juntarEstudos(estudosValidos(lerGuardado("estudo")), copia.estudo));
     gravar("notas", juntarNotas(notasValidas(lerGuardado("notas")), copia.notas));
+    gravar("redacoes", juntarRedacoes(redacoesValidas(lerGuardado("redacoes")), copia.redacoes));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);

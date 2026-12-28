@@ -453,7 +453,8 @@ textarea { resize: vertical; line-height: 1.5; }
 .cartao, .correcao, .gabarito { margin-top: 2rem; }
 .cartao > p, .gabarito p, .correcao small { color: var(--suave); }
 .cartao ol { columns: 17rem; column-gap: 2.5rem; margin-top: 1rem; padding: 0; list-style: none; }
-.cartao li { display: flex; align-items: center; gap: .2rem; break-inside: avoid; border-bottom: 1px solid var(--borda); }
+.cartao li > div { display: flex; align-items: center; gap: .2rem; }
+.cartao li { break-inside: avoid; border-bottom: 1px solid var(--borda); }
 .cartao li:nth-child(5n) { border-bottom-width: 2px; }
 .cartao b { width: 2.5rem; font-variant-numeric: tabular-nums; }
 .cartao button { position: relative; isolation: isolate; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; color: var(--tinta); font: 600 1rem var(--fonte); cursor: pointer; }

@@ -33,10 +33,10 @@ export const Cartao = memo(function Cartao({ cartao, marcar }) {
         {Array.from({ length: cartao.n }, (_, i) => {
           const q = cartao.inicio + i;
           return (
-            <li key={i} role="group" aria-label={`Questão ${q}`}>
+            <li key={i}><div role="group" aria-label={`Questão ${q}`}>
               <b>{q}</b>
               {letras.map((l) => <button key={l} type="button" aria-label={`${l}, questão ${q}`} aria-pressed={cartao.r[i] === l} onClick={() => marcar(i, cartao.r[i] === l ? null : l)}>{l}</button>)}
-            </li>
+            </div></li>
           );
         })}
       </ol>

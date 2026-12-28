@@ -91,14 +91,13 @@ export function Tabela() {
                 type="button"
                 tabIndex={o.z === z ? 0 : -1}
                 aria-pressed={o.z === z}
-                aria-label={`${o.nome}, ${o.simbolo}, número ${o.z}${medida ? `, ${sem ? "sem valor" : medida.ver(o)}` : ""}${dentro ? `, ${familia.nome}` : ""}`}
                 data-dentro={dentro || undefined}
                 style={{ ...lugar(o), ...(medida && !sem && { "--cor": `${Math.round(6 + 36 * medida.parte(o))}%` }) }}
                 onClick={() => setZ(o.z)}
               >
-                <small>{o.z}</small>
+                <small>{o.z}</small><span className="oculto">{o.nome}{dentro && `, ${familia.nome}`}</span>
                 <b>{o.simbolo}</b>
-                <small>{medida ? (sem ? "–" : medida.ver(o)) : massa(o)}</small>
+                <small>{medida ? (sem ? <><span className="oculto">sem valor</span><span aria-hidden>–</span></> : medida.ver(o)) : massa(o)}</small>
               </button>
             );
           })}
