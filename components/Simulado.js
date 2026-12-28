@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { simulados } from "@/data/simulados";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
+import { LinkErros } from "./Erros";
 import { Resultados } from "./Resultados";
 
 const relogio = (s) => [s / 3600, (s % 3600) / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
@@ -123,6 +124,7 @@ export function Simulado({ carta = "ita" }) {
             </button>
           </>
         )}
+        {acabou && <LinkErros carta={carta} base={carta === "ita" ? "" : `/${carta}`} />}
         <button type="button" className="botao secundario" onClick={() => salvar(null)}>
           {acabou ? "Novo simulado" : "Desistir"}
         </button>

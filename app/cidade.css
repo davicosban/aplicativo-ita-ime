@@ -35,7 +35,7 @@
 [data-carta="enem"] {
   & h1, & h2, & h3 { font-family: var(--titulo); font-stretch: 100%; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
   & .marca { font-family: var(--titulo); font-weight: 800; font-stretch: 100%; letter-spacing: -.01em; }
-  & .botao, & .niveis a, & .capa, & .visto, & .recado, & dialog, & .escolher label, & .semanas button, & select, & input { border-radius: .5rem; }
+  & .botao, & .niveis a, & .capa, & .visto, & .recado, & dialog, & .escolher label, & .semanas button, & select, & input, & textarea { border-radius: .5rem; }
   & .videos iframe { border-radius: .5rem; }
   & .medidor { border-radius: 99px; overflow: hidden; }
   & .tocar { left: .5rem; bottom: .5rem; border-radius: 50%; }

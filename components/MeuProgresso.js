@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { errosValidos, juntarErros } from "@/data/erros";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
+import { LinkErros } from "./Erros";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 import { Resultados, useResultados } from "./Resultados";
 
@@ -55,7 +57,7 @@ export function MeuProgresso({ carta, base, materias }) {
       <section className="parte" aria-labelledby="t-simulados">
         <h2 id="t-simulados">Simulados</h2>
         <Resultados carta={carta} vazio={<p>Faça uma prova com o relógio, confira o gabarito e anote quantas acertou.</p>} />
-        <p className="acoes"><Link href={`${base}/simulado`} className="botao secundario">Fazer um simulado</Link></p>
+        <p className="acoes"><Link href={`${base}/simulado`} className="botao secundario">Fazer um simulado</Link><LinkErros carta={carta} base={base} /></p>
       </section>
       <Copia />
     </>
@@ -68,7 +70,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -83,6 +85,7 @@ function Copia() {
     const juntos = [...new Set([...vistosValidos(vistos), ...copia.vistos])];
     gravar("vistos", juntos);
     gravar("resultados", juntar(resultados, copia.resultados));
+    gravar("erros", juntarErros(errosValidos(lerGuardado("erros")), copia.erros));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);
