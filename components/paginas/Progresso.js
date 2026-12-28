@@ -2,18 +2,18 @@ import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
 import { MeuProgresso } from "@/components/MeuProgresso";
 import { assuntos } from "@/data/contas";
-import { areas } from "@/data/problemas";
+import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
 import { equacoes } from "@/data/balancear";
 import { Seta } from "@/components/Seta";
 
 const nomes = (prefixo, lista) => [{ id: "tudo", nome: "Tudo misturado" }, ...lista].map((a) => [prefixo + a.id, a.nome]);
-const treinos = [
+const treinosDe = (c) => [
   { rota: "treino-de-contas", nome: "Contas", areas: nomes("", assuntos) },
-  { rota: "treino-de-matematica", nome: "Matemática", areas: nomes("m-", areasMatematica) },
-  { rota: "treino-de-fisica", nome: "Física", areas: nomes("f-", areas) },
-  { rota: "treino-de-quimica", nome: "Química", areas: nomes("q-", areasQuimica) },
+  { rota: "treino-de-matematica", nome: "Matemática", areas: nomes("m-", daCarta(areasMatematica, c)) },
+  { rota: "treino-de-fisica", nome: "Física", areas: nomes("f-", daCarta(areas, c)) },
+  { rota: "treino-de-quimica", nome: "Química", areas: nomes("q-", daCarta(areasQuimica, c)) },
 ];
 
 export function Progresso({ carta }) {
@@ -28,7 +28,7 @@ export function Progresso({ carta }) {
         <p>O que você já assistiu, os treinos e os simulados que anotou. Só aparece neste aparelho.</p>
       </Faixa>
       <div className="pagina">
-        <MeuProgresso carta={carta.id} base={carta.base} materias={materias} treinos={treinos} equacoes={equacoes.reduce((n, g) => n + g.lista.length, 0)} />
+        <MeuProgresso carta={carta.id} base={carta.base} materias={materias} treinos={treinosDe(carta.id)} equacoes={equacoes.reduce((n, g) => n + g.lista.length, 0)} />
       </div>
     </>
   );

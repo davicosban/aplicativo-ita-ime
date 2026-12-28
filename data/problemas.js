@@ -6,6 +6,9 @@ export const q = (p, r, u, como) => ({ p, r, u, como });
 export const de = (gera) => (s) => um(gera, s)(s);
 export const v = (n) => String(n).replace(".", ",");
 
+// so: cartas em que o assunto aparece; sem ele, em todas
+export const daCarta = (lista, carta) => lista.filter((a) => !a.so || a.so.includes(carta));
+
 export const areas = [
   { id: "cinematica", nome: "Cinemática", gera: de([
     (s) => { const k = inteiro(1, 6, s), t = inteiro(4, 20, s); return q(`Um carro anda a ${18 * k} km/h. Quantos metros ele percorre em ${t} s?`, fr(5 * k * t), "m", `${18 * k} km/h = ${5 * k} m/s; Δs = v · t = ${5 * k} · ${t}`); },
@@ -55,5 +58,30 @@ export const areas = [
     (s) => { const R = inteiro(3, 40, s) * 2; return q(`Um espelho esférico côncavo tem raio de curvatura de ${R} cm. Qual é a distância focal?`, fr(R / 2), "cm", `f = R ÷ 2 = ${R} ÷ 2`); },
     (s) => { const a = um([20, 30, 36, 40, 45, 60, 72, 90, 120], s), n = 360 / a; return q(`Dois espelhos planos formam um ângulo de ${a}°. Quantas imagens aparecem de um objeto que está no plano bissetor?`, fr(n - 1), "", `N = 360° ÷ α − 1 = 360 ÷ ${a} − 1`); },
     (s) => { const n = inteiro(2, 6, s), L = inteiro(1, 12, s) * n; return q(`Uma corda de ${L} m, presa nas pontas, vibra no ${n}º harmônico. Qual é o comprimento de onda?`, fr(2 * L, n), "m", `L = n · λ ÷ 2; λ = 2 · L ÷ n = 2 · ${L} ÷ ${n}`); },
+  ]) },
+  { id: "estatica", nome: "Estática e gravitação", gera: de([
+    (s) => { const a = um([20, 24, 30, 36, 40], s), d = um([1, 1.5, 2, 2.5], s), b = um([20, 25, 40, 50], s); return q(`Uma criança de ${a} kg senta a ${v(d)} m do apoio de uma gangorra. A quantos metros do apoio, do outro lado, deve sentar uma pessoa de ${b} kg para equilibrar?`, fr(a * d * 2, b * 2), "m", `P_{1} · d_{1} = P_{2} · d_{2}, e o g se cancela; d_{2} = m_{1} · d_{1} ÷ m_{2} = ${a} · ${v(d)} ÷ ${b}`); },
+    (s) => { const F = inteiro(2, 20, s) * 10, d = um([20, 25, 30, 40, 50], s); return q(`Uma força de ${F} N age perpendicular ao cabo de uma chave, a ${d} cm do parafuso. Qual é o momento dessa força?`, fr(F * d, 100), "N · m", `${d} cm = ${v(d / 100)} m; M = F · d = ${F} · ${v(d / 100)}`); },
+    (s) => { const L = um([2, 4, 5, 8], s), x = inteiro(1, L - 1, s), k = inteiro(1, 9, s) * 10, P = inteiro(1, 12, s) * 20; return q(`Uma barra homogênea de ${P} N e ${L} m está apoiada nas duas pontas. Uma carga de ${k * L} N fica a ${x} m da ponta esquerda. Que força faz o apoio da direita?`, fr(P / 2 + k * x), "N", `momentos em relação à ponta esquerda: R · L = P · L ÷ 2 + Q · x; R = P ÷ 2 + Q · x ÷ L = ${P} ÷ 2 + ${k * L} · ${x} ÷ ${L}`); },
+    (s) => { const n = um([2, 4], s), k = inteiro(1, 12, s) * 2; return q(`Um planeta tem ${k} vezes a massa da Terra e ${n} vezes o raio dela, onde a gravidade é 10 m/s^{2}. Qual é a gravidade na superfície dele?`, fr(10 * k, n * n), "m/s^{2}", `g = G · M ÷ R^{2}; g_{p} = g · ${k} ÷ ${n}^{2} = 10 · ${k} ÷ ${n}^{2}`); },
+    (s) => { const k = um([2, 3, 4, 5], s), F = inteiro(1, 9, s); return q(`Dois corpos se atraem com ${F * k * k} N. Qual passa a ser a força se a distância entre eles for multiplicada por ${k}?`, fr(F), "N", `F = G · M · m ÷ d^{2}; a nova força é F ÷ ${k}^{2} = ${F * k * k} ÷ ${k}^{2}`); },
+    (s) => { const [k, f] = um([[4, 8], [9, 27], [16, 64]], s), T = inteiro(2, 9, s); return q(`Dois satélites giram em volta do mesmo planeta. O raio da órbita do segundo é ${k} vezes o do primeiro, que leva ${T} dias para dar uma volta. Quantos dias leva o segundo?`, fr(T * f), "dias", `T^{2} ÷ R^{3} é igual para os dois; T_{2} = T_{1} · √(${k}^{3}) = ${T} · √(${k}^{3})`); },
+  ]) },
+  { id: "campos", nome: "Eletrostática e magnetismo", gera: de([
+    (s) => { const a = inteiro(1, 9, s), b = inteiro(1, 9, s), [d, n, den] = um([[0.3, 1, 10], [0.1, 9, 10], [3, 1, 1000]], s); return q(`Duas cargas de ${a} μC e ${b} μC estão a ${v(d)} m uma da outra no vácuo. Qual é a força entre elas? Use k = 9 · 10^{9} N · m^{2}/C^{2}.`, fr(a * b * n, den), "N", `F = k · q_{1} · q_{2} ÷ d^{2}; 9 · 10^{9} · 10^{−6} · 10^{−6} = 0,009; F = 0,009 · ${a} · ${b} ÷ ${v(d)}^{2}`); },
+    (s) => { const a = inteiro(1, 9, s), E = inteiro(1, 9, s); return q(`Uma carga de ${a} μC está num campo elétrico de ${E} · 10^{5} N/C. Qual é a força sobre ela?`, fr(a * E, 10), "N", `F = q · E; 10^{−6} · 10^{5} = 0,1; F = ${a} · ${E} · 0,1`); },
+    (s) => { const d = um([2, 4, 5, 10], s), U = inteiro(1, 12, s) * 20; return q(`Entre duas placas paralelas, a ${d} cm uma da outra, há ${U} V. Qual é o campo elétrico entre elas?`, fr(U * 100, d), "V/m", `${d} cm = ${v(d / 100)} m; U = E · d; E = U ÷ d = ${U} ÷ ${v(d / 100)}`); },
+    (s) => { const a = inteiro(1, 9, s), U = inteiro(2, 15, s) * 20; return q(`Uma carga de ${a} mC atravessa uma diferença de potencial de ${U} V. Que trabalho o campo elétrico realiza?`, fr(a * U, 1000), "J", `${a} mC = ${v(a / 1000)} C; W = q · U = ${v(a / 1000)} · ${U}`); },
+    (s) => { const B = inteiro(1, 9, s), i = inteiro(2, 12, s), L = inteiro(1, 10, s); return q(`Um fio reto de ${v(L / 10)} m, com corrente de ${i} A, está perpendicular a um campo magnético de ${v(B / 10)} T. Que força o campo faz nele?`, fr(B * i * L, 100), "N", `F = B · i · L = ${v(B / 10)} · ${i} · ${v(L / 10)}`); },
+    (s) => { const B = inteiro(1, 9, s), vel = inteiro(2, 15, s), L = inteiro(1, 10, s); return q(`Uma barra metálica de ${v(L / 10)} m anda a ${vel} m/s, perpendicular a um campo magnético de ${v(B / 10)} T. Qual é a tensão induzida entre as pontas?`, fr(B * vel * L, 100), "V", `ε = B · L · v = ${v(B / 10)} · ${v(L / 10)} · ${vel}`); },
+    (s) => { const a = inteiro(1, 6, s), b = a + inteiro(1, 9, s), t = um([2, 4, 5, 10], s); return q(`O fluxo magnético numa espira passa de ${a} Wb para ${b} Wb em ${t} s. Qual é o módulo da tensão induzida média?`, fr(b - a, t), "V", `ε = ΔΦ ÷ Δt = (${b} − ${a}) ÷ ${t}`); },
+  ]) },
+  { id: "moderna", nome: "Física moderna", so: ["ita", "militares", "fuvest"], gera: de([
+    (s) => { const l = um([124, 155, 200, 248, 310, 400, 496, 500, 620], s); return q(`Qual é a energia de um fóton de comprimento de onda ${l} nm? Use h · c = 1240 eV · nm.`, fr(1240, l), "eV", `E = h · c ÷ λ = 1240 ÷ ${l}`); },
+    (s) => { const W = inteiro(20, 50, s), K = inteiro(1, 30, s); return q(`Um fóton de ${v((W + K) / 10)} eV atinge um metal de função trabalho ${v(W / 10)} eV. Qual é a energia cinética máxima do elétron que sai?`, fr(K, 10), "eV", `K = E − W = ${v((W + K) / 10)} − ${v(W / 10)}`); },
+    (s) => { const n = um([1, 2, 4], s); return q(`No átomo de Bohr do hidrogênio, E_{n} = −13,6 ÷ n^{2}, em eV. Que energia mínima arranca o elétron do nível ${n}?`, fr(136, 10 * n * n), "eV", `é preciso levar a energia de E_{n} até zero: E = 13,6 ÷ n^{2} = 13,6 ÷ ${n}^{2}`); },
+    (s) => { const m = inteiro(1, 12, s); return q(`Qual é a energia de repouso de ${m} g de matéria, em unidades de 10^{13} J? Use c = 3 · 10^{8} m/s.`, fr(9 * m), "· 10^{13} J", `E = m · c^{2}; ${m} g = ${m} · 10^{−3} kg e c^{2} = 9 · 10^{16}; tirando o 10^{13}, E = ${m} · 9`); },
+    (s) => { const [b, m, n] = um([[0.6, 4, 5], [0.8, 3, 5]], s), t = inteiro(1, 8, s) * m; return q(`Uma nave passa pela Terra a ${v(b)} c. No relógio da nave passam ${t} anos. Quantos anos passam na Terra?`, fr(t * n, m), "anos", `Δt = Δt_{0} ÷ √(1 − (v ÷ c)^{2}) = ${t} ÷ √(1 − ${v(b)}^{2})`); },
+    (s) => { const [b, m, n] = um([[0.6, 4, 5], [0.8, 3, 5]], s), L = inteiro(1, 12, s) * n; return q(`Uma nave tem ${L} m quando está parada. Que comprimento ela tem para quem a vê passar a ${v(b)} c?`, fr((L * m) / n), "m", `L = L_{0} · √(1 − (v ÷ c)^{2}) = ${L} · √(1 − ${v(b)}^{2})`); },
   ]) },
 ];

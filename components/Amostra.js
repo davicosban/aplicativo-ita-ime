@@ -28,10 +28,11 @@ export function Amostra() {
     setDada(texto);
   };
   const outro = async () => {
-    const { areas } = await import("@/data/problemas");
+    const { areas: todas, daCarta } = await import("@/data/problemas");
+    const areas = daCarta(todas, "enem"); // só o que todas as provas cobram
     let nova;
     do nova = areas[Math.floor(Math.random() * areas.length)].gera(Math.random); while (nova.p === q.p);
-    setQ({ ...nova, p: /[ (]g[ )]/.test(nova.como) ? `${nova.p} Use g = 10 m/s^{2}.` : nova.p });
+    setQ({ ...nova, p: /(· |\()g\b/.test(nova.como) ? `${nova.p} Use g = 10 m/s^{2}.` : nova.p });
     setTexto("");
     setDada(null);
   };

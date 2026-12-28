@@ -19,7 +19,7 @@ export function Problemas({ carta, slug }) {
         <p>Dez problemas curtos por vez. Errou, aparece a equação base e a conta. {aviso}</p>
       </Faixa>
       <div className="pagina">
-        <Treino tipo={slug} />
+        <Treino tipo={slug} carta={carta.id} />
         <p className="acoes contas-links">
           <Link href={`${carta.base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {nome.nome}</Link>
           {slug === "quimica" && <Link href={`${carta.base}/aulas/balanceamento`} className="botao secundario">Balanceamento</Link>}
@@ -38,7 +38,7 @@ export function Contas({ carta }) {
         <p>Dez contas por vez, sem calculadora, com o tempo correndo.</p>
       </Faixa>
       <div className="pagina">
-        <Treino />
+        <Treino carta={carta.id} />
         <p className="acoes contas-links"><Link href={`${carta.base}/aulas/formulas/matematica`} className="botao secundario">Fórmulas de Matemática</Link></p>
       </div>
     </>

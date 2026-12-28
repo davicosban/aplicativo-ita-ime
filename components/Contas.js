@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { areas } from "@/data/problemas";
+import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
 import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, resposta, rodada } from "@/data/contas";
@@ -23,8 +23,9 @@ const treinos = {
   quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
 };
 
-export function Contas({ tipo = "contas" }) {
-  const { lista, prefixo, um, varios } = treinos[tipo];
+export function Contas({ tipo = "contas", carta }) {
+  const { lista: todas, prefixo, um, varios } = treinos[tipo];
+  const lista = useMemo(() => daCarta(todas, carta), [todas, carta]);
   const guardado = useGuardado("contas", vazio);
   const marcas = useMemo(() => contasValidas(guardado), [guardado]);
   const [id, setId] = useState("tudo");
