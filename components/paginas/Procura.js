@@ -45,7 +45,7 @@ export function Procura({ carta }) {
     ...(carta.id === "ita" ? assuntosQueCairam().flatMap((m) => m.assuntos.map((t) => ({ href: `/resolucoes/por-assunto/${m.slug}/${t.slug}`, titulo: `Questões de prova: ${t.titulo}`, materia: m.nome, aulas: [], extra: true }))) : []),
     ...(carta.id === "ita" ? questoesResolvidas.flatMap(({ id, nome: prova, questoes }) => [
       { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },
-      ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `${prova}, questão ${q.n}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true, topico: titulos[`${g.materia}/${q.topico}`][0] }))),
+      ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}/${q.n}`, titulo: `${prova}, questão ${q.n}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true, topico: titulos[`${g.materia}/${q.topico}`][0] }))),
     ]) : []),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     ...simulacoesDe(carta).flatMap((s) => s.novas.map((e) => ({ href: `${base}/aulas/simulacoes/${s.materia.slug}#${e.id}`, titulo: `Simulação: ${e.nome}`, materia: s.materia.nome, aulas: [], extra: true }))),

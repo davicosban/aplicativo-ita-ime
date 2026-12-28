@@ -1,12 +1,12 @@
 .resolvida section { max-width: 46rem; margin-top: 2.25rem; }
 .resolvida section:first-child { margin-top: 0; }
-.resolvida section p { margin-top: .6rem; font-size: 1.1rem; line-height: 1.7; }
+.resolvida section p, .resolvida :where(.questoes) p { margin-top: .6rem; font-size: 1.1rem; line-height: 1.7; }
 .resolvida h2 { font-size: 1.45rem; }
 .resolvida .alternativas { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; counter-reset: letra; }
 .resolvida .alternativas li { display: flex; align-items: center; gap: .6rem; counter-increment: letra; }
 .resolvida .alternativas li::before { content: "(" counter(letra, upper-alpha) ")"; font-weight: 700; }
 .prova-resolvida .alternativas li::before { content: none; }
-.resolvida section .passo { overflow-x: auto; overflow-y: hidden; padding: .35rem 0; font-size: 1.2rem; }
+.resolvida :is(section, .questoes) .passo { overflow-x: auto; overflow-y: hidden; padding: .35rem 0; font-size: 1.2rem; }
 .resolvida section .resposta-final { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 1.1rem 1.3rem; border: 2px solid var(--tinta); font-size: 1.35rem; }
 .resolvida .acoes { margin-top: 2.5rem; }
 .resolvida .junto { white-space: nowrap; }
@@ -53,8 +53,8 @@
 .numeros li a:hover { border-color: var(--estrada); color: var(--estrada); }
 .questoes { margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .questoes > li { padding: 1.75rem 0; border-bottom: 1px solid var(--borda); }
-.questoes h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .9rem; font-size: 1.45rem; }
-.questoes h3 small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
+.questoes :is(h1, h3) { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .9rem; font-size: 1.45rem; }
+.questoes :is(h1, h3) small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
 .questoes .contexto { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border: 1px solid var(--borda); }
 .resolvida .questoes .obs-prova { color: var(--suave); font-size: 1rem; }
 .questoes .itens[data-tipo="romanos"] > li { grid-template-columns: 2.75rem minmax(0, 1fr); }
@@ -167,3 +167,38 @@
   .questoes details::details-content { content-visibility: visible; block-size: auto; }
 }
 @media (max-width: 340px) { .prova-resolvida .alternativas .formula { font-size: .92em; } }
+/* uma questão por página */
+.uma-questao > * { max-width: 50rem; }
+.uma-questao article { padding: .5rem 0 1.5rem; }
+.uma-questao article > p { margin-top: .9rem; }
+.uma-questao h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; }
+.uma-questao .questoes { margin: 0; }
+.uma-questao .mandar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 0; }
+.uma-questao .mandar .visto { margin: 0; }
+.uma-questao .parecidas { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--borda); }
+.prova-resolvida .parecidas h2 { font-size: 1.45rem; }
+.parecidas ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.parecidas li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; padding: .3rem 0; }
+.parecidas li a { padding: .4rem 0; font-weight: 650; }
+.parecidas small { color: var(--suave); font-size: 1rem; }
+.uma-questao .virar { margin-top: 2.5rem; }
+.barra-lista a:not(.botao) { padding: .3rem 0; }
+@media (max-width: 600px) { .barra-lista { flex-wrap: nowrap; } .barra-lista p { display: grid; } }
+/* montar a lista */
+.montar-lista { display: grid; gap: 1.5rem; max-width: 46rem; margin-top: 2rem; }
+.montar-lista :is(h2, p), .sua-lista :is(h2, p) { margin: 0; }
+.montar-lista h2, .sua-lista h2 { font-size: 1.7rem; }
+.montar-lista fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.montar-lista legend { padding: 0; font-weight: 600; }
+.campos-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem 1.25rem; }
+.campos-lista label { display: grid; gap: .35rem; min-width: 0; font-weight: 600; }
+.campos-lista select { width: 100%; min-width: 0; }
+.montar-lista .botao:disabled { opacity: .5; cursor: default; }
+.sua-lista { display: grid; gap: .9rem; margin: 0 0 3rem; padding-bottom: 2.5rem; border-bottom: 2px solid var(--borda); }
+.sua-lista ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--borda); }
+.sua-lista li { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--borda); }
+.sua-lista li a { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; padding: .7rem 0; text-decoration: none; }
+.sua-lista li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.sua-lista small { color: var(--suave); font-size: 1rem; }
+.sua-lista li > span { font-weight: 700; }
+.sua-lista li[data-r="errada"] > span { color: var(--estrada); }

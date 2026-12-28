@@ -6,6 +6,7 @@ import { desafiosValidos } from "@/data/desafio";
 import { errosValidos, meiaNoite, paraRever } from "@/data/erros";
 import { duracao, estudosValidos } from "@/data/estudo";
 import { fichasValidas, vencidas } from "@/data/fichas";
+import { erradasDe, respostasValidas } from "@/data/provasresolvidas";
 import { treinoDeHoje } from "@/data/nivel";
 import { aulasDeHoje, hojeIso, valido } from "@/data/plano";
 import { vistosValidos } from "@/data/resultados";
@@ -34,6 +35,7 @@ export function Roteiro({ carta, base, prontos, conteudo, treinos }) {
   const desafio = useGuardado("desafio", vazio);
   const estudo = useGuardado("estudo", nada);
   const contas = useGuardado("contas", vazio);
+  const provas = useGuardado("provas", vazio);
   const d = useDiagnostico(carta);
 
   const hoje = agora ? hojeIso(new Date(agora)) : "";
@@ -47,6 +49,7 @@ export function Roteiro({ carta, base, prontos, conteudo, treinos }) {
   const { minhas, vistas } = fichasValidas(fichas);
   const cartoes = [...prontos, { id: "minhas", ids: minhas.map((x) => x.id) }].reduce((s, b) => s + vencidas(b.ids, b.id, vistas, agora).length, 0);
   const paraVer = errosValidos(erros).filter((x) => x.carta === carta && paraRever(x, agora)).length;
+  const deProva = carta === "ita" ? erradasDe(respostasValidas(provas)).length : 0;
   const feito = desafiosValidos(desafio)[carta][hoje];
   const min = estudosValidos(estudo).filter((x) => x.carta === carta && x.dia >= meiaNoite(agora)).reduce((s, x) => s + x.min, 0);
   const r = recente?.carta === carta && [recente.slug, recente.topico].every((x) => /^[a-z0-9-]+$/.test(x)) && typeof recente.titulo === "string" ? recente : null;
@@ -54,6 +57,7 @@ export function Roteiro({ carta, base, prontos, conteudo, treinos }) {
   const passos = [
     cartoes > 0 && { id: "flashcards", titulo: `Reveja ${n(cartoes, "flashcard", "flashcards")}`, texto: "São os que venceram hoje. Comece por eles, enquanto a cabeça está descansada.", botao: ["Rever os flashcards", "/aulas/fichas"] },
     paraVer > 0 && { id: "erros", titulo: `Refaça ${n(paraVer, "questão que você errou", "questões que você errou")}`, texto: "Tente de novo antes de olhar a resolução.", botao: ["Abrir o caderno de erros", "/aulas/erros"] },
+    deProva > 0 && { id: "de-prova", titulo: `Refaça ${deProva > 10 ? "algumas das" : deProva === 1 ? "a" : "as"} ${n(deProva, "questão de prova que errou", "questões de prova que errou")}`, texto: "Elas saem da conta quando você acertar.", botao: ["Ver as questões", "/resolucoes/erradas"] },
     semana?.aulas.length > 0 && {
       id: "aulas", titulo: semana.aulas.length === 1 ? "Assista à próxima aula do plano" : `Assista às ${semana.aulas.length} próximas aulas do plano`,
       texto: <>Semana {semana.n} de {semana.total}.{semana.atrasadas > 0 && ` ${n(semana.atrasadas, "aula ficou", "aulas ficaram")} de semanas anteriores.`} <Link href={`${base}/aulas/plano`}>Ver o plano</Link></>,

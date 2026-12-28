@@ -33,6 +33,11 @@ export const respostasValidas = (tudo) => {
 // soma os dois aparelhos; na mesma questão, vale a resposta deste
 export const juntarRespostas = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, { ...b[id], ...a[id] }]));
 
+// as questões cuja última resposta está errada
+export const erradasDe = (tudo) => provasResolvidas.flatMap((p) => p.partes.flatMap(([materia, , de, ate]) => Object.entries(tudo[p.id] ?? {})
+  .map(([n, letra]) => ({ prova: p.id, n: +n, letra, materia, certa: p.gabarito[n - 1] }))
+  .filter((q) => q.n >= de && q.n <= ate && q.certa !== "*" && q.letra !== q.certa)));
+
 export const placar = ({ gabarito }, respostas = {}, de = 1, ate = gabarito.length) => {
   const feitas = Object.entries(respostas).filter(([n]) => +n >= de && +n <= ate && gabarito[n - 1] !== "*");
   return { feitas: feitas.length, acertos: feitas.filter(([n, l]) => gabarito[n - 1] === l).length };

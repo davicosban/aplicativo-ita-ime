@@ -39,7 +39,7 @@ export default function Resolucoes() {
               </div>
             ))}
           </div>
-          <p className="acoes"><Link href="/resolucoes/por-assunto" className="botao">Ver todos os assuntos</Link></p>
+          <p className="acoes"><Link href="/resolucoes/por-assunto" className="botao">Ver todos os assuntos</Link><Link href="/resolucoes/lista" className="botao secundario">Montar uma lista sorteada</Link></p>
         </section>
         <h2 className="titulo-soltas">Questões soltas</h2>
         <ul className="cadernos">

@@ -371,21 +371,21 @@
 /* a aula aberta ocupa a linha toda */
 @media (min-width: 601px) { .videos figure:has(iframe) { grid-column: 1 / -1; } .videos iframe { max-height: calc(100vh - 9rem); } }
 :root[data-tema="escuro"] [data-carta="fuvest"] [data-b="1"] { --b: color-mix(in srgb, var(--curva) 38%, var(--folha)); }
-.abas-resolucoes { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.1rem; font-weight: 700; }
+.abas-resolucoes { display: grid; grid-template-columns: 1fr auto; gap: 0 1.25rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.1rem; font-weight: 700; }
 .abas-resolucoes > div { grid-column: 1; }
 .abas-resolucoes > ul { grid-area: 1 / 2; white-space: nowrap; }
-.parada .abas-resolucoes > ul li:nth-child(2) { display: none; }
+.parada .abas-resolucoes > ul li:is(:nth-child(2), :nth-child(3)) { display: none; }
 .abas-resolucoes > div { display: flex; align-items: baseline; gap: 1.1rem; }
 .abas-resolucoes > div > span { white-space: nowrap; color: var(--suave); font-weight: 500; }
-.abas-resolucoes ul { display: flex; gap: 1.1rem; margin: 0 0 -2px; padding: 0; list-style: none; }
+.abas-resolucoes ul { display: flex; gap: .95rem; margin: 0 0 -2px; padding: 0; list-style: none; }
 .abas-resolucoes a { display: block; padding: .7rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
 .abas-resolucoes a[aria-current] { border-color: var(--estrada); }
-@media (max-width: 860px) { .abas-resolucoes { grid-template-columns: minmax(0, 1fr); } .abas-resolucoes > ul { grid-area: auto; } }
+@media (max-width: 1060px) { .abas-resolucoes { grid-template-columns: minmax(0, 1fr); } .abas-resolucoes > ul { grid-area: auto; } }
 @media (max-width: 560px) {
   .abas-resolucoes { gap: .9rem; border: 0; font-size: 1rem; }
   .abas-resolucoes > div { display: grid; gap: .35rem; }
   .abas-resolucoes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: 0; }
-  .abas-resolucoes > ul { grid-template-columns: 1.25fr 1fr 1fr; }
+  .abas-resolucoes > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; padding: .4rem 0; border: 1px solid var(--borda); text-align: center; }
   .abas-resolucoes a[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 }

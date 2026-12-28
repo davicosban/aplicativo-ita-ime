@@ -3,7 +3,7 @@ import { provasResolvidas } from "@/data/provasresolvidas";
 
 // as provas saem da lista, por vestibular; do IME, conta o segundo ano (2025-2026 é o de 2026)
 const vestibulares = ["ITA", "IME"].map((nome) => ({ nome, provas: provasResolvidas.filter((p) => p.vest === nome).map((p) => ({ href: `/resolucoes/${p.id}`, ano: String(p.ano).slice(-4) })) }));
-const outras = [["/resolucoes/por-assunto", "Por assunto"], ["/resolucoes/erradas", "Que errei"], ["/resolucoes", "Todas"]];
+const outras = [["/resolucoes/por-assunto", "Por assunto"], ["/resolucoes/lista", "Montar lista"], ["/resolucoes/erradas", "Que errei"], ["/resolucoes", "Todas"]];
 
 export const AbasResolucoes = ({ aqui }) => {
   const Aba = ({ href, children }) => <li><Link href={href} aria-current={href === aqui ? "page" : undefined}>{children}</Link></li>;

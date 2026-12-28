@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { placar, provasResolvidas, respostasValidas } from "@/data/provasresolvidas";
+import { erradasDe, placar, provasResolvidas, respostasValidas } from "@/data/provasresolvidas";
+import { chaveDe } from "@/data/lista";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
+import { anotarNaLista, ListaDeErradas, useLista } from "./Lista";
 import { ComecarProva, Desistir, rascunhar, useFazendo } from "./ModoProva";
 
 const vazio = {};
@@ -19,17 +21,21 @@ const marcar = (prova, n, letra) => {
   if (letra) r[n] = letra;
   else delete r[n];
   gravar("provas", { ...tudo, [prova]: r });
+  anotarNaLista(prova, n, letra);
 };
 
 // questão aberta pelo "Refazer" da lista de erradas: a resposta antiga fica escondida até a pessoa responder de novo
 let refazendo = null;
 
 // As alternativas chegam prontas do servidor (têm fórmulas); aqui só se escolhe e confere.
-export function Alternativas({ prova, n, letra, longas, caderno, solta, children }) {
+export function Alternativas({ prova, n, letra, longas, caderno, solta, sozinha, children }) {
   const andando = useFazendo(prova);
   const guardada = useRespostas()[prova]?.[n];
   const [denovo, setDenovo] = useState(() => refazendo === `${prova}-${n}`);
-  const dada = denovo ? undefined : guardada;
+  // na lista, vale só o que foi respondido depois de montar
+  const lista = useLista();
+  const pendente = sozinha && !!lista?.q.some((x) => x[0] === prova && x[1] === n) && !lista.r[chaveDe(prova, n)];
+  const dada = denovo || pendente ? undefined : guardada;
   const [escolha, setEscolha] = useState(null);
   const recado = useRef(null);
   const classe = `alternativas${longas ? " longas" : ""}`;
@@ -90,7 +96,7 @@ export function Sortear({ materia, nome }) {
   const tudo = useRespostas();
   const faltam = provasResolvidas.flatMap(({ id, gabarito, partes }) => partes.filter(([slug]) => slug === materia)
     .flatMap(([, , de, ate]) => Array.from({ length: ate - de + 1 }, (_, i) => de + i))
-    .filter((n) => gabarito[n - 1] !== "*" && !tudo[id]?.[n]).map((n) => `/resolucoes/${id}#q${n}`));
+    .filter((n) => gabarito[n - 1] !== "*" && !tudo[id]?.[n]).map((n) => `/resolucoes/${id}/${n}`));
   if (!faltam.length) return <p className="sortear">Você já respondeu todas as questões de {nome} que estão aqui.</p>;
   return <p className="sortear"><button type="button" className="botao secundario" onClick={() => router.push(faltam[Math.floor(Math.random() * faltam.length)])}>Sortear uma questão de {nome}</button></p>;
 }
@@ -208,17 +214,13 @@ export function ListaProvas({ vest }) {
   );
 }
 
-const listaErradas = (tudo) => provasResolvidas.flatMap((p) => p.partes.flatMap(([materia, , de, ate]) => Object.entries(tudo[p.id] ?? vazio)
-  .map(([n, letra]) => ({ prova: p.id, n: +n, letra, materia, certa: p.gabarito[n - 1] }))
-  .filter((q) => q.n >= de && q.n <= ate && q.certa !== "*" && q.letra !== q.certa)));
-
-export const TotalErradas = () => String(listaErradas(useRespostas()).length);
+export const TotalErradas = () => String(erradasDe(useRespostas()).length);
 
 // Todas as questões erradas, por matéria. provas: [{ id, nome, assuntos }], com o assunto de cada questão em ordem.
 export function Erradas({ provas, materias }) {
   const router = useRouter();
-  const lista = listaErradas(useRespostas());
-  const refazer = ({ prova, n }) => { refazendo = `${prova}-${n}`; router.push(`/resolucoes/${prova}#q${n}`); };
+  const lista = erradasDe(useRespostas());
+  const refazer = ({ prova, n }) => { refazendo = `${prova}-${n}`; router.push(`/resolucoes/${prova}/${n}`); };
   if (!lista.length) return (
     <div className="sem-erradas">
       <p>Nenhuma questão errada por enquanto. Responda uma prova ou um assunto, e o que você errar aparece aqui.</p>
@@ -227,7 +229,7 @@ export function Erradas({ provas, materias }) {
   );
   return (
     <>
-      <p className="acoes"><button type="button" className="botao" onClick={() => refazer(lista[Math.floor(Math.random() * lista.length)])}>{lista.length === 1 ? "Refazer a questão" : "Sortear uma para refazer"}</button></p>
+      <p className="acoes"><ListaDeErradas itens={lista.map((q) => [q.prova, q.n])} /></p>
       {materias.map(([slug, nome]) => {
         const suas = lista.filter((q) => q.materia === slug);
         if (!suas.length) return null;
