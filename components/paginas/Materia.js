@@ -77,6 +77,7 @@ export function Materia({ carta, slug }) {
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações</Link>}
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
           {slug === "biologia" && <Link href={`${base}/aulas/cruzamentos`} className="botao secundario">Quadro de cruzamentos</Link>}
+          {slug === "matematica" && <Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/balanceamento`} className="botao secundario">Treinar balanceamento</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}

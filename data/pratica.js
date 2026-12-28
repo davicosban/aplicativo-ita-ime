@@ -21,6 +21,7 @@ const pares = [
   ["matematica", /^(funcoes|conjuntos-e-funcoes)/, "Gráficos para mexer", "/formulas/graficos"],
   ["matematica", /exponencial/, "Gráfico da exponencial", "/formulas/graficos#exponencial"],
   ["matematica", /logaritmo/, "Gráfico do logaritmo", "/formulas/graficos#logaritmica"],
+  ["matematica", /^trigonometria/, "Círculo trigonométrico", "/formulas/circulo-trigonometrico"],
   ["matematica", /^trigonometria/, "Gráfico do seno", "/formulas/graficos#seno"],
   ["matematica", /logaritmo/, "Contas com logaritmos", "/treino-de-contas#logaritmos"],
   ["matematica", /exponencial/, "Contas com potências", "/treino-de-contas#potencias"],

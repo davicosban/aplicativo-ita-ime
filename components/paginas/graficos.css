@@ -100,3 +100,17 @@
 .cruz .sim-nota { padding-inline: 0; margin-inline: 0; }
 .cruz h3 { margin-bottom: .5rem; }
 .cruz + .acoes { margin-top: 2.5rem; }
+/* só a bola segura o dedo: no resto do desenho a página continua rolando */
+.circ svg { touch-action: auto; cursor: pointer; }
+.circ-pega { fill: transparent; touch-action: none; cursor: grab; }
+.circ-pega:active { cursor: grabbing; }
+.circ svg path, .circ svg circle { vector-effect: non-scaling-stroke; }
+.circ-volta { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.circ-ponto { fill: var(--tinta); }
+.circ-raio, .circ-arco { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.circ-sen, .circ-cos, .circ-tangente { fill: none; stroke-width: 5; stroke-linecap: round; }
+.circ-sen { stroke: var(--estrada); }
+.circ-cos { stroke: var(--grade); }
+.circ-tangente { stroke: var(--curva); }
+.circ-nomes text { fill: var(--tinta); font: 600 12px var(--fonte); }
+.circ-notaveis span { min-width: 3.75rem; justify-content: center; font-variant-numeric: tabular-nums; }
