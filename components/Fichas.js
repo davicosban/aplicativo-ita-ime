@@ -181,7 +181,7 @@ export function Estudar({ base, baralho }) {
     if (passo) alvo.current?.focus({ preventScroll: true });
   }, [passo]);
 
-  if (!agora) return <p className="fichas-espera">Carregando as fichas.</p>;
+  if (!agora) return <p className="espera">Carregando as fichas.</p>;
   if (teste) return <Teste fichas={fichas} baralho={baralho} sair={() => setTeste(false)} />;
   const hoje = vencidas(ids, baralho.id, vistas, agora).length;
   const novas = ids.filter((i) => !vistas[`${baralho.id}/${i}`]).length;

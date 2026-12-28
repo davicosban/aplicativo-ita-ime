@@ -111,7 +111,7 @@ export function Estudo({ carta, materias }) {
   };
   const nomeDe = (slug) => materias.find((m) => m.slug === slug)?.nome ?? slug;
 
-  if (!agora) return <p role="status">Abrindo o relógio…</p>;
+  if (!agora) return <p role="status" className="espera">Abrindo o relógio…</p>;
 
   const deOutra = relogio && relogio.carta !== carta && nomes.find((c) => c.id === relogio.carta);
   const semana = porDia(lista, segunda(agora));

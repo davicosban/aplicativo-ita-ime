@@ -78,7 +78,7 @@ export function Erros({ carta, base, materias }) {
     { titulo: "Fora da fila", itens: erros.filter(aprendido) },
   ].filter((g) => g.itens.length);
 
-  if (!agora) return <p role="status">Abrindo o caderno…</p>;
+  if (!agora) return <p role="status" className="espera">Abrindo o caderno…</p>;
   return (
     <>
       <form className="anotacao" onSubmit={anotar}>

@@ -44,7 +44,7 @@ export function Redacao({ base }) {
     recado.current.focus();
   };
 
-  if (!pronto) return <p role="status">Abrindo a folha…</p>;
+  if (!pronto) return <p role="status" className="espera">Abrindo a folha…</p>;
   const n = palavras(texto);
   const dadas = notas.filter((x) => x !== "");
   return (

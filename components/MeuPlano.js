@@ -25,7 +25,7 @@ export function MeuPlano({ id, base, conteudo, niveis }) {
   const [editando, setEditando] = useState(false);
   useEffect(() => setHoje(hojeIso()), []);
 
-  if (!hoje) return <p role="status">Abrindo o plano…</p>;
+  if (!hoje) return <p role="status" className="espera">Abrindo o plano…</p>;
   const plano = valido(guardado) ? guardado : null;
   const salvar = (novo) => {
     gravar(chave, novo && { ...novo, inicio: hoje, fora: vistos });

@@ -50,7 +50,7 @@
 .fichas-resumo h2:focus { outline: none; }
 .fichas-resumo p { font-size: 1.1rem; }
 .fichas-resumo .fichas-como { max-width: 40rem; margin-top: 2rem; color: var(--suave); font-size: 1rem; }
-.fichas-espera { min-height: 8rem; color: var(--suave); }
+
 [data-carta="fuvest"] .fichas-hoje a { border-radius: 2rem; }
 [data-carta="enem"] .fichas-hoje a { border-radius: .5rem; }
 [data-carta="fuvest"] .ficha { border-radius: 1.5rem; overflow: hidden; }

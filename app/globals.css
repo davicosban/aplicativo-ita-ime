@@ -357,6 +357,8 @@ dialog dd { margin: 0 0 .75rem; color: var(--suave); }
 .total strong { display: block; color: var(--tinta); font: 750 clamp(1.75rem, 5vw, 2.5rem)/1.15 var(--titulo, var(--fonte)); }
 /* a barra repete em desenho o "3 de 92" escrito ao lado */
 .medidor { display: block; height: .65rem; border: 1px solid var(--borda); background: linear-gradient(var(--estrada), var(--estrada)) left / calc(var(--parte) * 100%) 100% no-repeat; }
+/* enquanto lê o aparelho, a página já ocupa a tela: o rodapé não pula */
+.espera { min-height: 100vh; color: var(--suave); }
 .marcas { margin: .75rem 0 0; border-top: 1px solid var(--borda); }
 .marcas > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: .8rem 0; border-bottom: 1px solid var(--borda); }
 .marcas dt { font-weight: 650; }

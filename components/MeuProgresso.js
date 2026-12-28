@@ -63,7 +63,7 @@ export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
   const comLista = materias.some((m) => m.topicos.some((t) => t.playlists.some((id) => visto.has(id))));
   const feitas = linhas.reduce((n, m) => n + m.feitas, 0);
 
-  if (!pronto) return <p role="status">Abrindo o seu progresso…</p>;
+  if (!pronto) return <p role="status" className="espera">Abrindo o seu progresso…</p>;
   return (
     <>
       {feitas > 0 ? (
