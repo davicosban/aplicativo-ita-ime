@@ -153,6 +153,7 @@
 }
 @media (max-height: 500px) { .prova-resolvida { --menu: 0rem; } }
 @media (max-width: 600px) { .caiu-faixa, .caiu-anos { gap: .6rem; } .caiu-anos { font-size: .8rem; } .caiu-faixa span { height: 1.8rem; } }
+@media (max-width: 370px) { .caiu-anos { font-size: .68rem; } .caiu-anos b { font-size: .8rem; } }
 .numeros-soltos { display: flex; flex-wrap: wrap; gap: .4rem; }
 .numeros-soltos a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--borda); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
 .numeros-soltos a:hover { border-color: var(--estrada); color: var(--estrada); }
