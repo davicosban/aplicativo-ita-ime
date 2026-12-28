@@ -28,6 +28,7 @@ export function Aulas({ carta, children }) {
       ["Física", "/treino-de-fisica"],
       ["Química", "/treino-de-quimica"],
       temBiologia(carta) && ["Biologia", "/treino-de-biologia"],
+      temTempo(carta) && ["História", "/treino-de-historia"],
       ["Português", "/treino-de-portugues"],
       ["Inglês", "/treino-de-ingles"],
       ["Balanceamento", "/balanceamento"],

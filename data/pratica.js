@@ -44,6 +44,8 @@ const pares = [
   ["quimica", /(tabela|ligacoes-quimicas)/, "Fichas dos símbolos", "/fichas/elementos"],
   ["quimica", /(tabela)/, "Tabela periódica", "/formulas/tabela-periodica"],
   ["quimica", /^(acidos|funcoes-inorganicas)/, "Fichas dos íons", "/fichas/ions"],
+  ["historia", /^(brasil|republica-velha|ditadura)/, "Perguntas: o que veio primeiro no Brasil", "/treino-de-historia#brasil"],
+  ["historia", /^(antiguidade|idade|sociedade|renascimento|revolucoes|seculo|guerras)/, "Perguntas: o que veio primeiro no mundo", "/treino-de-historia#ordem"],
   ["portugues", /^(gramatica|sintaxe)/, "Treino de gramática", "/treino-de-portugues"],
   ["portugues", /^sintaxe/, "Frases de concordância", "/treino-de-portugues#concordancia"],
   ["portugues", /^(redacao|gramatica-e-coesao)/, "Frases sobre a vírgula", "/treino-de-portugues#virgula"],

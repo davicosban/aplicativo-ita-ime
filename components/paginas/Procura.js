@@ -6,6 +6,7 @@ import { temBiologia } from "@/data/pratica";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
+import { areasHistoria } from "@/data/problemashistoria";
 import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
@@ -53,7 +54,7 @@ export function Procura({ carta }) {
       .map(([rota, titulo]) => ({ href: base + rota, titulo, materia: "", aulas: [], extra: true })),
     { href: `${base}/aulas/treino-de-contas`, titulo: "Treino de contas sem calculadora: frações, potências, logaritmos e trigonometria", materia: "Matemática", aulas: [], extra: true },
     ...(temRedacao(carta) ? [{ href: `${base}/aulas/treino-de-redacao`, titulo: "Treino de redação com temas do Enem", materia: "Redação", aulas: [], extra: true }] : []),
-    ...(temTempo(carta) ? [{ href: `${base}/aulas/linha-do-tempo`, titulo: "Linha do tempo de História, com treino de datas", materia: "História", aulas: [], extra: true }] : []),
+    ...(temTempo(carta) ? [{ href: `${base}/aulas/treino-de-historia`, titulo: "Treino de História: fatos, ordem e séculos", materia: "História", aulas: [], extra: true }, ...areasHistoria.map((a) => ({ href: `${base}/aulas/treino-de-historia#${a.id}`, titulo: `Perguntas: ${a.nome}`, materia: "História", aulas: [], extra: true })), { href: `${base}/aulas/linha-do-tempo`, titulo: "Linha do tempo de História, com treino de datas", materia: "História", aulas: [], extra: true }] : []),
   ];
   return (
     <>

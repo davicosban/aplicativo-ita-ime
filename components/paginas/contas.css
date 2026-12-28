@@ -58,3 +58,7 @@
 .conta-opcoes[data-texto] button { min-height: 3.5rem; padding: .5rem 1rem; }
 .contas-erradas .conta-regra { grid-column: 1 / -1; margin: .1rem 0; font-size: 1rem; }
 .conta[data-frase="curta"] { min-height: 4rem; }
+.conta-opcoes[data-texto="longo"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.conta-opcoes[data-texto="longo"] button { font-size: 1.1rem; overflow-wrap: anywhere; }
+.contas-erradas li[data-texto] { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+.conta[data-frase="curta"] ~ .conta-errada strong { white-space: normal; }

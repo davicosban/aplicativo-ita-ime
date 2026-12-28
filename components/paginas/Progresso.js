@@ -7,6 +7,8 @@ import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
+import { areasHistoria } from "@/data/problemashistoria";
+import { temTempo } from "@/data/tempo";
 import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { equacoes } from "@/data/balancear";
 import { Seta } from "@/components/Seta";
@@ -18,6 +20,7 @@ const treinosDe = (c) => [
   { rota: "treino-de-fisica", nome: "Física", areas: nomes("f-", daCarta(areas, c.id)) },
   { rota: "treino-de-quimica", nome: "Química", areas: nomes("q-", daCarta(areasQuimica, c.id)) },
   ...(temBiologia(c) ? [{ rota: "treino-de-biologia", nome: "Biologia", areas: nomes("b-", areasBiologia) }] : []),
+  ...(temTempo(c) ? [{ rota: "treino-de-historia", nome: "História", areas: nomes("h-", areasHistoria) }] : []),
   { rota: "treino-de-portugues", nome: "Português", areas: nomes("p-", areasPortugues) },
   { rota: "treino-de-ingles", nome: "Inglês", areas: nomes("i-", areasIngles) },
 ];

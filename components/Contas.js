@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
+import { areasHistoria, areasHistoriaMilitares } from "@/data/problemashistoria";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
 import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, resposta, rodada } from "@/data/contas";
@@ -33,6 +34,7 @@ const treinos = {
   quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
   portugues: { lista: areasPortugues, prefixo: "p-", um: "Frase", varios: "frases" },
   ingles: { lista: areasIngles, prefixo: "i-", um: "Frase", varios: "frases" },
+  historia: { lista: areasHistoria, militares: areasHistoriaMilitares, prefixo: "h-", um: "Pergunta", varios: "perguntas" },
   desafio: { lista: [], prefixo: "", um: "Problema", varios: "problemas" },
   biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
 };
@@ -88,7 +90,8 @@ function Mandar({ vez, carta }) {
 }
 
 export function Contas({ tipo = "contas", carta }) {
-  const { lista: todas, prefixo, um, varios } = treinos[tipo];
+  const { prefixo, um, varios } = treinos[tipo];
+  const todas = treinos[tipo][carta] ?? treinos[tipo].lista; // a carta pode ter uma lista só dela
   const lista = useMemo(() => daCarta(todas, carta), [todas, carta]);
   const guardado = useGuardado("contas", vazio);
   const marcas = useMemo(() => contasValidas(guardado), [guardado]);
@@ -202,7 +205,7 @@ export function Contas({ tipo = "contas", carta }) {
           <>
             <h3>Para rever</h3>
             <ul className="contas-erradas">
-              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b><Porque q={r.q} /><small>Você respondeu <Conta t={comSinal(r.q, r.dada)} /></small></li>)}
+              {erradas.map((r) => <li key={r.q.p} data-texto={r.q.regra ? "" : undefined}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b><Porque q={r.q} /><small>Você respondeu <Conta t={comSinal(r.q, r.dada)} /></small></li>)}
             </ul>
           </>
         )}
@@ -242,7 +245,7 @@ export function Contas({ tipo = "contas", carta }) {
           <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < quantas ? "Próxima" : "Ver o resultado"}</button>
         </div>
       ) : q.opcoes ? (
-        <div className="conta-opcoes" data-texto={q.regra ? "" : undefined} lang={lingua} role="group" aria-labelledby="conta-da-vez">
+        <div className="conta-opcoes" data-texto={q.regra ? (q.opcoes.some((o) => o.length > 12) ? "longo" : "") : undefined} lang={lingua} role="group" aria-labelledby="conta-da-vez">
           {q.opcoes.map((o) => <button key={o} type="button" onClick={() => responder(o)}><Conta t={o} /></button>)}
         </div>
       ) : (

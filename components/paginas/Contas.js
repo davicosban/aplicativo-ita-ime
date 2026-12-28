@@ -5,19 +5,20 @@ import { Faixa } from "@/components/Faixa";
 import { Seta } from "@/components/Seta";
 import { materiaDoIngles, temBiologia } from "@/data/pratica";
 
-const linguas = {
-  portugues: ["Treino de Português", "Vale a norma-padrão, a que a prova cobra.", [["Fichas dos conectivos", "/fichas/conectivos"], ["Fichas das figuras", "/fichas/figuras"]]],
-  ingles: ["Treino de Inglês", "Gramática que ajuda a entender o texto.", [["Falsos cognatos", "/fichas/falsos-cognatos"], ["Verbos irregulares", "/fichas/verbos-irregulares"]]],
+const comRegra = {
+  historia: ["Treino de História", "Dez perguntas por vez, tiradas da linha do tempo. Errou, aparece a data.", [["Linha do tempo", "/linha-do-tempo"], ["Fichas das datas", "/fichas/datas"]]],
+  portugues: ["Treino de Português", "Dez frases por vez. Errou, aparece a regra. Vale a norma-padrão, a que a prova cobra.", [["Fichas dos conectivos", "/fichas/conectivos"], ["Fichas das figuras", "/fichas/figuras"]]],
+  ingles: ["Treino de Inglês", "Dez frases por vez. Errou, aparece a regra. É a gramática que ajuda a entender o texto.", [["Falsos cognatos", "/fichas/falsos-cognatos"], ["Verbos irregulares", "/fichas/verbos-irregulares"]]],
 };
 
-export function Linguas({ carta, slug }) {
-  const [titulo, aviso, fichas] = linguas[slug];
+export function TreinoComRegra({ carta, slug }) {
+  const [titulo, aviso, fichas] = comRegra[slug];
   const materia = slug === "ingles" ? materiaDoIngles(carta) : carta.materias.find((m) => m.slug === slug);
   const base = `${carta.base}/aulas`;
   return (
     <>
       <Faixa carta={carta} materia={materia} titulo={titulo} volta={<Link href={base} className="volta"><Seta para="esquerda" />Aulas</Link>}>
-        <p>Dez frases por vez. Errou, aparece a regra. {aviso}</p>
+        <p>{aviso}</p>
       </Faixa>
       <div className="pagina">
         <Treino tipo={slug} carta={carta.id} />

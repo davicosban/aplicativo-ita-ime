@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { temBiologia } from "@/data/pratica";
+import { temTempo } from "@/data/tempo";
 
 // a chamada dos treinos, igual nas páginas iniciais das quatro cartas
 export function Treinos({ carta }) {
-  const lista = [["Matemática", "matematica"], ["Física", "fisica"], ["Química", "quimica"], ...(temBiologia(carta) ? [["Biologia", "biologia"]] : []), ["Português", "portugues"], ["Inglês", "ingles"], ["Contas", "contas"]];
+  const lista = [["Matemática", "matematica"], ["Física", "fisica"], ["Química", "quimica"], ...(temBiologia(carta) ? [["Biologia", "biologia"]] : []), ...(temTempo(carta) ? [["História", "historia"]] : []), ["Português", "portugues"], ["Inglês", "ingles"], ["Contas", "contas"]];
   return (
     <>
       <p>Dez perguntas curtas por rodada. Errou, aparece a explicação.</p>

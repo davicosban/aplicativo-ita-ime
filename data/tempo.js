@@ -23,7 +23,7 @@ const partes = [
 ];
 const cortes = [1453, 1789, 1914, 1945, Infinity];
 
-const fatos = [
+export const fatos = [
   [-509, "m", "ant", "Começa a República Romana", "O rei cai e o poder passa ao Senado e aos magistrados, dominados pelos patrícios."],
   [-508, "m", "ant", "Reformas de Clístenes em Atenas", "Abrem caminho para a democracia ateniense, que excluía mulheres, estrangeiros e escravizados."],
   [-27, "m", "ant", "Augusto e o Império Romano", "Otávio concentra os poderes e encerra, na prática, a República."],
