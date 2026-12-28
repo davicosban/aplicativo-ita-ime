@@ -420,3 +420,17 @@
 .chamada-assunto > p { margin-top: .4rem; }
 .chamada-assunto .acoes { margin-top: 1.1rem; }
 .titulo-soltas { margin: 3.5rem 0 1rem; }
+
+/* questões de prova no resultado da busca */
+.questoes-achadas { margin-top: 2.5rem; }
+.questoes-achadas ul { margin: .6rem 0 0; padding: 0; border-top: 2px solid var(--borda); list-style: none; }
+.questoes-achadas li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; padding: .35rem 0 .7rem; border-bottom: 1px solid var(--borda); }
+.questoes-achadas a { padding-top: .45rem; font-weight: 650; }
+.questoes-achadas span { color: var(--suave); }
+.questoes-achadas .acoes { margin-top: 1.25rem; }
+
+/* as mesmas abas dentro do cartão da página inicial, mais estreito: três por linha */
+.parada .abas-resolucoes { margin-top: 1.1rem; }
+@media (max-width: 700px) {
+  .parada .abas-resolucoes > div > ul { grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr)); }
+}

@@ -13,11 +13,12 @@ import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temConicas } from "@/data/conicas";
-import { questoesResolvidas } from "@/data/questoesresolvidas";
+import { assuntosDasProvas, questoesResolvidas } from "@/data/questoesresolvidas";
 import { temTempo } from "@/data/tempo";
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
+  const { titulos } = assuntosDasProvas();
   const nome = (v) => [v.nome, v.canal].filter(Boolean).join(", ");
   const indice = [
     ...materias.flatMap((m) => carta.topicos(m.slug).map((t) => ({
@@ -43,7 +44,7 @@ export function Procura({ carta }) {
     ...(carta.id === "ita" ? [{ href: "/resolucoes/por-assunto", titulo: "O que caiu, por assunto: questões do ITA e do IME", materia: "", aulas: [], extra: true }] : []),
     ...(carta.id === "ita" ? questoesResolvidas.flatMap(({ id, nome: prova, questoes }) => [
       { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },
-      ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `Questão ${q.n} do ${prova}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true }))),
+      ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `${prova}, questão ${q.n}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true, topico: titulos[`${g.materia}/${q.topico}`][0] }))),
     ]) : []),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     ...simulacoesDe(carta).flatMap((s) => s.novas.map((e) => ({ href: `${base}/aulas/simulacoes/${s.materia.slug}#${e.id}`, titulo: `Simulação: ${e.nome}`, materia: s.materia.nome, aulas: [], extra: true }))),

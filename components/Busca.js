@@ -32,6 +32,7 @@ const quase = (t, p) => t.includes(p) || (p.length > 4 && t.split(/[^a-z0-9]+/).
 
 export function Busca({ indice }) {
   const [texto, setTexto] = useState("");
+  const [tudo, setTudo] = useState(false);
   // o texto fica no endereço: voltar de uma aula reabre a mesma busca
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("q");
@@ -39,23 +40,30 @@ export function Busca({ indice }) {
   }, []);
   const mudar = (novo) => {
     setTexto(novo);
+    setTudo(false);
     history.replaceState(history.state, "", novo.trim() ? `?q=${encodeURIComponent(novo.trim())}` : location.pathname);
   };
 
-  const pronto = useMemo(() => indice.map((t) => ({ ...t, busca: liso(`${t.titulo} ${t.materia}`), aulas: t.aulas.map(([id, nome]) => ({ id, nome, busca: liso(nome) })) })), [indice]);
+  const pronto = useMemo(() => indice.map((t) => ({ ...t, busca: liso(`${t.titulo} ${t.materia} ${t.topico ?? ""}`), aulas: t.aulas.map(([id, nome]) => ({ id, nome, busca: liso(nome) })) })), [indice]);
   const procurado = useDeferredValue(texto);
   const vazia = procurado.trim().length < 2;
   const { achados, aproximado } = useMemo(() => {
-    const palavras = liso(procurado).split(/\s+/).filter(Boolean);
+    const todas = liso(procurado).split(/\s+/).filter(Boolean);
+    // "questão 21 do ITA 2027": o "do" não precisa estar no título
+    const palavras = todas.length > 1 ? todas.filter((p) => !/^(d?[aeo]s?|em|n[ao]s?)$/.test(p)) : todas;
     if (vazia) return { achados: [] };
     const certos = procurar(pronto, palavras, exato);
     return certos.length ? { achados: certos } : { achados: procurar(pronto, palavras, quase), aproximado: true };
   }, [pronto, procurado, vazia]);
 
+  // topico: só as questões de prova têm; vão no fim, em letra menor, porque são centenas
+  const paginas = achados.filter((t) => !t.topico), questoes = achados.filter((t) => t.topico);
+  const visiveis = tudo ? questoes : questoes.slice(0, 8);
+
   return (
     <>
       <label className="campo">
-        Tópico, aula ou canal
+        {indice.some((t) => t.topico) ? "Tópico, aula, canal ou questão de prova" : "Tópico, aula ou canal"}
         <input type="search" value={texto} onChange={(e) => mudar(e.target.value)} placeholder="gravitação" maxLength={80} autoFocus />
       </label>
       <p role="status">
@@ -72,8 +80,8 @@ export function Busca({ indice }) {
           ))}
         </div>
       )}
-      {!vazia && <ul className="indice">
-        {achados.map((t) => (
+      {paginas.length > 0 && <ul className="indice">
+        {paginas.map((t) => (
           <li key={t.href}>
             <Link href={t.href}>{t.titulo}</Link>
             <span>{t.materia}</span>
@@ -86,6 +94,13 @@ export function Busca({ indice }) {
           </li>
         ))}
       </ul>}
+      {questoes.length > 0 && (
+        <section className="questoes-achadas" aria-labelledby="t-questoes">
+          <h2 id="t-questoes">Questões de prova resolvidas</h2>
+          <ul>{visiveis.map((t) => <li key={t.href}><Link href={t.href} prefetch={false}>{t.titulo}</Link> <span>{t.materia}, {t.topico}</span></li>)}</ul>
+          {questoes.length > visiveis.length && <p className="acoes"><button type="button" className="botao secundario" onClick={() => setTudo(true)}>Mostrar as {questoes.length}</button></p>}
+        </section>
+      )}
     </>
   );
 }
