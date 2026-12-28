@@ -182,7 +182,7 @@
 .perfil a:hover .nome { text-decoration: underline; text-decoration-thickness: 2px; }
 .perfil .barras { display: flex; gap: 2px; }
 .perfil .barras span, .legenda .cor-nivel { background: var(--b); color: var(--sobre-b); }
-.perfil .barras span { flex: 0 0 calc((100% - 6px) * var(--parte)); display: grid; place-items: center start; min-width: 1.6rem; height: 2.4rem; padding-left: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; transform-origin: left; }
+.perfil .barras span { flex: 0 1 calc((100% - 6px) * var(--parte)); display: grid; place-items: center start; min-width: 1.6rem; height: 2.4rem; padding-left: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; transform-origin: left; }
 [data-b="0"] { --b: color-mix(in srgb, var(--curva) 22%, var(--folha)); --sobre-b: var(--tinta); }
 [data-b="1"] { --b: color-mix(in srgb, var(--curva) 48%, var(--folha)); --sobre-b: var(--tinta); }
 [data-b="2"] { --b: var(--curva); --sobre-b: var(--folha); }

@@ -119,13 +119,40 @@
 .ir-materia a { padding: .6rem 1rem; border: 2px solid var(--tinta); color: inherit; font-weight: 700; text-decoration: none; }
 .ir-materia a:hover { background: var(--tinta); color: var(--folha); }
 .prova-resolvida .sortear { margin: .9rem 0 1rem; }
-.por-assunto, .por-assunto ul, .por-prova { margin: 0; padding: 0; list-style: none; }
-.por-assunto > li { padding: 1.35rem 0; border-bottom: 1px solid var(--borda); }
-.por-assunto h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; font-size: 1.3rem; }
-.por-assunto h3 small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
-.por-assunto ul, .por-prova { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .75rem; }
-.por-assunto ul li, .por-prova li { display: flex; align-items: center; gap: .6rem; }
-.por-assunto ul li > span, .por-prova li > span { flex: none; }
+.por-assunto, .por-prova { margin: 0; padding: 0; list-style: none; }
+.por-prova { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .75rem; }
+.por-prova li { display: flex; align-items: center; gap: .6rem; }
+.por-prova li > span { flex: none; }
+/* o que caiu: um quadrinho por ano, mais forte onde caiu mais */
+.prova-resolvida > section:has(.caiu-faixa) { max-width: none; }
+.por-assunto > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); align-items: center; gap: .1rem 2rem; }
+.por-assunto > li { position: relative; padding: .7rem 0; border-bottom: 1px solid var(--borda); }
+.por-assunto h3 { align-self: end; font-size: 1.2rem; line-height: 1.25; }
+.por-assunto h3 a { text-decoration: none; }
+.por-assunto h3 a::after { content: ""; position: absolute; inset: 0; }
+.por-assunto h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.prova-resolvida .por-assunto .quantas { display: flex; flex-wrap: wrap; gap: 0 .9rem; align-self: start; margin: 0; color: var(--suave); font-size: 1rem; line-height: 1.4; }
+.quantas b { color: var(--tinta); font-weight: 650; }
+.caiu-faixa { grid-area: 1 / 2 / span 2 / auto; }
+.caiu-faixa, .caiu-anos { font-variant-numeric: tabular-nums; }
+.caiu-faixa, .caiu-anos { display: flex; gap: 1.25rem; }
+.caiu-anos { position: sticky; top: var(--menu); z-index: 2; width: min(100%, 34rem); margin: 1rem 0 0 auto; padding: .4rem 0; background: var(--folha); color: var(--suave); font-size: .9rem; text-align: center; }
+.caiu-anos b { grid-column: 1 / -1; color: var(--tinta); text-align: left; }
+.caiu-faixa > div, .caiu-anos > div { flex: var(--n) 1 calc((var(--n) - 1) * 2px); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.caiu-faixa span { display: grid; place-items: center; height: 2.1rem; font-weight: 700; }
+.caiu-faixa span[data-b] { background: var(--b); color: var(--sobre-b); }
+.caiu-faixa span:not([data-b]) { background: linear-gradient(var(--borda), var(--borda)) center / 30% 1px no-repeat; }
+.prova-resolvida { --menu: 4rem; }
+@media (max-width: 860px) {
+  .por-assunto > li { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem 1rem; padding: .85rem 0; }
+  .por-assunto h3 { align-self: start; }
+  .prova-resolvida .por-assunto .quantas { display: grid; justify-items: end; text-align: right; }
+  .caiu-faixa { grid-area: auto / 1 / auto / -1; }
+  .caiu-anos { width: 100%; }
+  .prova-resolvida { --menu: 6.4rem; }
+}
+@media (max-height: 500px) { .prova-resolvida { --menu: 0rem; } }
+@media (max-width: 600px) { .caiu-faixa, .caiu-anos { gap: .6rem; } .caiu-anos { font-size: .8rem; } .caiu-faixa span { height: 1.8rem; } }
 .numeros-soltos { display: flex; flex-wrap: wrap; gap: .4rem; }
 .numeros-soltos a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--borda); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
 .numeros-soltos a:hover { border-color: var(--estrada); color: var(--estrada); }

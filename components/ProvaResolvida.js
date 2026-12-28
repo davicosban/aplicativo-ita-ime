@@ -68,12 +68,20 @@ export function Alternativas({ prova, n, letra, longas, caderno, solta, children
   );
 }
 
-// o número de uma questão, com a marca de certa ou errada se a pessoa já respondeu
-export function LinkQuestao({ prova, n, rotulo }) {
-  const dada = useRespostas()[prova]?.[n];
-  const certa = provasResolvidas.find((p) => p.id === prova).gabarito[n - 1];
-  const estado = dada && certa !== "*" ? (dada === certa ? "certa" : "errada") : undefined;
-  return <Link href={`/resolucoes/${prova}#q${n}`} prefetch={false} data-r={estado} aria-label={`${rotulo}${estado ? `, ${estado}` : ""}`}>{n}</Link>;
+// quantas a pessoa já acertou de um assunto. questoes: [prova, [números]]
+export function AcertosDoAssunto({ questoes }) {
+  const tudo = useRespostas();
+  let feitas = 0, acertos = 0;
+  for (const [id, numeros] of questoes) {
+    const { gabarito } = provasResolvidas.find((p) => p.id === id);
+    for (const n of numeros) {
+      const dada = tudo[id]?.[n];
+      if (!dada || gabarito[n - 1] === "*") continue;
+      feitas++;
+      acertos += dada === gabarito[n - 1];
+    }
+  }
+  return feitas > 0 && <b>você acertou {acertos} de {feitas}</b>;
 }
 
 // leva a uma questão da matéria que a pessoa ainda não respondeu, em qualquer das provas
