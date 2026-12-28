@@ -10,7 +10,7 @@ npm run dev
 - Playlists: `data/aulas.js`
 - Aulas avulsas: `data/videos.js`, `data/militares.js`, `data/fuvest.js` e `data/enem.js`. Ao escolher aulas, dê preferência aos canais de `data/preferidos.js` (Universo Narrado, Universo Narrado Militares, Caio Bianchi, Caio Temponi e Estratégia Militares)
 - Resoluções: `data/resolucoes.js` (só mude `publicada` para `true` depois de conferir)
-- Plano de estudos: `data/plano.js` e `data/agenda.js`. Fórmulas: `data/formulas.js`. Tabela periódica: `data/elementos.js`. Linha do tempo: `data/tempo.js`. Treino de redação: `data/redacao.js`. Progresso, resultados, caderno de erros, tempo de estudo, anotações e redações ficam só no navegador da pessoa: `data/resultados.js`, `data/erros.js`, `data/estudo.js` e `data/notas.js` conferem o que está guardado
+- Plano de estudos: `data/plano.js` e `data/agenda.js`. Fórmulas: `data/formulas.js`. Tabela periódica: `data/elementos.js`. Unidades e constantes: `data/unidades.js`. Linha do tempo: `data/tempo.js`. Treino de redação: `data/redacao.js`. Progresso, resultados, caderno de erros, tempo de estudo, anotações e redações ficam só no navegador da pessoa: `data/resultados.js`, `data/erros.js`, `data/estudo.js` e `data/notas.js` conferem o que está guardado
 - Matérias e posição no mapa: `data/materias.js`
 - Segurança: `scripts/csp.mjs` põe a Content Security Policy em cada página no `npm run build:pages`; serviço novo precisa ser liberado ali
 - Área do autor: `/admin` grava `data/admin.json` direto no main, com uma chave do GitHub (sem a chave, a página não faz nada). As regras ficam em `data/regras.js`. Antes de mexer no código, traga o main: ele pode ter mudanças feitas ali

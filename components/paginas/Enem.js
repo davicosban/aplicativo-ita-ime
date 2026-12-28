@@ -57,9 +57,14 @@ export function Enem({ carta }) {
           <p className="acoes"><Link href="/enem/aulas/plano" className="botao secundario">Montar o plano</Link></p>
         </div>
         <div>
+          <h2>Redação</h2>
+          <p>Os temas do Enem desde 2010. Escreva, dê a sua nota nas cinco competências e acompanhe a evolução.</p>
+          <p className="acoes"><Link href="/enem/aulas/treino-de-redacao" className="botao secundario">Treinar redação</Link></p>
+        </div>
+        <div>
           <h2>Provas antigas</h2>
           <p>O Inep publica os cadernos e os gabaritos oficiais de cada edição.</p>
-          <p className="acoes"><Link href="/enem/provas" className="botao secundario">Ver as provas</Link></p>
+          <p className="acoes"><Link href="/enem/provas" className="botao secundario">Ver as provas</Link><Link href="/enem/simulado" className="botao secundario">Fazer um simulado</Link></p>
         </div>
         <div>
           <h2>Aulões</h2>
@@ -70,6 +75,11 @@ export function Enem({ carta }) {
           <h2>Revisão</h2>
           <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
           <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+        </div>
+        <div>
+          <h2>Consulta rápida</h2>
+          <p>A tabela periódica com as propriedades de cada elemento e os fatos de História em ordem, com treino de datas.</p>
+          <p className="acoes"><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
         </div>
       </section>
     </>

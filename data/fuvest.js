@@ -2042,6 +2042,27 @@ export const aulas = {
      "canal": "Aprendendo Ciências com Doutora Mamãe ",
      "min": 11,
      "grau": "vestibular"
+    },
+    {
+     "id": "E36-erhSjwU",
+     "nome": "FUVEST 2015 - Transcrição e tradução",
+     "canal": "Professor Guerra",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "ueyr4oUrY3Q",
+     "nome": "SÍNTESE DE PROTEÍNAS Prof. Paulo Roberto",
+     "canal": "Prof Paulo Roberto BIO",
+     "min": 20,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Ul2Pf11xwLQ",
+     "nome": "Live de Genética - Resolução de Exercícios - Síntese Proteica / 1ª Lei de Mendel",
+     "canal": "BIOLOGIA com o TUBARÃO",
+     "min": 99,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3124,6 +3145,20 @@ export const aulas = {
      "canal": "Canal História",
      "min": 19,
      "grau": "prova"
+    },
+    {
+     "id": "TnEBYb43dOM",
+     "nome": "Resumo Completo | Primeira Revolução Industrial | História Geral",
+     "canal": "Partiu Universidade",
+     "min": 45,
+     "grau": "base"
+    },
+    {
+     "id": "RwLIgMdbvgA",
+     "nome": "TUDO O QUE VOCÊ PRECISA SABER PARA ENTENDER A REVOLUÇÃO FRANCESA",
+     "canal": "Parabólica",
+     "min": 43,
+     "grau": "base"
     }
    ]
   },
@@ -3880,6 +3915,20 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo | ",
      "min": 10,
      "grau": "vestibular"
+    },
+    {
+     "id": "Ri0FMSEcv-4",
+     "nome": "Tipos de Clima do Brasil e do Mundo - Climograma - Climatologia - Geografia pro ENEM",
+     "canal": "Prof Silvester Geografia",
+     "min": 16,
+     "grau": "vestibular"
+    },
+    {
+     "id": "w06-LPmU4pE",
+     "nome": "Climas do Brasil (Climogramas) | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 12,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3955,6 +4004,20 @@ export const aulas = {
      "nome": "Os domínios da natureza no Brasil",
      "canal": "Eduardo Girotto",
      "min": 89,
+     "grau": "vestibular"
+    },
+    {
+     "id": "T3B6fuIRRI8",
+     "nome": "Questão de Geografia para ENEM - Vegetação",
+     "canal": "Time A do ENEM",
+     "min": 24,
+     "grau": "vestibular"
+    },
+    {
+     "id": "5HGQqK23T8U",
+     "nome": "Aula 28  ENEM- VEGETAÇÃO como gabaritar os exercícios :)",
+     "canal": "Professora Thais Formagio",
+     "min": 26,
      "grau": "vestibular"
     }
    ]
@@ -4060,6 +4123,13 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo | ",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "d1uolvmYZgU",
+     "nome": "ENEM 29 E 30: POPULAÇÃO, MIGRAÇÕES [LIVE DEMOGRAFIA]",
+     "canal": "Professora Thais Formagio",
+     "min": 124,
+     "grau": "vestibular"
     }
    ]
   },
@@ -4122,6 +4192,13 @@ export const aulas = {
      "canal": "geo ilustrada",
      "min": 8,
      "grau": "base"
+    },
+    {
+     "id": "0obztg5I6Vo",
+     "nome": "Exercícios de Geografia pro ENEM - O que é Urbanização? Conceitos básicos",
+     "canal": "Prof Silvester Geografia",
+     "min": 13,
+     "grau": "vestibular"
     }
    ]
   },
@@ -4571,6 +4648,13 @@ export const aulas = {
      "canal": "Vestibular USP Questão a Questão",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "lLqgkSpLpqk",
+     "nome": "Figuras de Linguagem -  3 questões #76",
+     "canal": "Caco Penna",
+     "min": 11,
+     "grau": "vestibular"
     }
    ]
   },
@@ -5507,6 +5591,13 @@ export const aulas = {
      "nome": "QUESTÕES de SOCIOLOGIA que Você PRECISA ACERTAR!",
      "canal": "Descomplica",
      "min": 59,
+     "grau": "vestibular"
+    },
+    {
+     "id": "y1qcBgYKhcs",
+     "nome": "WEBER na UEM",
+     "canal": "Vestibular em cena",
+     "min": 10,
      "grau": "vestibular"
     }
    ]

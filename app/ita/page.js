@@ -70,6 +70,7 @@ export default function Inicio() {
         <div className="acoes">
           <Link href="/aulas/formulas" className="botao secundario">Ver as fórmulas</Link>
           <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
+          <Link href="/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link>
         </div>
         </div>
       </section>

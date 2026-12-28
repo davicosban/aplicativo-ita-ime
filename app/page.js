@@ -28,7 +28,7 @@ const trilha = [
   ["Divida as semanas", "Diga o dia da prova e quantas horas você tem. O site distribui as aulas pelas semanas.", "/aulas/plano", "Plano de estudos"],
   ["Assista e marque", "Marque o que já viu. O andamento de cada matéria fica guardado no seu aparelho.", "/aulas/progresso", "Meu progresso"],
   ["Revise as fórmulas", "Matemática, Física e Química por assunto, com versão para imprimir.", "/aulas/formulas", "Fórmulas"],
-  ["Faça uma prova antiga", "O relógio marca o tempo da prova e o gabarito só aparece no fim.", "/simulado", "Simulado"],
+  ["Faça uma prova antiga", "Marque as respostas no cartão com o relógio correndo. No fim, o site corrige pelo gabarito.", "/simulado", "Simulado"],
   ["Anote o que errou", "Cada erro volta para você rever em 1, 7 e 30 dias, com o link das aulas do tópico.", "/aulas/erros", "Caderno de erros"],
 ];
 const exemplo = ita.topicos("fisica").find((t) => t.titulo === "Óptica");

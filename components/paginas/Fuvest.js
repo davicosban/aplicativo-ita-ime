@@ -55,7 +55,7 @@ export function Fuvest({ carta }) {
         <div>
           <h2>Provas antigas</h2>
           <p>O acervo da Fuvest tem as provas e os gabaritos oficiais.</p>
-          <p className="acoes"><Link href="/fuvest/provas" className="botao secundario">Ver as provas</Link></p>
+          <p className="acoes"><Link href="/fuvest/provas" className="botao secundario">Ver as provas</Link><Link href="/fuvest/simulado" className="botao secundario">Fazer um simulado</Link></p>
         </div>
         <div>
           <h2>Aulões</h2>
@@ -66,6 +66,16 @@ export function Fuvest({ carta }) {
           <h2>Revisão</h2>
           <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
           <p className="acoes"><Link href="/fuvest/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/fuvest/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+        </div>
+        <div>
+          <h2>Consulta rápida</h2>
+          <p>A tabela periódica com as propriedades de cada elemento e os fatos de História em ordem, com treino de datas.</p>
+          <p className="acoes"><Link href="/fuvest/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/fuvest/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
+        </div>
+        <div>
+          <h2>Relógio de estudo</h2>
+          <p>Marque o tempo de cada matéria e veja quanto estudou na semana.</p>
+          <p className="acoes"><Link href="/fuvest/aulas/estudo" className="botao secundario">Abrir o relógio</Link></p>
         </div>
       </section>
     </>

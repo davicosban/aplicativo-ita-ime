@@ -1,6 +1,7 @@
 import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
 import { formulasDe } from "@/data/formulas";
+import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
 
 export function Procura({ carta }) {
@@ -28,6 +29,8 @@ export function Procura({ carta }) {
       extra: true,
     }))),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
+    ...(temRedacao(carta) ? [{ href: `${base}/aulas/treino-de-redacao`, titulo: "Treino de redação com temas do Enem", materia: "Redação", aulas: [], extra: true }] : []),
     ...(temTempo(carta) ? [{ href: `${base}/aulas/linha-do-tempo`, titulo: "Linha do tempo de História, com treino de datas", materia: "História", aulas: [], extra: true }] : []),
   ];
   return (

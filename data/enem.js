@@ -8683,6 +8683,20 @@ export const aulas = {
      "canal": "Estratégia ENEM e Vestibulares",
      "min": 73,
      "grau": "vestibular"
+    },
+    {
+     "id": "L33Rj-7taKU",
+     "nome": "[CORREÇÃO DO ENEM] Questão 1 (espanhol) - Enem 2022 - Prova azul ▷ Proverbio zapoteco",
+     "canal": "Puxa Língua",
+     "min": 19,
+     "grau": "prova"
+    },
+    {
+     "id": "tL2_12lSj70",
+     "nome": "Pré-Enem 2022 | Interpretação de Texto em Espanhol - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 16,
+     "grau": "vestibular"
     }
    ]
   },

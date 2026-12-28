@@ -1919,6 +1919,13 @@ export const videos = {
         "canal": "De boas com o ITA",
         "min": 9,
         "grau": "ita"
+      },
+      {
+        "id": "9vr-RVUWFS8",
+        "nome": "PRODUTO ESCALAR E VETORIAL - Álgebra Vetorial - A Hora do Bizu",
+        "canal": "A Hora do Bizu",
+        "min": 8,
+        "grau": "vestibular"
       }
     ]
   },
@@ -3876,6 +3883,20 @@ export const videos = {
         "canal": "LFResolve",
         "min": 20,
         "grau": "ita"
+      },
+      {
+        "id": "OkEZBPLL0OE",
+        "nome": "Química Simples #12 - Resumos - Propriedades Coligativas",
+        "canal": "Química Simples",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "m3mUEb6ULf8",
+        "nome": "SOLUÇÕES - VAMOS ENTENDER TUDO!!!!!",
+        "canal": "Café com química - Prof Michel",
+        "min": 36,
+        "grau": "base"
       }
     ],
     "Equilíbrio químico e iônico": [
@@ -4389,6 +4410,41 @@ export const videos = {
         "canal": "A tal da Química",
         "min": 6,
         "grau": "ita"
+      },
+      {
+        "id": "OxQ32K84jEM",
+        "nome": "POLÍMEROS: conceito e classificação | Química para ENEM e Vestibulares | Prof. Paulo Valim",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 19,
+        "grau": "base"
+      },
+      {
+        "id": "9F_BiJXj5RI",
+        "nome": "Polímeros de Condensação | Química Orgânica",
+        "canal": "Professor Igor Química",
+        "min": 16,
+        "grau": "base"
+      },
+      {
+        "id": "Ff6alJQ_-8E",
+        "nome": "Química Simples #72 - Polímeros de Condensação (Reações Orgânicas)",
+        "canal": "Química Simples",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "MQxau1D7AVI",
+        "nome": "INTRODUÇÃO aos POLÍMEROS: Polímeros de Adição, Polimerização e Copolímeros | Aula 16  (Química III)",
+        "canal": "Marcelão da Química",
+        "min": 58,
+        "grau": "vestibular"
+      },
+      {
+        "id": "BS9wMDwuUO8",
+        "nome": "POLÍMEROS | REAÇÃO DE POLIMERIZAÇÃO | POLÍMEROS DE ADIÇÃO E CONDENSAÇÃO | REVISÃO",
+        "canal": "Professor Igor Química",
+        "min": 21,
+        "grau": "vestibular"
       }
     ],
     "Química ambiental": [
@@ -4979,6 +5035,20 @@ export const videos = {
         "canal": "Poliedro Educação",
         "min": 8,
         "grau": "ita"
+      },
+      {
+        "id": "WZwRBcuf4hQ",
+        "nome": "SINTAXE - Entenda de uma vez por todas!",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 129,
+        "grau": "vestibular"
+      },
+      {
+        "id": "zRYeauBptu4",
+        "nome": "Orações COORDENADAS e SUBORDINADAS - Resumão para CONCURSO",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 80,
+        "grau": "vestibular"
       }
     ],
     "Figuras de linguagem": [
@@ -5044,6 +5114,13 @@ export const videos = {
         "canal": "Professor Noslen",
         "min": 20,
         "grau": "vestibular"
+      },
+      {
+        "id": "n0e75nRstcU",
+        "nome": "PASSO A PASSO para entender as FIGURAS DE LINGUAGEM!",
+        "canal": "Professor Noslen",
+        "min": 15,
+        "grau": "base"
       }
     ],
     "Interpretação de texto": [

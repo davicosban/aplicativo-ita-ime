@@ -26,6 +26,7 @@ export function Aulas({ carta, children }) {
               ["Anotações", "/anotacoes"],
               ["Fórmulas", "/formulas"],
               ["Tabela periódica", "/formulas/tabela-periodica"],
+              ["Unidades e constantes", "/formulas/unidades"],
               temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"],
               temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
             ].filter(Boolean).map(([nome, para]) => <li key={para}><Link href={`${carta.base}/aulas${para}`}>{nome}</Link></li>)}

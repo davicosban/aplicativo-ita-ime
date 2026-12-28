@@ -1,0 +1,28 @@
+.conversor { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 1rem .75rem; max-width: 46rem; margin-top: 1rem; }
+.conversor label { display: grid; gap: .25rem; min-width: 0; font-weight: 600; }
+.conversor label:nth-of-type(2) { grid-column: 2 / -1; }
+.conversor :is(select, input) { width: 100%; min-width: 0; font-weight: 400; }
+.conversor output { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; min-height: 3rem; font-size: 1.15rem; }
+.conversor output strong { font: 750 clamp(1.6rem, 4.5vw, 2.3rem)/1.25 var(--titulo, var(--fonte)); overflow-wrap: anywhere; }
+.conversor sup, .constantes sup, .prefixos sup { font-size: .7em; line-height: 0; }
+.constantes sub { font-size: .7em; line-height: 0; }
+.conversor > p { grid-column: 1 / -1; color: var(--suave); }
+.constantes { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.constantes thead th { padding: .5rem 1rem .5rem 0; border-bottom: 2px solid var(--borda); font-size: .95rem; }
+.constantes tbody :is(th, td) { padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--borda); vertical-align: baseline; }
+.constantes tbody th { font-weight: 600; }
+.constantes td:nth-child(3) { white-space: nowrap; }
+.constantes td:last-child { color: var(--suave); white-space: nowrap; }
+.prefixos { columns: 3 13rem; column-gap: 2.5rem; max-width: 50rem; margin: 1rem 0 0; }
+.prefixos div { display: flex; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid var(--borda); break-inside: avoid; }
+.prefixos b { display: inline-block; margin-left: .35rem; }
+.prefixos dd { margin: 0; }
+@media (max-width: 700px) {
+  .conversor { grid-template-columns: minmax(0, 1fr); }
+  .conversor label:nth-of-type(2) { grid-column: auto; }
+  .conversor .botao { justify-self: start; }
+  .constantes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .constantes tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .65rem 0; border-bottom: 1px solid var(--borda); }
+  .constantes tbody :is(th, td) { padding: 0; border: 0; }
+  .constantes td:nth-child(even) { text-align: right; }
+}

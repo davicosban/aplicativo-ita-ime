@@ -93,6 +93,14 @@ export function Militares({ carta }) {
             <p className="acoes"><Link href="/militares/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/militares/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
           </div>
         </section>
+
+        <section aria-labelledby="t-consulta">
+          <h2 id="t-consulta">Consulta rápida</h2>
+          <div>
+            <p>A tabela periódica com as propriedades de cada elemento e os fatos de História em ordem, com treino de datas.</p>
+            <p className="acoes"><Link href="/militares/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/militares/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
+          </div>
+        </section>
       </div>
     </>
   );
