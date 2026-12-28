@@ -32,6 +32,8 @@ export function Topico({ carta, slug, topico: alvo }) {
 
   const temas = temasDoTopico(carta, slug, topico.slug);
   const pratica = praticaDo(carta, slug, topico.slug);
+  const mexe = (x) => /^\/(cruzamentos|formulas\/(graficos|simulacoes|titulacao|circulo|conicas))/.test(x.href);
+  const simular = pratica.filter(mexe), treinar = pratica.filter((x) => !mexe(x));
   const i = lista.findIndex((t) => t.slug === topico.slug);
   const vizinhos = [
     { t: lista[i - 1], para: "esquerda", rotulo: "Tópico anterior" },
@@ -63,7 +65,7 @@ export function Topico({ carta, slug, topico: alvo }) {
           </ul>
         </nav>
         {temas.length > 0 && <p className="ao-formulario">Fórmulas: {temas.map((t, n) => <span key={t.id}>{n > 0 && ", "}<Link href={`${base}/aulas/formulas/${slug}#${t.id}`}>{t.titulo}</Link></span>)}</p>}
-        {pratica.length > 0 && <p className="ao-formulario">Para treinar: {pratica.map((x, n) => <span key={x.href}>{n > 0 && ", "}<Link href={`${base}/aulas${x.href}`}>{x.nome}</Link></span>)}</p>}
+        {[["Para simular", simular], ["Para treinar", treinar]].map(([nome, links]) => links.length > 0 && <p key={nome} className="ao-formulario">{nome}: {links.map((x, n) => <span key={x.href}>{n > 0 && ", "}<Link href={`${base}/aulas${x.href}`}>{x.nome}</Link></span>)}</p>)}
         <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
         <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (

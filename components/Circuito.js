@@ -14,6 +14,7 @@ const Corrente = ({ d, i }) => <path className="sim-corrente" d={d} style={{ ani
 
 export function Circuito() {
   const id = useId();
+  const [parado, setParado] = useState(false);
   const [serie, setSerie] = useState(true);
   const [v, setV] = useState({ U: 12, R1: 4, R2: 2 });
   const c = circuito({ ...v, serie }), n = numero;
@@ -40,7 +41,7 @@ export function Circuito() {
         {[[true, "Em série"], [false, "Em paralelo"]].map(([s, nome]) => <label key={nome}><input type="radio" name={`${id}-as`} value={s ? "serie" : "paralelo"} checked={serie === s} onChange={() => setSerie(s)} /><span>{nome}</span></label>)}
       </fieldset>
       <div className="graf-quadro">
-        <svg className="sim-circuito" viewBox="0 0 640 340" role="img" aria-label={`Circuito com bateria de ${U} volts e resistores de ${R1} e ${R2} ohms ${serie ? "em série" : "em paralelo"}`}>
+        <svg data-parado={parado || undefined} className="sim-circuito" viewBox="0 0 640 340" role="img" aria-label={`Circuito com bateria de ${U} volts e resistores de ${R1} e ${R2} ohms ${serie ? "em série" : "em paralelo"}`}>
           {serie ? (
             <>
               <path className="sim-fio" d={`${laco}570V290H90V190`} />
@@ -65,6 +66,7 @@ export function Circuito() {
           <text x="128" y="178">{U} V</text>
         </svg>
         <p className="sim-nota">Os pontos seguem o sentido convencional, do polo positivo (traço maior) para o negativo.</p>
+        <p className="sim-pausa"><button type="button" className="botao secundario" aria-pressed={parado} onClick={() => setParado(!parado)}>Parar o movimento</button></p>
       </div>
       <div className="graf-lado">
         <p className="graf-lei"><output>{maior}</output></p>

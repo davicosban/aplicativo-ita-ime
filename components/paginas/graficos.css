@@ -122,3 +122,14 @@
 .sim-indice { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.5rem; }
 .sim-indice a { padding: .6rem 0; font-weight: 600; text-underline-offset: .25em; }
 .sim-indice a:hover { color: var(--estrada); }
+.ondas svg { cursor: default; }
+.onda-fraca { fill: none; stroke: var(--suave); stroke-width: 2; opacity: .5; }
+.onda-viva { animation: vibrar 1.2s ease-in-out infinite alternate; }
+@keyframes vibrar { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
+@media (prefers-reduced-motion: reduce) { .onda-viva { animation: none; } }
+.onda-nomes text { fill: var(--suave); font: 600 28px var(--fonte); }
+@media (max-width: 30rem) { .onda-nomes text { font-size: 38px; } }
+[data-parado] :is(.onda-viva, .sim-corrente) { animation-play-state: paused; }
+.sim-pausa { padding: 0 1rem 1rem; }
+.sim-pausa [aria-pressed="true"] { background: var(--tinta); color: var(--folha); border-color: var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .sim-pausa { display: none; } }

@@ -7,10 +7,11 @@ export const temBiologia = (carta) => carta.materias.some((m) => m.slug === "bio
 
 // O que treinar em cada tópico: [matéria, trecho do endereço do tópico, nome, caminho dentro de /aulas]. Vale para todas as cartas.
 const pares = [
-  ["fisica", /^(cinematica|movimento|mecanica)$/, "Simulação de lançamento oblíquo", "/formulas/simulacoes#lancamento"],
-  ["fisica", /^(eletrodinamica|eletricidade)/, "Simulação de circuito", "/formulas/simulacoes#circuito"],
-  ["fisica", /^(termologia|calor)/, "Simulação de gases", "/formulas/simulacoes#gases"],
-  ["fisica", /^optica$/, "Simulação de lentes e espelhos", "/formulas/simulacoes#optica"],
+  ["fisica", /^(cinematica|movimento|mecanica)$/, "Lançamento oblíquo", "/formulas/simulacoes#lancamento"],
+  ["fisica", /^(eletrodinamica|eletricidade)/, "Circuito com resistores", "/formulas/simulacoes#circuito"],
+  ["fisica", /^(termologia|calor)/, "Transformações gasosas", "/formulas/simulacoes#gases"],
+  ["fisica", /^(ondulatoria|ondas|mhs-e-ondas)/, "Ondas em cordas e tubos", "/formulas/simulacoes#ondas"],
+  ["fisica", /^optica$/, "Lentes e espelhos", "/formulas/simulacoes#optica"],
   ["fisica", /^(cinematica|movimento|mecanica)$/, "Problemas de cinemática", "/treino-de-fisica#cinematica"],
   ["fisica", /^(leis-de-newton|mecanica)$/, "Problemas de forças", "/treino-de-fisica#forcas"],
   ["fisica", /^(mecanica|trabalho|impulso)/, "Problemas de energia e quantidade de movimento", "/treino-de-fisica#energia"],
@@ -37,7 +38,7 @@ const pares = [
   ["matematica", /^(combinatoria|contagem|probabilidade)/, "Problemas de contagem e probabilidade", "/treino-de-matematica#contagem"],
   ["matematica", /^geometria-plana/, "Problemas de geometria plana", "/treino-de-matematica#plana"],
   ["matematica", /^geometria-espacial/, "Problemas de geometria espacial", "/treino-de-matematica#espacial"],
-  ["matematica", /^geometria-analitica$/, "Cônicas para mexer", "/formulas/conicas"],
+  ["matematica", /^geometria-analitica$/, "Cônicas", "/formulas/conicas"],
   ["matematica", /^geometria-analitica$/, "Problemas de geometria analítica", "/treino-de-matematica#analitica"],
   ["matematica", /^(funcoes|conjuntos-e-funcoes|matrizes|numeros-complexos|polinomios-e)/, "Problemas de funções e matrizes", "/treino-de-matematica#funcoes"],
   ["matematica", /(logaritmo|^trigonometria)/, "Problemas de trigonometria e logaritmos", "/treino-de-matematica#trigonometria"],

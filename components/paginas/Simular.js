@@ -4,6 +4,7 @@ import { Faixa } from "@/components/Faixa";
 import { Circuito } from "@/components/Circuito";
 import { Gas } from "@/components/Gas";
 import { Lancamento } from "@/components/Lancamento";
+import { Ondas } from "@/components/Ondas";
 import { Optica } from "@/components/Optica";
 import { Seta } from "@/components/Seta";
 
@@ -15,7 +16,7 @@ export function Simular({ carta }) {
         <p>Mude os valores e veja o desenho e a conta mudarem juntos.</p>
       </Faixa>
       <div className="pagina">
-        <nav className="sim-indice" aria-label="Nesta página"><a href="#lancamento">Lançamento oblíquo</a><a href="#circuito">Circuito</a><a href="#gases">Gases</a><a href="#optica">Lentes e espelhos</a></nav>
+        <nav className="sim-indice" aria-label="Nesta página"><a href="#lancamento">Lançamento oblíquo</a><a href="#circuito">Circuito</a><a href="#gases">Gases</a><a href="#ondas">Ondas</a><a href="#optica">Lentes e espelhos</a></nav>
         <section className="parte" id="lancamento" aria-labelledby="t-lancamento">
           <h2 id="t-lancamento">Lançamento oblíquo</h2>
           <p>Sem resistência do ar e com g = 10 m/s². Guarde um lançamento a 30° e compare com o de 60°.</p>
@@ -30,6 +31,11 @@ export function Simular({ carta }) {
           <h2 id="t-gases">Transformações gasosas</h2>
           <p>Gás ideal monoatômico que começa a 300 K. Trabalho positivo é o que o gás faz ao expandir.</p>
           <Gas />
+        </section>
+        <section className="parte" id="ondas" aria-labelledby="t-ondas">
+          <h2 id="t-ondas">Ondas em cordas e tubos</h2>
+          <p>Troque o harmônico e conte os nós e os ventres.</p>
+          <Ondas />
         </section>
         <section className="parte" id="optica" aria-labelledby="t-optica">
           <h2 id="t-optica">Lentes e espelhos</h2>

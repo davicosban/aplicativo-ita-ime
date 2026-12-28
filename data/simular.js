@@ -54,3 +54,17 @@ export function gas({ tipo, P1, V1, V2, P2, T1 = 300 }) {
   return { p, P2: p2, V2: v2, T2: (T1 * p2 * v2) / (P1 * V1), dU: tipo === "isotermica" ? 0 : dU, W, Q: tipo === "adiabatica" ? 0 : dU * (tipo === "isotermica" ? 0 : 1) + W };
 }
 export const topoDe = (x) => [4, 6, 8, 10, 15, 20, 30, 50, 100].find((l) => l >= x * 1.08) ?? 250;
+
+// ondas estacionárias: quantos quartos ou meios comprimentos de onda cabem em L
+export const vibrantes = [
+  { id: "corda", nome: "Corda presa", v: 200, vs: [50, 400, 10], pontas: "Nó nas duas pontas", cabem: (n) => [n, 2], forma: (u, n) => Math.sin(Math.PI * n * u) },
+  { id: "aberto", nome: "Tubo aberto", v: 340, vs: [300, 360, 10], pontas: "Ventre nas duas pontas", cabem: (n) => [n, 2], forma: (u, n) => Math.cos(Math.PI * n * u) },
+  { id: "fechado", nome: "Tubo fechado", v: 340, vs: [300, 360, 10], pontas: "Ventre na boca, nó no fundo", cabem: (n) => [2 * n - 1, 4], forma: (u, n) => Math.cos((Math.PI * (2 * n - 1) * u) / 2) },
+];
+// L em cm; k = número do harmônico, que no tubo fechado é sempre ímpar
+export function vibrar({ meio, n, v, L }) {
+  const [k, partes] = meio.cabem(n), onda = (partes * L) / 100 / k;
+  const nos = [], ventres = [];
+  for (let q = 0; q <= (partes === 2 ? 2 * k : k); q++) (Math.abs(meio.forma(q / (partes === 2 ? 2 * k : k), n)) < 1e-9 ? nos : ventres).push(q / (partes === 2 ? 2 * k : k));
+  return { k, partes, onda, f: v / onda, f1: (v * 100) / (partes * L), nos, ventres };
+}
