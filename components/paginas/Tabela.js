@@ -12,6 +12,7 @@ export function Tabela({ carta }) {
       </Faixa>
       <div className="pagina periodica">
         <Periodica />
+        <p className="acoes"><Link href={`${carta.base}/aulas/fichas/elementos`} className="botao secundario">Decorar os símbolos com fichas</Link><Link href={`${carta.base}/aulas/fichas/ions`} className="botao secundario">Fichas dos íons</Link></p>
         <p className="fonte">Dados do pacote <a href="https://github.com/lmmentel/mendeleev" target="_blank" rel="noopener">mendeleev</a>, de código aberto. Na prova, use os valores que ela fornecer. <Link href={`${carta.base}/aulas/quimica`}>Ver as aulas de Química</Link></p>
       </div>
     </>

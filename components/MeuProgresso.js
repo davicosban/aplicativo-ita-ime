@@ -5,6 +5,7 @@ import { errosValidos, juntarErros } from "@/data/erros";
 import { estudosValidos, juntarEstudos } from "@/data/estudo";
 import { juntarNotas, notasValidas } from "@/data/notas";
 import { contasValidas, juntarContas } from "@/data/contas";
+import { fichasValidas, juntarFichas } from "@/data/fichas";
 import { juntarRedacoes, redacoesValidas } from "@/data/redacao";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
@@ -74,7 +75,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), fichas: fichasValidas(lerGuardado("fichas")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -94,6 +95,7 @@ function Copia() {
     gravar("notas", juntarNotas(notasValidas(lerGuardado("notas")), copia.notas));
     gravar("redacoes", juntarRedacoes(redacoesValidas(lerGuardado("redacoes")), copia.redacoes));
     gravar("contas", juntarContas(contasValidas(lerGuardado("contas")), copia.contas));
+    gravar("fichas", juntarFichas(fichasValidas(lerGuardado("fichas")), copia.fichas));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);

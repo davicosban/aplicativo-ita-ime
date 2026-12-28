@@ -13,6 +13,7 @@ export function Tempo({ carta }) {
       </Faixa>
       <div className="pagina">
         <Linha base={carta.base} partes={tempoDe(carta)} />
+        <p className="acoes"><Link href={`${carta.base}/aulas/fichas/datas`} className="botao secundario">Decorar as datas com fichas</Link></p>
       </div>
     </>
   );

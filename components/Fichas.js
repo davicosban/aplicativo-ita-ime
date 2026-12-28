@@ -1,0 +1,175 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { avancar, fichasValidas, filaDe, limites, porVez, vencidas } from "@/data/fichas";
+import { gravar, lerGuardado, useGuardado } from "./guardado";
+
+const vazio = {};
+const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+// lê na hora de gravar, para não perder o que outra aba do navegador mudou
+const mudar = (f) => { const atual = fichasValidas(lerGuardado("fichas")); gravar("fichas", { ...atual, ...f(atual) }); };
+
+function useFichas() {
+  const guardado = useGuardado("fichas", vazio);
+  const dados = useMemo(() => fichasValidas(guardado), [guardado]);
+  const [agora, setAgora] = useState(0);
+  // a página pode ficar aberta de um dia para o outro
+  useEffect(() => {
+    const ver = () => setAgora(Date.now());
+    ver();
+    document.addEventListener("visibilitychange", ver);
+    return () => document.removeEventListener("visibilitychange", ver);
+  }, []);
+  return [dados, agora];
+}
+
+export function LinkFichas({ base, prontos }) {
+  const [{ minhas, vistas }, agora] = useFichas();
+  const n = agora ? prontos.reduce((s, b) => s + vencidas(b.ids, b.id, vistas, agora).length, vencidas(minhas.map((f) => f.id), "minhas", vistas, agora).length) : 0;
+  return <Link href={`${base}/aulas/fichas`}>{n ? `Rever ${contar(n, "ficha", "fichas")}` : "Fichas de memória"}</Link>;
+}
+
+function Linha({ base, id, nome, ids, vistas, agora }) {
+  const hoje = agora ? vencidas(ids, id, vistas, agora).length : 0;
+  const ja = ids.filter((i) => vistas[`${id}/${i}`]).length;
+  return (
+    <li>
+      <Link href={`${base}/aulas/fichas/${id}`}>{nome}</Link>
+      <span>{ja ? `${ja} de ${ids.length} vistas` : contar(ids.length, "ficha", "fichas")}</span>
+      {hoje > 0 && <b>{hoje} para rever</b>}
+    </li>
+  );
+}
+
+export function Baralhos({ base, prontos }) {
+  const [{ minhas, vistas }, agora] = useFichas();
+  const [frente, setFrente] = useState("");
+  const [verso, setVerso] = useState("");
+  const [aviso, setAviso] = useState("");
+  const campo = useRef(null);
+  const juntar = (e) => {
+    e.preventDefault();
+    if (!frente.trim() || !verso.trim()) return setAviso("Preencha a frente e o verso.");
+    if (minhas.length >= limites.minhas) return setAviso(`O limite é de ${limites.minhas} fichas. Apague alguma para criar outra.`);
+    mudar((d) => ({ minhas: [...d.minhas, { id: `m${Date.now()}`, frente: frente.trim(), verso: verso.trim() }] }));
+    setFrente("");
+    setVerso("");
+    setAviso("Ficha criada.");
+    campo.current.focus();
+  };
+  return (
+    <>
+      <ul className="fichas-baralhos">
+        {prontos.map((b) => <Linha key={b.id} base={base} {...b} vistas={vistas} agora={agora} />)}
+        {minhas.length > 0 && <Linha base={base} id="minhas" nome="Minhas fichas" ids={minhas.map((f) => f.id)} vistas={vistas} agora={agora} />}
+      </ul>
+      <section className="parte" aria-labelledby="t-criar">
+        <h2 id="t-criar">Criar uma ficha</h2>
+        <form className="fichas-criar" onSubmit={juntar}>
+          <label>Frente<textarea ref={campo} rows={2} maxLength={limites.lado} value={frente} onChange={(e) => setFrente(e.target.value)} placeholder="Pergunta ou palavra" /></label>
+          <label>Verso<textarea rows={2} maxLength={limites.lado} value={verso} onChange={(e) => setVerso(e.target.value)} placeholder="Resposta" /></label>
+          <button type="submit" className="botao">Criar ficha</button>
+          <p role="status">{aviso}</p>
+        </form>
+        {minhas.length > 0 && (
+          <details className="fichas-minhas">
+            <summary>Ver {contar(minhas.length, "ficha criada", "fichas criadas")}</summary>
+            <ul>
+              {minhas.map((f) => (
+                <li key={f.id}>
+                  <span><strong>{f.frente}</strong><small>{f.verso}</small></span>
+                  <button type="button" className="visto apagar" aria-label={`Apagar a ficha: ${f.frente.slice(0, 60)}`} onClick={() => confirm("Apagar esta ficha?") && mudar((d) => {
+                    const { [`minhas/${f.id}`]: _, ...resto } = d.vistas;
+                    return { minhas: d.minhas.filter((x) => x.id !== f.id), vistas: resto };
+                  })}>Apagar</button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
+    </>
+  );
+}
+
+// baralho.fichas: { id, frente, tema, nota, verso }, com o verso já desenhado quando é fórmula
+export function Estudar({ base, baralho }) {
+  const [{ minhas, vistas }, agora] = useFichas();
+  const fichas = useMemo(() => new Map((baralho.id === "minhas" ? minhas : baralho.fichas).map((f) => [f.id, f])), [baralho, minhas]);
+  const ids = [...fichas.keys()];
+  const [vez, setVez] = useState(null); // { fila, erradas, feitas, total }
+  const [aberta, setAberta] = useState(false);
+  const alvo = useRef(null);
+  const passo = vez ? `${vez.feitas}|${vez.fila.length}|${aberta}` : "";
+  useEffect(() => {
+    if (passo) alvo.current?.focus({ preventScroll: true });
+  }, [passo]);
+
+  if (!agora) return <p className="fichas-espera">Carregando as fichas.</p>;
+  const hoje = vencidas(ids, baralho.id, vistas, agora).length;
+  const novas = ids.filter((i) => !vistas[`${baralho.id}/${i}`]).length;
+  const comecar = () => {
+    const fila = filaDe(ids, baralho.id, vistas, Date.now());
+    setAberta(false);
+    setVez({ fila, total: fila.length, erradas: [], feitas: 0 });
+  };
+  const responder = (acertou) => {
+    const [i, ...resto] = vez.fila;
+    const k = `${baralho.id}/${i}`;
+    const repetida = vez.erradas.includes(i);
+    // quem errou uma vez nesta rodada volta amanhã, mesmo que acerte depois
+    if (!repetida) mudar((d) => ({ vistas: { ...d.vistas, [k]: avancar(d.vistas[k], acertou, Date.now()) } }));
+    setAberta(false);
+    setVez({ ...vez, fila: acertou ? resto : [...resto, i], erradas: acertou || repetida ? vez.erradas : [...vez.erradas, i], feitas: vez.feitas + 1 });
+  };
+
+  const f = vez && fichas.get(vez.fila[0]);
+  if (f)
+    return (
+      <div className="fichas-vez" onKeyDown={(e) => {
+        if (aberta && (e.key === "1" || e.key === "2") && !e.repeat) responder(e.key === "2");
+      }}>
+        <p className="fichas-quantas"><span>{contar(vez.fila.length, "ficha na fila", "fichas na fila")}</span><progress max={vez.total} value={vez.total - vez.fila.length} aria-label="Andamento" /></p>
+        <div className="ficha" key={`${f.id}-${vez.feitas}`}>
+          <div className="ficha-frente">
+            {f.tema && <p>{f.tema}</p>}
+            <h2 data-longa={f.frente.length > 60 || undefined}>{f.frente}</h2>
+          </div>
+          {aberta ? (
+            <div className="ficha-verso" ref={alvo} tabIndex={-1}>
+              <div>{f.verso}</div>
+              {f.nota && <p>{f.nota}</p>}
+            </div>
+          ) : (
+            <button type="button" className="ficha-ver" ref={alvo} onClick={() => setAberta(true)}>
+              <span>{baralho.pergunta}</span> Ver a resposta
+            </button>
+          )}
+        </div>
+        {aberta && (
+          <div className="acoes fichas-nota">
+            <button type="button" className="botao secundario" onClick={() => responder(false)}>Errei</button>
+            <button type="button" className="botao" onClick={() => responder(true)}>Acertei</button>
+            <small>No teclado: 1 para errei, 2 para acertei.</small>
+          </div>
+        )}
+      </div>
+    );
+
+  if (!ids.length) return <p>Você ainda não criou fichas. <Link href={`${base}/aulas/fichas`}>Criar a primeira</Link></p>;
+  const acertos = vez && vez.total - vez.erradas.length;
+  return (
+    <div className="fichas-resumo">
+      {vez && <h2 ref={alvo} tabIndex={-1}>{acertos === vez.total ? "Acertou todas de primeira" : `${acertos} de ${vez.total} de primeira`}</h2>}
+      <p>
+        {hoje > 0 && `${contar(hoje, "ficha", "fichas")} para rever hoje. `}
+        {novas > 0 ? `${contar(novas, "ficha nova", "fichas novas")} no baralho.` : !hoje && "Você já viu todas. Cada uma volta no dia da próxima revisão."}
+      </p>
+      <div className="acoes">
+        {hoje + novas > 0 && <button type="button" className="botao" onClick={comecar}>{vez ? "Continuar" : "Começar"} com {contar(Math.min(porVez, hoje + novas), "ficha", "fichas")}</button>}
+        <Link href={`${base}/aulas/fichas`} className="botao secundario">Outros baralhos</Link>
+      </div>
+      {!vez && <p className="fichas-como">Pense na resposta antes de ver. O que você acerta volta em 1, 3, 7, 16 e 35 dias. O que erra volta na mesma rodada e no dia seguinte.</p>}
+    </div>
+  );
+}

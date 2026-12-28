@@ -444,9 +444,13 @@ textarea { resize: vertical; line-height: 1.5; }
 
 /* aulas: o plano em destaque e as outras ferramentas em lista */
 .estojo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-bottom: 1.5rem; }
-.estojo ul { flex: 1 1 30rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0 1.25rem; padding: 0; list-style: none; }
-.estojo li a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-.estojo li a:hover { color: var(--estrada); }
+.estojo dl { flex: 1 1 30rem; margin: 0; }
+.estojo dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.estojo dt { width: 6rem; color: var(--suave); }
+.estojo dd { margin: 0; }
+.estojo dd a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.estojo dd a:hover { color: var(--estrada); }
+@media (max-width: 600px) { .estojo dl > div + div { margin-top: .5rem; } .estojo dt { width: 100%; margin-bottom: -.25rem; } .estojo dl > div { gap: 0 1.25rem; } }
 
 /* anotações por tópico */
 .nota { margin: 1rem 0 1.5rem; border-block: 1px solid var(--borda); }

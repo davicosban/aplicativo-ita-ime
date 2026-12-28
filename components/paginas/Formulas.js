@@ -48,9 +48,12 @@ export function FormulasDaMateria({ carta, slug }) {
             {parte.temas.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.titulo}</a></li>)}
           </ul>
         </nav>
-        {slug === "quimica" && <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link></p>}
-        {slug === "matematica" && <p className="acoes"><Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link></p>}
-        {slug === "fisica" && <p className="acoes"><Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link></p>}
+        <p className="acoes">
+          <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com fichas</Link>
+          {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
+          {slug === "matematica" && <Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
+          {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
+        </p>
         <Treino>
         {parte.temas.map((t) => (
           <section key={t.id} id={t.id}>

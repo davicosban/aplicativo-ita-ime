@@ -1,15 +1,27 @@
 import Link from "next/link";
 import { Progresso } from "@/components/Visto";
 import { LinkErros } from "@/components/Erros";
+import { LinkFichas } from "@/components/Fichas";
 import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
+import { baralhosDe } from "@/data/baralhos";
 import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
 
 export function Aulas({ carta, children }) {
   const todos = Object.values(carta.auloes).flat();
+  const grupos = [
+    ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
+    ["Treinar", [
+      <LinkFichas key="fichas" base={carta.base} prontos={baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }))} />,
+      <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
+      ["Treino de contas", "/treino-de-contas"],
+      temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
+    ]],
+    ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
+  ];
 
   return (
     <>
@@ -19,20 +31,14 @@ export function Aulas({ carta, children }) {
       <div className="pagina">
         <div className="estojo">
           <LinkPlano carta={carta.id} base={carta.base} />
-          <ul>
-            {[
-              ["Meu progresso", "/progresso"],
-              ["Relógio de estudo", "/estudo"],
-              ["Anotações", "/anotacoes"],
-              ["Fórmulas", "/formulas"],
-              ["Treino de contas", "/treino-de-contas"],
-              ["Tabela periódica", "/formulas/tabela-periodica"],
-              ["Unidades e constantes", "/formulas/unidades"],
-              temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"],
-              temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
-            ].filter(Boolean).map(([nome, para]) => <li key={para}><Link href={`${carta.base}/aulas${para}`}>{nome}</Link></li>)}
-            <li><LinkErros carta={carta.id} base={carta.base} className={null} /></li>
-          </ul>
+          <dl>
+            {grupos.map(([grupo, links]) => (
+              <div key={grupo}>
+                <dt>{grupo}</dt>
+                {links.filter(Boolean).map((l) => <dd key={l[1] ?? l.key}>{Array.isArray(l) ? <Link href={`${carta.base}/aulas${l[1]}`}>{l[0]}</Link> : l}</dd>)}
+              </div>
+            ))}
+          </dl>
         </div>
         <ul className="indice">
           {carta.materias.map((m) => {

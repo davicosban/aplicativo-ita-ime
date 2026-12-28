@@ -1,0 +1,41 @@
+// Fichas de memória com revisão espaçada. As fichas próprias e o andamento ficam no navegador e podem ter sido mexidos: confere antes de usar.
+import { meiaNoite } from "./erros";
+
+// dias até a próxima revisão, por etapa; errou, volta ao começo
+export const intervalos = [1, 3, 7, 16, 35];
+export const porVez = 20;
+export const limites = { lado: 300, minhas: 1000, vistas: 6000 };
+
+const chave = (k) => /^[a-z0-9-]{1,40}\/[a-z0-9-]{1,120}$/.test(k);
+const visto = (v) => Array.isArray(v) && v.length === 2 && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= intervalos.length && Number.isInteger(v[1]) && v[1] >= 0 && v[1] <= 1e14;
+const lado = (t) => typeof t === "string" && t.trim().length > 0 && t.length <= limites.lado;
+const minha = (f) => !!f && typeof f === "object" && /^m\d{1,15}$/.test(f.id) && lado(f.frente) && lado(f.verso);
+const objeto = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o : {});
+
+export function fichasValidas(o) {
+  const { minhas, vistas } = objeto(o);
+  const unicas = new Map((Array.isArray(minhas) ? minhas : []).filter(minha).map((f) => [f.id, { id: f.id, frente: f.frente, verso: f.verso }]));
+  return {
+    minhas: [...unicas.values()].slice(0, limites.minhas),
+    vistas: Object.fromEntries(Object.entries(objeto(vistas)).filter(([k, v]) => chave(k) && visto(v)).slice(0, limites.vistas)),
+  };
+}
+// de dois aparelhos, fica a revisão marcada para mais longe
+export function juntarFichas(a, b) {
+  const vistas = { ...a.vistas };
+  for (const [k, v] of Object.entries(b.vistas)) if (!vistas[k] || v[1] > vistas[k][1]) vistas[k] = v;
+  return fichasValidas({ minhas: [...a.minhas, ...b.minhas], vistas });
+}
+
+export const avancar = (antes, acertou, agora) => {
+  const etapa = acertou ? Math.min((antes?.[0] ?? 0) + 1, intervalos.length) : 0;
+  return [etapa, meiaNoite(agora, intervalos[Math.max(0, etapa - 1)])];
+};
+export const vencidas = (ids, baralho, vistas, agora) => ids.filter((i) => vistas[`${baralho}/${i}`]?.[1] <= agora);
+
+// primeiro as que venceram, da mais atrasada para a mais nova; depois as nunca vistas, na ordem do baralho
+export function filaDe(ids, baralho, vistas, agora) {
+  const v = (i) => vistas[`${baralho}/${i}`];
+  const hoje = vencidas(ids, baralho, vistas, agora).sort((a, b) => v(a)[1] - v(b)[1]);
+  return [...hoje, ...ids.filter((i) => !v(i))].slice(0, porVez);
+}
