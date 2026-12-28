@@ -1,0 +1,30 @@
+// Resultados de simulado anotados pela pessoa. Ficam no navegador e podem ter sido mexidos: confere antes de usar.
+import { nomes } from "./nomes";
+import { valido as planoValido } from "./plano";
+
+const curto = (x) => typeof x === "string" && x.length > 0 && x.length <= 120;
+const inteiro = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+
+const resultadoValido = (r) => !!r && typeof r === "object" && nomes.some((c) => c.id === r.carta) && curto(r.vest) && curto(r.prova) && inteiro(r.ano, 2100)
+  && inteiro(r.dia, 1e14) && inteiro(r.gasto, 1e5) && inteiro(r.total, 500) && r.total > 0 && inteiro(r.acertos, r.total);
+
+export const conferidos = (lista) => (Array.isArray(lista) ? lista.filter(resultadoValido) : []).sort((a, b) => b.dia - a.dia);
+
+const aula = (x) => typeof x === "string" && /^[\w-]{11,64}$/.test(x);
+export const vistosValidos = (lista) => (Array.isArray(lista) ? [...new Set(lista.filter(aula))].slice(0, 20000) : []);
+
+// cópia para levar a outro aparelho
+export const planosDe = (ler) => Object.fromEntries(nomes.map((c) => [`plano-${c.id}`, ler(`plano-${c.id}`)]).filter(([, p]) => planoValido(p)));
+
+export function abrirCopia(texto) {
+  let c;
+  try {
+    c = JSON.parse(texto);
+  } catch {
+    return null;
+  }
+  if (c?.site !== "cartas-de-estudo" || typeof c.dados !== "object" || !c.dados) return null;
+  return { vistos: vistosValidos(c.dados.vistos), resultados: conferidos(c.dados.resultados), planos: planosDe((k) => c.dados[k]) };
+}
+
+export const juntar = (a, b) => conferidos([...new Map([...a, ...b].map((r) => [`${r.carta}|${r.dia}`, r])).values()]);

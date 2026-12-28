@@ -335,3 +335,31 @@ dialog h2 { margin-bottom: .75rem; font-size: 1.75rem; }
 dialog dl { margin: 1.25rem 0 1.5rem; }
 dialog dt { font-weight: 700; }
 dialog dd { margin: 0 0 .75rem; color: var(--suave); }
+/* meu progresso */
+.total { color: var(--suave); }
+.total strong { display: block; color: var(--tinta); font: 750 clamp(1.75rem, 5vw, 2.5rem)/1.15 var(--titulo, var(--fonte)); }
+/* a barra repete em desenho o "3 de 92" escrito ao lado */
+.medidor { display: block; height: .65rem; border: 1px solid var(--borda); background: linear-gradient(var(--estrada), var(--estrada)) left / calc(var(--parte) * 100%) 100% no-repeat; }
+.andamentos { margin-top: 2rem; padding: 0; list-style: none; }
+.andamentos li { padding: .75rem 0 1rem; }
+.medida { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .35rem 1rem; }
+.medida a { padding: .35rem 0; font-size: 1.2rem; font-weight: 700; text-decoration-thickness: 1px; }
+.medida span { font-variant-numeric: tabular-nums; }
+.medida .medidor { grid-column: 1 / -1; }
+.andamentos p { margin-top: .5rem; color: var(--suave); font-size: .95rem; }
+.parte { margin-top: 3.5rem; }
+.parte h2 { margin-bottom: .5rem; font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.parte > p { max-width: 42rem; }
+.abrir { position: relative; cursor: pointer; }
+.abrir input { position: absolute; inset: 0; width: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.abrir:has(:focus-visible) { outline: 3px solid var(--estrada); outline-offset: 3px; }
+.resultados { margin-top: 1rem; padding: 0; list-style: none; border-top: 2px solid var(--borda); }
+.resultados li { display: grid; grid-template-columns: 1fr 14rem auto; align-items: center; gap: .5rem 1.5rem; padding: .75rem 0; border-bottom: 1px solid var(--borda); }
+.resultados small { color: var(--suave); font-size: .9rem; }
+.resultados strong + small { display: block; }
+.resultados .medidor { margin-bottom: .25rem; }
+.resultados .visto { margin: 0; }
+.simulado + .resultados { margin-top: 2.5rem; }
+.resultados + .acoes { margin-top: 1.25rem; }
+.anotar { margin-top: 2rem; }
+@media (max-width: 600px) { .resultados li { grid-template-columns: 1fr auto; } .resultados .acerto { grid-column: 1; grid-row: 2; } }

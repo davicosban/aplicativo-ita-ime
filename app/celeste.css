@@ -27,6 +27,7 @@
   & .botao, & .visto, & .icone, & .niveis a, & .selo, & .escolher label, & .semanas button { border-radius: 99px; }
   & .recado, & dialog { border-radius: 14px; }
   & .semanas button { overflow: hidden; }
+  & .medidor { border-radius: 99px; overflow: hidden; }
   & .botao { padding-inline: 1.6rem; }
   & .selo { right: .5rem; bottom: .5rem; }
   & .tocar { left: .6rem; bottom: .6rem; width: 3rem; height: 3rem; border-radius: 50%; }

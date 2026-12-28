@@ -13,6 +13,14 @@ const ler = (chave) => {
   }
 };
 
+export const lerGuardado = (chave) => {
+  try {
+    return JSON.parse(ler(chave));
+  } catch {
+    return null;
+  }
+};
+
 export function gravar(chave, valor) {
   const texto = JSON.stringify(valor);
   memoria[chave] = texto;

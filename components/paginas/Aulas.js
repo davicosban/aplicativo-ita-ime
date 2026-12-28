@@ -14,7 +14,7 @@ export function Aulas({ carta, children }) {
         <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       </Faixa>
       <div className="pagina">
-        <p className="acoes"><LinkPlano carta={carta.id} base={carta.base} /></p>
+        <p className="acoes"><LinkPlano carta={carta.id} base={carta.base} /><Link href={`${carta.base}/aulas/progresso`} className="botao secundario">Meu progresso</Link></p>
         <ul className="indice">
           {carta.materias.map((m) => {
             const lista = carta.topicos(m.slug);

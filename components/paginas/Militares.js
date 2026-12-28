@@ -60,8 +60,10 @@ export function Militares({ carta }) {
 
         <section aria-labelledby="t-plano">
           <h2 id="t-plano">Plano de estudos</h2>
-          <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
-          <p className="acoes"><Link href="/militares/aulas/plano" className="botao">Montar o plano</Link></p>
+          <div>
+            <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
+            <p className="acoes"><Link href="/militares/aulas/plano" className="botao">Montar o plano</Link></p>
+          </div>
         </section>
 
         <section aria-labelledby="t-provas">

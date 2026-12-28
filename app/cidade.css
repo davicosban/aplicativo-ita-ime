@@ -37,6 +37,7 @@
   & .marca { font-family: var(--titulo); font-weight: 800; font-stretch: 100%; letter-spacing: -.01em; }
   & .botao, & .niveis a, & .capa, & .visto, & .recado, & dialog, & .escolher label, & .semanas button, & select, & input { border-radius: .5rem; }
   & .videos iframe { border-radius: .5rem; }
+  & .medidor { border-radius: 99px; overflow: hidden; }
   & .tocar { left: .5rem; bottom: .5rem; border-radius: 50%; }
 
   /* placa de rodovia: verde, cantos redondos e o filete branco por dentro */

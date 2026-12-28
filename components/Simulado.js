@@ -1,7 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { simulados } from "@/data/simulados";
-import { gravar, useGuardado } from "./guardado";
+import { gravar, lerGuardado, useGuardado } from "./guardado";
+import { Resultados } from "./Resultados";
 
 const relogio = (s) => [s / 3600, (s % 3600) / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
 const tempo = (h) => `${Math.floor(h)} h${h % 1 ? ` ${Math.round((h % 1) * 60)}` : ""}`;
@@ -34,6 +36,7 @@ export function Simulado({ carta = "ita" }) {
 
   if (!atual)
     return (
+      <>
       <form
         className="simulado"
         onSubmit={(e) => {
@@ -71,6 +74,8 @@ export function Simulado({ carta = "ita" }) {
         </label>
         <button type="submit" className="botao">Começar</button>
       </form>
+      <Resultados carta={carta} />
+      </>
     );
 
   const pausado = atual.resta != null;
@@ -93,6 +98,14 @@ export function Simulado({ carta = "ita" }) {
           ))}
         </ul>
       )}
+      {acabou && (atual.anotado
+        ? <p role="status"><strong>{atual.anotado}</strong> Está em <Link href={`${carta === "ita" ? "" : `/${carta}`}/aulas/progresso`}>Meu progresso</Link>.</p>
+        : <Anotar aoAnotar={(acertos, total) => {
+          const antes = lerGuardado("resultados");
+          const gasto = Number.isInteger(atual.gasto) ? Math.max(0, atual.gasto) : Math.round(prova.horas * 3600);
+          gravar("resultados", [{ carta, vest: escolhido, ano: edicao.ano, prova: prova.nome, dia: Date.now(), gasto, acertos, total }, ...(Array.isArray(antes) ? antes : [])]);
+          salvar({ ...atual, encerrado: true, anotado: `Anotado: ${acertos} de ${total}.` });
+        }} />)}
       <div className="acoes">
         {!acabou && (
           <>
@@ -105,7 +118,7 @@ export function Simulado({ carta = "ita" }) {
             >
               {pausado ? "Continuar" : "Pausar"}
             </button>
-            <button type="button" className="botao" onClick={() => salvar({ ...atual, encerrado: true })}>
+            <button type="button" className="botao" onClick={() => salvar({ ...atual, encerrado: true, gasto: Math.round(prova.horas * 3600) - resta })}>
               Encerrar e ver o gabarito
             </button>
           </>
@@ -115,5 +128,20 @@ export function Simulado({ carta = "ita" }) {
         </button>
       </div>
     </div>
+  );
+}
+
+function Anotar({ aoAnotar }) {
+  const [acertos, setAcertos] = useState("");
+  const [total, setTotal] = useState("");
+  return (
+    <form className="simulado anotar" onSubmit={(e) => {
+      e.preventDefault();
+      aoAnotar(Number(acertos), Number(total));
+    }}>
+      <label>Quantas você acertou<input type="number" required inputMode="numeric" min="0" max={total || 500} step="1" value={acertos} onChange={(e) => setAcertos(e.target.value)} /></label>
+      <label>De quantas questões<input type="number" required inputMode="numeric" min="1" max="500" step="1" value={total} onChange={(e) => setTotal(e.target.value)} /></label>
+      <button type="submit" className="botao">Anotar resultado</button>
+    </form>
   );
 }
