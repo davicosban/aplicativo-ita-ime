@@ -11,7 +11,7 @@
   --dia1: #f5b400;
   --dia2: #7a3fb5;
   --contorno: #1a1f1c;
-  --titulo: "Overpass Variable", "Highway Gothic", system-ui, sans-serif;
+  --titulo: "Overpass Variable", "Overpass Espera", "Highway Gothic", system-ui, sans-serif;
 }
 :root[data-tema="escuro"]:has(.site[data-carta="enem"]), :root[data-tema="escuro"] .saindo[data-carta="enem"] {
   --folha: #11161a;

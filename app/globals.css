@@ -1,3 +1,10 @@
+/* fontes de espera, com a largura das definitivas: a página não pula quando elas chegam */
+@font-face { font-family: "Archivo Espera"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 98%; ascent-override: 89.6%; descent-override: 21.4%; line-gap-override: 0%; font-weight: 100 599; font-stretch: 91% 125%; }
+@font-face { font-family: "Archivo Espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 96.8%; ascent-override: 90.7%; descent-override: 21.7%; line-gap-override: 0%; font-weight: 600 900; font-stretch: 91% 125%; }
+@font-face { font-family: "Archivo Espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 81.6%; ascent-override: 107.6%; descent-override: 25.7%; line-gap-override: 0%; font-weight: 600 900; font-stretch: 62% 90%; }
+@font-face { font-family: "Jost Espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 94.9%; ascent-override: 112.8%; descent-override: 39.5%; line-gap-override: 0%; }
+@font-face { font-family: "Overpass Espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 98.9%; ascent-override: 89.2%; descent-override: 38.8%; line-gap-override: 0%; }
+@font-face { font-family: "Besley Espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 112.7%; ascent-override: 110.9%; descent-override: 38.2%; line-gap-override: 0%; }
 :root, .saindo {
   --folha: #f6f9f3;
   --baixada: #d3e3b6;
@@ -11,7 +18,7 @@
   --sobre-tinta: #fff;
   --sobre-estrada: #fff;
   --sombra: rgb(19 32 25 / .35);
-  --fonte: "Archivo Variable", system-ui, sans-serif;
+  --fonte: "Archivo Variable", "Archivo Espera", system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* carta noturna: para estudar com a luz apagada */

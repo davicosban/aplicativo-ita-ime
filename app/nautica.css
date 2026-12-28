@@ -7,7 +7,7 @@
   --curva: #8f1a63;
   --estrada: #8f1a63;
   --terra: #f0dfae;
-  --titulo: "Besley Variable", Georgia, serif;
+  --titulo: "Besley Variable", "Besley Espera", Georgia, serif;
 }
 :root[data-tema="escuro"]:has(.site[data-carta="militares"]), :root[data-tema="escuro"] .saindo[data-carta="militares"] {
   --folha: #08131c;
