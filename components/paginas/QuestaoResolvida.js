@@ -16,7 +16,7 @@ export function QuestaoResolvida({ q, materia, prova, solta, contexto = q.texto 
   const caderno = `/aulas/erros?${new URLSearchParams({ origem: `${prova.nome}, questão ${q.n}`, materia, topico: q.topico })}`;
   return (
     <li id={solta ? `${prova.id}-q${q.n}` : `q${q.n}`}>
-      {contexto && <p className="contexto">{contexto}</p>}
+      {contexto && <p className="contexto"><Texto t={contexto} /></p>}
       <h3>{solta ? `${sigla}, questão ${q.n}` : `Questão ${q.n}`} <small>{q.assunto}</small></h3>
       <p><Texto t={q.enunciado} /></p>
       {q.figura && <Figura nome={q.figura} />}
@@ -24,13 +24,13 @@ export function QuestaoResolvida({ q, materia, prova, solta, contexto = q.texto 
       <Alternativas prova={prova.id} n={q.n} letra={q.letra} longas={q.alternativas.some(comprida)} caderno={caderno}>
         {q.alternativas.map((a) => <span key={a}><Texto t={a} /></span>)}
       </Alternativas>
-      {q.nota && <p className="obs-prova">{q.nota}</p>}
+      {q.nota && <p className="obs-prova"><Texto t={q.nota} /></p>}
       <details>
         <summary>Ver a resolução<span className="oculto"> da questão {q.n}{solta && ` do ${sigla}`}</span></summary>
         <div className="solucao">
           {q.blocos.map((b, i) => <Bloco key={i} b={b} />)}
           <p className="letra">{q.letra ? <>Alternativa <b>{q.letra}</b></> : "Questão anulada"}</p>
-          {q.aviso && <p className="obs-prova">{q.aviso}</p>}
+          {q.aviso && <p className="obs-prova"><Texto t={q.aviso} /></p>}
           <p className="depois">
             {solta ? <Link href={`/resolucoes/${prova.id}#q${q.n}`} prefetch={false}>Ver na prova</Link> : <Link href={`/aulas/${materia}/${q.topico}`}>Aulas de {topico.titulo}</Link>}
             {q.pagina && <Link href={`/resolucoes/${q.pagina}`}>Ver mais detalhada</Link>}

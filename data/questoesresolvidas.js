@@ -1,4 +1,5 @@
 // As resoluções inteiras, juntas. Arquivo pesado: só para páginas montadas no servidor.
+import { ime2021 } from "./ime2021";
 import { ime2022 } from "./ime2022";
 import { ime2023 } from "./ime2023";
 import { ime2024 } from "./ime2024";
@@ -27,6 +28,7 @@ export const questoesResolvidas = [
   { id: "ime-2023-2024", nome: "IME 2023-2024", questoes: ime2024 },
   { id: "ime-2022-2023", nome: "IME 2022-2023", questoes: ime2023 },
   { id: "ime-2021-2022", nome: "IME 2021-2022", questoes: ime2022 },
+  { id: "ime-2020-2021", nome: "IME 2020-2021", questoes: ime2021 },
 ];
 
 // as questões de prova de um tópico de aula, por prova

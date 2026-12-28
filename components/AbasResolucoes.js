@@ -11,7 +11,7 @@ export const AbasResolucoes = ({ aqui }) => {
     <nav className="abas-resolucoes" aria-label="Resoluções">
       {vestibulares.map(({ nome, provas }) => (
         <div key={nome}>
-          <span aria-hidden="true"><i>Resolução </i>{nome}</span>
+          <span aria-hidden="true">Resolução {nome}</span>
           <ul aria-label={`Resolução ${nome}`}>{provas.map((p) => <Aba key={p.href} href={p.href}><span className="oculto">Resolução {nome} </span>{p.ano}</Aba>)}</ul>
         </div>
       ))}
