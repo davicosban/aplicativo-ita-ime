@@ -64,6 +64,7 @@ export function Materia({ carta, slug }) {
           {slug === "redacao" && temRedacao(carta) && <Link href={`${base}/aulas/treino-de-redacao`} className="botao">Treinar com temas do Enem</Link>}
           {["matematica", "fisica", "quimica", "biologia", "geografia"].includes(slug) && <Link href={`${base}/aulas/treino-de-${slug}`} className="botao">Treinar com problemas</Link>}
           {["portugues", "ingles", "linguas"].includes(slug) && <Link href={`${base}/aulas/treino-de-${slug === "portugues" ? slug : "ingles"}`} className="botao">{slug === "linguas" ? "Treinar o inglês" : "Treinar com frases"}</Link>}
+          {carta.id === "ita" && ["matematica", "fisica", "quimica", "portugues", "ingles"].includes(slug) && <Link href={`/resolucoes/por-assunto#${slug}`} className="botao secundario">Questões de prova</Link>}
         </p>
         <Atalhos base={base} grupos={[
           ["Assistir", [auloes[slug]?.length > 0 && [`Aulões de ${materia.nome} (${auloes[slug].length})`, `/auloes#${slug}`]]],

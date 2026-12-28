@@ -41,6 +41,7 @@ export function Aulas({ carta, children }) {
       ["Português", "/treino-de-portugues"],
       ["Inglês", "/treino-de-ingles"],
       ["Balanceamento", "/balanceamento"],
+      carta.id === "ita" && ["Questões de prova", "/resolucoes/lista"],
       temRedacao(carta) && ["Redação", "/treino-de-redacao"],
     ]],
     ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
@@ -84,7 +85,7 @@ export function Aulas({ carta, children }) {
             {grupos.map(([grupo, links]) => (
               <div key={grupo}>
                 <dt>{grupo}</dt>
-                {links.filter(Boolean).map((l) => <dd key={l[1] ?? l.key}>{Array.isArray(l) ? <Link href={`${carta.base}/aulas${l[1]}`}>{l[0]}</Link> : l}</dd>)}
+                {links.filter(Boolean).map((l) => <dd key={l[1] ?? l.key}>{Array.isArray(l) ? <Link href={l[1].startsWith("/resolucoes") ? l[1] : `${carta.base}/aulas${l[1]}`}>{l[0]}</Link> : l}</dd>)}
               </div>
             ))}
           </dl>
