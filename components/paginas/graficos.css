@@ -38,3 +38,30 @@
 @media (max-width: 800px) { .graf { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .graf-quadro { max-width: none; } }
 @media (max-width: 600px) { .graf-numeros text { font-size: 21px; } .graf-curva, .graf-alvo { stroke-width: 6; } .graf-marca { r: 9px; } .graf-ponto circle { r: 11px; } }
 .graf + .acoes { margin-top: 2.5rem; }
+/* simulações de Física */
+.sim-numeros text { font-size: 26px; }
+.graf .sim-numeros ~ g .graf-curva, .graf .sim-numeros ~ g .graf-alvo { stroke-width: 7; }
+.graf .sim-numeros ~ g .graf-alvo { stroke-width: 5; stroke-dasharray: 16 14; }
+.sim-torre { stroke: var(--suave); stroke-width: 12; }
+.sim-seta path { stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; }
+.sim-bola { fill: var(--tinta); stroke: var(--folha); stroke-width: 4; }
+.sim-nota { margin: 0; padding: .5rem 1rem .75rem; color: var(--suave); font-size: .95rem; }
+.sim-nota sub { font-size: .75em; line-height: 0; }
+.sim-contas div { display: grid; gap: .1rem; }
+.sim-contas :is(sup, sub) { font-size: .7em; line-height: 0; }
+.sim-regra { margin: 0; color: var(--suave); }
+.graf svg:has(.sim-aparelho) { cursor: default; }
+.graf svg:has(.sim-aparelho) path { fill: none; stroke-width: var(--traco); }
+.graf svg:has(.sim-aparelho) text { fill: var(--suave); font: 500 var(--letra) var(--fonte); }
+.graf .sim-eixo { stroke: var(--suave); opacity: .6; }
+.graf .sim-aparelho { stroke: var(--suave); }
+.graf .sim-raio { stroke: var(--curva); }
+.graf svg .sim-volta { stroke-dasharray: calc(var(--traco) * 3) calc(var(--traco) * 2.5); }
+.sim-foco { fill: var(--suave); }
+.graf .sim-objeto { stroke: var(--tinta); }
+.graf svg .sim-objeto { stroke-width: calc(var(--traco) * 1.8); }
+.graf .sim-imagem { stroke: var(--estrada); }
+.graf svg .sim-imagem { stroke-width: calc(var(--traco) * 3); }
+.parte + .acoes { margin-top: 2.5rem; }
+.parte > .graf { margin-top: 1.25rem; }
+@media (max-width: 600px) { .sim-numeros text { font-size: 38px; } }

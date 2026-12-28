@@ -38,6 +38,8 @@ export function Procura({ carta }) {
       extra: true,
     }))),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/simulacoes#lancamento`, titulo: "Simulação de lançamento oblíquo", materia: "Física", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/simulacoes#optica`, titulo: "Simulação de lentes e espelhos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },

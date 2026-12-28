@@ -5,6 +5,8 @@ export const temBiologia = (carta) => carta.materias.some((m) => m.slug === "bio
 
 // O que treinar em cada tópico: [matéria, trecho do endereço do tópico, nome, caminho dentro de /aulas]. Vale para todas as cartas.
 const pares = [
+  ["fisica", /^(cinematica|movimento|mecanica)$/, "Simulação de lançamento oblíquo", "/formulas/simulacoes#lancamento"],
+  ["fisica", /^optica$/, "Simulação de lentes e espelhos", "/formulas/simulacoes#optica"],
   ["fisica", /^(cinematica|movimento|mecanica)$/, "Problemas de cinemática", "/treino-de-fisica#cinematica"],
   ["fisica", /^(leis-de-newton|mecanica)$/, "Problemas de forças", "/treino-de-fisica#forcas"],
   ["fisica", /^(mecanica|trabalho|impulso)/, "Problemas de energia e quantidade de movimento", "/treino-de-fisica#energia"],
