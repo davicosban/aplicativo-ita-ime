@@ -182,3 +182,36 @@ export function ListaProvas({ vest }) {
     </ul>
   );
 }
+
+// O placar de um assunto, que junta questões de várias provas. questoes: [prova, nome, [números]]
+const quantas = (n) => (n === 1 ? "1 questão" : `${n} questões`);
+export function PlacarAssunto({ questoes }) {
+  const tudo = useRespostas();
+  const [soErradas, setSoErradas] = useState(false);
+  const linhas = questoes.map(([id, nome, numeros]) => {
+    const { gabarito } = provasResolvidas.find((p) => p.id === id);
+    return { id, nome, lista: numeros.map((n) => {
+      const certa = gabarito[n - 1], dada = certa !== "*" && tudo[id]?.[n];
+      return { n, estado: dada ? (dada === certa ? "certa" : "errada") : undefined };
+    }) };
+  });
+  const todas = linhas.flatMap((l) => l.lista);
+  const conta = (e) => todas.filter((q) => q.estado === e).length;
+  const certas = conta("certa"), erradas = conta("errada"), feitas = certas + erradas;
+  const filtrando = soErradas && erradas > 0;
+  return (
+    <div className="placar" data-so-erradas={filtrando || undefined}>
+      <p role="status">{feitas ? <><strong>{certas === 1 ? "1 acerto" : `${certas} acertos`}</strong> em {feitas === 1 ? "1 questão respondida" : `${feitas} questões respondidas`}, de {todas.length}.</> : "Toque numa alternativa para conferir. O que você responder aqui também conta na prova inteira."}</p>
+      <nav aria-label="Questões">
+        {/* com muitas questões, um atalho por prova no lugar de um por questão */}
+        <ul className="por-prova">
+          {todas.length > 24 ? linhas.map(({ id, nome, lista }) => {
+            const marcadas = lista.filter((q) => q.estado);
+            return <li key={id}><a className="ir-prova" href={`#${id}-q${lista[0].n}`}>{nome}<small>{marcadas.length ? `${marcadas.filter((q) => q.estado === "certa").length} de ${marcadas.length}` : quantas(lista.length)}</small></a></li>;
+          }) : linhas.map(({ id, nome, lista }) => <li key={id}><span>{nome}</span><div className="numeros-soltos">{lista.map(({ n, estado }) => <a key={n} href={`#${id}-q${n}`} data-r={estado} aria-label={`${nome}, questão ${n}${estado ? `, ${estado}` : ""}`}>{n}</a>)}</div></li>)}
+        </ul>
+      </nav>
+      {erradas > 0 && <p className="acoes"><button type="button" className="botao secundario" aria-pressed={filtrando} onClick={() => setSoErradas(!filtrando)}>{filtrando ? "Mostrar todas" : `Ver só as que errei (${erradas})`}</button></p>}
+    </div>
+  );
+}

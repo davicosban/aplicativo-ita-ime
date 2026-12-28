@@ -103,6 +103,7 @@ export function Topico({ carta, slug, topico: alvo }) {
             <div className="ao-formulario de-prova">
               <h2>Questões de prova resolvidas</h2>
               <ul>{deProva.map((p) => <li key={p.id}><span>{p.nome}</span><div>{p.lista.map((q) => <Link key={q.n} href={`/resolucoes/${p.id}#q${q.n}`} aria-label={`Questão ${q.n} do ${p.nome}: ${q.assunto}`}>{q.n}</Link>)}</div></li>)}</ul>
+              {deProva.flatMap((p) => p.lista).length > 1 && <p><Link className="juntas" href={`/resolucoes/por-assunto/${slug}/${topico.slug}`} prefetch={false}>Responder todas juntas</Link></p>}
             </div>
           )}
           <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />

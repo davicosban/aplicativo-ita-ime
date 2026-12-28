@@ -434,3 +434,10 @@
 @media (max-width: 700px) {
   .parada .abas-resolucoes > div > ul { grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr)); }
 }
+.pagina .voltar-assuntos { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; }
+.voltar-assuntos a { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 0; }
+.apoio .de-prova .juntas { display: inline-block; min-height: 0; margin-top: .75rem; padding: .45rem 0; border: 0; text-decoration: underline; }
+.ir-prova { display: grid; padding: .5rem .9rem; border: 1px solid var(--borda); font-weight: 700; text-decoration: none; }
+.ir-prova small { color: var(--suave); font-weight: 500; }
+.ir-prova:hover { border-color: var(--estrada); }
+.por-prova:has(.ir-prova) { gap: .5rem; }

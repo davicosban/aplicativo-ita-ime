@@ -13,7 +13,7 @@ import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temConicas } from "@/data/conicas";
-import { assuntosDasProvas, questoesResolvidas } from "@/data/questoesresolvidas";
+import { assuntosDasProvas, assuntosQueCairam, questoesResolvidas } from "@/data/questoesresolvidas";
 import { temTempo } from "@/data/tempo";
 
 export function Procura({ carta }) {
@@ -42,6 +42,7 @@ export function Procura({ carta }) {
       extra: true,
     }))),
     ...(carta.id === "ita" ? [{ href: "/resolucoes/por-assunto", titulo: "O que caiu, por assunto: questões do ITA e do IME", materia: "", aulas: [], extra: true }] : []),
+    ...(carta.id === "ita" ? assuntosQueCairam().flatMap((m) => m.assuntos.map((t) => ({ href: `/resolucoes/por-assunto/${m.slug}/${t.slug}`, titulo: `Questões de prova: ${t.titulo}`, materia: m.nome, aulas: [], extra: true }))) : []),
     ...(carta.id === "ita" ? questoesResolvidas.flatMap(({ id, nome: prova, questoes }) => [
       { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },
       ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `${prova}, questão ${q.n}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true, topico: titulos[`${g.materia}/${q.topico}`][0] }))),

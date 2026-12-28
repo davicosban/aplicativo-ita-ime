@@ -30,6 +30,26 @@ export const resolvidasDoTopico = (materia, topico) => questoesResolvidas
   .map(({ id, nome, questoes }) => ({ id, nome, lista: questoes.filter((g) => g.materia === materia).flatMap((g) => g.questoes).filter((q) => q.topico === topico) }))
   .filter((p) => p.lista.length);
 
+// os assuntos que já caíram, por matéria, do que mais apareceu ao que menos apareceu
+export const assuntosQueCairam = () => materias.map((m) => ({
+  ...m,
+  assuntos: topicos(m.slug)
+    .map((t) => ({ slug: t.slug, titulo: t.titulo, provas: resolvidasDoTopico(m.slug, t.slug) }))
+    .map((t) => ({ ...t, quantas: t.provas.reduce((n, p) => n + p.lista.length, 0) }))
+    .filter((t) => t.quantas)
+    .sort((a, b) => b.quantas - a.quantas),
+})).filter((m) => m.assuntos.length);
+
+// o texto de apoio vale para as questões que ele cita: "Questões 25 a 30", "As questões 13, 14 e 22"
+export const contextoDe = (id, materia, n) => {
+  const lista = questoesResolvidas.find((p) => p.id === id).questoes.find((g) => g.materia === materia).questoes;
+  return lista.filter((q) => q.texto && q.n <= n).findLast((q) => {
+    const faixa = q.texto.match(/[Qq]uestões (\d+) a (\d+)/);
+    if (faixa) return n >= +faixa[1] && n <= +faixa[2];
+    return (q.texto.match(/[Qq]uestões ((?:\d+(?:, | e )?)+)/)?.[1].match(/\d+/g) ?? [q.n]).map(Number).includes(n);
+  })?.texto;
+};
+
 // só o assunto de cada questão, para o navegador contar os erros: provas = { "ita-2027": ["fisica/optica", ...] }
 export const assuntosDasProvas = () => {
   const provas = Object.fromEntries(questoesResolvidas.map(({ id, questoes }) => [id, questoes.flatMap((g) => g.questoes.map((q) => `${g.materia}/${q.topico}`))]));
