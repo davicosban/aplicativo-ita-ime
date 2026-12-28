@@ -146,10 +146,19 @@ export function Contas({ tipo = "contas", carta }) {
     setAviso("");
     setVez({ dia, id: "tudo", perguntas: desafioDe(valem, carta, dia), respostas: [], inicio });
   };
+  // só as erradas, em outra ordem; não vale marca
+  const refazer = (erradas) => {
+    const inicio = Date.now();
+    setAgora(inicio);
+    setTexto("");
+    setAviso("");
+    setVez({ ...vez, refeita: true, perguntas: erradas.map((r) => [Math.random(), r.q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), respostas: [], inicio, fim: null });
+  };
   const seguir = (v) => {
     setTexto("");
-    if (v.respostas.length < quantas) return setVez({ ...v, errada: null });
+    if (v.respostas.length < v.perguntas.length) return setVez({ ...v, errada: null });
     const marca = { acertos: v.respostas.filter((r) => r.certa).length, tempo: Math.max(1, Math.round((Date.now() - v.inicio) / 1000)) };
+    if (v.refeita) return setVez({ ...v, errada: null, fim: marca });
     if (v.dia) {
       const feitos = desafiosValidos(lerGuardado("desafio"));
       const valeu = !feitos[carta][v.dia]; // só a primeira vez do dia conta
@@ -167,7 +176,7 @@ export function Contas({ tipo = "contas", carta }) {
   const responder = (dada) => {
     const q = vez.perguntas[n];
     if (!q.opcoes && lerResposta(dada) === null) {
-      setAviso("Escreva um número, como 12, −3, 0,75 ou 3/4.");
+      setAviso(`Escreva ${q.u ? "só o número, sem a unidade" : "um número"}, como 12, −3, 0,75 ou 3/4.`);
       return campo.current?.focus();
     }
     const certa = acertou(q, dada);
@@ -199,8 +208,8 @@ export function Contas({ tipo = "contas", carta }) {
     const erradas = vez.respostas.map((r, i) => ({ ...r, q: vez.perguntas[i] })).filter((r) => !r.certa);
     return (
       <div className="contas-fim">
-        <h2 ref={titulo} tabIndex={-1}>{vez.fim.acertos} de {quantas} em {minutos(vez.fim.tempo)}</h2>
-        <p>{vez.dia ? (vez.seguidos ? `${vezes(vez.seguidos, "dia seguido", "dias seguidos")}. O próximo desafio sai à meia-noite.` : "O de hoje já estava feito: vale a primeira vez.") : vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
+        <h2 ref={titulo} tabIndex={-1}>{vez.fim.acertos} de {vez.perguntas.length} em {minutos(vez.fim.tempo)}</h2>
+        <p>{vez.refeita ? (erradas.length ? `Ainda ${erradas.length === 1 ? "falta 1" : `faltam ${erradas.length}`}. Leia a explicação e tente de novo.` : "Agora você acertou todas as que tinha errado.") : vez.dia ? (vez.seguidos ? `${vezes(vez.seguidos, "dia seguido", "dias seguidos")}. O próximo desafio sai à meia-noite.` : "O de hoje já estava feito: vale a primeira vez.") : vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
         {erradas.length > 0 && (
           <>
             <h3>Para rever</h3>
@@ -210,14 +219,15 @@ export function Contas({ tipo = "contas", carta }) {
           </>
         )}
         <div className="acoes">
+          {erradas.length > 0 && <button type="button" className="botao" onClick={() => refazer(erradas)}>{erradas.length === 1 ? "Refazer a que errei" : `Refazer as ${erradas.length} que errei`}</button>}
           {vez.dia ? (
             <>
-              <Mandar vez={vez} carta={carta} />
+              {!vez.refeita && <Mandar vez={vez} carta={carta} />}
               <button type="button" className="botao secundario" onClick={() => setVez(null)}>Ver os últimos dias</button>
             </>
           ) : (
             <>
-              <button type="button" className="botao" onClick={() => comecar(vez.id)}>Mais {quantas}</button>
+              <button type="button" className={`botao${erradas.length ? " secundario" : ""}`} onClick={() => comecar(vez.id)}>Mais {quantas}</button>
               <button type="button" className="botao secundario" onClick={() => setVez(null)}>Trocar de assunto</button>
             </>
           )}
@@ -231,7 +241,7 @@ export function Contas({ tipo = "contas", carta }) {
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
-        <p>{um} {errada ? n : n + 1} de {quantas}{q.materia && `, ${q.materia}`}</p>
+        <p>{um} {errada ? n : n + 1} de {vez.perguntas.length}{q.materia && `, ${q.materia}`}</p>
         <p role="timer">{minutos(Math.max(0, Math.floor((agora - vez.inicio) / 1000)))}</p>
         <ol aria-hidden="true">
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}
@@ -242,7 +252,7 @@ export function Contas({ tipo = "contas", carta }) {
         <div className="conta-errada">
           <p role="status">Você respondeu <Conta t={comSinal(q, errada.dada)} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
           <Porque q={q} />
-          <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < quantas ? "Próxima" : "Ver o resultado"}</button>
+          <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < vez.perguntas.length ? "Próxima" : "Ver o resultado"}</button>
         </div>
       ) : q.opcoes ? (
         <div className="conta-opcoes" data-texto={q.regra ? (q.opcoes.some((o) => o.length > 12) ? "longo" : "") : undefined} lang={lingua} role="group" aria-labelledby="conta-da-vez">
