@@ -1,6 +1,8 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { Mapa } from "@/components/Mapa";
 import { Pico } from "@/components/Pico";
+import { cartas } from "@/data/cartas";
 import { materias } from "@/data/materias";
 import { aulas } from "@/data/aulas";
 import { resolucoes } from "@/data/resolucoes";
@@ -63,13 +65,19 @@ export default function Inicio() {
         </div>
       </section>
 
+      <section className="parada" aria-labelledby="t-treinos">
+        <div className="quadro">
+        <h2 id="t-treinos">Treinos</h2>
+        <Treinos carta={cartas.ita} />
+        </div>
+      </section>
+
       <section className="parada" aria-labelledby="t-revisao">
         <div className="quadro">
         <h2 id="t-revisao">Revisão</h2>
-        <p>Fichas que voltam no dia certo, contas para treinar sem calculadora e um caderno para os seus erros.</p>
+        <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
         <div className="acoes">
           <Link href="/aulas/fichas" className="botao secundario">Fichas de memória</Link>
-          <Link href="/aulas/treino-de-contas" className="botao secundario">Treino de contas</Link>
           <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
           <Link href="/aulas/formulas" className="botao secundario">Fórmulas</Link>
         </div>

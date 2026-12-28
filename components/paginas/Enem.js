@@ -1,3 +1,4 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { enem } from "@/data/exames";
 import { Estacao } from "@/components/Estacao";
@@ -77,9 +78,18 @@ export function Enem({ carta }) {
           <p className="acoes"><Link href="/enem/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
         </div>
         <div>
+          <h2>Treinos</h2>
+          <Treinos carta={carta} />
+        </div>
+        <div>
           <h2>Consulta rápida</h2>
           <p>As fórmulas por assunto, a tabela periódica e os fatos de História em ordem, com treino de datas.</p>
           <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
+        </div>
+        <div>
+          <h2>Relógio de estudo</h2>
+          <p>Marque o tempo de cada matéria e veja quanto estudou na semana.</p>
+          <p className="acoes"><Link href="/enem/aulas/estudo" className="botao secundario">Abrir o relógio</Link></p>
         </div>
       </section>
     </>

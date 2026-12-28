@@ -1,3 +1,4 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { militares } from "@/data/exames";
 import { Farol } from "@/components/Farol";
@@ -92,6 +93,11 @@ export function Militares({ carta }) {
             <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
             <p className="acoes"><Link href="/militares/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/militares/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
           </div>
+        </section>
+
+        <section aria-labelledby="t-treinos">
+          <h2 id="t-treinos">Treinos</h2>
+          <div><Treinos carta={carta} /></div>
         </section>
 
         <section aria-labelledby="t-consulta">

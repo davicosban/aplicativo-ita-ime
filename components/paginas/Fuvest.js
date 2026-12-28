@@ -1,3 +1,4 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { autoras, fuvest } from "@/data/exames";
 import { Constelacao } from "@/components/Constelacao";
@@ -50,7 +51,7 @@ export function Fuvest({ carta }) {
         <div>
           <h2>Plano de estudos</h2>
           <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
-          <p className="acoes"><Link href="/fuvest/aulas/plano" className="botao secundario">Montar o plano</Link></p>
+          <p className="acoes"><Link href="/fuvest/aulas/plano" className="botao secundario">Montar o plano</Link><Link href="/fuvest/aulas/estudo" className="botao secundario">Relógio de estudo</Link></p>
         </div>
         <div>
           <h2>Provas antigas</h2>
@@ -68,14 +69,13 @@ export function Fuvest({ carta }) {
           <p className="acoes"><Link href="/fuvest/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/fuvest/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
         </div>
         <div>
+          <h2>Treinos</h2>
+          <Treinos carta={carta} />
+        </div>
+        <div>
           <h2>Consulta rápida</h2>
           <p>As fórmulas por assunto, a tabela periódica e os fatos de História em ordem, com treino de datas.</p>
           <p className="acoes"><Link href="/fuvest/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/fuvest/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/fuvest/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
-        </div>
-        <div>
-          <h2>Relógio de estudo</h2>
-          <p>Marque o tempo de cada matéria e veja quanto estudou na semana.</p>
-          <p className="acoes"><Link href="/fuvest/aulas/estudo" className="botao secundario">Abrir o relógio</Link></p>
         </div>
       </section>
     </>
