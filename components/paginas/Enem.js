@@ -52,6 +52,11 @@ export function Enem({ carta }) {
 
       <section className="dupla">
         <div>
+          <h2>Plano de estudos</h2>
+          <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
+          <p className="acoes"><Link href="/enem/aulas/plano" className="botao secundario">Montar o plano</Link></p>
+        </div>
+        <div>
           <h2>Provas antigas</h2>
           <p>O Inep publica os cadernos e os gabaritos oficiais de cada edição.</p>
           <p className="acoes"><Link href="/enem/provas" className="botao secundario">Ver as provas</Link></p>

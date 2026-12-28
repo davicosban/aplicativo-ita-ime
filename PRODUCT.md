@@ -13,6 +13,7 @@ Proposta: reunir por tópico as aulas gratuitas do YouTube, para que estudar par
 
 O que cada carta tem:
 - Aulas gratuitas do YouTube (ex.: Universo Narrado), no player oficial, organizadas por matéria e nível, mais os Aulões (2 horas ou mais).
+- Plano de estudos (`/aulas/plano`): divide as aulas pelas semanas até a prova; fica só no aparelho (`data/plano.js`).
 - Simulado cronometrado, com as provas de cada carta (`data/simulados.js`).
 - Termos, privacidade e cookies, e direitos autorais (`data/legal.js`). Atualizar quando o site passar a guardar, enviar ou vender algo.
 - Só na carta ITA–IME: resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes, rota } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
+import { Instalar } from "./Instalar";
 import { animarLeve } from "./leve";
 
 // cartas cuja abertura já tocou nesta visita
@@ -46,6 +47,19 @@ export function Site({ children }) {
     if (!("leve" in document.documentElement.dataset) || !a?.folha || a.aqui === aqui) return;
     return animarLeve({ velha: a.folha, nova: folha.current, rolagem: rolagem.current, rumo: document.documentElement.dataset.rumo, carta: a.carta, abaVelha: a.traco, abaNova: traco });
   }, [aqui, aba, carta]);
+
+  // a barra do navegador (ou do celular, com o site instalado) acompanha a cor da carta e o tema
+  useEffect(() => {
+    const raiz = document.documentElement;
+    const pintar = () => {
+      const cor = getComputedStyle(raiz).getPropertyValue("--folha").trim();
+      if (cor) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", cor));
+    };
+    pintar();
+    const olho = new MutationObserver(pintar);
+    olho.observe(raiz, { attributeFilter: ["data-tema"] });
+    return () => olho.disconnect();
+  }, [carta]);
 
   // onde a página estava antes de o Next voltar ao topo
   useEffect(() => {
@@ -149,6 +163,7 @@ export function Site({ children }) {
           <Link href={`${carta.base}/privacidade`}>Privacidade</Link>
           <Link href={`${carta.base}/privacidade#cookies`}>Cookies</Link>
           <Link href={`${carta.base}/direitos-autorais`}>Direitos autorais</Link>
+          <Instalar />
         </nav>
       </footer>
         </div>

@@ -1,6 +1,6 @@
-// Textos legais, iguais nas três cartas. Ao mudar o que o site guarda ou envia, atualize aqui e troque a data.
+// Textos legais, iguais em todas as cartas. Ao mudar o que o site guarda ou envia, atualize aqui e troque a data.
 // Cada parágrafo aceita links no formato [texto](endereço).
-export const atualizado = "27 de dezembro de 2026";
+export const atualizado = "28 de dezembro de 2026";
 export const contato = "https://github.com/davicosban/aplicativo-ita-ime/issues";
 
 export const legal = {
@@ -50,7 +50,7 @@ export const legal = {
         "Não pedimos nome, e-mail, telefone nem senha. Não usamos ferramentas de estatística, não montamos perfil de ninguém e não vendemos dados. O que você marca no site fica no seu aparelho.",
       ]],
       ["O que fica guardado no seu aparelho", [
-        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o modo claro ou escuro e o simulado em andamento. Essas informações não são enviadas a nós e ficam lá até você apagar.",
+        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o plano de estudos, o modo claro ou escuro e o simulado em andamento. Essas informações não são enviadas a nós e ficam lá até você apagar.",
         "@apagar",
       ]],
       ["Cookies", [

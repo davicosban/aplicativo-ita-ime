@@ -1,4 +1,3 @@
-import { capas } from "@/data/capas";
 import { Video } from "./Video";
 import { Visto } from "./Visto";
 
@@ -10,7 +9,7 @@ export function Videos({ itens, lista, nome }) {
     <div className="videos">
       {itens.map((v) => (
         <figure key={v.id}>
-          <Video id={v.id} lista={lista} capa={lista ? capas[v.id] : v.id} titulo={`${v.nome ?? nome}, ${v.canal}`} />
+          <Video id={v.id} lista={lista} capa={lista ? v.capa : v.id} titulo={`${v.nome ?? nome}, ${v.canal}`} />
           <figcaption>
             <strong>{v.nome ?? nome}</strong>
             <span>{v.canal}{v.min && `, ${duracao(v.min)}`}</span>

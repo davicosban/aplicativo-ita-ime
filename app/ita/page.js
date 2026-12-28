@@ -47,6 +47,8 @@ export default function Inicio() {
             <span>2 horas ou mais</span>
           </li>
         </ul>
+        <p>Diga o dia da prova e quantas horas você tem: o site divide as aulas pelas semanas.</p>
+        <p className="acoes"><Link href="/aulas/plano" className="botao">Montar meu plano de estudos</Link></p>
         </div>
       </section>
 

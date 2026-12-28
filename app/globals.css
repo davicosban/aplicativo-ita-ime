@@ -290,3 +290,48 @@ select, input { min-height: 3rem; padding: .5rem .75rem; background: var(--folha
 .legal section { max-width: 44rem; margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
 .legal h2 { margin-bottom: .75rem; font-size: 1.6rem; }
 .legal p + p { margin-top: .85rem; }
+/* plano de estudos */
+.fazer-plano fieldset { margin: 0; padding: 0; border: 0; }
+.fazer-plano legend { padding: 0; font-weight: 600; }
+.escolher { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.escolher label { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .35rem .9rem; border: 1px solid var(--borda); font-weight: 600; cursor: pointer; }
+.escolher label:has(:checked) { background: var(--baixada); }
+.escolher input { min-height: 0; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--estrada); }
+.aviso { min-height: 1.5rem; margin: .5rem 0; font-weight: 700; }
+.plano .resumo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.plano .resumo p { max-width: 40rem; color: var(--suave); }
+.plano .resumo strong { display: block; color: var(--tinta); font-size: 1.35rem; line-height: 1.25; }
+.recado { margin-top: 1.25rem; padding: .85rem 1rem; border: 1px solid var(--borda); background: var(--baixada); }
+p.recado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; font-weight: 600; }
+.recado summary { cursor: pointer; font-weight: 600; }
+.recado ul { margin-top: .75rem; columns: 16rem; }
+.semanas { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .35rem; margin-top: 2rem; }
+.semanas button { width: 100%; min-height: 2.75rem; border: 1px solid var(--borda); color: var(--tinta); font: 700 1rem var(--fonte); font-variant-numeric: tabular-nums; cursor: pointer;
+  background: linear-gradient(to top, var(--estrada) calc(var(--feito) * .3rem), transparent 0) bottom / 100% 100% no-repeat var(--folha); }
+.semanas button:hover { background-color: var(--baixada); }
+.semanas button[data-pronta] { background: var(--baixada) linear-gradient(to top, var(--estrada) .3rem, transparent 0); }
+.semanas button[data-atual] { border: 3px solid var(--estrada); }
+.semanas button[aria-pressed="true"] { background-color: var(--tinta); border-color: var(--tinta); color: var(--folha); }
+.semana { margin-top: 2.5rem; }
+.semana h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.semana h2:focus { outline: 0; }
+.dias-da-semana { color: var(--suave); }
+.provas-da-semana { margin-top: 1rem; max-width: 40rem; }
+.bloco { margin-top: 2rem; }
+.bloco h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; font-size: 1.35rem; }
+.bloco h3 a { padding: .3rem 0; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.bloco h3 span { color: var(--suave); font: 600 .95rem var(--fonte); }
+.virar { margin-top: 3rem; }
+.virar .botao { display: inline-flex; align-items: center; gap: .6rem; }
+.virar .botao:last-child { margin-left: auto; }
+/* instalar no celular: some quando o site já está aberto como aplicativo */
+.instalar > button { padding: .35rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.instalar > button:hover { color: var(--estrada); }
+@media (display-mode: standalone) { .instalar { display: none; } }
+dialog { width: min(100% - 2rem, 30rem); margin: auto; padding: 0; border: 2px solid var(--borda); background: var(--folha); color: var(--tinta); font-size: 1rem; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog > div { padding: clamp(1.25rem, 5vw, 2rem); }
+dialog h2 { margin-bottom: .75rem; font-size: 1.75rem; }
+dialog dl { margin: 1.25rem 0 1.5rem; }
+dialog dt { font-weight: 700; }
+dialog dd { margin: 0 0 .75rem; color: var(--suave); }

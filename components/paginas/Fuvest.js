@@ -48,6 +48,11 @@ export function Fuvest({ carta }) {
 
       <section className="dupla">
         <div>
+          <h2>Plano de estudos</h2>
+          <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
+          <p className="acoes"><Link href="/fuvest/aulas/plano" className="botao secundario">Montar o plano</Link></p>
+        </div>
+        <div>
           <h2>Provas antigas</h2>
           <p>O acervo da Fuvest tem as provas e os gabaritos oficiais.</p>
           <p className="acoes"><Link href="/fuvest/provas" className="botao secundario">Ver as provas</Link></p>

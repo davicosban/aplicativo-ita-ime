@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Progresso } from "@/components/Visto";
+import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
 import { Simbolo } from "@/components/Simbolo";
@@ -13,6 +14,7 @@ export function Aulas({ carta, children }) {
         <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       </Faixa>
       <div className="pagina">
+        <p className="acoes"><LinkPlano carta={carta.id} base={carta.base} /></p>
         <ul className="indice">
           {carta.materias.map((m) => {
             const lista = carta.topicos(m.slug);
