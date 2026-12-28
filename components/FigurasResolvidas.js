@@ -135,4 +135,49 @@ const Placa = () => (
   </figure>
 );
 
-export const figuras = { cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
+// o quadrado e o retângulo já com as medidas da resposta: r = 5
+const Quadrado = () => {
+  const X = (x) => 150 + x * 24, Y = (y) => 134 - y * 24, linha = (...ps) => "M" + ps.map(([x, y]) => `${f1(X(x))},${f1(Y(y))}`).join("L");
+  return (
+    <figure className="desenho" style={{ maxWidth: "20rem" }}>
+      <svg viewBox="0 0 300 268" role="img" aria-label="Círculo de centro O com um diâmetro horizontal que começa em P. O quadrado tem dois vértices na circunferência, P e Q, e o centro O fica no lado oposto. O retângulo tem a base no diâmetro e os dois vértices de cima na circunferência, um deles em Q.">
+        <circle className="aro" cx={X(0)} cy={Y(0)} r="120" />
+        <path className="eixo" d={linha([-5, 0], [5, 0])} />
+        <path d={linha([-3, 0], [-3, 4], [3, 4], [3, 0])} />
+        <path className="reta-b" d={linha([-5, 0], [-3, 4], [1, 2], [-1, -2]) + "Z"} />
+        <path className="guia" d={linha([0, 0], [3, -4])} />
+        {[[-5, 0], [-3, 4], [3, 4], [0, 0]].map(([x, y]) => <circle key={x} cx={X(x)} cy={Y(y)} r="5" />)}
+        <text x="12" y="140">P</text><text x="66" y="28">Q</text><text x="158" y="128">O</text><text x="74" y="154">H</text><text x="68" y="92">L</text><text x="130" y="60">L</text><text x="192" y="178">r</text>
+      </svg>
+    </figure>
+  );
+};
+
+const Fio = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 270" role="img" aria-label="A carga negativa está à esquerda e anda para a direita, rumo ao fio vertical com corrente para cima. Três linhas verticais e três horizontais formam quatro quadrados. A está acima, antes da segunda linha vertical; B está acima, depois dela; C está à frente, na terceira linha; D está abaixo, depois da segunda; E está abaixo, antes dela.">
+      <path className="guia" d="M50,20V250M121,20V250M192,20V250M50,64H270M50,135H270M50,206H270" />
+      <path className="parede" d="M360,14V256" style={{ strokeWidth: 3 }} />
+      <path className="seta" d={seta(50, 135, 100, 135) + seta(360, 160, 360, 100)} />
+      <circle cx="50" cy="135" r="7" />
+      {[["A", 92, 64, 92, 48], ["B", 154, 64, 154, 48], ["C", 192, 135, 208, 128], ["D", 154, 206, 154, 234], ["E", 92, 206, 92, 234]].map(([l, x, y, a, b]) => <g key={l}><circle className="fonte" cx={x} cy={y} r="4.5" /><text x={a} y={b} textAnchor="middle">{l}</text></g>)}
+      <text x="38" y="141" textAnchor="end">−Q</text><text x="76" y="126" textAnchor="middle">v</text><text x="374" y="126">i</text>
+    </svg>
+  </figure>
+);
+
+const Gangorra = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 265" role="img" aria-label="Um fio prende a partícula da esquerda, passa por cima da polia A, por baixo da polia B e sobe até a ponta esquerda de uma barra. O apoio da barra fica a 2 metros dessa ponta e a 5 metros da outra, onde a segunda partícula está pendurada.">
+      <path className="parede" d="M30,20H190" />
+      <path d="M70,20V100M170,20V140" />
+      <path className="reta-b" d="M35,190V100A35,35 0 0 1 105,100V140A65,65 0 0 0 235,140V62M390,62V150" />
+      <circle className="aro" cx="70" cy="100" r="29" /><circle className="aro" cx="170" cy="140" r="59" />
+      <path d="M235,62H390M279,62l-13,22h26z" style={{ strokeWidth: 3 }} />
+      <circle cx="35" cy="196" r="10" /><circle cx="390" cy="156" r="10" />
+      <text x="70" y="122" textAnchor="middle">A</text><text x="170" y="172" textAnchor="middle">B</text><text x="35" y="230" textAnchor="middle">m</text><text x="390" y="190" textAnchor="middle">m</text><text x="257" y="48" textAnchor="middle">2 m</text><text x="335" y="48" textAnchor="middle">5 m</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };

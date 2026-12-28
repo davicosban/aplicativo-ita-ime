@@ -100,7 +100,7 @@ export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
 
       {carta === "ita" && <section className="parte" aria-labelledby="t-provas">
         <h2 id="t-provas">Provas resolvidas</h2>
-        <ProvasFeitas vazio={<p>Responda uma prova inteira no site e veja a nota por matéria. Comece pelo <Link href="/resolucoes/ita-2027">ITA 2027</Link>.</p>} />
+        <ProvasFeitas vazio={<p>Responda uma prova inteira no site e veja a nota por matéria. Comece pelo <Link href="/resolucoes/ita-2027">ITA 2027</Link> ou pelo <Link href="/resolucoes/ime-2025-2026">IME 2025-2026</Link>.</p>} />
       </section>}
 
       <section className="parte" aria-labelledby="t-simulados">

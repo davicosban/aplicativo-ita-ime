@@ -91,6 +91,7 @@ export default function Inicio() {
         <p>Escritas passo a passo. Na prova inteira, você marca a alternativa e vê a sua nota.</p>
         <ul className="indice">
           <li><strong><Link href="/resolucoes/ita-2027">ITA 2027, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
+          <li><strong><Link href="/resolucoes/ime-2025-2026">IME 2025-2026, 1ª fase: as 40 questões</Link></strong><span>publicada</span></li>
           {resolucoes.map((r) => (
             <li key={r.id}>
               <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>

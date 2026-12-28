@@ -365,4 +365,5 @@
 .abas-resolucoes { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.15rem; font-weight: 700; }
 .abas-resolucoes a { margin-bottom: -2px; padding: .7rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
 .abas-resolucoes a[aria-current] { border-color: var(--estrada); }
-@media (max-width: 360px) { .abas-resolucoes { gap: 0 .9rem; font-size: .92rem; } }
+@media (max-width: 480px) { .abas-resolucoes { gap: 0 1.25rem; font-size: 1.05rem; } }
+@media (max-width: 360px) { .abas-resolucoes { gap: 0 .75rem; font-size: .86rem; } }

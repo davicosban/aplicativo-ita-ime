@@ -13,10 +13,11 @@ import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temConicas } from "@/data/conicas";
+import { ime2026 } from "@/data/ime2026";
 import { ita2027 } from "@/data/ita2027";
 import { temTempo } from "@/data/tempo";
 
-const provasDaBusca = [{ id: "ita-2027", nome: "ITA 2027", questoes: ita2027 }];
+const provasDaBusca = [{ id: "ita-2027", nome: "ITA 2027", questoes: ita2027 }, { id: "ime-2025-2026", nome: "IME 2025-2026", questoes: ime2026 }];
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
