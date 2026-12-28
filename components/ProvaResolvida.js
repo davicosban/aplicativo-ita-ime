@@ -20,9 +20,14 @@ const marcar = (prova, n, letra) => {
   gravar("provas", { ...tudo, [prova]: r });
 };
 
+// questão aberta pelo "Refazer" da lista de erradas: a resposta antiga fica escondida até a pessoa responder de novo
+let refazendo = null;
+
 // As alternativas chegam prontas do servidor (têm fórmulas); aqui só se escolhe e confere.
 export function Alternativas({ prova, n, letra, longas, caderno, children }) {
-  const dada = useRespostas()[prova]?.[n];
+  const guardada = useRespostas()[prova]?.[n];
+  const [denovo, setDenovo] = useState(() => refazendo === `${prova}-${n}`);
+  const dada = denovo ? undefined : guardada;
   const [escolha, setEscolha] = useState(null);
   const recado = useRef(null);
   const classe = `alternativas${longas ? " longas" : ""}`;
@@ -47,7 +52,7 @@ export function Alternativas({ prova, n, letra, longas, caderno, children }) {
         {dada && <p><strong>{certo ? "Você acertou." : `Você marcou ${dada}. A certa é ${letra}.`}</strong></p>}
       </div>
       {(dada || escolha) && <p className="acoes">
-        {!dada && <button type="button" className="botao" onClick={() => { marcar(prova, n, escolha); recado.current.focus(); }}>Conferir a {escolha}</button>}
+        {!dada && <button type="button" className="botao" onClick={() => { marcar(prova, n, escolha); setDenovo(false); refazendo = null; recado.current.focus(); }}>Conferir a {escolha}</button>}
         {dada && !certo && <Link href={caderno} className="visto">Anotar no caderno de erros</Link>}
         {dada && <button type="button" className="visto" onClick={() => { marcar(prova, n); setEscolha(null); recado.current.focus(); }}>Refazer</button>}
       </p>}
@@ -134,7 +139,7 @@ export function AssuntosFracos({ provas, titulos }) {
   return (
     <section className="rever" aria-labelledby="t-rever">
       <h2 id="t-rever">Para rever primeiro</h2>
-      <p>Os assuntos em que você mais errou, somando as provas resolvidas. Toque num deles para refazer as questões.</p>
+      <p>Os assuntos em que você mais errou, somando as provas resolvidas. Toque num deles para ver as questões, ou <Link href="/resolucoes/erradas" className="na-frase">refaça só as que errou</Link>.</p>
       <ul>{lista.map(([assunto, { erros, feitas }]) => <li key={assunto}><div><Link href={`/resolucoes/por-assunto/${assunto}`} prefetch={false}>{titulos[assunto][0]}</Link> <small>{titulos[assunto][1]}</small></div><span>errou {erros} de {feitas}</span></li>)}</ul>
     </section>
   );
@@ -180,6 +185,48 @@ export function ListaProvas({ vest }) {
         );
       })}
     </ul>
+  );
+}
+
+const listaErradas = (tudo) => provasResolvidas.flatMap((p) => p.partes.flatMap(([materia, , de, ate]) => Object.entries(tudo[p.id] ?? vazio)
+  .map(([n, letra]) => ({ prova: p.id, n: +n, letra, materia, certa: p.gabarito[n - 1] }))
+  .filter((q) => q.n >= de && q.n <= ate && q.certa !== "*" && q.letra !== q.certa)));
+
+export const TotalErradas = () => String(listaErradas(useRespostas()).length);
+
+// Todas as questões erradas, por matéria. provas: [{ id, nome, assuntos }], com o assunto de cada questão em ordem.
+export function Erradas({ provas, materias }) {
+  const router = useRouter();
+  const lista = listaErradas(useRespostas());
+  const refazer = ({ prova, n }) => { refazendo = `${prova}-${n}`; router.push(`/resolucoes/${prova}#q${n}`); };
+  if (!lista.length) return (
+    <div className="sem-erradas">
+      <p>Nenhuma questão errada por enquanto. Responda uma prova ou um assunto, e o que você errar aparece aqui.</p>
+      <p className="acoes"><Link href={`/resolucoes/${provas[0].id}`} className="botao">Responder o {provas[0].nome}</Link><Link href="/resolucoes/por-assunto" className="botao secundario">Escolher um assunto</Link></p>
+    </div>
+  );
+  return (
+    <>
+      <p className="acoes"><button type="button" className="botao" onClick={() => refazer(lista[Math.floor(Math.random() * lista.length)])}>{lista.length === 1 ? "Refazer a questão" : "Sortear uma para refazer"}</button></p>
+      {materias.map(([slug, nome]) => {
+        const suas = lista.filter((q) => q.materia === slug);
+        if (!suas.length) return null;
+        return (
+          <section key={slug} className="rever erradas" aria-labelledby={`e-${slug}`}>
+            <h2 id={`e-${slug}`}>{nome} <small>{suas.length === 1 ? "1 questão" : `${suas.length} questões`}</small></h2>
+            <ul>{suas.map((q) => {
+              const p = provas.find((x) => x.id === q.prova);
+              return (
+                <li key={`${q.prova}-${q.n}`}>
+                  <div><strong>{p.assuntos[q.n - 1]}</strong> <small>{p.nome}, questão{"\u00a0"}{q.n}</small> <small>Você marcou {q.letra}</small></div>
+                  <button type="button" className="visto" onClick={() => refazer(q)}>Refazer<span className="oculto"> a questão {q.n} do {p.nome}</span></button>
+                </li>
+              );
+            })}</ul>
+          </section>
+        );
+      })}
+    </>
   );
 }
 

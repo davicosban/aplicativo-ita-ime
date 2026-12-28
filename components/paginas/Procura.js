@@ -41,7 +41,7 @@ export function Procura({ carta }) {
       aulas: [],
       extra: true,
     }))),
-    ...(carta.id === "ita" ? [{ href: "/resolucoes/por-assunto", titulo: "O que caiu, por assunto: questões do ITA e do IME", materia: "", aulas: [], extra: true }] : []),
+    ...(carta.id === "ita" ? [{ href: "/resolucoes/erradas", titulo: "Questões que errei: refazer as questões de prova", materia: "", aulas: [], extra: true }, { href: "/resolucoes/por-assunto", titulo: "O que caiu, por assunto: questões do ITA e do IME", materia: "", aulas: [], extra: true }] : []),
     ...(carta.id === "ita" ? assuntosQueCairam().flatMap((m) => m.assuntos.map((t) => ({ href: `/resolucoes/por-assunto/${m.slug}/${t.slug}`, titulo: `Questões de prova: ${t.titulo}`, materia: m.nome, aulas: [], extra: true }))) : []),
     ...(carta.id === "ita" ? questoesResolvidas.flatMap(({ id, nome: prova, questoes }) => [
       { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },

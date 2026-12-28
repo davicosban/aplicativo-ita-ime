@@ -373,7 +373,8 @@
 :root[data-tema="escuro"] [data-carta="fuvest"] [data-b="1"] { --b: color-mix(in srgb, var(--curva) 38%, var(--folha)); }
 .abas-resolucoes { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.1rem; font-weight: 700; }
 .abas-resolucoes > div { grid-column: 1; }
-.abas-resolucoes > ul { grid-area: 1 / 2; }
+.abas-resolucoes > ul { grid-area: 1 / 2; white-space: nowrap; }
+.parada .abas-resolucoes > ul li:nth-child(2) { display: none; }
 .abas-resolucoes > div { display: flex; align-items: baseline; gap: 1.1rem; }
 .abas-resolucoes > div > span { white-space: nowrap; color: var(--suave); font-weight: 500; }
 .abas-resolucoes ul { display: flex; gap: 1.1rem; margin: 0 0 -2px; padding: 0; list-style: none; }
@@ -384,7 +385,7 @@
   .abas-resolucoes { gap: .9rem; border: 0; font-size: 1rem; }
   .abas-resolucoes > div { display: grid; gap: .35rem; }
   .abas-resolucoes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: 0; }
-  .abas-resolucoes > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abas-resolucoes > ul { grid-template-columns: 1.25fr 1fr 1fr; }
   .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; padding: .4rem 0; border: 1px solid var(--borda); text-align: center; }
   .abas-resolucoes a[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 }
@@ -399,6 +400,11 @@
 .rever span { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rever div { padding: .65rem 0; }
 .rever small { display: inline-block; color: var(--suave); font-size: 1rem; font-weight: 400; }
+.rever .na-frase { padding: 0; }
+.erradas li > div { display: grid; }
+.prova-resolvida .erradas h2 { font-size: 1.6rem; }
+.erradas h2 small { margin-left: .35rem; }
+.erradas button { flex: none; }
 .rever + .ir-materia { margin-top: 2rem; }
 
 /* a lista das provas resolvidas: uma tira com um quadrinho por questão */
@@ -433,6 +439,7 @@
   /* no cartão estreito, só as três provas mais novas; as outras estão em "Todas" */
   .parada .abas-resolucoes > div > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .parada .abas-resolucoes > div li:nth-child(n+4) { display: none; }
+  .parada .abas-resolucoes > ul { grid-template-columns: 1.4fr 1fr; }
 }
 .pagina .voltar-assuntos { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; }
 .voltar-assuntos a { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 0; }
