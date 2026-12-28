@@ -5,12 +5,14 @@ import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Troca } from "@/components/Troca";
+import { formulasDe } from "@/data/formulas";
 
 export function Materia({ carta, slug }) {
   const { base, auloes, topicos } = carta;
   const materia = carta.materias.find((m) => m.slug === slug);
   if (!materia) notFound();
   const lista = topicos(slug);
+  const temFormulas = formulasDe(carta).some((m) => m.slug === slug);
   const quantos = (t, g) => [...t.playlists, ...t.videos].filter((v) => v.grau === g.id).length;
   // coluna só para nível que tem aula
   const graus = carta.graus.filter((g) => lista.some((t) => quantos(t, g)));
@@ -58,11 +60,10 @@ export function Materia({ carta, slug }) {
             ))}
           </tbody>
         </table>
-        {auloes[slug]?.length > 0 && (
-          <p className="acoes">
-            <Link href={`${base}/aulas/auloes#${slug}`} className="botao secundario">Aulões de {materia.nome} ({auloes[slug].length})</Link>
-          </p>
-        )}
+        <p className="acoes">
+          {auloes[slug]?.length > 0 && <Link href={`${base}/aulas/auloes#${slug}`} className="botao secundario">Aulões de {materia.nome} ({auloes[slug].length})</Link>}
+          {temFormulas && <Link href={`${base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {materia.nome}</Link>}
+        </p>
       </div>
     </>
   );

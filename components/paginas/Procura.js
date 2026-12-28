@@ -1,5 +1,6 @@
 import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
+import { formulasDe } from "@/data/formulas";
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
@@ -17,6 +18,14 @@ export function Procura({ carta }) {
       materia: m.nome,
       aulas: auloes[m.slug].map((v) => [v.id, nome(v)]),
     })),
+    // só aparecem no resultado, não no sumário
+    ...formulasDe(carta).flatMap((m) => m.temas.map((t) => ({
+      href: `${base}/aulas/formulas/${m.slug}#${t.id}`,
+      titulo: `Fórmulas: ${t.titulo}`,
+      materia: m.nome,
+      aulas: [],
+      extra: true,
+    }))),
   ];
   return (
     <>

@@ -1,0 +1,30 @@
+.formulario .acoes { margin-top: 1.25rem; }
+.formulario section { margin-top: 3.5rem; }
+.formulario h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.formulario section > p { color: var(--suave); }
+.formulario section > p a { display: inline-block; padding: .35rem 0; }
+.formulario dl { margin: .75rem 0 0; border-top: 2px solid var(--borda); }
+.formulario dl > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: .5rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--borda); }
+.formulario dt { font-weight: 650; line-height: 1.35; }
+.formulario dd { margin: 0; }
+.formulario small { display: block; margin-top: .5rem; color: var(--suave); font-size: .95rem; }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.25rem; }
+.formula > span { max-width: 100%; overflow: auto hidden; padding: .15rem .25rem .15rem 0; }
+.formula .katex { font-size: 1.15em; }
+@media (max-width: 700px) {
+  .formulario dl > div { grid-template-columns: minmax(0, 1fr); }
+  .formula { gap: .6rem 1.75rem; }
+  .formula .katex { font-size: 1.05em; }
+}
+
+@media print {
+  @page { margin: 1.4cm; }
+  .topo, .site footer, .formulario nav, .formulario .acoes, .formulario section > p, .formulario { padding: 0; }
+  .faixa > :not(.placa), .faixa .volta { display: none; }
+  .site * { color: #000 !important; border-color: #666 !important; }
+  .site .faixa, .site .placa, .site .placa * { min-height: 0; height: auto; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .formulario section { margin-top: 1.2rem; }
+  .formulario h2 { font-size: 1.3rem; break-after: avoid; }
+  .formulario dl > div { grid-template-columns: 11rem minmax(0, 1fr); padding: .3rem 0; gap: 0 1rem; break-inside: avoid; font-size: .8rem; }
+  .formulario small { margin-top: .1rem; font-size: .75rem; }
+}

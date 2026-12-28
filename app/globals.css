@@ -205,6 +205,8 @@ p + .acoes { margin-top: 1.25rem; }
 .indice .achados li { padding: 0; border: 0; }
 .indice .achados a { display: inline-block; padding: .35rem 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .indice .achados a:hover { color: var(--estrada); }
+.ao-formulario { margin-top: 1rem; }
+.ao-formulario a { display: inline-block; padding: .35rem 0; }
 .filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 1rem 0 0; padding: 0; border: 0; }
 .filtro legend { float: left; margin-right: 1.5rem; padding: 0; font-weight: 700; }
 .filtro label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; }

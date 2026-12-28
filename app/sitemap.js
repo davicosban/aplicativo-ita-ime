@@ -1,4 +1,5 @@
 import { cartas } from "@/data/cartas";
+import { formulasDe } from "@/data/formulas";
 import { site } from "@/data/endereco";
 
 export const dynamic = "force-static";
@@ -6,7 +7,7 @@ export const dynamic = "force-static";
 export default function sitemap() {
   const caminhos = ["/", "/resolucoes"];
   for (const c of Object.values(cartas)) {
-    caminhos.push(c.inicio, ...["/aulas", "/aulas/auloes", "/aulas/plano", "/aulas/progresso", "/provas", "/simulado"].map((p) => c.base + p));
+    caminhos.push(c.inicio, ...["/aulas", "/aulas/auloes", "/aulas/plano", "/aulas/progresso", "/aulas/formulas", ...formulasDe(c).map((m) => `/aulas/formulas/${m.slug}`), "/provas", "/simulado"].map((p) => c.base + p));
     for (const m of c.materias) caminhos.push(`${c.base}/aulas/${m.slug}`, ...c.topicos(m.slug).map((t) => `${c.base}/aulas/${m.slug}/${t.slug}`));
   }
   return caminhos.map((p) => ({ url: `${site}${p === "/" ? "" : p}/` }));

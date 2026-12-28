@@ -8,6 +8,7 @@ import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
 import { capas } from "@/data/capas";
+import { temasDoTopico } from "@/data/formulas";
 import { emOrdem } from "@/data/preferidos";
 
 export function Topico({ carta, slug, topico: alvo }) {
@@ -26,6 +27,7 @@ export function Topico({ carta, slug, topico: alvo }) {
     }))
     .filter((g) => g.grupos.length);
 
+  const temas = temasDoTopico(carta, slug, topico.slug);
   const i = lista.findIndex((t) => t.slug === topico.slug);
   const vizinhos = [
     { t: lista[i - 1], para: "esquerda", rotulo: "Tópico anterior" },
@@ -55,6 +57,7 @@ export function Topico({ carta, slug, topico: alvo }) {
             ))}
           </ul>
         </nav>
+        {temas.length > 0 && <p className="ao-formulario">Fórmulas: {temas.map((t, n) => <span key={t.id}>{n > 0 && ", "}<Link href={`${base}/aulas/formulas/${slug}#${t.id}`}>{t.titulo}</Link></span>)}</p>}
         <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (
           <Cabe como="section" de={so(g.grupos.flatMap((x) => x.itens))} key={g.id} id={g.id} className="aula">

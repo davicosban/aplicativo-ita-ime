@@ -1,0 +1,68 @@
+import "katex/dist/katex-swap.min.css";
+import "./formulas.css";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Faixa } from "@/components/Faixa";
+import { Formula } from "@/components/Formula";
+import { Imprimir } from "@/components/Imprimir";
+import { Seta } from "@/components/Seta";
+import { formulasDe } from "@/data/formulas";
+
+export function Formulas({ carta }) {
+  const { base } = carta;
+  return (
+    <>
+      <Faixa carta={carta} x={1420} y={5100} titulo="Fórmulas" volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+        <p>Separadas por assunto, com link para as aulas e versão para imprimir.</p>
+      </Faixa>
+      <div className="pagina">
+        <div className="sumario">
+          {formulasDe(carta).map((m) => (
+            <section key={m.slug}>
+              <h2><Link href={`${base}/aulas/formulas/${m.slug}`}>{m.nome}</Link></h2>
+              <ul>{m.temas.map((t) => <li key={t.id}><Link href={`${base}/aulas/formulas/${m.slug}#${t.id}`}>{t.titulo}</Link></li>)}</ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function FormulasDaMateria({ carta, slug }) {
+  const { base } = carta;
+  const parte = formulasDe(carta).find((m) => m.slug === slug);
+  if (!parte) notFound();
+  return (
+    <>
+      <Faixa
+        carta={carta}
+        materia={carta.materias.find((m) => m.slug === slug)}
+        titulo={`Fórmulas de ${parte.nome}`}
+        volta={<Link href={`${base}/aulas/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}
+      />
+      <div className="pagina formulario">
+        <nav aria-label="Assuntos">
+          <ul className="niveis">
+            {parte.temas.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.titulo}</a></li>)}
+          </ul>
+        </nav>
+        <p className="acoes"><Imprimir /></p>
+        {parte.temas.map((t) => (
+          <section key={t.id} id={t.id}>
+            <h2>{t.titulo}</h2>
+            <p>Aulas: {t.topicos.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={`${base}/aulas/${slug}/${x.slug}`}>{x.titulo}</Link></span>)}</p>
+            <dl>
+              {t.formulas.map((f) => (
+                <div key={f.nome}>
+                  <dt>{f.nome}</dt>
+                  <dd><Formula tex={f.tex} />{f.obs && <small>{f.obs}</small>}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

@@ -64,7 +64,7 @@ export function Busca({ indice }) {
       {/* antes de digitar, a página já serve de sumário */}
       {vazia && (
         <div className="sumario">
-          {agrupar(indice).map(([materia, topicos]) => (
+          {agrupar(indice.filter((t) => !t.extra)).map(([materia, topicos]) => (
             <section key={materia}>
               <h2>{materia}</h2>
               <ul>{topicos.map((t) => <li key={t.href}><Link href={t.href}>{t.titulo}</Link></li>)}</ul>
