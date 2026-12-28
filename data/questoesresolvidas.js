@@ -1,0 +1,13 @@
+// As resoluções inteiras, juntas. Arquivo pesado: só para páginas montadas no servidor.
+import { ime2026 } from "./ime2026";
+import { ita2027 } from "./ita2027";
+
+export const questoesResolvidas = [
+  { id: "ita-2027", nome: "ITA 2027", questoes: ita2027 },
+  { id: "ime-2025-2026", nome: "IME 2025-2026", questoes: ime2026 },
+];
+
+// as questões de prova de um tópico de aula, por prova
+export const resolvidasDoTopico = (materia, topico) => questoesResolvidas
+  .map(({ id, nome, questoes }) => ({ id, nome, lista: questoes.filter((g) => g.materia === materia).flatMap((g) => g.questoes).filter((q) => q.topico === topico) }))
+  .filter((p) => p.lista.length);

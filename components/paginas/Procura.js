@@ -13,11 +13,8 @@ import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temConicas } from "@/data/conicas";
-import { ime2026 } from "@/data/ime2026";
-import { ita2027 } from "@/data/ita2027";
+import { questoesResolvidas } from "@/data/questoesresolvidas";
 import { temTempo } from "@/data/tempo";
-
-const provasDaBusca = [{ id: "ita-2027", nome: "ITA 2027", questoes: ita2027 }, { id: "ime-2025-2026", nome: "IME 2025-2026", questoes: ime2026 }];
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
@@ -43,7 +40,7 @@ export function Procura({ carta }) {
       aulas: [],
       extra: true,
     }))),
-    ...(carta.id === "ita" ? provasDaBusca.flatMap(({ id, nome: prova, questoes }) => [
+    ...(carta.id === "ita" ? questoesResolvidas.flatMap(({ id, nome: prova, questoes }) => [
       { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },
       ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `Questão ${q.n} do ${prova}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true }))),
     ]) : []),

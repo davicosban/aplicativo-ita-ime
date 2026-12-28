@@ -3,10 +3,10 @@
 .formulario h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
 .formulario section > p { color: var(--suave); }
 .formulario section > p a { display: inline-block; padding: .35rem 0; }
-.formulario dl { margin: .75rem 0 0; border-top: 2px solid var(--borda); }
-.formulario dl > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: .5rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--borda); }
-.formulario dt { font-weight: 650; line-height: 1.35; }
-.formulario dd { margin: 0; }
+.formulario section dl { margin: .75rem 0 0; border-top: 2px solid var(--borda); }
+.formulario section dl > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: .5rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--borda); }
+.formulario section dt { font-weight: 650; line-height: 1.35; }
+.formulario section dd { margin: 0; }
 .formulario small { display: block; margin-top: .5rem; color: var(--suave); font-size: .95rem; }
 .formula { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.25rem; }
 .formula > span { max-width: 100%; overflow: auto hidden; padding: .15rem .25rem .15rem 0; }
@@ -19,7 +19,7 @@
 .coberta[data-coberta] > div { visibility: hidden; }
 .coberta > button { position: absolute; top: 50%; left: 0; translate: 0 -50%; margin: 0; }
 @media (max-width: 700px) {
-  .formulario dl > div { grid-template-columns: minmax(0, 1fr); }
+  .formulario section dl > div { grid-template-columns: minmax(0, 1fr); }
   .formula { gap: .6rem 1.75rem; }
   .formula .katex { font-size: 1.05em; }
 }
@@ -30,6 +30,6 @@
   .formulario nav, .formulario section > p { display: none; }
   .formulario section { margin-top: 1.2rem; }
   .formulario h2 { font-size: 1.3rem; break-after: avoid; }
-  .formulario dl > div { grid-template-columns: 11rem minmax(0, 1fr); padding: .3rem 0; gap: 0 1rem; break-inside: avoid; font-size: .8rem; }
+  .formulario section dl > div { grid-template-columns: 11rem minmax(0, 1fr); padding: .3rem 0; gap: 0 1rem; break-inside: avoid; font-size: .8rem; }
   .formulario small { margin-top: .1rem; font-size: .75rem; }
 }

@@ -1,6 +1,7 @@
 import "katex/dist/katex-swap.min.css";
 import "./formulas.css";
 import Link from "next/link";
+import { Atalhos } from "@/components/Atalhos";
 import { notFound } from "next/navigation";
 import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
@@ -66,17 +67,17 @@ export function FormulasDaMateria({ carta, slug }) {
             {parte.temas.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.titulo}</a></li>)}
           </ul>
         </nav>
-        <p className="acoes">
-          <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com flashcards</Link>
-          {slug === "matematica" && <Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link>}
-          {slug === "matematica" && temConicas(carta) && <Link href={`${base}/aulas/formulas/conicas`} className="botao secundario">Cônicas</Link>}
-          {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
-          {slug === "quimica" && <Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link>}
-          {slug === "matematica" && <Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
-          {slug === "matematica" && <Link href={`${base}/aulas/formulas/graficos`} className="botao secundario">Gráficos de funções</Link>}
-          {slug === "fisica" && <Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações de Física</Link>}
-          {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
-        </p>
+        <Atalhos base={base} grupos={[
+          ["Treinar", [["Flashcards das fórmulas", `/fichas/${slug}`], slug === "matematica" && ["Contas sem calculadora", "/treino-de-contas"], [`Problemas de ${parte.nome}`, `/treino-de-${slug}`]]],
+          ["Consultar", [slug === "quimica" && ["Tabela periódica", "/formulas/tabela-periodica"], slug === "fisica" && ["Unidades e constantes", "/formulas/unidades"]]],
+          ["Simular", [
+            slug === "matematica" && ["Gráficos de funções", "/formulas/graficos"],
+            slug === "matematica" && ["Círculo trigonométrico", "/formulas/circulo-trigonometrico"],
+            slug === "matematica" && temConicas(carta) && ["Cônicas", "/formulas/conicas"],
+            slug === "quimica" && ["Curva de titulação", "/formulas/titulacao"],
+            slug === "fisica" && ["Simulações de Física", "/formulas/simulacoes"],
+          ]],
+        ]} />
         <Treino>
         {parte.temas.map((t) => (
           <section key={t.id} id={t.id}>
