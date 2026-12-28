@@ -1,6 +1,7 @@
 import "./unidades.css";
 import Link from "next/link";
 import { Conversor } from "@/components/Conversor";
+import { Imprimir } from "@/components/Imprimir";
 import { Faixa } from "@/components/Faixa";
 import { Seta } from "@/components/Seta";
 import { constantes, prefixos } from "@/data/unidades";
@@ -44,7 +45,7 @@ export function Unidades({ carta }) {
             {prefixos.map(([nome, s, n]) => <div key={nome}><dt>{nome} <b>{s}</b></dt><dd><Potencia n={n} /></dd></div>)}
           </dl>
         </section>
-        <p className="acoes"><Link href={`${carta.base}/aulas/formulas/fisica`} className="botao secundario">Fórmulas de Física</Link><Link href={`${carta.base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link></p>
+        <p className="acoes"><Link href={`${carta.base}/aulas/formulas/fisica`} className="botao secundario">Fórmulas de Física</Link><Link href={`${carta.base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link> <Imprimir /></p>
       </div>
     </>
   );

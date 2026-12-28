@@ -1,5 +1,6 @@
 import "./tempo.css";
 import Link from "next/link";
+import { Imprimir } from "@/components/Imprimir";
 import { Faixa } from "@/components/Faixa";
 import { Seta } from "@/components/Seta";
 import { Tempo as Linha } from "@/components/Tempo";
@@ -13,7 +14,7 @@ export function Tempo({ carta }) {
       </Faixa>
       <div className="pagina">
         <Linha base={carta.base} partes={tempoDe(carta)} />
-        <p className="acoes"><Link href={`${carta.base}/aulas/fichas/datas`} className="botao secundario">Decorar as datas com fichas</Link></p>
+        <p className="acoes"><Link href={`${carta.base}/aulas/fichas/datas`} className="botao secundario">Decorar as datas com fichas</Link> <Imprimir /></p>
       </div>
     </>
   );

@@ -9,6 +9,7 @@ import "./celeste.css";
 import "./inicio.css";
 import "./movimento.css";
 import "./cidade.css";
+import "./imprimir.css";
 import { Site } from "@/components/Site";
 import { site } from "@/data/endereco";
 

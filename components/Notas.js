@@ -1,4 +1,5 @@
 "use client";
+import { Imprimir } from "./Imprimir";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { limiteDaNota, notasValidas } from "@/data/notas";
@@ -62,7 +63,7 @@ export function Notas({ carta, base, materias }) {
     <>
       <p className="acoes">
         <button type="button" className="botao secundario" onClick={salvar}>Salvar em texto</button>
-        <button type="button" className="botao secundario" onClick={() => print()}>Imprimir</button>
+        <Imprimir />
       </p>
       {partes.map((m) => (
         <section key={m.slug} className="parte">

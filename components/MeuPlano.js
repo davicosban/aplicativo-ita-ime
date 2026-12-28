@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Imprimir } from "./Imprimir";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { agendaDoPlano } from "@/data/agenda";
 import { nomes } from "@/data/nomes";
@@ -118,6 +119,7 @@ function Semanas({ id, base, conteudo, niveis, plano, hoje, vistos, salvar, edit
         <div className="acoes">
           {!acabou && <button type="button" className="botao secundario" onClick={() => baixar("plano-de-estudos.ics", agendaDoPlano({ carta: id, nome: nomes.find((c) => c.id === id).nome, plano, semanas, endereco: location.origin + location.pathname }), "text/calendar;charset=utf-8")}>Pôr na agenda</button>}
           <button type="button" className="botao secundario" onClick={editar}>Mudar o plano</button>
+          <Imprimir />
           <button type="button" className="botao secundario" onClick={apagar}>Apagar</button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { Imprimir } from "./Imprimir";
 import { createContext, use, useRef, useState } from "react";
 
 const Ligado = createContext(false);
@@ -11,7 +12,7 @@ export function Treino({ children }) {
       <div className="acoes treino">
         <button type="button" className="botao" aria-pressed={vez > 0} onClick={() => setVez(vez > 0 ? 0 : 1)}>{vez > 0 ? "Mostrar todas" : "Treinar de memória"}</button>
         {vez > 0 && <button type="button" className="botao secundario" onClick={() => setVez(vez + 1)}>Cobrir de novo</button>}
-        <button type="button" className="botao secundario" onClick={() => print()}>Imprimir</button>
+        <Imprimir />
         <p role="status">{vez > 0 && "Tente lembrar a fórmula antes de tocar em Ver."}</p>
       </div>
       {children}
