@@ -70,6 +70,7 @@ export function Materia({ carta, slug }) {
           {slug === "redacao" && temRedacao(carta) && <Link href={`${base}/aulas/treino-de-redacao`} className="botao">Treinar com temas do Enem</Link>}
           {slug === "matematica" && <Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
+          {slug === "quimica" && <Link href={`${base}/aulas/balanceamento`} className="botao secundario">Treinar balanceamento</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
         </p>
       </div>

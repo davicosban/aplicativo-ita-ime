@@ -20,6 +20,7 @@ export function Aulas({ carta, children }) {
       <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
       <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
       ["Treino de contas", "/treino-de-contas"],
+      ["Balanceamento", "/balanceamento"],
       temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
     ]],
     ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],

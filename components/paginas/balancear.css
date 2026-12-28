@@ -1,0 +1,35 @@
+.balanceamento-tipos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.balanceamento-tipos button { min-height: 3rem; padding: .5rem 1rem; border: 1px solid var(--borda); background: none; color: inherit; font: 600 1rem/1.2 var(--fonte); text-align: left; cursor: pointer; }
+.balanceamento-tipos button:hover { background: var(--baixada); }
+.balanceamento-tipos button[aria-pressed="true"] { background: var(--tinta); color: var(--folha); }
+.balanceamento-tipos small { display: block; font-size: .9rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.balanceamento-vez { outline: none; scroll-margin-top: 8.75rem; }
+.balanceamento-vez > p { color: var(--suave); font-variant-numeric: tabular-nums; }
+.equacao { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem .9rem; margin: 1.5rem 0 1.25rem; }
+.equacao .lado { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem .6rem; }
+.equacao .termo { display: inline-flex; align-items: center; gap: .45rem; }
+.equacao input { width: 3rem; height: 3rem; padding: 0; text-align: center; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.equacao input::placeholder { color: var(--suave); font-weight: 400; }
+.especie { font: 600 1.5rem/1.3 var(--fonte); white-space: nowrap; }
+.especie :is(sub, sup) { font-size: .65em; line-height: 0; }
+.equacao .mais { font-size: 1.4rem; }
+.balanceamento-dica { color: var(--suave); }
+.balanceamento form .acoes { margin-top: 1.25rem; }
+.balanceamento-veredito { margin-top: 1.25rem; font-weight: 650; font-size: 1.1rem; }
+.balanceamento-conta { width: 100%; max-width: 32rem; margin-top: .75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.balanceamento-conta :is(th, td) { padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--borda); text-align: left; }
+.balanceamento-conta thead th { border-bottom-width: 2px; font-size: .95rem; }
+.balanceamento-conta td:last-child { color: var(--suave); }
+.balanceamento-conta [data-falta] > * { font-weight: 750; color: var(--tinta); }
+.balanceamento-conta tr[data-falta] td:last-child { color: var(--tinta); }
+.balanceamento-links { margin-top: 2.5rem; }
+[data-carta="fuvest"] .balanceamento-tipos button { border-radius: 1.25rem; }
+[data-carta="enem"] .balanceamento-tipos button { border-radius: .5rem; }
+@media (max-width: 600px) {
+  .equacao { flex-direction: column; align-items: flex-start; }
+  .equacao .vira svg { rotate: 90deg; width: 28px; margin-left: .6rem; }
+  .especie { font-size: 1.3rem; }
+  .balanceamento-conta :is(th, td) { padding-right: .5rem; }
+  .balanceamento-conta thead th { font-size: .85rem; }
+  .balanceamento-tipos button { flex: 1 1 7rem; padding-inline: .75rem; }
+}
