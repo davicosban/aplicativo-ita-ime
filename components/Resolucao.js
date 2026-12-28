@@ -2,10 +2,10 @@ import { figuras } from "./FigurasResolvidas";
 import { Formula } from "./Formula";
 
 // Peças comuns às resoluções escritas. Entre $ é fórmula, que fica junto da pontuação vizinha; entre ** é negrito. Fórmula comprida pode quebrar de linha.
-export const Texto = ({ t }) => t.split(/(\$[^$]+\$[,.:;?)]?|\*\*[^*]+\*\*)/).map((parte, i) => (
+export const Texto = ({ t }) => t.split(/(\(?\$[^$]+\$[,.:;?)]{0,2}|\*\*[^*]+\*\*)/).map((parte, i) => (
   i % 2 === 0 ? parte
     : parte[0] === "*" ? <strong key={i}>{parte.slice(2, -2)}</strong>
-      : <span key={i} className={parte.length > 34 ? undefined : "junto"}><Formula tex={parte.split("$")[1]} />{parte.split("$")[2]}</span>
+      : <span key={i} className={parte.length > 34 ? undefined : "junto"}>{parte.split("$")[0]}<Formula tex={parte.split("$")[1]} />{parte.split("$")[2]}</span>
 ));
 
 export const Figura = ({ nome }) => { const Desenho = figuras[nome]; return <Desenho />; };
