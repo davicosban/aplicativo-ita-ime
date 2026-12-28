@@ -343,7 +343,7 @@ export const provas = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "provas/2019_fase1.pdf"
       },
       {
@@ -829,7 +829,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_Objetiva_24_25.pdf"
       },
       {
@@ -874,7 +874,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Prova_Objetiva_1_FASE.pdf"
       },
       {
@@ -919,7 +919,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaobjetiva2022.pdf"
       },
       {
@@ -964,7 +964,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG1fase2021.pdf"
       },
       {
@@ -1009,7 +1009,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_Objetiva_1_FASE.pdf"
       },
       {
@@ -1054,7 +1054,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_PROVA_OBJETIVA_2019_20.pdf"
       },
       {
@@ -1099,7 +1099,7 @@ export const provasIme = [
       {
         "id": "fase1",
         "nome": "1ª fase",
-        "horas": 5,
+        "horas": 4,
         "arquivo": "images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Prova_Objetiva_2018_2019.pdf"
       },
       {
