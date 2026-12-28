@@ -1,3 +1,4 @@
+import "katex/dist/katex-swap.min.css";
 import "../resolvida.css";
 import { AbasResolucoes } from "@/components/AbasResolucoes";
 import { Cena } from "@/components/Cena";

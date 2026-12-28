@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { chaveDe, gabaritoDe, listaValida, sortear } from "@/data/lista";
 import { erradasDe, provasResolvidas, respostasValidas } from "@/data/provasresolvidas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
@@ -67,7 +67,7 @@ export function MontarLista({ provas, titulos, materias, assuntos: nomes }) {
 
   return (
     <>
-      {lista && <SuaLista lista={lista} nomes={nomes} />}
+      {lista && <SuaLista key={lista.q.map((x) => chaveDe(...x)).join()} lista={lista} nomes={nomes} />}
       <form className="montar-lista" aria-labelledby="t-montar" onSubmit={(e) => { e.preventDefault(); if (servem.length) trocar(router, servem, total); }}>
         <h2 id="t-montar">{lista ? "Montar outra" : "Escolha as questões"}</h2>
         <fieldset>
@@ -100,6 +100,7 @@ export function MontarLista({ provas, titulos, materias, assuntos: nomes }) {
 }
 
 function SuaLista({ lista: { q, r }, nomes }) {
+  const { imprimir, estado, papel } = useImpressao(q);
   const linhas = q.map(([prova, n]) => {
     const dada = r[chaveDe(prova, n)];
     return { prova, n, nome: provasResolvidas.find((p) => p.id === prova).nome.split(",")[0], assunto: nomes[prova][n - 1], estado: dada && (dada === gabaritoDe(prova, n) ? "certa" : "errada") };
@@ -107,6 +108,7 @@ function SuaLista({ lista: { q, r }, nomes }) {
   const feitas = linhas.filter((x) => x.estado).length, certas = linhas.filter((x) => x.estado === "certa").length;
   const proxima = linhas.find((x) => !x.estado);
   return (
+    <>
     <section className="sua-lista" aria-labelledby="t-lista">
       <h2 id="t-lista">{proxima ? "Sua lista" : "Lista terminada"}</h2>
       <p>{feitas ? <><strong>{certas === 1 ? "1 acerto" : `${certas} acertos`}</strong> em {quantas(feitas)}{proxima ? `, de ${q.length}` : ""}.</> : `${quantas(q.length)}, nenhuma respondida ainda.`}</p>
@@ -121,9 +123,57 @@ function SuaLista({ lista: { q, r }, nomes }) {
       <p className="acoes">
         {proxima && <Link href={endereco([proxima.prova, proxima.n])} className="botao">{feitas ? "Continuar" : "Começar"}</Link>}
         <button type="button" className="botao secundario" onClick={() => gravar("lista", null)}>Tirar a lista daqui</button>
+        <button type="button" className="botao secundario" onClick={imprimir}>Imprimir</button>
+        <span role="status">{estado}</span>
       </p>
     </section>
+    {papel}
+    </>
   );
+}
+
+// Junta numa folha os enunciados das páginas de cada questão, sem as resoluções, e põe o gabarito no fim.
+// A folha fica fora da tela, e não com display: none, para o navegador carregar as fontes das fórmulas antes de imprimir.
+function useImpressao(q) {
+  const folha = useRef(null);
+  const [estado, setEstado] = useState("");
+  const imprimir = async () => {
+    setEstado("Preparando a folha…");
+    try {
+      if (!folha.current.childElementCount) {
+        const paginas = await Promise.all(q.map(async ([prova, n]) => {
+          const r = await fetch(`${process.env.NEXT_PUBLIC_BASE}${endereco([prova, n])}/`);
+          if (!r.ok) throw new Error(r.status);
+          const artigo = new DOMParser().parseFromString(await r.text(), "text/html").querySelector("main article");
+          artigo.querySelectorAll("details, .conferir, .acoes, script").forEach((x) => x.remove());
+          return artigo;
+        }));
+        const lista = document.createElement("ol");
+        for (const a of paginas) {
+          const li = document.createElement("li");
+          li.append(...a.childNodes);
+          lista.append(li);
+        }
+        folha.current.replaceChildren(lista);
+      }
+      await document.fonts.ready;
+      setEstado("");
+      print();
+    } catch {
+      setEstado("Não deu para juntar as questões. Confira a internet e tente de novo.");
+    }
+  };
+  return {
+    imprimir,
+    estado,
+    papel: (
+      <div className="folha-lista prova-resolvida" aria-hidden="true">
+        <p className="titulo">Lista de questões <span>Nome:</span></p>
+        <div className="questoes resolvida" ref={folha} />
+        <p className="gabarito"><strong>Gabarito</strong> {q.map(([prova, n], i) => <span key={chaveDe(prova, n)}>{i + 1}{"\u00a0"}{gabaritoDe(prova, n)}</span>)}</p>
+      </div>
+    ),
+  };
 }
 
 // Embaixo da questão sozinha: a barra da lista, se ela estiver numa, ou as vizinhas da prova.

@@ -202,3 +202,22 @@
 .sua-lista small { color: var(--suave); font-size: 1rem; }
 .sua-lista li > span { font-weight: 700; }
 .sua-lista li[data-r="errada"] > span { color: var(--estrada); }
+/* a folha da lista, só no papel */
+.folha-lista { position: absolute; left: 0; width: 100%; height: 0; overflow: hidden; visibility: hidden; }
+@media print {
+  .pagina:has(.folha-lista) > :not(.folha-lista), .site .cena:has(+ .pagina .folha-lista) { display: none !important; }
+  .folha-lista { position: static; height: auto; overflow: visible; visibility: visible; font-size: .8rem; }
+  .folha-lista .titulo { display: flex; gap: 2rem; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid; font-size: 1.2rem; font-weight: 700; }
+  .folha-lista .titulo span { width: 50%; margin-left: auto; font-weight: 400; }
+  .folha-lista .questoes > ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+  .folha-lista .questoes > ol > li { padding: .8rem 0; border-bottom: 1px solid; counter-increment: q; }
+  .folha-lista .questoes h1 { font-size: .85rem; }
+  .folha-lista .questoes h1::before { content: counter(q) "."; font-size: 1.1rem; }
+  .folha-lista .questoes h1 small { font-size: .85rem; }
+  .folha-lista .questoes :is(p, .itens) { margin-top: .4rem; font-size: .95rem; line-height: 1.5; }
+  .folha-lista .questoes .contexto { padding: .5rem .7rem; }
+  .folha-lista .questoes .alternativas { gap: .3rem 1.4rem; margin-top: .5rem; line-height: 1.4; }
+  .folha-lista.prova-resolvida .alternativas :is(button, li:not(:has(button))) { min-height: 0; padding: 0; border: 0; }
+  .folha-lista .gabarito { margin-top: 1.2rem; break-inside: avoid; }
+  .folha-lista .gabarito span { display: inline-block; margin-left: 1rem; }
+}
