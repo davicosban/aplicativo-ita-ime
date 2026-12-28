@@ -1,0 +1,45 @@
+/* gráfico de escrita livre */
+.tra { --t1: #0a5fc2; --t2: #c23a08; --t3: #1d7038; --t4: #7a2fb5; --t5: #b01562; --t6: #6b5200; }
+:root[data-tema="escuro"] .tra { --t1: #6db8ff; --t2: #ff9a5a; --t3: #7fd694; --t4: #cba0ff; --t5: #ff8fc0; --t6: #e6c84a; }
+.tra-1 { --cor: var(--t1); } .tra-2 { --cor: var(--t2); } .tra-3 { --cor: var(--t3); } .tra-4 { --cor: var(--t4); } .tra-5 { --cor: var(--t5); } .tra-6 { --cor: var(--t6); }
+.graf.tra svg { cursor: grab; touch-action: none; }
+.graf.tra svg:active { cursor: grabbing; }
+.graf.tra svg:focus-visible { outline: 3px solid var(--estrada); outline-offset: 3px; }
+.tra-curva { fill: none; stroke: var(--cor); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.tra-curva[data-atual] { stroke-width: 8; }
+.tra-cheio { fill: var(--cor); opacity: .2; }
+.tra-marca { fill: var(--folha); stroke: var(--cor); stroke-width: 5; }
+.tra-ponto { fill: var(--cor); stroke: var(--folha); stroke-width: 4; }
+.tra-numeros text { fill: var(--suave); font: 500 26px var(--fonte); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--folha); stroke-width: 7px; }
+.tra .graf-ponto path { stroke-width: 3; stroke-dasharray: 9 9; }
+.tra button { cursor: pointer; }
+.tra-exemplos { grid-column: 1 / -1; display: grid; gap: .5rem; min-width: 0; }
+.tra-exemplos > div, .tra-teclas { display: flex; flex-wrap: wrap; gap: .5rem; }
+:is(.tra-exemplos > div, .tra-teclas, .tra-barra) > button { flex: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .9rem; border: 2px solid var(--borda); background: none; color: var(--tinta); font: 600 1rem var(--fonte); }
+:is(.tra-exemplos > div, .tra-teclas, .tra-barra) > button:hover { border-color: var(--estrada); }
+.tra-barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .75rem 1rem 0; border-top: 2px solid var(--borda); }
+.tra-barra label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-left: auto; font-weight: 600; }
+.tra-barra input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; accent-color: var(--estrada); }
+.tra-lida { min-height: 4.2rem; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.tra-lida b { color: var(--tinta); }
+.tra-linhas { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.tra-linhas li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; border: 2px solid var(--borda); }
+.tra-linhas li[data-atual] { border-color: var(--tinta); }
+.tra-linhas input { width: 100%; min-height: 3rem; padding: 0 .75rem; border: 0; background: none; color: var(--tinta); font: 600 1.2rem var(--fonte); }
+.tra-linhas input:focus-visible { outline: 3px solid var(--estrada); outline-offset: -3px; }
+.tra-linhas p { grid-column: 1 / -1; margin: 0; padding: .35rem .75rem .5rem; border-top: 1px solid var(--borda); }
+.tra-cor { border: 0; background: var(--cor); color: var(--folha); font: 800 1.1rem var(--fonte); }
+.tra-cor[aria-pressed="false"] { background: none; color: var(--cor); box-shadow: inset 0 0 0 3px var(--cor); text-decoration: line-through; }
+.tra-tirar { border: 0; background: none; color: var(--suave); font: 500 1.6rem/1 var(--fonte); }
+.tra-tirar:hover { color: var(--tinta); }
+.tra-aviso { min-height: 1.5em; margin: 0; color: var(--suave); }
+.tra-aviso:empty { min-height: 0; margin-top: -1.25rem; }
+.tra-ajuda { grid-column: 1 / -1; }
+.tra-ajuda summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 700; cursor: pointer; }
+.tra-ajuda p { margin-top: 1rem; }
+@media (max-width: 600px) {
+  .tra-numeros text { font-size: 36px; }
+  .tra-curva { stroke-width: 8; } .tra-curva[data-atual] { stroke-width: 12; }
+  .tra-marca { r: 14px; stroke-width: 7; } .tra .graf-ponto circle { r: 18px; }
+  .tra-exemplos > div { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.25rem; padding: .25rem 1.25rem .5rem; scrollbar-width: thin; }
+}

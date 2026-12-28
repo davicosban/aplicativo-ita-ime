@@ -51,7 +51,7 @@ export function Procura({ carta }) {
     ...(temConicas(carta) ? [{ href: `${base}/aulas/formulas/conicas`, titulo: "Cônicas: elipse, hipérbole e parábola", materia: "Matemática", aulas: [], extra: true }] : []),
     { href: `${base}/aulas/formulas/titulacao`, titulo: "Curva de titulação: pH, equivalência e indicador", materia: "Química", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#optica`, titulo: "Simulação de lentes e espelhos", materia: "Física", aulas: [], extra: true },
-    { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: escrever qualquer função, parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Flashcards com revisão espaçada", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/desafio-do-dia`, titulo: "Desafio do dia: dez problemas misturados, iguais para todos", materia: "Treino", aulas: [], extra: true },

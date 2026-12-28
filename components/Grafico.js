@@ -25,7 +25,7 @@ export function Grafico() {
   };
   useEffect(() => {
     const h = location.hash.slice(1);
-    if (funcoes.some((f) => f.id === h)) trocar(h);
+    if (funcoes.some((f) => f.id === h)) { trocar(h); quadro.current.scrollIntoView(); }
   }, []);
 
   const mexer = (k, v) => {

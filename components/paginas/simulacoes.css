@@ -76,3 +76,22 @@
 .ens .ens-escolher { grid-column: 1 / -1; max-width: 30rem; }
 .ens-palco .sim-nota { padding: 0; }
 @media (max-width: 600px) { .ens-frase { min-height: 2.6em; } .ens svg text { font-size: 42px; } .ens-texto svg text { font-size: 48px; } }
+/* exatas */
+.ens svg .ens-vazio { fill: none; }
+.ens .ens-ceviana { stroke: var(--suave); stroke-width: 5; stroke-linejoin: round; }
+.ens .ens-fino { stroke-width: 5; }
+.ens .ens-raio { stroke-width: 11; }
+.ens .ens-meio { fill: var(--cor-a); }
+.ens .ens-campo { stroke: var(--suave); stroke-width: 3; }
+.ens svg .ens-campo-ponta { fill: var(--suave); }
+.ens svg .ens-campo-ponta.ens-b { fill: var(--cor-b); }
+.ens .ens-neutra { fill: var(--suave); }
+.ens .ens-gasto { fill: var(--suave); opacity: .3; }
+.ens svg .ens-sinal { fill: var(--folha); stroke: none; font-weight: 800; }
+.ens .ens-nulo { stroke: var(--tinta); stroke-width: 8; }
+.ens .ens-fio { stroke: var(--tinta); stroke-width: 6; }
+.ens .ens-ponte { stroke: color-mix(in srgb, var(--suave) 55%, var(--folha)); stroke-width: 34; stroke-linejoin: round; }
+.ens .ens-solucao { fill: color-mix(in srgb, var(--cor-a) 16%, var(--folha)); }
+.ens .ens-onda { stroke: var(--suave); stroke-width: 9; stroke-linecap: round; }
+.ens .ens-arco[data-viva] { stroke: var(--tinta); stroke-width: 6; }
+.ens-firme .sim-nota { min-height: 6.5rem; }
