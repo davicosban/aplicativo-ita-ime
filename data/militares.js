@@ -3897,6 +3897,13 @@ export const aulas = {
      "canal": "Curso Dominantes Online",
      "min": 14,
      "grau": "vestibular"
+    },
+    {
+     "id": "0ExrD4bUX1E",
+     "nome": "Geografia do Brasil - Complexos Agroindustriais - Exercícios",
+     "canal": "Tenente Thiago Henrique",
+     "min": 55,
+     "grau": "prova"
     }
    ]
   },

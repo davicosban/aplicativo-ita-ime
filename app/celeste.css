@@ -25,6 +25,8 @@
   & .marca { font-family: var(--titulo); font-weight: 650; font-size: 1.25rem; }
   & .topo { border-bottom-width: 1px; }
   & .botao, & .visto, & .icone, & .niveis a, & .selo, & .escolher label, & .semanas button { border-radius: 99px; }
+  & .estudo fieldset label:first-of-type span { border-radius: 99px 0 0 99px; }
+  & .estudo fieldset label:last-of-type span { border-radius: 0 99px 99px 0; }
   & .recado, & dialog { border-radius: 14px; }
   & .semanas button { overflow: hidden; }
   & .medidor { border-radius: 99px; overflow: hidden; }

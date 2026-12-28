@@ -4805,6 +4805,13 @@ export const videos = {
         "canal": "Engenharia Detalhada",
         "min": 10,
         "grau": "base"
+      },
+      {
+        "id": "F9-cURQF7zo",
+        "nome": "Química aplicada - Petróleo e gasolina- 3° ano- EEEP Mário Alencar.",
+        "canal": "QUÍMICA PERFEITA",
+        "min": 30,
+        "grau": "base"
       }
     ]
   },
@@ -5030,6 +5037,13 @@ export const videos = {
         "canal": "Tenente Thiago Henrique",
         "min": 114,
         "grau": "ita"
+      },
+      {
+        "id": "dyhSYWyQ0Vg",
+        "nome": "Enem | Exercícios de Figuras de Linguagem - [Professor Noslen] #professornoslen #enem",
+        "canal": "Professor Noslen",
+        "min": 20,
+        "grau": "vestibular"
       }
     ],
     "Interpretação de texto": [

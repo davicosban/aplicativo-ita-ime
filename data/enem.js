@@ -7516,6 +7516,20 @@ export const aulas = {
      "canal": "Prof. Álvaro Ferreira",
      "min": 68,
      "grau": "vestibular"
+    },
+    {
+     "id": "Vas6EQw-oIg",
+     "nome": "ENEM  Questões sobre a coesão textual",
+     "canal": "Aprender é Simples",
+     "min": 13,
+     "grau": "prova"
+    },
+    {
+     "id": "_uUCIUQmlHQ",
+     "nome": "Variação Linguística Exercícios [Professor Noslen] #professornoslen  #enem  #exercício",
+     "canal": "Professor Noslen",
+     "min": 10,
+     "grau": "vestibular"
     }
    ]
   },
@@ -7585,6 +7599,27 @@ export const aulas = {
      "nome": "QUARENTENA: Textos Publicitários | Linguagens",
      "canal": "Portal do Enem",
      "min": 7,
+     "grau": "vestibular"
+    },
+    {
+     "id": "XcaG4prALpg",
+     "nome": "Publicidade em questões do ENEM",
+     "canal": "Jean jp Paulino",
+     "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "SOT3kfbwc0w",
+     "nome": "ENEM | Português - Dica 4 - INTERPRETAÇÃO DE PROPAGANDA (parte 1/2) | TuboAulas",
+     "canal": "Prof. Thiago Charme",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "T1K34TiBai8",
+     "nome": "Interpretação de texto: exercícios resolvidos (narrativa, charge e tirinha)",
+     "canal": "Sora, me ajuda ",
+     "min": 14,
      "grau": "vestibular"
     }
    ]
@@ -8345,6 +8380,13 @@ export const aulas = {
      "canal": "Portal Enem",
      "min": 66,
      "grau": "prova"
+    },
+    {
+     "id": "m2tBzHIuy1c",
+     "nome": "RESOLVENDO questões de INGLÊS do Enem 2024! | INGLÊS para o Vestibular",
+     "canal": "vaicairnoenem",
+     "min": 14,
+     "grau": "prova"
     }
    ]
   },
@@ -8619,6 +8661,27 @@ export const aulas = {
      "nome": "ESPANHOL - INTERPRETAÇÃO DE TEXTO I - PREVUPE",
      "canal": "UPE - Universidade de Pernambuco",
      "min": 68,
+     "grau": "vestibular"
+    },
+    {
+     "id": "6VY94zOpJuo",
+     "nome": "Gabarite Espanhol no ENEM 2026- 5 Questões Essenciais!",
+     "canal": "Keiciany  Nascimento",
+     "min": 29,
+     "grau": "prova"
+    },
+    {
+     "id": "sxzZphiJkug",
+     "nome": "5 DICAS DE INTERPRETAÇÃO DE TEXTO DE ESPANHOL PARA O ENEM",
+     "canal": "Curso Enem Gratuito",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "X0xYv9W80ZI",
+     "nome": "Maratona de questões de Espanhol para ENEM e Vestibulares - Prof. Nailla Malta",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 73,
      "grau": "vestibular"
     }
    ]

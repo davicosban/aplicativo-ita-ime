@@ -1,5 +1,6 @@
 // Resultados de simulado anotados pela pessoa. Ficam no navegador e podem ter sido mexidos: confere antes de usar.
 import { errosValidos } from "./erros";
+import { estudosValidos } from "./estudo";
 import { nomes } from "./nomes";
 import { valido as planoValido } from "./plano";
 
@@ -25,7 +26,7 @@ export function abrirCopia(texto) {
     return null;
   }
   if (c?.site !== "cartas-de-estudo" || typeof c.dados !== "object" || !c.dados) return null;
-  return { vistos: vistosValidos(c.dados.vistos), resultados: conferidos(c.dados.resultados), erros: errosValidos(c.dados.erros), planos: planosDe((k) => c.dados[k]) };
+  return { vistos: vistosValidos(c.dados.vistos), resultados: conferidos(c.dados.resultados), erros: errosValidos(c.dados.erros), estudo: estudosValidos(c.dados.estudo), planos: planosDe((k) => c.dados[k]) };
 }
 
 export const juntar = (a, b) => conferidos([...new Map([...a, ...b].map((r) => [`${r.carta}|${r.dia}`, r])).values()]);

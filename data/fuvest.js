@@ -2215,6 +2215,20 @@ export const aulas = {
      "canal": "Canal Futura",
      "min": 12,
      "grau": "base"
+    },
+    {
+     "id": "yVHqiG0FohA",
+     "nome": "Evolução - FUVEST 2010",
+     "canal": "Professor Guerra",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "HYBEqfcvZ4A",
+     "nome": "Evolução dos animais - FUVEST 2014",
+     "canal": "Professor Guerra",
+     "min": 9,
+     "grau": "prova"
     }
    ]
   },
@@ -2359,6 +2373,20 @@ export const aulas = {
      "nome": "FUVEST: questões de Biologia",
      "canal": "Aulalivre - Enem e vestibulares",
      "min": 50,
+     "grau": "prova"
+    },
+    {
+     "id": "UJfwaAmnrQM",
+     "nome": "FUVEST 2021 - Questão 31 - Considere três espécies de plantas (X Y e Z) e suas características",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "GMF9P2aD2ow",
+     "nome": "FUVEST 2018 - Questão 40 - Muitas plantas adaptadas a ambientes terrestres secos e com alta intensi",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 14,
      "grau": "prova"
     }
    ]
@@ -3020,6 +3048,20 @@ export const aulas = {
      "canal": "Ricardo Posso Professor de História",
      "min": 25,
      "grau": "prova"
+    },
+    {
+     "id": "fqA3uu3TDwY",
+     "nome": "Idade Moderna: o resumo completo com as principais características",
+     "canal": "Dr. Hugo Brandão",
+     "min": 35,
+     "grau": "base"
+    },
+    {
+     "id": "9U5BxbtOxgI",
+     "nome": "Resumo de História Moderna para FUVEST 2022",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 124,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3282,6 +3324,34 @@ export const aulas = {
      "canal": "História em Gotas",
      "min": 10,
      "grau": "vestibular"
+    },
+    {
+     "id": "krY1dbyWpu0",
+     "nome": "PREPARAÇÃO FUVEST COM QUESTÃO | Brasil Colônia #fuvest2024 #fuvest2025 #fuvest #vestibular",
+     "canal": "Historizando",
+     "min": 9,
+     "grau": "prova"
+    },
+    {
+     "id": "0ECKfHjxBDU",
+     "nome": "Lista de Exercícios - Escravidão Colonial / História do Brasil (UNESP, UNICAMP, FUVEST, UERJ...)",
+     "canal": "Prof. Bruno Medeiros - História",
+     "min": 41,
+     "grau": "prova"
+    },
+    {
+     "id": "dFPw-jQIztI",
+     "nome": "Brasil Colonial -Questões Comentadas Prof. Vicente",
+     "canal": "Curso Equação",
+     "min": 26,
+     "grau": "vestibular"
+    },
+    {
+     "id": "vjoHpow66GM",
+     "nome": "REVISÃO HISTÓRIA UNESP | BRASIL COLONIAL: O QUE MAIS CAI!",
+     "canal": "GabaritaGeo Vestibular",
+     "min": 15,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3364,6 +3434,20 @@ export const aulas = {
      "nome": "Brasil Império - História para o Enem do Zero",
      "canal": "Estratégia ENEM e Vestibulares",
      "min": 124,
+     "grau": "vestibular"
+    },
+    {
+     "id": "gsRrmRZRJJQ",
+     "nome": "BRASIL IMPÉRIO NA FUVEST | REVISÃO FUVEST HISTÓRIA",
+     "canal": "Historizando",
+     "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "JCCmZaRmS0Q",
+     "nome": "Primeiro Reinado / Lista de Exercícios / Brasil Império (Dissertativos)",
+     "canal": "Prof. Bruno Medeiros - História",
+     "min": 31,
      "grau": "vestibular"
     }
    ]
@@ -3468,6 +3552,20 @@ export const aulas = {
      "nome": "ERA VARGAS no ENEM e vestibulares: resumo completo (O que mais cai nas provas)",
      "canal": "Professor Ferretto | ENEM e Vestibulares",
      "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Ozvqi5S3xYY",
+     "nome": "FUVEST 2020 Q61 \"Questão trabalhista\" / Era Vargas (corte da resolução / gabarito comentado)",
+     "canal": "Prof. Bruno Medeiros - História",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "JpySupUcmIU",
+     "nome": "Era Vargas Questões Comentadas  Vestibular",
+     "canal": "História em Gotas",
+     "min": 8,
      "grau": "vestibular"
     }
    ]
@@ -3775,6 +3873,13 @@ export const aulas = {
      "canal": "Prof Silvester Geografia",
      "min": 18,
      "grau": "vestibular"
+    },
+    {
+     "id": "J_niVmN8bXs",
+     "nome": "Geografia - Clima - Vestibular da UNESP",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 10,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3843,6 +3948,13 @@ export const aulas = {
      "nome": "Climograma - Geobrasil {Prof. Rodrigo Rodrigues}",
      "canal": "Geobrasil",
      "min": 16,
+     "grau": "vestibular"
+    },
+    {
+     "id": "izSZzYrnJ98",
+     "nome": "Os domínios da natureza no Brasil",
+     "canal": "Eduardo Girotto",
+     "min": 89,
      "grau": "vestibular"
     }
    ]
@@ -4093,6 +4205,20 @@ export const aulas = {
      "canal": "Curso Dominantes Online",
      "min": 14,
      "grau": "vestibular"
+    },
+    {
+     "id": "uyLWiQWFN8I",
+     "nome": "|Fuvest| |Geografia| |Agricultura no Mundo| | Resolução de Questão| Revisão Fuvest|",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 7,
+     "grau": "prova"
+    },
+    {
+     "id": "bJ6YSYIWf4k",
+     "nome": "Treino FUVEST: Agricultura (Circuito Curto) | Geografia",
+     "canal": "Portal do Enem",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   },
@@ -4181,6 +4307,13 @@ export const aulas = {
      "id": "1VeKWlMA-eg",
      "nome": "FONTES DE ENERGIA - AULA DE EXERCÍCIOS",
      "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 20,
+     "grau": "vestibular"
+    },
+    {
+     "id": "2SK20Z4OO6A",
+     "nome": "RESOLUÇÃO de 5 questões de Geografia da Indústria para VESTIBULANDOS | SISTEMA FATOR",
+     "canal": "Sistema Fator",
      "min": 20,
      "grau": "vestibular"
     }
@@ -5209,6 +5342,13 @@ export const aulas = {
      "canal": "Filosofia com Willian Godoi",
      "min": 38,
      "grau": "vestibular"
+    },
+    {
+     "id": "Psy0vRceU4c",
+     "nome": "Filosofia Política: O pensamento político de Platão e Aristóteles",
+     "canal": "Mundo da Filosofia",
+     "min": 11,
+     "grau": "base"
     }
    ]
   },
@@ -5285,6 +5425,20 @@ export const aulas = {
      "canal": "5 MINUTOS DE FILOSOFIA",
      "min": 7,
      "grau": "prova"
+    },
+    {
+     "id": "fdpEEUbUxBg",
+     "nome": "✍ Filosofia Moderna l Principais Filósofos",
+     "canal": "Fabiana Ferri ",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "3GZHpnth0fM",
+     "nome": "Contrato Social - Hobbes, Locke e Rousseau | FILOSOFIA",
+     "canal": "Conceito Ilustrado",
+     "min": 7,
+     "grau": "vestibular"
     }
    ]
   },
