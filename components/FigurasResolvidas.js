@@ -319,4 +319,18 @@ const Casca = () => (
   </figure>
 );
 
-export const figuras = { circuito: Circuito, estrutura: Estrutura, lente: LenteEspelho, casca: Casca, sombra: Sombra, engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
+const CurvasAr = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 320" role="img" aria-label="Velocidade em função da distância horizontal. Todas as curvas partem do mesmo ponto. A do vácuo, tracejada, sobe até o alto à direita. A I sobe até a mesma velocidade final, mais perto. A II termina antes e com velocidade menor. A III termina na mesma distância do vácuo, com velocidade menor. A IV cai logo no começo e termina perto da origem.">
+      <path className="eixo" d="M40,300V14M40,290H400" />
+      <path className="guia" d="M40,40H352V290" />
+      <path className="reta-a" d="M40,236C130,232 220,170 352,40" />
+      <path d="M40,236C110,232 170,170 246,40M40,236C120,234 160,214 222,160M40,236C140,236 240,212 352,190M40,236C50,262 56,268 74,262" style={{ strokeWidth: 3 }} />
+      {[[352, 40], [246, 40], [222, 160], [352, 190], [74, 262]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />)}
+      <text x="222" y="58">I</text><text x="232" y="180">II</text><text x="360" y="196">III</text><text x="84" y="270">IV</text><text x="296" y="120">vácuo</text>
+      <text x="16" y="28">v</text><text x="392" y="314">x</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { curvasAr: CurvasAr, circuito: Circuito, estrutura: Estrutura, lente: LenteEspelho, casca: Casca, sombra: Sombra, engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };

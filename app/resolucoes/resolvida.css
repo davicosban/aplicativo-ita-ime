@@ -64,6 +64,7 @@
 .questoes .itens[data-tipo="simples"] > li::before { content: none; }
 .resolvida .alternativas.longas { display: grid; gap: .6rem; line-height: 1.55; }
 .resolvida .alternativas.longas li { display: grid; }
+.prova-resolvida .alternativas.longas li:not(:has(button)) { display: flex; }
 .questoes details { margin-top: 1.25rem; }
 .questoes summary { display: inline-block; min-height: 2.75rem; padding: .6rem 1.1rem; border: 2px solid var(--tinta); font-weight: 700; cursor: pointer; }
 .questoes summary:hover { border-color: var(--estrada); color: var(--estrada); }

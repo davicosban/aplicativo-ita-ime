@@ -298,7 +298,7 @@ export const ita2025 = [
       alternativas: ["Descobertas cósmicas que mereçam manchete estão cada vez mais raras", "A cobertura cresceu principalmente pelo interesse de quem controla a mídia", "A produção de filmes, documentários e programas baseados em ciência mostra que o interesse popular aumentou", "Cientistas têm sido retratados como pessoas voltadas só para si mesmas", "A astrofísica cresceu por causa do pessimismo atual"],
       blocos: [
         "O autor fala de “a genuine increase in the public’s **appetite** for science” e completa: “**Evidence for this abounds**, from hit television shows… to the success of science fiction films”.",
-        "A A inverte “no more than a week goes by without news”: há notícia toda semana. A B troca a causa: o texto cita a mídia, mas atribui o aumento ao público. A D confunde “a genre unto itself” (um gênero próprio) com pessoas egoístas. A E não aparece." ] },
+        "A alternativa A inverte “no more than a week goes by without news”: há notícia toda semana. A B troca a causa: o texto cita a mídia, mas atribui o aumento ao público. A D confunde “a genre unto itself” (um gênero próprio) com pessoas egoístas. A E não aparece." ] },
     { n: 38, assunto: "Conectivos", topico: "leitura", letra: "B",
       enunciado: "Em “While most branches of science have ascended in this era, the field of astrophysics persistently rises to the top”, que ideia “while” estabelece?",
       alternativas: ["Similaridade", "Contraste", "Consequência", "Simultaneidade", "Proporcionalidade"],
