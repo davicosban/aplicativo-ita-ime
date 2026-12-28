@@ -14,12 +14,12 @@ const mudar = (f) => gravar("erros", f(errosValidos(lerGuardado("erros"))));
 const mesmo = (a, b) => a.carta === b.carta && a.dia === b.dia;
 const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-export function LinkErros({ carta, base }) {
+export function LinkErros({ carta, base, className = "botao secundario" }) {
   const erros = useErros(carta);
   const [agora, setAgora] = useState(0);
   useEffect(() => setAgora(Date.now()), []);
   const n = agora ? erros.filter((e) => paraRever(e, agora)).length : 0;
-  return <Link href={`${base}/aulas/erros`} className="botao secundario">{n ? `Rever ${contar(n, "erro", "erros")}` : "Caderno de erros"}</Link>;
+  return <Link href={`${base}/aulas/erros`} className={className}>{n ? `Rever ${contar(n, "erro", "erros")}` : "Caderno de erros"}</Link>;
 }
 
 export function Erros({ carta, base, materias }) {

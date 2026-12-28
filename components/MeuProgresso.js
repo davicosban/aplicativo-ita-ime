@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { errosValidos, juntarErros } from "@/data/erros";
 import { estudosValidos, juntarEstudos } from "@/data/estudo";
+import { juntarNotas, notasValidas } from "@/data/notas";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
 import { LinkErros } from "./Erros";
@@ -71,7 +72,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -88,6 +89,7 @@ function Copia() {
     gravar("resultados", juntar(resultados, copia.resultados));
     gravar("erros", juntarErros(errosValidos(lerGuardado("erros")), copia.erros));
     gravar("estudo", juntarEstudos(estudosValidos(lerGuardado("estudo")), copia.estudo));
+    gravar("notas", juntarNotas(notasValidas(lerGuardado("notas")), copia.notas));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);

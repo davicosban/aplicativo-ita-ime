@@ -4,6 +4,7 @@ import { LinkErros } from "@/components/Erros";
 import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
+import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
 
 export function Aulas({ carta, children }) {
@@ -15,7 +16,20 @@ export function Aulas({ carta, children }) {
         <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       </Faixa>
       <div className="pagina">
-        <p className="acoes"><LinkPlano carta={carta.id} base={carta.base} /><Link href={`${carta.base}/aulas/progresso`} className="botao secundario">Meu progresso</Link><Link href={`${carta.base}/aulas/estudo`} className="botao secundario">Relógio de estudo</Link><Link href={`${carta.base}/aulas/formulas`} className="botao secundario">Fórmulas</Link><LinkErros carta={carta.id} base={carta.base} /></p>
+        <div className="estojo">
+          <LinkPlano carta={carta.id} base={carta.base} />
+          <ul>
+            {[
+              ["Meu progresso", "/progresso"],
+              ["Relógio de estudo", "/estudo"],
+              ["Anotações", "/anotacoes"],
+              ["Fórmulas", "/formulas"],
+              ["Tabela periódica", "/formulas/tabela-periodica"],
+              temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"],
+            ].filter(Boolean).map(([nome, para]) => <li key={para}><Link href={`${carta.base}/aulas${para}`}>{nome}</Link></li>)}
+            <li><LinkErros carta={carta.id} base={carta.base} className={null} /></li>
+          </ul>
+        </div>
         <ul className="indice">
           {carta.materias.map((m) => {
             const lista = carta.topicos(m.slug);

@@ -6,6 +6,7 @@ import { Caminho } from "@/components/Caminho";
 import { Faixa } from "@/components/Faixa";
 import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
+import { Nota } from "@/components/Notas";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
 import { capas } from "@/data/capas";
@@ -60,6 +61,7 @@ export function Topico({ carta, slug, topico: alvo }) {
           </ul>
         </nav>
         {temas.length > 0 && <p className="ao-formulario">Fórmulas: {temas.map((t, n) => <span key={t.id}>{n > 0 && ", "}<Link href={`${base}/aulas/formulas/${slug}#${t.id}`}>{t.titulo}</Link></span>)}</p>}
+        <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
         <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (
           <Cabe como="section" de={so(g.grupos.flatMap((x) => x.itens))} key={g.id} id={g.id} className="aula">
