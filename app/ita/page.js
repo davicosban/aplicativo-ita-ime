@@ -5,6 +5,7 @@ import { Pico } from "@/components/Pico";
 import { cartas } from "@/data/cartas";
 import { materias } from "@/data/materias";
 import { aulas } from "@/data/aulas";
+import { provasResolvidas } from "@/data/provasresolvidas";
 import { resolucoes } from "@/data/resolucoes";
 
 export const metadata = {
@@ -90,15 +91,11 @@ export default function Inicio() {
         <h2 id="t-res">Resoluções de prova</h2>
         <p>Escritas passo a passo. Na prova inteira, você marca a alternativa e vê a sua nota.</p>
         <ul className="indice">
-          <li><strong><Link href="/resolucoes/ita-2027">ITA 2027, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
-          <li><strong><Link href="/resolucoes/ita-2026">ITA 2026, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
-          <li><strong><Link href="/resolucoes/ita-2025">ITA 2025, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
-          <li><strong><Link href="/resolucoes/ime-2025-2026">IME 2025-2026, 1ª fase: as 40 questões</Link></strong><span>publicada</span></li>
-          <li><strong><Link href="/resolucoes/ime-2024-2025">IME 2024-2025, 1ª fase: as 40 questões</Link></strong><span>publicada</span></li>
+          {provasResolvidas.map((p) => <li key={p.id}><strong><Link href={`/resolucoes/${p.id}`}>{p.nome}</Link></strong><span>{p.gabarito.length} questões</span></li>)}
           {resolucoes.map((r) => (
             <li key={r.id}>
-              <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>
-              <span>{r.publicada ? "publicada" : "em conferência"}</span>
+              <strong>{r.publicada && r.gratis ? <Link href={`/resolucoes/${r.id}`}>{r.vestibular} {r.ano}, {nome(r.materia)}: {r.questao}</Link> : `${r.vestibular} ${r.ano}, ${nome(r.materia)}: ${r.questao}`}</strong>
+              <span>{r.publicada ? r.fase : "em conferência"}</span>
             </li>
           ))}
         </ul>

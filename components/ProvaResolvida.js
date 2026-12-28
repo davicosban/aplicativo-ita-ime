@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { placar, provasResolvidas, respostasValidas } from "@/data/provasresolvidas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
@@ -60,6 +61,17 @@ export function LinkQuestao({ prova, n, rotulo }) {
   const certa = provasResolvidas.find((p) => p.id === prova).gabarito[n - 1];
   const estado = dada && certa !== "*" ? (dada === certa ? "certa" : "errada") : undefined;
   return <Link href={`/resolucoes/${prova}#q${n}`} prefetch={false} data-r={estado} aria-label={`${rotulo}${estado ? `, ${estado}` : ""}`}>{n}</Link>;
+}
+
+// leva a uma questão da matéria que a pessoa ainda não respondeu, em qualquer das provas
+export function Sortear({ materia, nome }) {
+  const router = useRouter();
+  const tudo = useRespostas();
+  const faltam = provasResolvidas.flatMap(({ id, gabarito, partes }) => partes.filter(([slug]) => slug === materia)
+    .flatMap(([, , de, ate]) => Array.from({ length: ate - de + 1 }, (_, i) => de + i))
+    .filter((n) => gabarito[n - 1] !== "*" && !tudo[id]?.[n]).map((n) => `/resolucoes/${id}#q${n}`));
+  if (!faltam.length) return <p className="sortear">Você já respondeu todas as questões de {nome} que estão aqui.</p>;
+  return <p className="sortear"><button type="button" className="botao secundario" onClick={() => router.push(faltam[Math.floor(Math.random() * faltam.length)])}>Sortear uma questão de {nome}</button></p>;
 }
 
 // O índice das questões, que também é o placar. topicos: por questão, [matéria, slug, título].
