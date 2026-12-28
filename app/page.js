@@ -112,7 +112,7 @@ export default function Escolha() {
         <Link href={`/aulas/fisica/${exemplo.slug}`} className="botao">Ver todas as aulas de {exemplo.titulo}</Link>
       </section>
 
-      <section className="trilha" aria-labelledby="t-trilha">
+      <section className="jornada" aria-labelledby="t-trilha">
         <h2 id="t-trilha">Da primeira aula à prova</h2>
         <ol>
           {trilha.map(([titulo, texto, caminho, nome]) => (
