@@ -24,6 +24,7 @@ export function Formulas({ carta }) {
             </section>
           ))}
         </div>
+        <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao">Tabela periódica</Link></p>
       </div>
     </>
   );
@@ -47,6 +48,7 @@ export function FormulasDaMateria({ carta, slug }) {
             {parte.temas.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.titulo}</a></li>)}
           </ul>
         </nav>
+        {slug === "quimica" && <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link></p>}
         <Treino>
         {parte.temas.map((t) => (
           <section key={t.id} id={t.id}>

@@ -26,6 +26,7 @@ export function Procura({ carta }) {
       aulas: [],
       extra: true,
     }))),
+    { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
   ];
   return (
     <>
