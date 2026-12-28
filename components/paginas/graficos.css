@@ -53,18 +53,28 @@
 .sim-contas div { display: grid; gap: .1rem; }
 .sim-contas :is(sup, sub) { font-size: .7em; line-height: 0; }
 .sim-regra { margin: 0; color: var(--suave); }
-.graf svg:has(.sim-aparelho) { cursor: default; }
-.graf svg:has(.sim-aparelho) path { fill: none; stroke-width: var(--traco); }
-.graf svg:has(.sim-aparelho) text { fill: var(--suave); font: 500 var(--letra) var(--fonte); }
-.graf .sim-eixo { stroke: var(--suave); opacity: .6; }
-.graf .sim-aparelho { stroke: var(--suave); }
-.graf .sim-raio { stroke: var(--curva); }
-.graf svg .sim-volta { stroke-dasharray: calc(var(--traco) * 3) calc(var(--traco) * 2.5); }
+.optica { --cor-objeto: #0a5fc2; --cor-imagem: #c23a08; }
+:root[data-tema="escuro"] .optica { --cor-objeto: #6db8ff; --cor-imagem: #ff9a5a; }
+.optica svg { cursor: default; }
+.optica svg path { fill: none; }
+.optica .opt-eixo { stroke: var(--suave); stroke-width: 2.5; }
+.optica .opt-lente { fill: color-mix(in srgb, var(--tinta) 12%, transparent); stroke: var(--suave); stroke-width: 3; }
+.optica .opt-espelho { stroke: var(--tinta); stroke-width: 7; }
+.optica .opt-costas { stroke: var(--suave); stroke-width: 2.5; }
+.optica .opt-raio { stroke: var(--suave); stroke-width: 3; }
+.optica .opt-volta { stroke-dasharray: 12 10; }
+.optica :is(.opt-objeto, .opt-imagem) path { stroke-width: 11; }
+.optica .opt-objeto path { stroke: var(--cor-objeto); }
+.optica .opt-imagem path { stroke: var(--cor-imagem); }
+.optica .opt-virtual path { stroke-dasharray: 16 9; }
+.optica svg .opt-ponta { stroke: none; }
+.optica svg .opt-objeto .opt-ponta { fill: var(--cor-objeto); }
+.optica svg .opt-imagem .opt-ponta { fill: var(--cor-imagem); }
+.optica svg text { fill: var(--suave); font: 600 28px var(--fonte); paint-order: stroke; stroke: var(--folha); stroke-width: 8px; stroke-linejoin: round; }
+.optica svg .opt-nome-objeto { fill: var(--cor-objeto); font-weight: 700; }
+.optica svg .opt-nome-imagem { fill: var(--cor-imagem); font-weight: 700; }
+@media (max-width: 600px) { .optica svg text { font-size: 38px; } .optica .opt-raio { stroke-width: 4; } .optica :is(.opt-objeto, .opt-imagem) path { stroke-width: 14; } }
 .sim-foco { fill: var(--suave); }
-.graf .sim-objeto { stroke: var(--tinta); }
-.graf svg .sim-objeto { stroke-width: calc(var(--traco) * 1.8); }
-.graf .sim-imagem { stroke: var(--estrada); }
-.graf svg .sim-imagem { stroke-width: calc(var(--traco) * 3); }
 .parte + .acoes { margin-top: 2.5rem; }
 .parte > .graf { margin-top: 1.25rem; }
 @media (max-width: 600px) { .sim-numeros text { font-size: 38px; } }
