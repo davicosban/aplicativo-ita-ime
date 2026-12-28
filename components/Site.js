@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { marca } from "@/data/endereco";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes, rota } from "@/data/nomes";
@@ -105,7 +106,8 @@ export function Site({ children }) {
       <header className="topo">
         <div className="qual">
         <Link href={carta.inicio} className="marca" title={carta.nome && "Ir para o início desta carta"}>
-          <span>{carta.nome ? <>Carta <b>{carta.nome}</b></> : <>Cartas <b>de estudo</b></>}</span>
+          {!carta.nome && <svg viewBox="40 100 432 312" width="34" height="25" fill="none" stroke="currentColor" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M66 330 116 206 152 330 206 206 272 384 446 128" /></svg>}
+          <span>{carta.nome ? <>Carta <b>{carta.nome}</b></> : marca}</span>
         </Link>
         {carta.nome && <details key={aqui} className="troca" onKeyDown={(e) => {
           if (e.key !== "Escape" || !e.currentTarget.open) return;
@@ -154,7 +156,7 @@ export function Site({ children }) {
         <div className="deslize" ref={folha}>
         <main id="conteudo">{children}</main>
       <footer className="rodape">
-        <p>Projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>
+        <p>{marca} é um projeto independente, sem vínculo com {carta.vinculo}. Os vídeos tocam no player do YouTube: as visualizações e a monetização são do dono de cada canal.</p>
         <nav aria-label="Cartas">
           {carta.nome && <Link href="/">Todas as cartas</Link>}
           {nomes.map((c) => <Link key={c.id} href={c.inicio}>Carta {c.nome}</Link>)}

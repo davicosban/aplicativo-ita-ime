@@ -1,11 +1,13 @@
 // Deixa instalar o site no celular. Endereços relativos: valem aqui e no GitHub Pages.
+import { marca } from "@/data/endereco";
+
 export const dynamic = "force-static";
 
 export default function manifest() {
   return {
     id: `${process.env.NEXT_PUBLIC_BASE}/`,
-    name: "Cartas de estudo",
-    short_name: "Cartas",
+    name: `${marca}: aulas grátis para o vestibular`,
+    short_name: marca,
     description: "Aulas grátis do YouTube reunidas por tópico, para ITA, IME, provas militares, Fuvest e Enem.",
     lang: "pt-BR",
     start_url: "./",

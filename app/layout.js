@@ -12,19 +12,19 @@ import "./cidade.css";
 import "./cenas.css";
 import "./imprimir.css";
 import { Site } from "@/components/Site";
-import { site } from "@/data/endereco";
+import { marca, site } from "@/data/endereco";
 
 export const viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f9f3" }, { media: "(prefers-color-scheme: dark)", color: "#111a15" }],
 };
 
 export const metadata = {
-  appleWebApp: { title: "Cartas" },
+  appleWebApp: { title: marca },
   metadataBase: new URL(`${site}/`),
   alternates: { canonical: "./" },
-  openGraph: { siteName: "Cartas de estudo", locale: "pt_BR", type: "website", images: [{ url: `${site}/previa.jpg`, width: 1200, height: 630, alt: "Aulas grátis do YouTube, reunidas por tópico: céu da Fuvest, serra do ITA–IME, cidade do Enem e mar das provas militares" }] },
+  openGraph: { siteName: marca, locale: "pt_BR", type: "website", images: [{ url: `${site}/previa.jpg`, width: 1200, height: 630, alt: "Aulas grátis do YouTube, reunidas por tópico: céu da Fuvest, serra do ITA–IME, cidade do Enem e mar das provas militares" }] },
   twitter: { card: "summary_large_image" },
-  title: { default: "Cartas de estudo: aulas grátis para o vestibular", template: "%s · Carta ITA–IME" },
+  title: { default: `${marca}: aulas grátis para o vestibular`, template: "%s · Carta ITA–IME" },
   description: "Aulas gratuitas do YouTube reunidas por tópico, da base à prova, para ITA, IME, provas militares, Fuvest e Enem.",
 };
 

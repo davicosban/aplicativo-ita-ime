@@ -28,6 +28,6 @@ export function agendaDoPlano({ carta, nome, plano, semanas, endereco, agora = n
   ];
   const linhas = semanas.flatMap((s) => evento(s.n, s.de, s.ate, `Estudo, semana ${s.n}: ${s.revisao ? "provas antigas" : [...new Set(s.blocos.map((b) => b.materia.nome))].join(", ")}`,
     `${s.blocos.map((b) => `${b.topico.titulo} (${b.materia.nome}): ${b.videos.length} ${b.videos.length === 1 ? "aula" : "aulas"}`).join("\n") || "Faça uma prova antiga com o relógio e volte aos tópicos em que errou."}\n${endereco}`));
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cartas de estudo//Plano//PT-BR", "CALSCALE:GREGORIAN", `X-WR-CALNAME:Plano de estudos ${nome}`,
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Estudos//Plano//PT-BR", "CALSCALE:GREGORIAN", `X-WR-CALNAME:Plano de estudos ${nome}`,
     ...linhas, ...evento("prova", plano.prova, plano.prova, `Prova: ${nome}`, endereco), "END:VCALENDAR"].map(dobrar).join("\r\n") + "\r\n";
 }

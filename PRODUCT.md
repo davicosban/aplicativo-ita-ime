@@ -1,6 +1,8 @@
 # Produto
 
 ## O que é
+O nome do site e do app fica em `data/endereco.js` (provisório: Rascunho). O símbolo é um risco de caneta que erra, tenta de novo e termina num certo (`app/icon.svg`).
+
 Site de estudos em quatro cartas, cada uma com desenho próprio:
 - **ITA–IME** (`/ita`): carta topográfica, matérias são picos.
 - **Militares** (`/militares`): carta náutica, matérias são faróis. AFA, EFOMM, Escola Naval e EsPCEx.
