@@ -25,7 +25,7 @@ export function Instalar() {
         <dialog ref={janela} aria-labelledby="t-instalar" onClose={() => setAberto(false)} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
           <div>
             <h2 id="t-instalar">Instalar no celular</h2>
-            <p>O site ganha um ícone na tela inicial e abre sem a barra do navegador. É grátis e não passa por loja de aplicativos. As aulas continuam precisando de internet.</p>
+            <p>O site ganha um ícone na tela inicial e abre sem a barra do navegador. É grátis e não passa por loja de aplicativos. As páginas que você já abriu, como fichas, treinos e fórmulas, funcionam sem internet. Os vídeos precisam dela.</p>
             <dl>
               <dt>iPhone e iPad</dt>
               <dd>Toque em Compartilhar e depois em “Adicionar à Tela de Início”.</dd>

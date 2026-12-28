@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes, rota } from "@/data/nomes";
 import { BotaoTema } from "./BotaoTema";
 import { Instalar } from "./Instalar";
+import { SemInternet } from "./SemInternet";
 import { animarLeve } from "./leve";
 
 // cartas cuja abertura já tocou nesta visita
@@ -168,6 +169,7 @@ export function Site({ children }) {
       </footer>
         </div>
       </ViewTransition>
+      <SemInternet />
     </div>
   );
 }
