@@ -1,7 +1,20 @@
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
 import { MeuProgresso } from "@/components/MeuProgresso";
+import { assuntos } from "@/data/contas";
+import { areas } from "@/data/problemas";
+import { areasMatematica } from "@/data/problemasmatematica";
+import { areasQuimica } from "@/data/problemasquimica";
+import { equacoes } from "@/data/balancear";
 import { Seta } from "@/components/Seta";
+
+const nomes = (prefixo, lista) => [{ id: "tudo", nome: "Tudo misturado" }, ...lista].map((a) => [prefixo + a.id, a.nome]);
+const treinos = [
+  { rota: "treino-de-contas", nome: "Contas", areas: nomes("", assuntos) },
+  { rota: "treino-de-matematica", nome: "Matemática", areas: nomes("m-", areasMatematica) },
+  { rota: "treino-de-fisica", nome: "Física", areas: nomes("f-", areas) },
+  { rota: "treino-de-quimica", nome: "Química", areas: nomes("q-", areasQuimica) },
+];
 
 export function Progresso({ carta }) {
   const materias = carta.materias.map((m) => ({
@@ -12,10 +25,10 @@ export function Progresso({ carta }) {
   return (
     <>
       <Faixa carta={carta} {...(carta.id === "ita" && { x: 1420, y: 5100 })} titulo="Meu progresso" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
-        <p>O que você já assistiu e os simulados que anotou. Só aparece neste aparelho.</p>
+        <p>O que você já assistiu, os treinos e os simulados que anotou. Só aparece neste aparelho.</p>
       </Faixa>
       <div className="pagina">
-        <MeuProgresso carta={carta.id} base={carta.base} materias={materias} />
+        <MeuProgresso carta={carta.id} base={carta.base} materias={materias} treinos={treinos} equacoes={equacoes.reduce((n, g) => n + g.lista.length, 0)} />
       </div>
     </>
   );

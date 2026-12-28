@@ -357,6 +357,14 @@ dialog dd { margin: 0 0 .75rem; color: var(--suave); }
 .total strong { display: block; color: var(--tinta); font: 750 clamp(1.75rem, 5vw, 2.5rem)/1.15 var(--titulo, var(--fonte)); }
 /* a barra repete em desenho o "3 de 92" escrito ao lado */
 .medidor { display: block; height: .65rem; border: 1px solid var(--borda); background: linear-gradient(var(--estrada), var(--estrada)) left / calc(var(--parte) * 100%) 100% no-repeat; }
+.marcas { margin: .75rem 0 0; border-top: 1px solid var(--borda); }
+.marcas > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: .8rem 0; border-bottom: 1px solid var(--borda); }
+.marcas dt { font-weight: 650; }
+.marcas dd { margin: 0; font-variant-numeric: tabular-nums; }
+.marcas ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.marcas li { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 3rem; gap: .75rem; }
+.marcas li > :last-child { color: var(--suave); text-align: right; }
+@media (max-width: 600px) { .marcas > div { grid-template-columns: minmax(0, 1fr); } }
 .andamentos { margin-top: 2rem; padding: 0; list-style: none; }
 .andamentos li { padding: .75rem 0 1rem; }
 .medida { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .35rem 1rem; }

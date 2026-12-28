@@ -16,7 +16,36 @@ import { Resultados, useResultados } from "./Resultados";
 
 const nenhum = [];
 
-export function MeuProgresso({ carta, base, materias }) {
+const vazio = {};
+const quando = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+// melhores marcas dos treinos, fichas e balanceamento
+function Treinos({ base, treinos, equacoes }) {
+  const contas = useGuardado("contas", vazio);
+  const fichas = useGuardado("fichas", vazio);
+  const balanceadas = useGuardado("balanceadas", nenhum);
+  const marcas = useMemo(() => contasValidas(contas), [contas]);
+  const etapas = useMemo(() => Object.values(fichasValidas(fichas).vistas).map(([e]) => e), [fichas]);
+  const feitas = feitasValidas(balanceadas).length;
+  const firmes = etapas.filter((e) => e >= 3).length;
+  const feitos = treinos.map((t) => ({ ...t, areas: t.areas.filter(([k]) => marcas[k]) })).filter((t) => t.areas.length);
+  if (!feitos.length && !etapas.length && !feitas)
+    return <p>Nada treinado ainda. Comece por <Link href={`${base}/aulas/fichas`}>uma ficha</Link> ou por <Link href={`${base}/aulas/treino-de-matematica`}>dez problemas</Link>.</p>;
+  return (
+    <dl className="marcas">
+      {etapas.length > 0 && <div><dt><Link href={`${base}/aulas/fichas`}>Fichas de memória</Link></dt><dd>{etapas.length} {etapas.length === 1 ? "vista" : "vistas"}, {firmes} {firmes === 1 ? "firme" : "firmes"} na memória (três acertos seguidos ou mais)</dd></div>}
+      {feitos.map((t) => (
+        <div key={t.rota}>
+          <dt><Link href={`${base}/aulas/${t.rota}`}>{t.nome}</Link></dt>
+          <dd><ul>{t.areas.map(([k, nome]) => <li key={k}><span>{nome}</span><b>{marcas[k].acertos} de 10</b><span>{quando(marcas[k].tempo)}</span></li>)}</ul></dd>
+        </div>
+      ))}
+      {feitas > 0 && <div><dt><Link href={`${base}/aulas/balanceamento`}>Balanceamento</Link></dt><dd>{feitas} de {equacoes} equações</dd></div>}
+    </dl>
+  );
+}
+
+export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
   const vistos = useGuardado("vistos", nenhum);
   const visto = useMemo(() => new Set(vistos), [vistos]);
   const [pronto, setPronto] = useState(false);
@@ -59,6 +88,11 @@ export function MeuProgresso({ carta, base, materias }) {
           </li>
         ))}
       </ul>
+
+      <section className="parte" aria-labelledby="t-treinos">
+        <h2 id="t-treinos">Treinos</h2>
+        <Treinos base={base} treinos={treinos} equacoes={equacoes} />
+      </section>
 
       <section className="parte" aria-labelledby="t-simulados">
         <h2 id="t-simulados">Simulados</h2>
