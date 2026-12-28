@@ -2,7 +2,7 @@ import "./unidades.css";
 import Link from "next/link";
 import { Conversor } from "@/components/Conversor";
 import { Imprimir } from "@/components/Imprimir";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Seta } from "@/components/Seta";
 import { constantes, prefixos } from "@/data/unidades";
 
@@ -13,9 +13,9 @@ const Prova = ({ t }) => { const [a, e] = t.split("^"); return <>{a}{e && <sup>{
 export function Unidades({ carta }) {
   return (
     <>
-      <Faixa carta={carta} materia={carta.materias.find((m) => m.slug === "fisica")} titulo="Unidades e constantes" volta={<Link href={`${carta.base}/aulas/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}>
+      <Cena tipo="quadro" destaque={"kg·m/s²"} titulo="Unidades e constantes" volta={<Link href={`${carta.base}/aulas/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}>
         <p>Converta unidades e confira as constantes de Física e Química.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <section className="parte" aria-labelledby="t-conversor">
           <h2 id="t-conversor">Conversor</h2>

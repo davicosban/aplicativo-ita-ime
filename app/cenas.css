@@ -1,0 +1,230 @@
+/* Uma abertura para cada tipo de página. As cores saem da carta: --noite, --calor e as que ela já usa. */
+:root { --noite: #17281f; --sobre-noite: #f6f9f3; --calor: #f1dfc0; --sobre-calor: #132019; --cheia: var(--estrada); --sobre-cheia: #fff; }
+[data-carta="militares"] { --noite: #0f2a3d; --calor: #f0dfae; --sobre-calor: #10212e; }
+[data-carta="fuvest"] { --noite: #121c62; --calor: #ffd95a; --sobre-calor: #121c62; }
+[data-carta="enem"] { --noite: #20262b; --calor: #ffb700; --sobre-calor: #1a1f1c; }
+:root[data-tema="escuro"], :root[data-tema="escuro"] [data-carta] { --noite: #0a110d; --calor: #3a2c17; --sobre-calor: #f6e8cf; --cheia: #7c2113; }
+:root[data-tema="escuro"] [data-carta="militares"] { --noite: #040b11; --calor: #3a3318; --cheia: #6b1149; }
+:root[data-tema="escuro"] [data-carta="fuvest"] { --noite: #05071a; --calor: #4a3b08; --cheia: #26339c; }
+:root[data-tema="escuro"] [data-carta="enem"] { --noite: #0a0d10; --calor: #4d3800; --cheia: #005231; }
+
+.cena { --chao: var(--folha); --letra: var(--tinta); position: relative; container-type: inline-size; overflow: hidden; background: var(--chao); color: var(--letra); }
+.cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: center; min-height: clamp(17rem, 34vw, 25rem); padding: clamp(1.75rem, 4vw, 3.5rem) max(1.25rem, 50vw - 30.75rem); }
+.cena-texto { display: grid; justify-items: start; gap: 1rem; min-width: 0; }
+.cena h1 { max-width: 11em; font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1; overflow-wrap: break-word; }
+.cena-texto p { max-width: 30rem; font-size: 1.1rem; }
+.site .cena .volta { padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-weight: 650; }
+.cena .volta:hover { color: inherit; text-decoration: underline; }
+.cena :focus-visible { outline-color: currentColor; }
+.cena-desenho { min-width: 0; }
+
+/* Aulas: só o título; o mapa vem logo abaixo, em folhas */
+.cena[data-cena="folhas"] { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 1.25rem; }
+.cena[data-cena="folhas"] h1 { max-width: none; font-size: clamp(2.6rem, 8.2vw, 6rem); }
+
+/* treinos: quadro de cor cheia com o que se treina escrito enorme */
+.cena[data-cena="quadro"] { --chao: var(--cheia); --letra: var(--sobre-cheia); }
+.cena-conta { display: block; font: 800 min(11rem, calc(76cqw / var(--n))) / 1 var(--titulo, var(--fonte)); font-stretch: 75%; white-space: nowrap; text-align: right; }
+
+/* fórmulas: folha de papel quadriculado */
+.cena[data-cena="papel"] { --passo: 1.6rem; background: linear-gradient(color-mix(in srgb, var(--grade) 22%, transparent) 1px, transparent 1px) 0 0 / var(--passo) var(--passo), linear-gradient(90deg, color-mix(in srgb, var(--grade) 22%, transparent) 1px, transparent 1px) 0 0 / var(--passo) var(--passo), var(--folha); }
+.cena-formula { display: block; font-size: min(3.6rem, 5cqw); text-align: center; }
+
+/* fichas: três cartões na mão */
+.cena[data-cena="fichas"] { --chao: var(--calor); --letra: var(--sobre-calor); }
+[data-cena="fichas"] .cena-desenho { display: grid; place-items: center; }
+.cena-ficha { grid-area: 1 / 1; display: grid; place-items: center; width: min(14rem, 32cqw); aspect-ratio: 8 / 5; padding: 1rem; background: var(--folha); color: var(--tinta); border: 1px solid color-mix(in srgb, var(--tinta) 45%, transparent); border-radius: .6rem; box-shadow: 0 12px 24px -12px rgb(0 0 0 / .4); font: 700 min(1.6rem, 3cqw) / 1.2 var(--titulo, var(--fonte)); text-align: center; }
+.cena-ficha:nth-child(-n + 2) { place-items: end center; }
+.cena-ficha:nth-child(1) { rotate: -13deg; translate: -42% 22%; }
+.cena-ficha:nth-child(2) { rotate: 9deg; translate: 42% 24%; }
+.cena-ficha:nth-child(3) { rotate: -2deg; translate: 0 -22%; }
+
+/* relógio: simulado e estudo */
+.cena[data-cena="relogio"] { --chao: var(--noite); --letra: var(--sobre-noite); }
+[data-cena="relogio"] .cena-desenho { justify-self: end; width: min(100%, 27rem); margin-block: -6rem; }
+[data-cena="relogio"] .cena-desenho svg { display: block; width: 100%; fill: currentColor; }
+.relogio-fatia { fill: var(--realce, #ff7a5c); }
+[data-carta="militares"] { --realce: #f08fcb; } [data-carta="fuvest"] { --realce: #ffd95a; } [data-carta="enem"] { --realce: #6fd39d; }
+.relogio-traco, .relogio-hora, .relogio-ponteiro { fill: none; stroke: currentColor; stroke-linecap: round; }
+.relogio-traco { stroke-width: 1; opacity: .6; } .relogio-hora { stroke-width: 3; } .relogio-ponteiro { stroke-width: 6; }
+
+/* provas: parede de anos */
+[data-cena="anos"] .cena-desenho { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 .22em; margin-block: -3rem; font: 800 min(6.4rem, 9.6cqw) / .95 var(--titulo, var(--fonte)); font-stretch: 75%; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--curva) 72%, var(--folha)); }
+[data-cena="anos"] .cena-desenho span:first-child { color: var(--estrada); }
+.cena[data-cena="anos"] { border-bottom: 2px solid var(--borda); }
+
+/* plano: a agenda até o dia da prova */
+.cena[data-cena="agenda"] { --chao: var(--baixada); }
+[data-cena="agenda"] .cena-desenho { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; justify-self: end; width: min(100%, 25rem); }
+[data-cena="agenda"] .cena-desenho i { aspect-ratio: 1.15; border: 1.5px solid color-mix(in srgb, var(--tinta) 45%, transparent); }
+[data-cena="agenda"] .cena-desenho i[data-dia="aula"] { background: var(--folha); }
+[data-cena="agenda"] .cena-desenho i[data-dia="prova"] { background: var(--estrada); border-color: var(--estrada); }
+
+/* progresso: a subida */
+.cena[data-cena="subida"] { --chao: var(--baixada); padding-block-end: 0; align-items: stretch; }
+[data-cena="subida"] .cena-texto { align-content: center; padding-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+[data-cena="subida"] .cena-desenho svg { display: block; width: 100%; height: 100%; min-height: 9rem; fill: var(--curva); }
+
+/* erros e anotações: folha pautada com a correção */
+.cena[data-cena="caderno"] { background: linear-gradient(90deg, var(--folha) 45%, transparent 75%), repeating-linear-gradient(transparent 0 calc(2.4rem - 1px), color-mix(in srgb, var(--grade) 30%, transparent) calc(2.4rem - 1px) 2.4rem), var(--folha); border-bottom: 2px solid var(--borda); }
+[data-cena="caderno"] .cena-desenho { display: grid; gap: .3rem; justify-items: end; font: 700 min(3rem, 4.6cqw) / 1.6 var(--titulo, var(--fonte)); }
+[data-cena="caderno"] s { color: var(--suave); text-decoration-color: var(--estrada); text-decoration-thickness: .12em; }
+[data-cena="caderno"] b { margin-left: .3em; color: var(--estrada); }
+
+/* linha do tempo */
+.cena[data-cena="tempo"] { --chao: var(--calor); --letra: var(--sobre-calor); }
+[data-cena="tempo"] .cena-desenho { display: grid; justify-items: end; font: 800 min(5.6rem, 9cqw) / .95 var(--titulo, var(--fonte)); font-variant-numeric: tabular-nums; }
+[data-cena="tempo"] .cena-desenho span:nth-child(odd) { margin-right: 1.1em; }
+
+/* tabela periódica */
+.cena[data-cena="elementos"] { --chao: var(--baixada); }
+[data-cena="elementos"] .cena-desenho { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; justify-self: end; width: min(100%, 24rem); }
+[data-cena="elementos"] .cena-desenho span { display: grid; align-content: space-between; aspect-ratio: 1; padding: .5rem .7rem; background: var(--folha); border: 2px solid var(--borda); font: 800 min(3.2rem, 6cqw) / 1 var(--titulo, var(--fonte)); }
+[data-cena="elementos"] .cena-desenho span:nth-child(2) { background: var(--cheia); color: var(--sobre-cheia); }
+[data-cena="elementos"] small { font: 600 1rem/1 var(--fonte); }
+
+/* simulações: a curva atravessa a abertura */
+.cena[data-cena="curva"] { --chao: var(--noite); --letra: var(--sobre-noite); }
+[data-cena="curva"] .cena-desenho svg { display: block; width: 100%; max-height: 20rem; fill: none; stroke: var(--realce, #ff7a5c); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+@container (max-width: 45rem) { .cena-desenho { display: none; } }
+@media (max-width: 720px) {
+  .cena { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 1.75rem; }
+  .cena h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+  .cena[data-cena="folhas"] h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .cena > .cena-desenho { display: block; justify-self: stretch; width: auto; margin: 0; }
+  .cena-conta { font-size: min(5rem, calc(150cqw / var(--n))); text-align: left; }
+  .cena-formula { font-size: 7cqw; text-align: left; }
+  .cena[data-cena="fichas"] .cena-desenho { display: grid; padding: 1rem 0 1.75rem; }
+  .cena-ficha { width: 48cqw; font-size: 1rem; }
+  .cena[data-cena="relogio"] .cena-desenho { justify-self: end; width: 17rem; margin: 0 -4rem -9rem 0; }
+  .cena-texto { position: relative; z-index: 1; }
+  .cena[data-cena="anos"] .cena-desenho { display: flex; justify-content: start; max-height: 1.9em; overflow: hidden; font-size: 13cqw; }
+  .cena[data-cena="agenda"] .cena-desenho { display: grid; max-width: 20rem; }
+  [data-cena="agenda"] .cena-desenho i:nth-child(-n + 14) { display: none; }
+  .cena[data-cena="caderno"] .cena-desenho { display: grid; justify-items: start; font-size: 1.7rem; }
+  .cena[data-cena="tempo"] .cena-desenho { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 11cqw; }
+  [data-cena="tempo"] .cena-desenho span:nth-child(odd) { margin: 0; }
+  .cena[data-cena="elementos"] .cena-desenho { display: grid; max-width: 15rem; }
+  [data-cena="elementos"] .cena-desenho span { font-size: 1.8rem; }
+  [data-cena="curva"] .cena-desenho svg { max-height: 9rem; }
+  [data-cena="subida"] .cena-desenho svg { height: 7rem; min-height: 0; }
+}
+
+/* mosaico das aulas: cada matéria é uma folha do mapa */
+.folhas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; }
+.folhas > li { grid-column: span var(--vao, 3); min-width: 0; }
+.trecho { position: relative; isolation: isolate; container-type: size; display: flex; align-items: end; height: clamp(13rem, 23vw, 17.5rem); overflow: hidden; background: var(--baixada); border: 2px solid var(--borda); color: var(--tinta); text-decoration: none; }
+.trecho:hover { color: var(--tinta); }
+.trecho .fundo { position: absolute; inset: 0; z-index: -1; transition: scale .5s cubic-bezier(.16, 1, .3, 1); }
+.trecho:is(:hover, :focus-visible) .fundo { scale: 1.07; }
+.trecho .rotulo { display: grid; max-width: 100%; padding: .7rem 1.1rem .75rem; background: var(--folha); border: solid var(--borda); border-width: 2px 2px 0 0; }
+.trecho .nome { font: 800 min(2.5rem, 11cqw) / 1 var(--titulo, var(--fonte)); font-stretch: 75%; overflow-wrap: anywhere; }
+.trecho .rotulo small { margin-top: .3rem; color: var(--suave); font-size: .95rem; }
+.trecho .recorte { --l: max(1100px, 130cqw); left: clamp(100cqw - var(--l), 58cqw - var(--x) / 1600 * var(--l), 0px); top: calc(38cqh - (var(--y) + 1600) / 1600 * var(--l)); }
+.trecho .marco { width: 2.75rem; height: 2.75rem; }
+[data-carta="enem"] .trecho .recorte, [data-carta="militares"] .trecho .recorte { width: var(--l); --l: 1500px; aspect-ratio: 2200 / 1400; left: calc(60cqw - var(--x) / 2200 * var(--l)); top: calc(36cqh - var(--y) / 2200 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100%; }
+:root[data-tema="escuro"] :is([data-carta="enem"], [data-carta="militares"]) .trecho .recorte { background-image: var(--mapa-escuro); }
+[data-carta="enem"] .trecho .marco, [data-carta="militares"] .trecho .marco { left: calc(var(--x) / 2200 * 100%); top: calc(var(--y) / 1400 * 100%); width: auto; height: auto; background: none; border: 0; }
+[data-carta="enem"] .trecho { border-radius: 1rem; }
+[data-carta="enem"] .trecho .estacao { width: 4.5rem; height: 4.5rem; }
+[data-carta="enem"] .trecho .rotulo { margin: .75rem; border: 0; border-radius: .7rem; }
+[data-carta="militares"] .trecho .farol { width: 4rem; height: 4rem; }
+[data-carta="militares"] .trecho .rotulo { background: var(--terra); }
+[data-carta="militares"] .trecho .rotulo small { color: inherit; }
+[data-carta="fuvest"] .trecho { background: #121c62; border: 0; border-radius: 1.25rem; color: #fff; }
+[data-carta="fuvest"] .trecho .fundo { background: var(--ceu) var(--px, 50%) var(--py, 50%) / 1500px auto; display: grid; }
+[data-carta="fuvest"] .trecho .constelacao { width: auto; height: 62cqh; max-width: 60cqw; margin: 6cqh 6cqw 0 auto; color: var(--sol); }
+[data-carta="fuvest"] .trecho .rotulo { background: none; border: 0; padding: 1rem 1.4rem 1.2rem; }
+[data-carta="fuvest"] .trecho .rotulo small { color: #d5dbff; }
+@media (max-width: 720px) { .folhas > li { grid-column: 1 / -1; } .trecho { height: 10.5rem; } }
+@media (min-width: 480px) and (max-width: 720px) { .folhas > li { grid-column: span 3; } }
+.trecho-auloes { background: var(--calor); color: var(--sobre-calor); }
+.trecho-auloes:hover { color: var(--sobre-calor); }
+.trecho.trecho-auloes .rotulo { background: none; border: 0; margin: 0; }
+.trecho.trecho-auloes .rotulo small { color: inherit; }
+.trecho-auloes .horas { white-space: nowrap; position: absolute; top: .1em; right: .12em; z-index: -1; font: 800 min(10rem, 32cqw) / 1 var(--titulo, var(--fonte)); font-stretch: 75%; opacity: .9; }
+
+/* porte da abertura com mapa: a matéria é capa, o tópico é passagem */
+.faixa[data-porte="capa"] { min-height: clamp(18rem, 38vw, 27rem); }
+.faixa[data-porte="capa"] h1 { font-size: clamp(3rem, 9.5vw, 7rem); }
+
+/* perfil da matéria: cada tópico tem a altura das suas aulas */
+.perfil { margin-top: 2rem; border-top: 2px solid var(--borda); }
+.perfil > li { border-bottom: 1px solid var(--borda); }
+.perfil a { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: .5rem 2rem; padding: .8rem 0; text-decoration: none; }
+.perfil .nome { font: 700 1.3rem/1.2 var(--titulo, var(--fonte)); font-stretch: 85%; }
+.perfil a:hover { color: inherit; }
+.perfil a:hover .nome { text-decoration: underline; text-decoration-thickness: 2px; }
+.perfil .barras { display: flex; gap: 2px; }
+.perfil .barras span, .legenda .cor-nivel { background: var(--b); color: var(--sobre-b); }
+.perfil .barras span { flex: 0 0 calc((100% - 6px) * var(--parte)); display: grid; place-items: center start; min-width: 1.6rem; height: 2.4rem; padding-left: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; transform-origin: left; }
+[data-b="0"] { --b: color-mix(in srgb, var(--curva) 22%, var(--folha)); --sobre-b: var(--tinta); }
+[data-b="1"] { --b: color-mix(in srgb, var(--curva) 48%, var(--folha)); --sobre-b: var(--tinta); }
+[data-b="2"] { --b: var(--curva); --sobre-b: var(--folha); }
+.legenda .cor-nivel { flex: none; width: 1.75rem; height: 1rem; }
+[data-carta="fuvest"] .perfil .barras span:last-child { border-radius: 0 99px 99px 0; }
+[data-carta="enem"] .perfil .barras span { border-radius: .35rem; }
+@media (max-width: 720px) { .perfil a { grid-template-columns: minmax(0, 1fr); } .perfil .barras span { height: 1.9rem; } }
+
+/* tópico: a primeira aula abre a lista em tamanho grande */
+@media (min-width: 900px) { .larga .aula:first-of-type > div:first-of-type .videos > figure:first-child:nth-last-child(n + 4) { grid-column: span 2; grid-row: span 2; } .larga .aula:first-of-type > div:first-of-type .videos > figure:first-child:nth-last-child(n + 4) figcaption { font-size: 1.2rem; } }
+
+/* páginas de ler e de procurar: só o título */
+.cena[data-cena="fina"] { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; }
+.cena[data-cena="fina"] h1 { max-width: 16em; font-size: clamp(2.4rem, 5.5vw, 4rem); }
+
+/* ferramentas: uma coluna por uso, abaixo das matérias */
+.folhas + .estojo { display: grid; justify-items: start; margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.folhas + .estojo details { width: 100%; }
+@media (min-width: 721px) {
+  .folhas + .estojo summary { font: 800 clamp(1.75rem, 3.5vw, 2.25rem) / 1.1 var(--titulo, var(--fonte)); }
+  .folhas + .estojo dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0 2rem; border-top: 2px solid var(--borda); }
+  .folhas + .estojo dl > div { display: block; padding: .5rem 0 0; }
+  .folhas + .estojo dt { position: static; width: auto; padding: .4rem 0; }
+}
+
+/* treinos: os assuntos viram cartelas para escolher */
+.site .contas-inicio { max-width: none; }
+.site .contas-assuntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
+.site .contas-assuntos legend { float: left; grid-column: 1 / -1; }
+.site .contas-assuntos label, .site .contas-assuntos label:last-child { align-content: center; flex-wrap: nowrap; min-height: 4.5rem; padding: .75rem 1rem; border: 2px solid var(--borda); transition: background-color .15s, color .15s; }
+.site .contas-assuntos label:hover { background: var(--baixada); }
+.site .contas-assuntos label:has(:checked) { background: var(--cheia); border-color: var(--cheia); color: var(--sobre-cheia); }
+.site .contas-assuntos label:has(:checked) small { color: inherit; }
+.site .contas-assuntos label:has(:checked) input { accent-color: var(--sobre-cheia); }
+.site .contas-assuntos label:hover span { text-decoration: none; }
+.site .contas-assuntos label:has(:focus-visible) { outline: 3px solid var(--estrada); outline-offset: 3px; }
+.site .contas-assuntos label span { font-size: 1.1rem; font-weight: 700; }
+.site[data-carta="fuvest"] .contas-assuntos label { border-radius: 1.25rem; }
+.site[data-carta="enem"] .contas-assuntos label { border-radius: .7rem; }
+
+/* fichas: cada baralho é uma pilha de cartões */
+.fichas-baralhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.75rem; }
+.site .fichas-baralhos section { --n: 1; display: block; grid-column: span var(--n); padding: 0; border: 0; }
+.site .fichas-baralhos section:has(li:nth-child(2)) { --n: 2; }
+.site .fichas-baralhos section:has(li:nth-child(3)) { --n: 3; }
+.site .fichas-baralhos ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.75rem; margin-top: .75rem; }
+@media (max-width: 720px) { .fichas-baralhos { grid-template-columns: minmax(0, 1fr); } .site .fichas-baralhos section { grid-column: auto; } .site .fichas-baralhos ul { grid-template-columns: minmax(0, 1fr); } }
+.site .fichas-baralhos li { display: grid; align-content: space-between; min-height: 8.5rem; padding: 1rem 1.1rem; background: var(--folha); border: 1px solid color-mix(in srgb, var(--tinta) 55%, transparent); border-radius: .6rem; }
+.site .fichas-baralhos li::before, .site .fichas-baralhos li::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--calor); border: inherit; border-radius: inherit; rotate: 2.5deg; }
+.site .fichas-baralhos li::after { z-index: -2; rotate: -2deg; background: var(--baixada); }
+.site .fichas-baralhos ul { isolation: isolate; }
+/* a pilha abre em leque; mexer no próprio cartão poria os de trás na frente */
+.site .fichas-baralhos li::before, .site .fichas-baralhos li::after { transition: rotate .2s cubic-bezier(.16, 1, .3, 1); }
+.site .fichas-baralhos li:hover::before { rotate: 5deg; }
+.site .fichas-baralhos li:hover::after { rotate: -4.5deg; }
+.fichas-baralhos li a { font: 700 1.3rem/1.2 var(--titulo, var(--fonte)); }
+.fichas-baralhos li a::after { z-index: 1; }
+
+@media (max-width: 720px) { .site .fichas-baralhos li { min-height: 6rem; } }
+.perfil + .acoes { margin-top: 2rem; }
+[data-carta="militares"] .faixa[data-porte="capa"] h1 { font-size: clamp(2.4rem, 6.2vw, 5rem); }
+[data-carta="militares"] .cena h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+@media (max-width: 720px) { [data-carta="militares"] .site .cena h1, .site[data-carta="militares"] .cena h1 { font-size: clamp(2.1rem, 10.5vw, 3rem); } }
+@media (max-width: 720px) {
+  .cena[data-cena="caderno"] { background: var(--folha); }
+  [data-cena="caderno"] .cena-desenho span { justify-self: stretch; border-bottom: 1px solid color-mix(in srgb, var(--grade) 40%, transparent); }
+  .site .cena[data-cena="caderno"] .cena-desenho { font-size: 1.35rem; }
+  .trecho .recorte { top: calc(26cqh - (var(--y) + 1600) / 1600 * var(--l)); }
+}

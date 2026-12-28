@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Feitas } from "@/components/Feitas";
 import { simulados } from "@/data/simulados";
 import { provas, site, provasIme, siteIme } from "@/data/provas";
@@ -14,9 +14,9 @@ export const metadata = { title: "Provas antigas" };
 export default function Provas() {
   return (
     <>
-      <Faixa x={1390} y={1180} titulo="Provas antigas">
+      <Cena tipo="anos" destaque={[...new Set([...provas, ...provasIme].map((a) => a.ano))].sort((a, b) => b - a).slice(0, 10)} titulo="Provas antigas">
         <p>Provas e gabaritos em PDF, direto dos sites oficiais do ITA e do IME.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <div className="barra">
           <ul className="niveis">

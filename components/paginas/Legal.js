@@ -2,7 +2,7 @@ import Link from "next/link";
 import { atualizado, legal } from "@/data/legal";
 import { slug } from "@/data/topicos";
 import { ApagarDados } from "@/components/ApagarDados";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 
 export const documentos = Object.keys(legal);
 
@@ -18,9 +18,9 @@ export function Legal({ carta, doc }) {
   const { titulo, resumo, partes } = legal[doc];
   return (
     <>
-      <Faixa carta={carta} x={1350} y={3300} titulo={titulo}>
+      <Cena tipo="fina" titulo={titulo}>
         <p>{resumo}</p>
-      </Faixa>
+      </Cena>
       <div className="pagina legal">
         <p className="fonte">Atualizado em {atualizado}.</p>
         {partes.map(([nome, textos]) => (

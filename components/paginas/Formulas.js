@@ -2,12 +2,19 @@ import "katex/dist/katex-swap.min.css";
 import "./formulas.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
 import { Seta } from "@/components/Seta";
 import { Coberta, Treino } from "@/components/Treino";
 import { temConicas } from "@/data/conicas";
 import { formulasDe } from "@/data/formulas";
+
+const capas = {
+  todas: "e^{i\\pi} + 1 = 0",
+  matematica: "x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}",
+  fisica: "v^2 = v_0^2 + 2a\\,\\Delta s",
+  quimica: "pV = nRT",
+};
 
 const extrasDe = (carta) => [
   ["Tabelas", [["Tabela periódica", "tabela-periodica"], ["Unidades e constantes", "unidades"]]],
@@ -18,9 +25,9 @@ export function Formulas({ carta }) {
   const { base } = carta;
   return (
     <>
-      <Faixa carta={carta} x={1420} y={5100} titulo="Fórmulas" volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+      <Cena tipo="papel" destaque={<Formula tex={capas.todas} />} titulo="Fórmulas" volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
         <p>Separadas por assunto, com link para as aulas e versão para imprimir.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <div className="sumario">
           {formulasDe(carta).map((m) => (
@@ -47,9 +54,9 @@ export function FormulasDaMateria({ carta, slug }) {
   if (!parte) notFound();
   return (
     <>
-      <Faixa
-        carta={carta}
-        materia={carta.materias.find((m) => m.slug === slug)}
+      <Cena
+        tipo="papel"
+        destaque={<Formula tex={capas[slug] ?? capas.todas} />}
         titulo={`Fórmulas de ${parte.nome}`}
         volta={<Link href={`${base}/aulas/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}
       />
@@ -60,7 +67,7 @@ export function FormulasDaMateria({ carta, slug }) {
           </ul>
         </nav>
         <p className="acoes">
-          <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com fichas</Link>
+          <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com flashcards</Link>
           {slug === "matematica" && <Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link>}
           {slug === "matematica" && temConicas(carta) && <Link href={`${base}/aulas/formulas/conicas`} className="botao secundario">Cônicas</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}

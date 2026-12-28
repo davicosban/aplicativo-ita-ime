@@ -31,10 +31,10 @@ function Treinos({ base, treinos, equacoes }) {
   const firmes = etapas.filter((e) => e >= 3).length;
   const feitos = treinos.map((t) => ({ ...t, areas: t.areas.filter(([k]) => marcas[k]) })).filter((t) => t.areas.length);
   if (!feitos.length && !etapas.length && !feitas)
-    return <p>Nada treinado ainda. Comece por <Link href={`${base}/aulas/fichas`}>uma ficha</Link> ou por <Link href={`${base}/aulas/treino-de-matematica`}>dez problemas</Link>.</p>;
+    return <p>Nada treinado ainda. Comece por <Link href={`${base}/aulas/fichas`}>um flashcard</Link> ou por <Link href={`${base}/aulas/treino-de-matematica`}>dez problemas</Link>.</p>;
   return (
     <dl className="marcas">
-      {etapas.length > 0 && <div><dt><Link href={`${base}/aulas/fichas`}>Fichas de memória</Link></dt><dd>{etapas.length} {etapas.length === 1 ? "vista" : "vistas"}, {firmes} {firmes === 1 ? "firme" : "firmes"} na memória (três acertos seguidos ou mais)</dd></div>}
+      {etapas.length > 0 && <div><dt><Link href={`${base}/aulas/fichas`}>Flashcards</Link></dt><dd>{etapas.length} {etapas.length === 1 ? "visto" : "vistos"}, {firmes} {firmes === 1 ? "firme" : "firmes"} na memória (três acertos seguidos ou mais)</dd></div>}
       {feitos.map((t) => (
         <div key={t.rota}>
           <dt><Link href={`${base}/aulas/${t.rota}`}>{t.nome}</Link></dt>

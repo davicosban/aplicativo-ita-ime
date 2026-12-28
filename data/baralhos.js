@@ -1,4 +1,4 @@
-// Baralhos prontos das fichas de memória. Saem do que o site já tem (fórmulas, tabela periódica, linha do tempo)
+// Baralhos prontos dos flashcards. Saem do que o site já tem (fórmulas, tabela periódica, linha do tempo)
 // e das listas abaixo.
 import { elementos } from "./elementos";
 import { formulasDe } from "./formulas";

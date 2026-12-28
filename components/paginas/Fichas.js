@@ -3,20 +3,20 @@ import "./formulas.css";
 import "./fichas.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Baralhos, Estudar } from "@/components/Fichas";
 import { Formula } from "@/components/Formula";
 import { Seta } from "@/components/Seta";
 import { baralhosDe } from "@/data/baralhos";
 
-export const minhas = { id: "minhas", nome: "Minhas fichas", pergunta: "Lembra o verso?", fichas: [] };
+export const minhas = { id: "minhas", nome: "Meus flashcards", pergunta: "Lembra o verso?", fichas: [] };
 
 export function Fichas({ carta }) {
   return (
     <>
-      <Faixa carta={carta} x={1420} y={5100} titulo="Fichas de memória" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
-        <p>Cada ficha volta no dia certo para você não esquecer.</p>
-      </Faixa>
+      <Cena tipo="fichas" destaque={["however", "1822", "sen 30°"]} titulo="Flashcards" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+        <p>Cada flashcard volta no dia certo para você não esquecer.</p>
+      </Cena>
       <div className="pagina">
         <Baralhos base={carta.base} prontos={baralhosDe(carta).map((b) => ({ id: b.id, area: b.area, nome: b.nome, ids: b.fichas.map((f) => f.id) }))} />
       </div>
@@ -29,7 +29,7 @@ export function FichasDoBaralho({ carta, slug }) {
   if (!b) notFound();
   return (
     <>
-      <Faixa carta={carta} x={1420} y={5100} titulo={b.nome} volta={<Link href={`${carta.base}/aulas/fichas`} className="volta"><Seta para="esquerda" />Fichas</Link>} />
+      <Cena tipo="fina" titulo={b.nome} volta={<Link href={`${carta.base}/aulas/fichas`} className="volta"><Seta para="esquerda" />Flashcards</Link>} />
       <div className="pagina">
         <Estudar base={carta.base} baralho={{ ...b, fichas: b.fichas.map(({ tex, verso, ...f }) => ({ ...f, chave: tex ?? verso, verso: tex ? <Formula tex={tex} /> : verso })) }} />
       </div>

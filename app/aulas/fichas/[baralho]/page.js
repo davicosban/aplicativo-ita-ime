@@ -8,7 +8,7 @@ export const generateStaticParams = () => [...baralhosDe(cartas.ita), minhas].ma
 export async function generateMetadata({ params }) {
   const { baralho } = await params;
   const b = [...baralhosDe(cartas.ita), minhas].find((x) => x.id === baralho);
-  return b ? { title: `Fichas: ${b.nome}` } : {};
+  return b ? { title: `Flashcards: ${b.nome}` } : {};
 }
 
 export default async function Pagina({ params }) {

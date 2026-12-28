@@ -32,7 +32,7 @@ export function Hoje({ carta, base, prontos }) {
     if (valido(plano) && hoje < plano.prova) { const total = semanasAte(plano); l.push(["Plano de estudos", `Semana ${semanaDe(plano, hoje, total)} de ${total}`, "/plano"]); }
     const { minhas, vistas } = fichasValidas(fichas);
     const f = [...prontos, { id: "minhas", ids: minhas.map((x) => x.id) }].reduce((s, b) => s + vencidas(b.ids, b.id, vistas, agora).length, 0);
-    if (f) l.push(["Fichas de memória", `${f} para rever`, "/fichas"]);
+    if (f) l.push(["Flashcards", `${f} para rever`, "/fichas"]);
     const e = errosValidos(erros).filter((x) => x.carta === carta && paraRever(x, agora)).length;
     if (e) l.push(["Caderno de erros", `${e} para rever`, "/erros"]);
     const feitos = desafiosValidos(desafio)[carta];

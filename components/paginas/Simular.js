@@ -1,6 +1,6 @@
 import "./graficos.css";
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Circuito } from "@/components/Circuito";
 import { Gas } from "@/components/Gas";
 import { Lancamento } from "@/components/Lancamento";
@@ -12,9 +12,9 @@ export function Simular({ carta }) {
   const base = `${carta.base}/aulas`;
   return (
     <>
-      <Faixa carta={carta} materia={carta.materias.find((m) => m.slug === "fisica")} titulo="Simulações de Física" volta={<Link href={`${base}/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}>
+      <Cena tipo="curva" destaque={"onda"} titulo="Simulações de Física" volta={<Link href={`${base}/formulas`} className="volta"><Seta para="esquerda" />Fórmulas</Link>}>
         <p>Mude os valores e veja o desenho e a conta mudarem juntos.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <nav className="sim-indice" aria-label="Nesta página"><a href="#lancamento">Lançamento oblíquo</a><a href="#circuito">Circuito</a><a href="#gases">Gases</a><a href="#ondas">Ondas</a><a href="#optica">Lentes e espelhos</a></nav>
         <section className="parte" id="lancamento" aria-labelledby="t-lancamento">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Feitas } from "@/components/Feitas";
 import { cartas } from "@/data/cartas";
 import { enem, fuvest, militares } from "@/data/exames";
@@ -30,9 +30,9 @@ export default async function Pagina({ params }) {
     : militares.map((e) => ({ id: e.id, nome: e.nome, nota: e.inteiro, acervo: e.provas, rotulo: `Página de provas da ${e.nome}`, anos: edicoes(simulados.militares[e.nome].anos).filter((a) => a.provas.length || a.gabaritos.length) }));
   return (
     <>
-      <Faixa carta={carta} titulo="Provas antigas">
+      <Cena tipo="anos" destaque={[...new Set(secoes.flatMap((s) => s.anos.map((a) => a.ano)))].sort((a, b) => b - a).slice(0, 10)} titulo="Provas antigas">
         <p>{{ fuvest: "Direto do acervo da Fuvest.", enem: "Direto do site do Inep." }[carta.id] ?? "Direto do site de cada escola."}</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <div className="barra">
           {secoes.length > 1 && <ul className="niveis">{secoes.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.nome}</a></li>)}</ul>}

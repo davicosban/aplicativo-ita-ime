@@ -33,3 +33,5 @@
   .site .fato h3 { padding-top: .1rem; font-size: 1rem; }
   .site .fato p { font-size: .9rem; line-height: 1.35; }
 }
+
+@media print { .site .cena { display: block; min-height: 0; padding: 0 0 1rem; background: none; color: inherit; } .site .cena-desenho, .site .cena-texto > :not(h1) { display: none; } .site .cena h1 { max-width: none; font-size: 1.8rem; } }

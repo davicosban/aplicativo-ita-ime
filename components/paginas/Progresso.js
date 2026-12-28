@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { MeuProgresso } from "@/components/MeuProgresso";
 import { assuntos } from "@/data/contas";
 import { temBiologia, temGeografia } from "@/data/pratica";
@@ -35,9 +35,9 @@ export function Progresso({ carta }) {
   }));
   return (
     <>
-      <Faixa carta={carta} {...(carta.id === "ita" && { x: 1420, y: 5100 })} titulo="Meu progresso" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+      <Cena tipo="subida" titulo="Meu progresso" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
         <p>O que você já assistiu, os treinos e os simulados que anotou. Só aparece neste aparelho.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <MeuProgresso carta={carta.id} base={carta.base} materias={materias} treinos={treinosDe(carta)} equacoes={equacoes.reduce((n, g) => n + g.lista.length, 0)} />
       </div>

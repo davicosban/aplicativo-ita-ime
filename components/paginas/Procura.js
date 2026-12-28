@@ -1,4 +1,4 @@
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Busca } from "@/components/Busca";
 import { baralhosDe } from "@/data/baralhos";
 import { formulasDe } from "@/data/formulas";
@@ -50,7 +50,7 @@ export function Procura({ carta }) {
     { href: `${base}/aulas/formulas/simulacoes#optica`, titulo: "Simulação de lentes e espelhos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
-    { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
+    { href: `${base}/aulas/fichas`, titulo: "Flashcards com revisão espaçada", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/desafio-do-dia`, titulo: "Desafio do dia: dez problemas misturados, iguais para todos", materia: "Treino", aulas: [], extra: true },
     { href: `${base}/aulas/balanceamento`, titulo: "Balanceamento de equações: tentativa, oxirredução e iônicas", materia: "Química", aulas: [], extra: true },
     ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : []), ...(temGeografia(carta) ? [["geografia", "Geografia", areasGeografia]] : [])].flatMap(([slug, materia, lista]) => [
@@ -61,7 +61,7 @@ export function Procura({ carta }) {
       { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: complete a frase e veja a regra`, materia, aulas: [], extra: true },
       ...lista.map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Frases: ${a.nome}`, materia, aulas: [], extra: true })),
     ]),
-    ...baralhosDe(carta).map((b) => ({ href: `${base}/aulas/fichas/${b.id}`, titulo: `Fichas: ${b.nome}`, materia: b.area ?? "", aulas: [], extra: true })),
+    ...baralhosDe(carta).map((b) => ({ href: `${base}/aulas/fichas/${b.id}`, titulo: `Flashcards: ${b.nome}`, materia: b.area ?? "", aulas: [], extra: true })),
     ...[["/aulas/progresso", "Meu progresso: aulas assistidas, treinos e simulados"], ["/aulas/estudo", "Relógio de estudo"], ["/aulas/anotacoes", "Anotações das aulas"], ["/aulas/erros", "Caderno de erros"], ["/aulas/plano", "Plano de estudos por semana"], ["/simulado", "Simulado com relógio e cartão-resposta"], ["/provas", "Provas antigas e gabaritos"]]
       .map(([rota, titulo]) => ({ href: base + rota, titulo, materia: "", aulas: [], extra: true })),
     { href: `${base}/aulas/treino-de-contas`, titulo: "Treino de contas sem calculadora: frações, potências, logaritmos e trigonometria", materia: "Matemática", aulas: [], extra: true },
@@ -70,7 +70,7 @@ export function Procura({ carta }) {
   ];
   return (
     <>
-      <Faixa carta={carta} x={1420} y={5100} titulo="Busca" />
+      <Cena tipo="fina" titulo="Busca" />
       <div className="pagina">
         <Busca indice={indice} />
       </div>

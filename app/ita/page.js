@@ -75,9 +75,9 @@ export default function Inicio() {
       <section className="parada" aria-labelledby="t-revisao">
         <div className="quadro">
         <h2 id="t-revisao">Revisão</h2>
-        <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
+        <p>Flashcards que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
         <div className="acoes">
-          <Link href="/aulas/fichas" className="botao secundario">Fichas de memória</Link>
+          <Link href="/aulas/fichas" className="botao secundario">Flashcards</Link>
           <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
           <Link href="/aulas/formulas" className="botao secundario">Fórmulas</Link>
           <Link href="/aulas/formulas/graficos" className="botao secundario">Gráficos de funções</Link>

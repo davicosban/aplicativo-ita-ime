@@ -1,4 +1,4 @@
-// Fichas de memória com revisão espaçada. As fichas próprias e o andamento ficam no navegador e podem ter sido mexidos: confere antes de usar.
+// Flashcards com revisão espaçada. As fichas próprias e o andamento ficam no navegador e podem ter sido mexidos: confere antes de usar.
 import { meiaNoite } from "./erros";
 
 // dias até a próxima revisão, por etapa; errou, volta ao começo

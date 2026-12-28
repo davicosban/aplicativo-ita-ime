@@ -9,7 +9,7 @@ import { ceu, cidade, mar } from "./relevos";
 
 // Abertura das páginas internas. Cada carta abre do seu jeito:
 // ITA–IME, placa sobre o relevo; Militares, terra com o título e mar ao lado; Fuvest, constelação no céu; Enem, placa de rua sobre a planta da cidade.
-export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, children }) {
+export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, porte, children }) {
   const placa = (
     <div className="placa">
       {volta}
@@ -22,7 +22,7 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
 
   if (farol)
     return (
-      <header className="faixa costa">
+      <header data-porte={porte} className="faixa costa">
         {placa}
         <div className="mar" aria-hidden="true">
           <div className="recorte" style={{ ...mar, "--x": farol.x, "--y": farol.y }}>
@@ -35,7 +35,7 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
 
   if (carta?.id === "fuvest")
     return (
-      <header className="faixa noite" style={ceu}>
+      <header data-porte={porte} className="faixa noite" style={ceu}>
         <Troca nome={nome}><Constelacao figura={materia?.slug} /></Troca>
         {placa}
       </header>
@@ -44,7 +44,7 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
   if (carta?.id === "enem") {
     const { x, y } = materia ?? { x: 1300, y: 640 };
     return (
-      <header className="faixa rua">
+      <header data-porte={porte} className="faixa rua">
         <div className="recorte" aria-hidden="true" style={{ ...cidade, "--x": x, "--y": y }}>
           <Linhas />
           {materia && <span className="marco"><Troca nome={nome}><Estacao materia={materia.slug} /></Troca></span>}
@@ -56,7 +56,7 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
 
   const alvo = materia?.y ?? y;
   return (
-    <header className="faixa">
+    <header data-porte={porte} className="faixa">
       <div className="recorte" aria-hidden="true" style={{ "--x": materia?.x ?? x, "--y": alvo }}>
         <Terreno de={alvo - 200} ate={alvo + 700} />
         <Rota carta="ita" />

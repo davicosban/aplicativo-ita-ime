@@ -8,7 +8,7 @@ export const generateStaticParams = () => novas.flatMap((c) => [...baralhosDe(c)
 export async function generateMetadata({ params }) {
   const { carta, baralho } = await params;
   const b = cartas[carta] && [...baralhosDe(cartas[carta]), minhas].find((x) => x.id === baralho);
-  return b ? { title: `Fichas: ${b.nome}` } : {};
+  return b ? { title: `Flashcards: ${b.nome}` } : {};
 }
 
 export default async function Pagina({ params }) {

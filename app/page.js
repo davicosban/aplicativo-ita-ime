@@ -29,7 +29,7 @@ const { ita, militares, fuvest, enem } = cartas;
 const trilha = [
   ["Divida as semanas", "Diga o dia da prova e quantas horas você tem. O site distribui as aulas pelas semanas.", "/aulas/plano", "Plano de estudos"],
   ["Assista e marque", "Marque o que já viu. O andamento de cada matéria fica guardado no seu aparelho.", "/aulas/progresso", "Meu progresso"],
-  ["Guarde na memória", "Fichas de fórmulas, datas e conceitos voltam no dia certo para você não esquecer.", "/aulas/fichas", "Fichas de memória"],
+  ["Guarde na memória", "Flashcards de fórmulas, datas e conceitos voltam no dia certo para você não esquecer.", "/aulas/fichas", "Flashcards"],
   ["Faça uma prova antiga", "Marque as respostas no cartão com o relógio correndo. No fim, o site corrige pelo gabarito.", "/simulado", "Simulado"],
   ["Anote o que errou", "Cada erro volta para você rever em 1, 7 e 30 dias, com o link das aulas do tópico.", "/aulas/erros", "Caderno de erros"],
 ];

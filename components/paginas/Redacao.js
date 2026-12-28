@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Redacao as Folha } from "@/components/Redacao";
 import { Seta } from "@/components/Seta";
 import "./redacao.css";
@@ -7,9 +7,9 @@ import "./redacao.css";
 export function Redacao({ carta }) {
   return (
     <>
-      <Faixa carta={carta} titulo="Treino de redação" volta={<Link href={`${carta.base}/aulas/redacao`} className="volta"><Seta para="esquerda" />Redação</Link>}>
+      <Cena tipo="caderno" destaque={[["Hoje em dia", "Desde 1988"], ["muitas pessoas", "quem?"], ["algo deve ser feito", "por quem?"]]} titulo="Treino de redação" volta={<Link href={`${carta.base}/aulas/redacao`} className="volta"><Seta para="esquerda" />Redação</Link>}>
         <p>Temas que já caíram no Enem, de 2010 a 2026. Escreva, dê a sua nota e acompanhe a evolução.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina">
         <Folha base={carta.base} />
         <section className="parte">

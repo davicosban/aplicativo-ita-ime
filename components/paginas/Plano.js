@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { MeuPlano } from "@/components/MeuPlano";
 import { Seta } from "@/components/Seta";
 import { emOrdem } from "@/data/preferidos";
@@ -23,9 +23,9 @@ export function Plano({ carta }) {
 
   return (
     <>
-      <Faixa carta={carta} {...(carta.id === "ita" && { x: 1350, y: 3300 })} titulo="Plano de estudos" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+      <Cena tipo="agenda" titulo="Plano de estudos" volta={<Link href={`${carta.base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
         <p>As aulas da carta divididas pelas semanas que faltam até a sua prova.</p>
-      </Faixa>
+      </Cena>
       <div className="pagina larga">
         <MeuPlano id={carta.id} base={carta.base} conteudo={conteudo} niveis={carta.graus.map((g) => g.nome)} />
       </div>

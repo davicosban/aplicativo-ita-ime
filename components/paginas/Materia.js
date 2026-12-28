@@ -21,50 +21,43 @@ export function Materia({ carta, slug }) {
   // coluna só para nível que tem aula
   const graus = carta.graus.filter((g) => lista.some((t) => quantos(t, g)));
 
+  const maior = Math.max(...lista.map((t) => t.videos.length + t.playlists.length));
+
   return (
     <>
       <Caminho passos={[[`Carta ${carta.nome}`, carta.inicio], ["Aulas", `${base}/aulas`], [materia.nome, `${base}/aulas/${slug}`]]} />
       <Faixa
         carta={carta}
         materia={materia}
+        porte="capa"
         titulo={materia.nome}
         nomeTitulo={`titulo-${carta.id}-${slug}`}
         volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}
       />
       <div className="pagina">
         <dl className="legenda">
-          {graus.map((g) => (
+          {graus.map((g, i) => (
             <div key={g.id}>
-              <dt><Nivel id={g.id} carta={carta} />{g.nome}</dt>
+              <dt><span className="cor-nivel" data-b={i} /><Nivel id={g.id} carta={carta} />{g.nome}</dt>
               <dd>{g.descricao}</dd>
             </div>
           ))}
         </dl>
-        <table className="tabela">
-          <caption className="oculto">Quantidade de aulas e playlists de cada tópico, por nível</caption>
-          <thead>
-            <tr>
-              <th scope="col">Tópico</th>
-              {graus.map((g) => (
-                <th key={g.id} scope="col"><Nivel id={g.id} carta={carta} /><span>{g.nome}</span></th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {lista.map((t) => (
-              <tr key={t.slug}>
-                <th scope="row">
-                  <Link href={`${base}/aulas/${slug}/${t.slug}`}><Troca nome={`titulo-${carta.id}-${slug}-${t.slug}`} tipo="titulo"><span className="nome">{t.titulo}</span></Troca></Link>
+        <ul className="perfil">
+          {lista.map((t) => (
+            <li key={t.slug}>
+              <Link href={`${base}/aulas/${slug}/${t.slug}`}>
+                <span>
+                  <Troca nome={`titulo-${carta.id}-${slug}-${t.slug}`} tipo="titulo"><span className="nome">{t.titulo}</span></Troca>
                   <Progresso ids={[...t.videos, ...t.playlists].map((v) => v.id)} />
-                </th>
-                {graus.map((g) => {
-                  const n = quantos(t, g);
-                  return <td key={g.id}>{n || <span className="sem"><span className="oculto">nenhuma</span></span>}</td>;
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </span>
+                <span className="barras">
+                  {graus.map((g, i) => quantos(t, g) > 0 && <span key={g.id} data-b={i} style={{ "--parte": quantos(t, g) / maior }}>{quantos(t, g)}<span className="oculto"> em {g.nome}</span></span>)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <p className="acoes">
           {slug === "historia" && <Link href={`${base}/aulas/treino-de-historia`} className="botao">Treinar com perguntas</Link>}
           {slug === "redacao" && temRedacao(carta) && <Link href={`${base}/aulas/treino-de-redacao`} className="botao">Treinar com temas do Enem</Link>}

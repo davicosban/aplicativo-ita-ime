@@ -74,8 +74,8 @@ export function Enem({ carta }) {
         </div>
         <div>
           <h2>Revisão</h2>
-          <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
-          <p className="acoes"><Link href="/enem/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+          <p>Flashcards que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
+          <p className="acoes"><Link href="/enem/aulas/fichas" className="botao secundario">Flashcards</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
         </div>
         <div>
           <h2>Treinos</h2>
