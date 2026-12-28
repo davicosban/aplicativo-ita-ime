@@ -1,29 +1,35 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { aplicar, conferir, idValido, textosInicio } from "@/data/regras";
+import { aplicar, chavesDe, conferir, idValido, listaValida, textosInicio } from "@/data/regras";
 import { BotaoTema } from "./BotaoTema";
 import { criarChave, entrar, publicar } from "./github";
 
-const idDoLink = (texto) => {
+// link de vídeo ou de playlist; um vídeo aberto dentro de uma playlist conta como vídeo
+const lerLink = (texto) => {
   const t = texto.trim();
-  if (idValido(t)) return t;
+  if (idValido(t)) return { id: t };
+  if (listaValida(t)) return { id: t, lista: true };
   try {
     const u = new URL(t);
     if (!/^((www|m)\.)?youtube\.com$|^youtu\.be$/.test(u.hostname)) return null;
     const id = u.searchParams.get("v") ?? u.pathname.split("/").filter(Boolean).pop();
-    return idValido(id) ? id : null;
+    if (u.pathname !== "/playlist" && idValido(id)) return { id };
+    const lista = u.searchParams.get("list");
+    return listaValida(lista) ? { id: lista, lista: true } : null;
   } catch {
     return null;
   }
 };
 
-async function dadosDoVideo(id) {
-  const r = await fetch(`https://www.youtube.com/oembed?${new URLSearchParams({ format: "json", url: `https://www.youtube.com/watch?v=${id}` })}`, { credentials: "omit" })
+async function dadosDoYoutube({ id, lista }) {
+  const url = `https://www.youtube.com/${lista ? "playlist?list=" : "watch?v="}${id}`;
+  const r = await fetch(`https://www.youtube.com/oembed?${new URLSearchParams({ format: "json", url })}`, { credentials: "omit" })
     .catch(() => { throw new Error("Sem conexão com o YouTube. Tente de novo."); });
-  if (r.status === 401 || r.status === 403) throw new Error("O dono deste vídeo não deixa ele tocar em outros sites.");
-  if (!r.ok) throw new Error("O YouTube não achou este vídeo. Ele pode ser privado ou ter sido apagado.");
-  const { title, author_name } = await r.json();
-  return { nome: title.slice(0, 200), canal: author_name.slice(0, 100) };
+  if (r.status === 401 || r.status === 403) throw new Error(lista ? "Esta playlist é privada." : "O dono deste vídeo não deixa ele tocar em outros sites.");
+  if (!r.ok) throw new Error(`O YouTube não achou ${lista ? "esta playlist" : "este vídeo"}. Pode ser privado ou ter sido apagado.`);
+  const { title, author_name, thumbnail_url } = await r.json();
+  const capa = lista && thumbnail_url?.match(/\/vi\/([\w-]{11})\//)?.[1];
+  return { nome: title.slice(0, 200), canal: author_name.slice(0, 100), ...(capa && { capa }) };
 }
 
 // tira do arquivo o que voltou a ser igual ao original
@@ -109,8 +115,7 @@ function Painel({ sessao }) {
   const [aviso, setAviso] = useState(null);
   const [indo, setIndo] = useState(false);
 
-  const chaves = useMemo(() => Object.fromEntries(acervo.flatMap((c) =>
-    c.materias.flatMap((m) => m.topicos.map((t) => [`${c.id}/${m.slug}/${t.slug}`, c.graus.map((g) => g.id)])))), [acervo]);
+  const chaves = useMemo(() => chavesDe(acervo), [acervo]);
   const mudou = JSON.stringify(atual) !== JSON.stringify(salvo.mudancas);
 
   useEffect(() => {
@@ -120,10 +125,12 @@ function Painel({ sessao }) {
     return () => removeEventListener("beforeunload", segurar);
   }, [mudou]);
 
-  const carta = acervo[onde.carta], materia = carta.materias[onde.materia], topico = materia.topicos[onde.topico];
-  const id = `${carta.id}/${materia.slug}/${topico.slug}`;
-  const m = atual.aulas[id] ?? {};
-  const editar = (parte) => {
+  const carta = acervo[onde.carta], materia = carta.materias[onde.materia];
+  // depois dos tópicos vêm os aulões da matéria
+  const topico = materia.topicos[onde.topico];
+  const lugar = topico?.titulo ?? (materia.slug === "geral" ? "Aulões de várias matérias" : `Aulões de ${materia.nome}`);
+  const base = `${carta.id}/${materia.slug}/${topico?.slug ?? "auloes"}`;
+  const editar = (id, parte) => {
     setAviso(null);
     setAtual((a) => {
       const { [id]: antes = {}, ...outras } = a.aulas;
@@ -146,8 +153,11 @@ function Painel({ sessao }) {
     setIndo(false);
   }
 
-  const lista = aplicar(topico.videos, m);
-  const retiradas = topico.videos.filter((v) => m.fora?.includes(v.id));
+  const listas = [
+    { chave: base, originais: topico?.videos ?? materia.auloes, nome: (n) => (n === 1 ? "aula" : "aulas") },
+    ...(topico ? [{ chave: `${base}/playlists`, originais: topico.playlists, nome: (n) => (n === 1 ? "playlist" : "playlists"), lista: true }] : []),
+  ];
+  const daLista = (lista) => listas.find((l) => !!l.lista === !!lista);
 
   return (
     <>
@@ -159,67 +169,20 @@ function Painel({ sessao }) {
         <div className="campos">
           <Escolha nome="Carta" valor={onde.carta} opcoes={acervo.map((c) => c.nome)} mudar={(n) => setOnde({ carta: n, materia: 0, topico: 0 })} />
           <Escolha nome="Matéria" valor={onde.materia} opcoes={carta.materias.map((x) => x.nome)} mudar={(n) => setOnde({ ...onde, materia: n, topico: 0 })} />
-          <Escolha nome="Tópico" valor={onde.topico} opcoes={materia.topicos.map((t) => t.titulo)} mudar={(n) => setOnde({ ...onde, topico: n })} />
+          <Escolha nome="Tópico" valor={onde.topico} opcoes={[...materia.topicos.map((t) => t.titulo), "Aulões (2 horas ou mais)"]} mudar={(n) => setOnde({ ...onde, topico: n })} />
         </div>
 
         <NovaAula
-          key={id}
+          key={base}
           graus={carta.graus}
-          existe={(v) => lista.some((x) => x.id === v)}
-          incluir={(v) => editar((a) => ({ novas: [v, ...(a.novas ?? [])], fora: a.fora?.filter((x) => x !== v.id) }))}
+          soVideo={!topico}
+          existe={({ id, lista }) => aplicar(daLista(lista).originais, atual.aulas[daLista(lista).chave]).some((x) => x.id === id)}
+          incluir={(v, lista) => editar(daLista(lista).chave, (a) => ({ novas: [v, ...(a.novas ?? [])], fora: a.fora?.filter((x) => x !== v.id) }))}
         />
 
-        <h3>{lista.length} {lista.length === 1 ? "aula" : "aulas"} em {topico.titulo}</h3>
-        <ul className="lista">
-          {lista.map((v) => {
-            const nova = m.novas?.some((x) => x.id === v.id);
-            return (
-              <li key={v.id}>
-                <span>
-                  <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">{v.nome ?? topico.titulo}</a>
-                  <small>{v.canal}{v.min && `, ${v.min} min`}{nova && ", incluída por você"}</small>
-                </span>
-                <select
-                  aria-label={`Nível de ${v.nome ?? topico.titulo}`}
-                  value={v.grau}
-                  onChange={(e) => {
-                    const g = e.target.value;
-                    editar((a) => {
-                      if (nova) return { novas: a.novas.map((x) => (x.id === v.id ? { ...x, grau: g } : x)) };
-                      const { [v.id]: _, ...grau } = a.grau ?? {};
-                      return { grau: topico.videos.find((x) => x.id === v.id).grau === g ? grau : { ...grau, [v.id]: g } };
-                    });
-                  }}
-                >
-                  {carta.graus.map((g) => <option key={g.id} value={g.id}>{g.nome}</option>)}
-                </select>
-                <button
-                  type="button"
-                  className="botao secundario"
-                  aria-label={`Tirar ${v.nome ?? topico.titulo}`}
-                  onClick={() => editar((a) => {
-                    const { [v.id]: _, ...grau } = a.grau ?? {};
-                    const doArquivo = topico.videos.some((x) => x.id === v.id);
-                    return { grau, novas: a.novas?.filter((x) => x.id !== v.id), fora: doArquivo ? [...(a.fora ?? []), v.id] : a.fora };
-                  })}
-                >Tirar</button>
-              </li>
-            );
-          })}
-        </ul>
-        {retiradas.length > 0 && (
-          <>
-            <h3>Retiradas por você</h3>
-            <ul className="lista">
-              {retiradas.map((v) => (
-                <li key={v.id}>
-                  <span>{v.nome ?? topico.titulo}<small>{v.canal}</small></span>
-                  <button type="button" className="botao secundario" aria-label={`Devolver ${v.nome ?? topico.titulo}`} onClick={() => editar((a) => ({ fora: a.fora.filter((x) => x !== v.id) }))}>Devolver</button>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        {listas.map((l) => (
+          <Itens key={l.chave} {...l} titulo={lugar} graus={carta.graus} m={atual.aulas[l.chave] ?? {}} editar={(parte) => editar(l.chave, parte)} />
+        ))}
       </section>
 
       <section aria-labelledby="t-textos">
@@ -257,6 +220,69 @@ function Painel({ sessao }) {
   );
 }
 
+function Itens({ originais, nome, lista, titulo, graus, m, editar }) {
+  const itens = aplicar(originais, m);
+  const retiradas = originais.filter((v) => m.fora?.includes(v.id));
+  if (lista && !itens.length && !retiradas.length) return null;
+  const endereco = (id) => `https://www.youtube.com/${lista ? "playlist?list=" : "watch?v="}${id}`;
+
+  return (
+    <>
+      <h3>{itens.length} {nome(itens.length)} em {titulo}</h3>
+      <ul className="lista">
+        {itens.map((v) => {
+          const nova = m.novas?.some((x) => x.id === v.id);
+          return (
+            <li key={v.id}>
+              <span>
+                <a href={endereco(v.id)} target="_blank" rel="noopener noreferrer">{v.nome ?? titulo}</a>
+                <small>{v.canal}{v.min && `, ${v.min} min`}{nova && ", incluída por você"}</small>
+              </span>
+              <select
+                aria-label={`Nível de ${v.nome ?? titulo}`}
+                value={v.grau}
+                onChange={(e) => {
+                  const g = e.target.value;
+                  editar((a) => {
+                    if (nova) return { novas: a.novas.map((x) => (x.id === v.id ? { ...x, grau: g } : x)) };
+                    const { [v.id]: _, ...grau } = a.grau ?? {};
+                    return { grau: originais.find((x) => x.id === v.id).grau === g ? grau : { ...grau, [v.id]: g } };
+                  });
+                }}
+              >
+                {graus.map((g) => <option key={g.id} value={g.id}>{g.nome}</option>)}
+              </select>
+              <button
+                type="button"
+                className="botao secundario"
+                aria-label={`Tirar ${v.nome ?? titulo}`}
+                onClick={() => editar((a) => {
+                  const { [v.id]: _, ...grau } = a.grau ?? {};
+                  const doArquivo = originais.some((x) => x.id === v.id);
+                  return { grau, novas: a.novas?.filter((x) => x.id !== v.id), fora: doArquivo ? [...(a.fora ?? []), v.id] : a.fora };
+                })}
+              >Tirar</button>
+            </li>
+          );
+        })}
+      </ul>
+      {retiradas.length > 0 && (
+        <>
+          <h3>{lista ? "Playlists retiradas" : "Retiradas"} por você</h3>
+          <ul className="lista">
+            {retiradas.map((v) => (
+              <li key={v.id}>
+                <span>{v.nome ?? titulo}<small>{v.canal}</small></span>
+                <button type="button" className="botao secundario" aria-label={`Devolver ${v.nome ?? titulo}`} onClick={() => editar((a) => ({ fora: a.fora.filter((x) => x !== v.id) }))}>Devolver</button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
 function Escolha({ nome, valor, opcoes, mudar }) {
   return (
     <label>
@@ -268,21 +294,22 @@ function Escolha({ nome, valor, opcoes, mudar }) {
   );
 }
 
-function NovaAula({ graus, existe, incluir }) {
+function NovaAula({ graus, soVideo, existe, incluir }) {
   const [erro, setErro] = useState("");
   const [indo, setIndo] = useState(false);
 
   async function enviar(e) {
     e.preventDefault();
     const form = e.currentTarget, dados = new FormData(form);
-    const id = idDoLink(dados.get("link"));
-    if (!id) return setErro("Isso não parece um link de vídeo do YouTube.");
-    if (existe(id)) return setErro("Esta aula já está neste tópico.");
+    const alvo = lerLink(dados.get("link"));
+    if (!alvo) return setErro("Isso não parece um link de vídeo ou de playlist do YouTube.");
+    if (alvo.lista && soVideo) return setErro("Aqui entram só vídeos. Para incluir uma playlist, escolha um tópico.");
+    if (existe(alvo)) return setErro(`Esta ${alvo.lista ? "playlist" : "aula"} já está aqui.`);
     setIndo(true);
     setErro("");
     try {
       const min = Number(dados.get("min"));
-      incluir({ id, ...(await dadosDoVideo(id)), ...(min > 0 && { min }), grau: dados.get("grau") });
+      incluir({ id: alvo.id, ...(await dadosDoYoutube(alvo)), ...(min > 0 && !alvo.lista && { min }), grau: dados.get("grau") }, alvo.lista);
       form.reset();
     } catch (x) {
       setErro(x.message);
@@ -292,10 +319,10 @@ function NovaAula({ graus, existe, incluir }) {
 
   return (
     <form className="campos" onSubmit={enviar}>
-      <label className="largo">Link da aula no YouTube<input type="text" name="link" inputMode="url" autoComplete="off" required /></label>
+      <label className="largo">{soVideo ? "Link do vídeo no YouTube" : "Link do vídeo ou da playlist no YouTube"}<input type="text" name="link" inputMode="url" autoComplete="off" required /></label>
       <label>Nível<select name="grau">{graus.map((g) => <option key={g.id} value={g.id}>{g.nome}</option>)}</select></label>
       <label className="curto">Minutos (opcional)<input type="number" name="min" min="1" max="5999" step="1" /></label>
-      <button type="submit" className="botao" disabled={indo}>{indo ? "Buscando…" : "Incluir aula"}</button>
+      <button type="submit" className="botao" disabled={indo}>{indo ? "Buscando…" : "Incluir"}</button>
       <p role="alert" className="erro">{erro}</p>
     </form>
   );

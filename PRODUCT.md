@@ -19,7 +19,7 @@ O que cada carta tem:
 - Só na carta ITA–IME: resoluções próprias de provas, em PDF e vídeo. É a única parte que será paga (ainda sem pagamento).
 
 ## Área do autor
-`/admin`, sem link no site: incluir, retirar e mudar o nível das aulas de cada tópico e trocar os textos da página inicial. A proteção é a permissão no GitHub, não a tela.
+`/admin`, sem link no site: incluir, retirar e mudar o nível de aulas, playlists e aulões e trocar os textos da página inicial. A proteção é a permissão no GitHub, não a tela.
 
 ## Para quem (suposição, a confirmar)
 Vestibulando de ITA/IME no Brasil, que estuda muitas horas por dia, no computador e no celular.

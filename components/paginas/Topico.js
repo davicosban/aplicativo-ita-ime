@@ -20,7 +20,7 @@ export function Topico({ carta, slug, topico: alvo }) {
       ...g,
       grupos: [
         { titulo: "Aulas avulsas", itens: emOrdem(topico.videos.filter((v) => v.grau === g.id)) },
-        { titulo: "Playlists", itens: emOrdem(topico.playlists.filter((v) => v.grau === g.id)).map((v) => ({ ...v, capa: capas[v.id] })), lista: true },
+        { titulo: "Playlists", itens: emOrdem(topico.playlists.filter((v) => v.grau === g.id)).map((v) => ({ ...v, capa: v.capa ?? capas[v.id] })), lista: true },
       ].filter((x) => x.itens.length),
     }))
     .filter((g) => g.grupos.length);

@@ -6,7 +6,7 @@ import * as mil from "./militares";
 import * as fuv from "./fuvest";
 import * as ene from "./enem";
 import mudancas from "./admin.json";
-import { aplicar, conferir } from "./regras";
+import { aplicar, chavesDe, conferir } from "./regras";
 
 const militar = /\bAFA\b|EFOMM|EsPCEx|Escola Naval|\bEN\b|militar|EEAR|\bESA\b|EsSA/i;
 const deProva = /\bITA\b|\bIME\b/;
@@ -101,14 +101,31 @@ export const originais = {
   },
 };
 
-export const chaves = Object.fromEntries(Object.values(originais).flatMap((c) =>
-  c.materias.flatMap((m) => c.topicos(m.slug).map((t) => [`${c.id}/${m.slug}/${t.slug}`, c.graus.map((g) => g.id)]))));
-const erros = conferir(mudancas, chaves);
+// tudo o que /admin pode mudar em cada carta; "geral" são os aulões de várias matérias
+export const acervo = Object.values(originais).map((c) => ({
+  id: c.id,
+  nome: c.nome,
+  graus: c.graus,
+  materias: [
+    ...c.materias.map((m) => ({ slug: m.slug, nome: m.nome, topicos: c.topicos(m.slug), auloes: c.auloes[m.slug] ?? [] })),
+    { slug: "geral", nome: "Várias matérias", topicos: [], auloes: c.auloes.geral ?? [] },
+  ],
+}));
+
+const erros = conferir(mudancas, chavesDe(acervo));
 if (erros.length) throw new Error(`data/admin.json: ${erros.join("; ")}`);
 
-export const cartas = Object.fromEntries(Object.entries(originais).map(([id, c]) => [id, {
-  ...c,
-  topicos: (materia) => c.topicos(materia)?.map((t) => ({ ...t, videos: aplicar(t.videos, mudancas.aulas[`${id}/${materia}/${t.slug}`]) })),
-}]));
+export const cartas = Object.fromEntries(Object.entries(originais).map(([id, c]) => {
+  const mudar = (lista, chave) => aplicar(lista, mudancas.aulas[`${id}/${chave}`]);
+  return [id, {
+    ...c,
+    topicos: (materia) => c.topicos(materia)?.map((t) => ({
+      ...t,
+      videos: mudar(t.videos, `${materia}/${t.slug}`),
+      playlists: mudar(t.playlists, `${materia}/${t.slug}/playlists`),
+    })),
+    auloes: Object.fromEntries([...new Set([...c.materias.map((m) => m.slug), "geral"])].map((m) => [m, mudar(c.auloes[m] ?? [], `${m}/auloes`)])),
+  }];
+}));
 
 export const novas = [cartas.militares, cartas.fuvest, cartas.enem];
