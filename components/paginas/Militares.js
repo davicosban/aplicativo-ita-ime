@@ -85,6 +85,14 @@ export function Militares({ carta }) {
             <p className="acoes"><Link href="/militares/aulas/auloes" className="botao secundario">Ver os aulões</Link></p>
           </div>
         </section>
+
+        <section aria-labelledby="t-revisao">
+          <h2 id="t-revisao">Revisão</h2>
+          <div>
+            <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
+            <p className="acoes"><Link href="/militares/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/militares/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+          </div>
+        </section>
       </div>
     </>
   );

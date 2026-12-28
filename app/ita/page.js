@@ -63,6 +63,17 @@ export default function Inicio() {
         </div>
       </section>
 
+      <section className="parada" aria-labelledby="t-revisao">
+        <div className="quadro">
+        <h2 id="t-revisao">Revisão</h2>
+        <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
+        <div className="acoes">
+          <Link href="/aulas/formulas" className="botao secundario">Ver as fórmulas</Link>
+          <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
+        </div>
+        </div>
+      </section>
+
       <section className="parada" aria-labelledby="t-res">
         <div className="quadro">
         <h2 id="t-res">Resoluções de prova</h2>

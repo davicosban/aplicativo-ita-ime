@@ -59,7 +59,7 @@
   & .obras li { display: grid; break-inside: avoid; padding: .7rem 0; }
   & .obras li a { font: 550 1.35rem / 1.2 var(--titulo); text-decoration-thickness: 1px; }
   & .obras li span { color: var(--suave); }
-  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5.500rem); }
+  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 20rem), 34%), 1fr)); gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5.500rem); }
   & .dupla h2 { font-size: 1.9rem; margin-bottom: .5rem; }
 
   /* páginas internas: a constelação da matéria sobe no céu, com o título embaixo */

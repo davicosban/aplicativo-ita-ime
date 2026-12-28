@@ -62,6 +62,11 @@ export function Fuvest({ carta }) {
           <p>Aulas de 2 horas ou mais, para revisar a matéria quase toda de uma vez.</p>
           <p className="acoes"><Link href="/fuvest/aulas/auloes" className="botao secundario">Ver os aulões</Link></p>
         </div>
+        <div>
+          <h2>Revisão</h2>
+          <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
+          <p className="acoes"><Link href="/fuvest/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/fuvest/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+        </div>
       </section>
     </>
   );

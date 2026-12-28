@@ -85,7 +85,7 @@
   & .percurso-do-dia a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   & .percurso-do-dia a::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 3px solid #1a1f1c; }
 
-  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); }
+  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 20rem), 34%), 1fr)); gap: 3rem; max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); }
   & .dupla h2 { font-size: 1.9rem; margin-bottom: .5rem; }
 
   /* páginas internas: a placa sobre a planta, com a estação ao lado */
