@@ -6,6 +6,7 @@ export const provasResolvidas = [
   { id: "ita-2026", nome: "ITA 2026, 1ª fase", vest: "ITA", ano: 2026, prova: "fase1", gabarito: "DBECD*ABDEABBADCAEBCDECCAEDBEBEABAACDCCBADCBBBDC", partes: [["matematica", "Matemática", 1, 12], ["fisica", "Física", 13, 24], ["quimica", "Química", 25, 36], ["ingles", "Inglês", 37, 48]] },
   { id: "ita-2025", nome: "ITA 2025, 1ª fase", vest: "ITA", ano: 2025, prova: "fase1", gabarito: "BECDDBAE*DACBABDB*CDABCEBABCBDBACDECCBDBDACEEBCE", partes: [["matematica", "Matemática", 1, 12], ["fisica", "Física", 13, 24], ["quimica", "Química", 25, 36], ["ingles", "Inglês", 37, 48]] },
   { id: "ime-2025-2026", nome: "IME 2025-2026, 1ª fase", vest: "IME", ano: "2025-2026", prova: "fase1", gabarito: "DDCCDEDAACCAACDACDABCBAECCBEDECEBCDEAAD*", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
+  { id: "ime-2024-2025", nome: "IME 2024-2025, 1ª fase", vest: "IME", ano: "2024-2025", prova: "fase1", gabarito: "CEBCDEDDABCBADEACDBAAEBEDDACDCDCACDDEBBE", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
 ];
 
 export const provaResolvida = (vest, ano, prova) => provasResolvidas.find((p) => p.vest === vest && p.ano === ano && (!prova || p.prova === prova));

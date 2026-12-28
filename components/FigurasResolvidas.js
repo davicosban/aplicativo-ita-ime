@@ -180,4 +180,56 @@ const Gangorra = () => (
   </figure>
 );
 
-export const figuras = { quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
+const Engrenagens = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 400 262" role="img" aria-label="Três eixos na mesma horizontal. À esquerda, o disco A, com a massa m pendurada na borda esquerda. No meio, B e C no mesmo eixo; A encosta em B. À direita, D e E no mesmo eixo; C encosta em D. A massa 2m pende da borda direita de E.">
+      <circle className="aro" cx="60" cy="110" r="30" />
+      <circle className="aro" cx="150" cy="110" r="60" /><circle className="aro" cx="150" cy="110" r="30" />
+      <circle className="aro" cx="270" cy="110" r="90" /><circle className="aro" cx="270" cy="110" r="30" />
+      {[60, 150, 270].map((x) => <circle key={x} className="fonte" cx={x} cy="110" r="3" />)}
+      <path className="reta-b" d="M30,110V200M300,110V222" />
+      <circle cx="30" cy="206" r="9" /><circle cx="300" cy="230" r="11" />
+      <text x="60" y="100" textAnchor="middle">A</text><text x="150" y="100" textAnchor="middle">C</text><text x="150" y="160" textAnchor="middle">B</text><text x="270" y="100" textAnchor="middle">E</text><text x="270" y="54" textAnchor="middle">D</text><text x="46" y="212">m</text><text x="320" y="236">2m</text>
+    </svg>
+  </figure>
+);
+
+const Cargas = () => (
+  <figure className="desenho" style={{ maxWidth: "21rem" }}>
+    <svg viewBox="0 0 320 236" role="img" aria-label="Quadrado de lado L. Em cima, duas cargas +q. Embaixo, −q à esquerda e +q à direita. A carga de baixo à direita está presa por um fio que sobe inclinado para a direita até o teto.">
+      <path className="guia" d="M60,40H210V190H60Z" />
+      <path className="parede" d="M250,37H314" />
+      <path className="reta-b" d="M210,190L284,40" />
+      {[[60, 40], [210, 40], [60, 190], [210, 190]].map(([x, y]) => <circle key={x + y} cx={x} cy={y} r="8" />)}
+      <text x="60" y="22" textAnchor="middle">+q</text><text x="210" y="22" textAnchor="middle">+q</text><text x="60" y="218" textAnchor="middle">−q</text><text x="210" y="218" textAnchor="middle">+q</text><text x="135" y="30" textAnchor="middle">L</text><text x="42" y="120" textAnchor="middle">L</text><text x="260" y="130">fio</text>
+    </svg>
+  </figure>
+);
+
+const Trapezio = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 205" role="img" aria-label="Trapézio de altura L que anda para a direita com velocidade u. O lado da direita é inclinado e faz ângulo beta com a horizontal. O vértice de baixo está à distância h do ponto P, de onde sai um objeto com velocidade v, a um ângulo alfa com a horizontal.">
+      <path d="M50,160V50H228.5L165,160Z" />
+      <path className="guia" d="M165,160H412M290,160L402,95.3" />
+      <path className="seta" d={seta(208, 85, 258, 85) + seta(290, 160, 338, 132.3)} />
+      <path d="M193,160A28,28 0 0 0 179,135.8M326,160A36,36 0 0 0 321.2,142" />
+      <circle cx="290" cy="160" r="5" />
+      <text x="32" y="112" textAnchor="middle">L</text><text x="268" y="91">u</text><text x="200" y="144">β</text><text x="228" y="186" textAnchor="middle">h</text><text x="290" y="190" textAnchor="middle">P</text><text x="312" y="122" textAnchor="middle">v</text><text x="336" y="154">α</text>
+    </svg>
+  </figure>
+);
+
+const Cubo = () => (
+  <figure className="desenho" style={{ maxWidth: "19rem" }}>
+    <svg viewBox="0 0 290 236" role="img" aria-label="Cubo com a face ABCD em cima e a face EFGH embaixo. B1 está na aresta AB, perto de A; D1 na aresta AD, perto de A; H1 na aresta GH, perto de G. Os três pontos formam um triângulo que atravessa o cubo.">
+      <path className="guia" d="M100,30V150M100,150H240M100,150L50,210" />
+      <path d="M100,30H240V150L190,210H50V90ZM50,90H190V210M190,90L240,30" />
+      <path className="reta-b" d="M146.7,30L83.3,50L143.3,210Z" />
+      {[[146.7, 30], [83.3, 50], [143.3, 210]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" />)}
+      <text x="92" y="20" textAnchor="middle">A</text><text x="250" y="26">B</text><text x="198" y="106">C</text><text x="32" y="92" textAnchor="middle">D</text><text x="86" y="146" textAnchor="middle">E</text><text x="250" y="156">F</text><text x="200" y="226">G</text><text x="34" y="220" textAnchor="middle">H</text>
+      <text x="150" y="18" textAnchor="middle">B₁</text><text x="60" y="48" textAnchor="middle">D₁</text><text x="143" y="232" textAnchor="middle">H₁</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };

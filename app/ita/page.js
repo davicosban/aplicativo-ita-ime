@@ -94,6 +94,7 @@ export default function Inicio() {
           <li><strong><Link href="/resolucoes/ita-2026">ITA 2026, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
           <li><strong><Link href="/resolucoes/ita-2025">ITA 2025, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
           <li><strong><Link href="/resolucoes/ime-2025-2026">IME 2025-2026, 1ª fase: as 40 questões</Link></strong><span>publicada</span></li>
+          <li><strong><Link href="/resolucoes/ime-2024-2025">IME 2024-2025, 1ª fase: as 40 questões</Link></strong><span>publicada</span></li>
           {resolucoes.map((r) => (
             <li key={r.id}>
               <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>
