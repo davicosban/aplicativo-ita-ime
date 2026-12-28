@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
+import { Feitas } from "@/components/Feitas";
 import { cartas } from "@/data/cartas";
 import { enem, fuvest, militares } from "@/data/exames";
 import { simulados } from "@/data/simulados";
@@ -51,6 +52,8 @@ export default async function Pagina({ params }) {
                         {lista.map((p) => <li key={p.arquivo}><a href={p.arquivo}>{p.nome}</a></li>)}
                       </ul>
                     ) : rotulo === "Provas" && <p key={rotulo}><a href={s.acervo}>Prova na página oficial</a></p>)}
+                    {simulados[carta.id][s.nome]?.anos.some((x) => x.ano === a.ano) && <Link className="cronometrar" href={`${carta.base}/simulado#${encodeURIComponent(s.nome)}/${a.ano}`} aria-label={`Fazer com relógio: ${s.nome} ${a.ano}`}>Fazer com relógio</Link>}
+                    <Feitas carta={carta.id} vest={s.nome} ano={a.ano} />
                   </li>
                 ))}
               </ul>

@@ -12,7 +12,10 @@ import { valido as planoValido } from "./plano";
 const curto = (x) => typeof x === "string" && x.length > 0 && x.length <= 120;
 const inteiro = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
 
-const resultadoValido = (r) => !!r && typeof r === "object" && nomes.some((c) => c.id === r.carta) && curto(r.vest) && curto(r.prova) && inteiro(r.ano, 2100)
+// o IME conta a edição por dois anos: "2025-2026"
+const edicao = (x) => inteiro(x, 2100) || (typeof x === "string" && /^\d{4}-\d{4}$/.test(x));
+
+const resultadoValido = (r) => !!r && typeof r === "object" && nomes.some((c) => c.id === r.carta) && curto(r.vest) && curto(r.prova) && edicao(r.ano)
   && inteiro(r.dia, 1e14) && inteiro(r.gasto, 1e5) && inteiro(r.total, 500) && r.total > 0 && inteiro(r.acertos, r.total);
 
 export const conferidos = (lista) => (Array.isArray(lista) ? lista.filter(resultadoValido) : []).sort((a, b) => b.dia - a.dia);

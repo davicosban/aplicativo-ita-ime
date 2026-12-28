@@ -33,6 +33,16 @@ export function Simulado({ carta = "ita" }) {
   const [id, setId] = useState("");
   const [agora, setAgora] = useState(0);
 
+  // a lista de provas manda para uma edição: /simulado#IME/2025-2026
+  useEffect(() => {
+    let [v, a] = location.hash.slice(1).split("/");
+    try { v = decodeURIComponent(v); } catch {}
+    const achada = Object.hasOwn(vestibulares, v) && vestibulares[v].anos.find((x) => String(x.ano) === a);
+    if (!achada) return;
+    setVest(v);
+    setAno(achada.ano);
+  }, [vestibulares]);
+
   useEffect(() => {
     setAgora(Date.now());
     const t = setInterval(() => setAgora(Date.now()), 500);
