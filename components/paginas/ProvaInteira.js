@@ -31,6 +31,7 @@ function Questao({ q, materia, prova }) {
         <div className="solucao">
           {q.blocos.map((b, i) => <Bloco key={i} b={b} />)}
           <p className="letra">{q.letra ? <>Alternativa <b>{q.letra}</b></> : "Questão anulada"}</p>
+          {q.aviso && <p className="obs-prova">{q.aviso}</p>}
           <p className="depois">
             <Link href={`/aulas/${materia}/${q.topico}`}>Aulas de {topico.titulo}</Link>
             {q.pagina && <Link href={`/resolucoes/${q.pagina}`}>Ver mais detalhada</Link>}

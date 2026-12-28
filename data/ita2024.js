@@ -42,7 +42,7 @@ export const ita2024 = [
         r`A área aparente cai com o quadrado da distância. Então a razão entre as distâncias é $\sqrt{60} \approx 7{,}7$.`,
         r`Meça as órbitas em raios da órbita da Terra. Marte, a $x$ do Sol, fica a $x-1$ da Terra quando está perto e a $x+1$ quando está longe:`, { tex: r`\dfrac{x+1}{x-1} = 7{,}7 \Rightarrow x \approx 1{,}3` },
         r`Pela terceira lei de Kepler, com o período em anos:`, { tex: r`T = 1{,}3^{3/2} \approx 1{,}5` }, "São cerca de 18 meses." ],
-      nota: "O período real de Marte é de uns 23 meses. A conta usa o número de Galileu, que exagera a diferença de tamanho." },
+      aviso: "O período real de Marte é de uns 23 meses. A conta usa o número de Galileu, que exagera a diferença de tamanho." },
     { n: 6, assunto: "Pêndulos e dilatação", topico: "movimento-harmonico-simples", letra: "B",
       enunciado: r`Dois pêndulos simples têm fios de mesmo comprimento e período de 2 s a 10 °C. Os coeficientes de dilatação dos fios são $2\cdot10^{-5}$ e $7\cdot10^{-5}\ \text{°C}^{-1}$. Num dia a 30 °C, depois de quanto tempo eles ficam meio ciclo defasados pela primeira vez?`,
       alternativas: ["17 min", "33 min", "40 min", "66 min", "80 min"],
@@ -124,7 +124,7 @@ export const ita2024 = [
     { n: 17, assunto: "O avesso da pele: narrador", topico: "literatura-brasileira", letra: "B", texto: "Questões 17 a 20: “O avesso da pele”, romance de Jeferson Tenório. Pedro reconstrói a vida do pai, Henrique, um professor negro morto numa abordagem policial em Porto Alegre.",
       enunciado: "Qual alternativa descreve o narrador do romance?",
       alternativas: ["Terceira pessoa, onisciente, que julga as ações das personagens", "Onisciente, que reproduz até pensamentos e memórias das personagens", "Primeira pessoa, que reproduz as próprias memórias e as dos pais", "Primeira pessoa, que reproduz só as próprias memórias e sentimentos", "Segunda pessoa, onisciente, que reproduz só as memórias do pai"],
-      nota: "A letra segue o gabarito oficial. A alternativa C também tem apoio no texto, porque quem conta a história é Pedro, o filho.",
+      aviso: "A letra segue o gabarito oficial. A alternativa C também tem apoio no texto, porque quem conta a história é Pedro, o filho.",
       blocos: [
         "Pedro conta a história falando com o pai, a quem chama de “você”. Mas ele narra cenas que não viu e diz o que o pai, a mãe e outras pessoas **pensavam e lembravam**. Esse saber de tudo é o que se chama de onisciência, e a banca escolheu a B.",
         "A erra porque não é um narrador de fora, em terceira pessoa. D e E erram no “só”: o romance traz memórias de várias personagens." ] },
@@ -133,7 +133,7 @@ export const ita2024 = [
       alternativas: ["O narrador lembra que o pai resistia, mas nunca tinha se perguntado por que era pobre nem por que a polícia o parava tanto", "Para Martha, falar de racismo é o que o fortalece, e o assunto já deveria estar superado", "Ao ouvir a palavra “negritude” pela primeira vez, a personagem percebe que ser negro era mais grave do que imaginava", "Aos dezenove anos, a personagem ainda sabia pouco sobre autoestima e não conseguia encarar alguém por muito tempo", "O filho olha os próprios braços, compara a cor com a do pai e diz que não sabe que cor é aquela"],
       blocos: [
         "Na B, a personagem **recusa** o assunto: para ela, falar de cor só aumenta o preconceito. É o oposto de tomar consciência.",
-        "Nas outras, alguém começa a perceber a própria condição. A A engana, porque diz que o pai “nunca” se perguntou. Mas quem conta já enxerga a relação entre cor, pobreza e polícia." ] },
+        "Nas outras, alguém começa a perceber a própria condição. A alternativa A engana, porque diz que o pai “nunca” se perguntou. Mas quem conta já enxerga a relação entre cor, pobreza e polícia." ] },
     { n: 19, assunto: "“Dina” e O avesso da pele", topico: "interpretacao-de-texto", letra: "D",
       enunciado: "Em “Dina”, o velho não se endireita, porque sabe que só pode parar quando ouvir a ordem. Em “O avesso da pele”, um garoto de catorze anos já aprendeu, pela experiência, a ficar longe das viaturas. Quais afirmações são verdadeiras?",
       itens: ["Em Moçambique ou no Brasil, no passado ou no presente, a população negra, jovem ou idosa, precisa se portar de certo modo para “minimizar” os efeitos do racismo e da dominação.", "Nos dois lugares e tempos, o racismo e a submissão social acontecem a despeito do comportamento da população negra.", "Mulheres negras que se submetem às imposições violentas dos dominadores são poupadas e acabam tendo privilégios."],
@@ -244,7 +244,7 @@ export const ita2024 = [
       enunciado: "Sobre as dificuldades das mulheres coreanas, tudo isto está no texto, exceto:",
       alternativas: ["A Coreia foi a última das nações mais ricas a garantir salários iguais entre os gêneros", "A misoginia ainda é muito presente na sociedade coreana", "A mulher coreana ainda se inspira em modelos ocidentais de emancipação", "A sociedade mantém rigor com padrões de beleza e de comportamento das mulheres", "Permanecem as expectativas sobre os papéis tradicionais dos gêneros"],
       blocos: [
-        "O texto diz que a diferença salarial “is the **highest in the rich world**”. Ou seja, a igualdade ainda não foi garantida. A A afirma que foi.",
+        "O texto diz que a diferença salarial “is the **highest in the rich world**”. Ou seja, a igualdade ainda não foi garantida. A alternativa A diz que foi.",
         "As outras têm apoio: “misogyny surrounds you” (B), a série “Sex and the City” como modelo (C), e “expectations about gender roles, beauty standards… remain pervasive” (D e E)." ] },
     { n: 36, assunto: "Compreensão do texto", topico: "leitura", letra: "B",
       enunciado: "Segundo o sexto e o sétimo parágrafos, qual foi o estopim das manifestações de rua contra o sexismo na Coreia?",
@@ -423,7 +423,7 @@ export const ita2024 = [
       enunciado: "Quais afirmações são corretas?",
       itens: ["O ácido acético reage melhor com o 2-propanol que com o 2-metil-2-propanol.", r`O 2-butino com $\text{KMnO}_4$ em meio ácido, a quente, forma principalmente aldeídos.`, "Reduzir o fenol a ciclo-hexanol exige condições mais enérgicas que reduzi-lo a benzeno."],
       alternativas: ["Apenas I e II", "Apenas I, II e III", "Apenas I e III", "Apenas II", "Apenas III"],
-      nota: "A III segue o gabarito oficial. A comparação depende dos reagentes escolhidos em cada redução.",
+      aviso: "A III segue o gabarito oficial. A comparação depende dos reagentes escolhidos em cada redução.",
       blocos: [{ afirmacoes: [
         ["I", V, "Na esterificação, o álcool ataca a carboxila. No 2-metil-2-propanol, terciário, os grupos em volta do OH atrapalham mais."],
         ["II", F, "Nessas condições, a ligação tripla se quebra e a oxidação vai até o fim: formam-se ácidos carboxílicos. Aqui, 2 mols de ácido acético."],

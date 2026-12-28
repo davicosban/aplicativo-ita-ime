@@ -375,12 +375,18 @@
 /* a aula aberta ocupa a linha toda */
 @media (min-width: 601px) { .videos figure:has(iframe) { grid-column: 1 / -1; } .videos iframe { max-height: calc(100vh - 9rem); } }
 :root[data-tema="escuro"] [data-carta="fuvest"] [data-b="1"] { --b: color-mix(in srgb, var(--curva) 38%, var(--folha)); }
-.abas-resolucoes { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.15rem; font-weight: 700; }
-.abas-resolucoes a { margin-bottom: -2px; padding: .7rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
+.abas-resolucoes { display: flex; flex-wrap: wrap; gap: 0 2.75rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.15rem; font-weight: 700; }
+.abas-resolucoes > div { display: flex; align-items: baseline; gap: 1.1rem; }
+.abas-resolucoes > div > span { color: var(--suave); font-weight: 500; }
+.abas-resolucoes ul { display: flex; gap: 1.1rem; margin: 0 0 -2px; padding: 0; list-style: none; }
+.abas-resolucoes a { display: block; padding: .7rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
 .abas-resolucoes a[aria-current] { border-color: var(--estrada); }
+@media (min-width: 1100px) { .abas-resolucoes { justify-content: space-between; } }
 @media (max-width: 560px) {
-  .abas-resolucoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; border: 0; font-size: 1rem; }
-  .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; margin: 0; padding: .4rem; border: 1px solid var(--borda); text-align: center; }
-  .abas-resolucoes a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .abas-resolucoes { display: grid; gap: .9rem; border: 0; font-size: 1rem; }
+  .abas-resolucoes > div { display: grid; gap: .35rem; }
+  .abas-resolucoes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 0; }
+  .abas-resolucoes > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; padding: .4rem; border: 1px solid var(--borda); text-align: center; }
   .abas-resolucoes a[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 }

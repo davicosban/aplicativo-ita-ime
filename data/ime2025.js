@@ -162,7 +162,7 @@ export const ime2025 = [
     { n: 21, assunto: "Efeito Doppler", topico: "ondulatoria", letra: "A",
       enunciado: r`Uma fonte sonora é lançada do ponto 1 e cai no ponto 5, no mesmo nível, numa parábola. O ponto 3 é o mais alto, e 2 e 4 estão na mesma altura. O observador está no chão, bem embaixo do ponto 3. A fonte emite $f_f$ e é muito mais lenta que o som. Como se comparam as frequências ouvidas quando ela passa por cada ponto?`,
       alternativas: [r`$f_1 \ge f_2 \ge f_3 = f_f$ $\ge f_4 \ge f_5$`, r`$f_1 = f_5 \ge f_2 = f_4$ $\ge f_3 = f_f$`, r`$f_1 = f_5 \le f_2 = f_4$ $\le f_3 = f_f$`, r`$f_1 \ge f_2 \ge f_3$ $\ge f_4 \ge f_5 \ge f_f$`, r`$f_1 = f_5 \le f_3 = f_f$ $\le f_2 = f_4$`],
-      nota: "A comparação vale para trajetórias como a da figura da prova, que não são altas demais. Num lançamento quase vertical, a fonte já se afastaria no ponto 2.",
+      aviso: "A comparação vale para trajetórias como a da figura da prova, que não são altas demais. Num lançamento quase vertical, a fonte já se afastaria no ponto 2.",
       blocos: [
         "O que muda a frequência é a parte da velocidade na direção do observador. Aproximando, o som fica mais agudo; afastando, mais grave.",
         r`**Ponto 3.** A velocidade é horizontal, e o observador está na vertical. A fonte não se aproxima nem se afasta: $f_3 = f_f$.`,

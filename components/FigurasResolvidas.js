@@ -248,4 +248,75 @@ const Sombra = () => (
   </figure>
 );
 
-export const figuras = { sombra: Sombra, engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
+// resistor entre dois pontos: retângulo no meio, com o valor ao lado (dx, dy)
+const Resistor = ({ de: [a, b], ate: [c, d], valor, dx = 0, dy = -14 }) => {
+  const x = (a + c) / 2, y = (b + d) / 2, m = Math.hypot(c - a, d - b), u = (c - a) / m, v = (d - b) / m, l = 17;
+  return (
+    <>
+      <path d={`M${a},${b}L${f1(x - l * u)},${f1(y - l * v)}M${f1(x + l * u)},${f1(y + l * v)}L${c},${d}`} />
+      <path d={`M${-l},-7H${l}V7H${-l}Z`} transform={`translate(${x} ${y}) rotate(${f1((Math.atan2(v, u) * 180) / Math.PI)})`} />
+      <text x={x + dx} y={y + dy} textAnchor="middle">{valor}</text>
+    </>
+  );
+};
+const Circuito = () => {
+  const e = [30, 80], d = [450, 80], t = [240, 80], b = [240, 300], me = [135, 190], md = [345, 190], be = [30, 300], bd = [450, 300];
+  return (
+    <figure className="desenho">
+      <svg className="largo" viewBox="0 0 480 330" role="img" aria-label="Circuito com eixo de simetria vertical na fonte de 12 volts. De cada lado: 1 ohm do polo de cima ao canto, 3 ohms do canto ao nó do meio, 12 ohms do polo de cima ao nó do meio, 2 ohms do nó do meio ao canto de baixo, 4 ohms do canto ao polo de baixo e 30 ohms do nó do meio ao polo de baixo. Um resistor de 10 ohms liga os dois cantos de cima.">
+        <path d="M30,80V25H223M257,25H450V80M223,18H257V32H223ZM240,80V180M240,200V300M218,180H262M228,200H252" />
+        <text x="240" y="54" textAnchor="middle">10</text><text x="254" y="222">12 V</text>
+        <Resistor de={t} ate={e} valor="1" /><Resistor de={t} ate={d} valor="1" />
+        <Resistor de={e} ate={me} valor="3" dx={-24} dy={12} /><Resistor de={d} ate={md} valor="3" dx={24} dy={12} />
+        <Resistor de={t} ate={me} valor="12" dx={-26} dy={0} /><Resistor de={t} ate={md} valor="12" dx={26} dy={0} />
+        <Resistor de={me} ate={be} valor="2" dx={-22} dy={-4} /><Resistor de={md} ate={bd} valor="2" dx={22} dy={-4} />
+        <Resistor de={be} ate={b} valor="4" dy={27} /><Resistor de={bd} ate={b} valor="4" dy={27} />
+        <Resistor de={me} ate={b} valor="30" dx={-26} dy={12} /><Resistor de={md} ate={b} valor="30" dx={26} dy={12} />
+        {[e, d, t, b, me, md].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" />)}
+      </svg>
+    </figure>
+  );
+};
+const Estrutura = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 300" role="img" aria-label="Triângulo retângulo de barras preso a uma parede à esquerda. A está em cima, B embaixo e C à direita de B. A distância AB é 3 metros, e BC, 4 metros. O campo elétrico aponta para baixo.">
+      <path className="parede" d="M50,20V260" />
+      <path d="M54,40H80M54,220H80" />
+      <path d="M80,40V220H320Z" style={{ strokeWidth: 5 }} />
+      <circle cx="320" cy="220" r="13" /><circle cx="80" cy="40" r="5" /><circle cx="80" cy="220" r="5" />
+      <text x="92" y="36">A</text><text x="62" y="250">B</text><text x="342" y="226">C</text>
+      <text x="92" y="136">3 m</text><text x="190" y="250" textAnchor="middle">4 m</text>
+      <path className="seta" d={seta(290, 50, 290, 110)} /><text x="304" y="86">E</text>
+    </svg>
+  </figure>
+);
+const LenteEspelho = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 520 230" role="img" aria-label="Da esquerda para a direita, sobre o eixo: objeto, imagem c, lente, imagem a, espelho e imagem b. Da lente ao espelho são 18 metros, e do espelho à imagem b, 6 metros. O objeto e c apontam para baixo; a e b, para cima.">
+      <path className="eixo" d="M10,110H510" />
+      <path d={seta(140, 110, 140, 25) + seta(140, 110, 140, 195)} />
+      <path className="parede" d="M392,30V190" />
+      <path className="seta" d={seta(56, 110, 56, 160)} />
+      <path d={seta(73, 110, 73, 150) + seta(308, 110, 308, 70) + seta(476, 110, 476, 70)} />
+      <text x="50" y="98" textAnchor="middle">objeto</text><text x="86" y="172" textAnchor="middle">c</text><text x="308" y="58" textAnchor="middle">a</text><text x="476" y="58" textAnchor="middle">b</text>
+      <text x="152" y="34">lente</text><text x="380" y="24" textAnchor="middle">espelho</text>
+      <path className="eixo" d="M140,204V216M392,204V216M476,204V216M140,210H476" />
+      <text x="266" y="234" textAnchor="middle">18 m</text><text x="434" y="234" textAnchor="middle">6 m</text>
+    </svg>
+  </figure>
+);
+const Casca = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 460 260" role="img" aria-label="Casca esférica de raio interno a e externo 2a, com a carga menos Q no centro. A partícula de carga mais q está sobre o eixo x, a 3a do centro, do lado de fora, na direção de um túnel que atravessa a casca.">
+      <path className="vidro" fillRule="evenodd" style={{ fill: "currentColor", stroke: "none" }} d="M160,115a100,100 0 1,0 200,0a100,100 0 1,0 -200,0ZM210,115a50,50 0 1,0 100,0a50,50 0 1,0 -100,0Z" />
+      <circle className="aro" cx="260" cy="115" r="100" /><circle className="aro" cx="260" cy="115" r="50" />
+      <path className="eixo" d="M20,115H450" /><path d="M160,108H211M160,122H211" />
+      <circle cx="260" cy="115" r="8" /><circle cx="110" cy="115" r="6" />
+      <text x="104" y="98" textAnchor="middle">+q</text><text x="260" y="98" textAnchor="middle">−Q</text>
+      <path className="guia" d="M110,122V232M160,122V232M210,122V232" />
+      <text x="106" y="252" textAnchor="middle">−3a</text><text x="160" y="252" textAnchor="middle">−2a</text><text x="212" y="252" textAnchor="middle">−a</text><text x="444" y="104" textAnchor="middle">x</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { circuito: Circuito, estrutura: Estrutura, lente: LenteEspelho, casca: Casca, sombra: Sombra, engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
