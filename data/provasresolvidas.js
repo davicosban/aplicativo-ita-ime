@@ -10,6 +10,7 @@ export const provasResolvidas = [
   { id: "ime-2025-2026", nome: "IME 2025-2026, 1ª fase", vest: "IME", ano: "2025-2026", prova: "fase1", gabarito: "DDCCDEDAACCAACDACDABCBAECCBEDECEBCDEAAD*", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
   { id: "ime-2024-2025", nome: "IME 2024-2025, 1ª fase", vest: "IME", ano: "2024-2025", prova: "fase1", gabarito: "CEBCDEDDABCBADEACDBAAEBEDDACDCDCACDDEBBE", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
   { id: "ime-2023-2024", nome: "IME 2023-2024, 1ª fase", vest: "IME", ano: "2023-2024", prova: "fase1", gabarito: "AAEBDEB*CDDCACEECCEDDDABCBADBEADDCEEBABE", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
+  { id: "ime-2022-2023", nome: "IME 2022-2023, 1ª fase", vest: "IME", ano: "2022-2023", prova: "fase1", gabarito: "BBDDDAEBABBCABAECCCBBADBEBBCD*DCDEECBAE*", partes: [["matematica", "Matemática", 1, 15], ["fisica", "Física", 16, 30], ["quimica", "Química", 31, 40]] },
 ];
 
 export const provaResolvida = (vest, ano, prova) => provasResolvidas.find((p) => p.vest === vest && p.ano === ano && (!prova || p.prova === prova));
