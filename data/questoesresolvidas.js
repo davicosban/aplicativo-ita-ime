@@ -5,6 +5,7 @@ import { ime2023 } from "./ime2023";
 import { ime2024 } from "./ime2024";
 import { ime2025 } from "./ime2025";
 import { ime2026 } from "./ime2026";
+import { ita2020 } from "./ita2020";
 import { ita2021 } from "./ita2021";
 import { ita2022 } from "./ita2022";
 import { ita2023 } from "./ita2023";
@@ -23,6 +24,7 @@ export const questoesResolvidas = [
   { id: "ita-2023", nome: "ITA 2023", questoes: ita2023 },
   { id: "ita-2022", nome: "ITA 2022", questoes: ita2022 },
   { id: "ita-2021", nome: "ITA 2021", questoes: ita2021 },
+  { id: "ita-2020", nome: "ITA 2020", questoes: ita2020 },
   { id: "ime-2025-2026", nome: "IME 2025-2026", questoes: ime2026 },
   { id: "ime-2024-2025", nome: "IME 2024-2025", questoes: ime2025 },
   { id: "ime-2023-2024", nome: "IME 2023-2024", questoes: ime2024 },
