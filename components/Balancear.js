@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { balancear, conferir, equacoes, feitasValidas } from "@/data/balancear";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
@@ -20,6 +20,12 @@ export function Balancear() {
   const [conta, setConta] = useState(null); // resultado da conferência
   const [vista, setVista] = useState(false);
   const quadro = useRef(null);
+
+  // o endereço pode trazer o tipo: #redox
+  useEffect(() => {
+    const k = equacoes.findIndex((x) => x.id === location.hash.slice(1));
+    if (k > 0) setG(k);
+  }, []);
 
   const grupo = equacoes[g];
   const e = grupo.lista[i];

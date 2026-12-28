@@ -7,6 +7,7 @@ import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Troca } from "@/components/Troca";
 import { formulasDe } from "@/data/formulas";
+import { baralhosDaMateria } from "@/data/pratica";
 import { temRedacao } from "@/data/redacao";
 
 export function Materia({ carta, slug }) {
@@ -73,6 +74,7 @@ export function Materia({ carta, slug }) {
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/balanceamento`} className="botao secundario">Treinar balanceamento</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
+          {baralhosDaMateria[slug]?.map(([nome, id]) => <Link key={id} href={`${base}/aulas/fichas/${id}`} className="botao secundario">{nome}</Link>)}
         </p>
       </div>
     </>

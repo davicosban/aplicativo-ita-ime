@@ -57,6 +57,12 @@ export function Contas({ tipo = "contas" }) {
   const titulo = useRef(null);
   const quadro = useRef(null);
 
+  // o endereço pode trazer o assunto: #cinematica
+  useEffect(() => {
+    const h = location.hash.slice(1);
+    if (lista.some((a) => a.id === h)) setId(h);
+  }, [lista]);
+
   const correndo = vez && !vez.fim;
   useEffect(() => {
     if (!correndo) return;
