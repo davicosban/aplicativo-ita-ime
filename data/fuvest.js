@@ -1281,6 +1281,20 @@ export const aulas = {
      "canal": "Aqui Tem Química",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "B9vpbIbsg9A",
+     "nome": "QUÍMICA AMBIENTAL | QUER QUE DESENHE | DESCOMPLICA",
+     "canal": "Descomplica",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "BPUInI_lq9E",
+     "nome": "Aula 15 - Chuva ácida e Efeito estufa.",
+     "canal": "Vem de química bb",
+     "min": 25,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1407,6 +1421,76 @@ export const aulas = {
      "canal": "Fuvestibular",
      "min": 13,
      "grau": "vestibular"
+    },
+    {
+     "id": "qw0nCGTXEOM",
+     "nome": "ORGANELAS CITOPLASMÁTICAS - Resumo | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 21,
+     "grau": "base"
+    },
+    {
+     "id": "_tVQA1onYCI",
+     "nome": "Resumão do Vitão -  Citologia - Membrana Plasmática - Transporte + 8 exercícios ENEM FUVEST",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 37,
+     "grau": "vestibular"
+    },
+    {
+     "id": "XJQrtPRKukk",
+     "nome": "TRANSPORTE ATRAVÉS DA MEMBRANA PLASMÁTICA - Mapa Mental | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 17,
+     "grau": "vestibular"
+    },
+    {
+     "id": "you08pxTph4",
+     "nome": "Respiração celular x Fotossíntese (Mitocôndria e Cloroplasto) - Aula 24 - Módulo 1: Biologia Celular",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 8,
+     "grau": "vestibular"
+    },
+    {
+     "id": "gpBfwqUhO1Q",
+     "nome": "13 Fotossíntese x Respiração - Biologia Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "z1C3kJ9CES4",
+     "nome": "Resolução de Questões - Citologia - Fuvest 2022",
+     "canal": "Rennólogia",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "_zqtOZ_o2UA",
+     "nome": "CITOLOGIA na Prova Fuvest 2020 Questão 01 -lista 30",
+     "canal": "BIOLOGIA NA VEIA COM PROF. GIAN BRITO",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "YzUsp4HcWpU",
+     "nome": "QUESTÃO_FUVEST_ETE_2022_TRANSPORTE ATIVO_BOMBA DE SÓDIO_POTÁSSIO",
+     "canal": "Prof. Martins Bio",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "Tki-C5PCMEw",
+     "nome": "Fotossíntese e Respiração - FUVEST 2026 Parte 1",
+     "canal": "Prof. Lucas Bio",
+     "min": 15,
+     "grau": "prova"
+    },
+    {
+     "id": "410W4EDs2gU",
+     "nome": "Fuvest 2027 – Questão 47 resolvida | Biologia: Elodea no escuro e respiração",
+     "canal": "Vestibular USP Questão a Questão",
+     "min": 8,
+     "grau": "prova"
     }
    ]
   },
@@ -1757,6 +1841,76 @@ export const aulas = {
      "canal": "Biologia com Prof. Cabelo",
      "min": 52,
      "grau": "vestibular"
+    },
+    {
+     "id": "JtKC6lVP5Dc",
+     "nome": "Cordados: Introdução - Aula 26 - Módulo VI: Zoologia | Prof. Guilherme",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "p8tsRcZr4xo",
+     "nome": "MOLUSCOS E ANELÍDEOS - ZOOLOGIA I Prof. Louise Medeiros",
+     "canal": "Biolu - Biologia Fácil",
+     "min": 14,
+     "grau": "base"
+    },
+    {
+     "id": "Q4yVa7YC5IM",
+     "nome": "PEIXES - CORDADOS VERTEBRADOS | Biologia com Samuel Cunha",
+     "canal": "Biologia com Samuel Cunha",
+     "min": 36,
+     "grau": "vestibular"
+    },
+    {
+     "id": "uTmsANBcUhU",
+     "nome": "Artrópodes (Parte 1) - Aula 20 - Módulo VI: Zoologia | Prof. Guilherme",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "ppQK-ZHWxc4",
+     "nome": "ZOOLOGIA 13 - CORDADOS: INTRODUÇÃO",
+     "canal": "Prof. Tiago Brigido",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "rLrN3jAUtqw",
+     "nome": "38 Vertebrados - Biologia Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 12,
+     "grau": "vestibular"
+    },
+    {
+     "id": "gmCxGVMgAZo",
+     "nome": "Sistemática 10 - Animais Vertebrados",
+     "canal": "Professor Filippo Giovanelli",
+     "min": 37,
+     "grau": "vestibular"
+    },
+    {
+     "id": "GVR3YuqPDBY",
+     "nome": "FUVEST 2024 - A partir do cladograma apresentado, que expressa algumas relações filogenéticas...",
+     "canal": "biolopes",
+     "min": 6,
+     "grau": "prova"
+    },
+    {
+     "id": "FXFOkgs3JjE",
+     "nome": "FUVEST 2024 - Um sino de vidro claro, uma ampola cristalina e contrátil, uma ampola cristalina...",
+     "canal": "biolopes",
+     "min": 10,
+     "grau": "prova"
+    },
+    {
+     "id": "1kzpDlW5zug",
+     "nome": "FUVEST 2025   Dentre os animais invertebrados, alguns grupos apresentam o sistema circulatório fecha",
+     "canal": "biolopes",
+     "min": 8,
+     "grau": "prova"
     }
    ]
   },
@@ -2130,6 +2284,55 @@ export const aulas = {
      "nome": "Resumo América Colonial, África e Idade Moderna (1400-1700) (História para Fuvest - Segunda Fase)",
      "canal": "Rafael Deangelo",
      "min": 143,
+     "grau": "prova"
+    },
+    {
+     "id": "xsN60s72XBs",
+     "nome": "Absolutismo e Mercantilismo | DEIXA QUE EU DESENHO",
+     "canal": "Gabriel Rocha",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "0oE4HjzDowY",
+     "nome": "ABSOLUTISMO em 8 MINUTOS | Resumo para o ENEM",
+     "canal": "Toda Matéria",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "5qI4Q7X2CtQ",
+     "nome": "19 O Renascimento II - História Geral Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "fUv6R321KJk",
+     "nome": "24 Absolutismo I - História Geral Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "fudnuDgPKfI",
+     "nome": "Aula 04 -  Renascimentos (Renascimento, Reforma, Absolutismo)",
+     "canal": "Emerson PF",
+     "min": 44,
+     "grau": "vestibular"
+    },
+    {
+     "id": "ja5jKON9tGU",
+     "nome": "Reta Final FUVEST - História Moderna e Contemporânea",
+     "canal": "Eduardo Baez",
+     "min": 31,
+     "grau": "prova"
+    },
+    {
+     "id": "ziD_VpXAzqE",
+     "nome": "Reforma Religiosa (PARTE 1): causas da Reforma Protestante + Exercício da FUVEST",
+     "canal": "Ricardo Posso Professor de História",
+     "min": 25,
      "grau": "prova"
     }
    ]
@@ -2738,6 +2941,48 @@ export const aulas = {
      "canal": "Pedro Assaad | ENEM 2027",
      "min": 42,
      "grau": "vestibular"
+    },
+    {
+     "id": "cQK1MUB9BiQ",
+     "nome": "Principais BIOMAS Brasileiros - Resumo Ilustrado",
+     "canal": "geo ilustrada",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "ujSoitPLuI0",
+     "nome": "AULA DOMÍNIOS MORFOCLIMÁTICOS BRASILEIROS - AMAZÔNIA, CAATINGA, PRADARIA, CERRADO, ARAUCÁRIAS",
+     "canal": "Quadro Livre",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "355-U-T3w0w",
+     "nome": "Domínios Morfoclimáticos (Parte 1) - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 17,
+     "grau": "vestibular"
+    },
+    {
+     "id": "3vyRz6vGxto",
+     "nome": "Biomas Brasileiros |Geografia | Aula completa |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 32,
+     "grau": "vestibular"
+    },
+    {
+     "id": "SlMhRTP2eL0",
+     "nome": "Biomas e domínios morfoclimáticos | Por que o Cerrado some sem ninguém ver? | Geografia ENEM",
+     "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
+     "min": 18,
+     "grau": "vestibular"
+    },
+    {
+     "id": "y8sCkIE7h_E",
+     "nome": "Climograma - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 16,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2779,6 +3024,48 @@ export const aulas = {
      "canal": "Terra Negra",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "NQzaKbOoB9A",
+     "nome": "Demografia e migrações no Brasil",
+     "canal": "Herbert Miguel",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "UtKfMDgu3A4",
+     "nome": "Migração - Geobrasil",
+     "canal": "Geobrasil",
+     "min": 18,
+     "grau": "vestibular"
+    },
+    {
+     "id": "1SRFpCu58M8",
+     "nome": "Migração: Aspectos Fundamentais - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 16,
+     "grau": "vestibular"
+    },
+    {
+     "id": "xBwb8Gh14Y4",
+     "nome": "Pirâmide Etária - Geobrasil",
+     "canal": "Geobrasil",
+     "min": 14,
+     "grau": "vestibular"
+    },
+    {
+     "id": "ic-TRvHi6ew",
+     "nome": "Migrações e Refugiados no Brasil: quem atravessa a fronteira e por quê? | Geografia ENEM",
+     "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "54fJgs4ir9M",
+     "nome": "Transição Demográfica e Pirâmide Etária: por que o Brasil está ficando velho? | Geografia ENEM",
+     "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
+     "min": 13,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2813,6 +3100,20 @@ export const aulas = {
      "canal": "Respeita a Geografia - Concursos",
      "min": 9,
      "grau": "prova"
+    },
+    {
+     "id": "b8JcshKU-Qg",
+     "nome": "QUESTÃO : URBANIZAÇÃO - GEOBRASIL {PROF. RODRIGO RODRIGUES}",
+     "canal": "Geobrasil",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "4sw8bm1LIjk",
+     "nome": "Questões Urbanização | Vestibular da FUVEST 2023 | GabaritaGeo",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 22,
+     "grau": "prova"
     }
    ]
   },
@@ -2840,6 +3141,48 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 62,
      "grau": "vestibular"
+    },
+    {
+     "id": "1t13KjJqd-Y",
+     "nome": "| Agricultura no Brasil| Agronegócio | Agricultura familiar| Geografia| ENEM",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "6MRVez_6poc",
+     "nome": "Agricultura Brasileira - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 11,
+     "grau": "vestibular"
+    },
+    {
+     "id": "4ih6GCoYi1M",
+     "nome": "Tudo sobre Agricultura no Brasil | Geografia | PARA NOTA MÁXIMA |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 48,
+     "grau": "vestibular"
+    },
+    {
+     "id": "nMzZX5ND1gA",
+     "nome": "Questão agrária e agrícola brasileira",
+     "canal": "Já Passei Online",
+     "min": 12,
+     "grau": "vestibular"
+    },
+    {
+     "id": "0Jix-DjbpoQ",
+     "nome": "Fuvest 2023 | Resumo Agricultura no Brasil | GabaritaGeo",
+     "canal": "Prof. JeanGrafia | GabaritaGeo |",
+     "min": 26,
+     "grau": "prova"
+    },
+    {
+     "id": "eeg7-E7FNto",
+     "nome": "LIVE REVISÃO FUVEST - AGRICULTURA DO BRASIL",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 44,
+     "grau": "prova"
     }
    ]
   },
@@ -2881,6 +3224,20 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo |",
      "min": 10,
      "grau": "prova"
+    },
+    {
+     "id": "FTAL49DZk_A",
+     "nome": "Fontes de Energia - Renováveis e não renováveis (Eolica, Solar, biomassa, Hidraulica)",
+     "canal": "geo ilustrada",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "IikKwQ24C8k",
+     "nome": "Matriz Energética e Elétrica do Brasil: de onde vem a luz da sua casa? | Geografia ENEM",
+     "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
+     "min": 22,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3066,7 +3423,22 @@ export const aulas = {
    "de": [
     "Figuras de linguagem"
    ],
-   "videos": []
+   "videos": [
+    {
+     "id": "OYtqy3Tzm_8",
+     "nome": "Superaulas Fuvest e Unicamp 2012 - 07.11 - Português - Linguagem Figurada - Professor Carreira",
+     "canal": "Estadão",
+     "min": 33,
+     "grau": "prova"
+    },
+    {
+     "id": "Gnae1kNTX9c",
+     "nome": "Fuvest 2027 – Questão 19 resolvida | Português: metonímia e ampliação",
+     "canal": "Vestibular USP Questão a Questão",
+     "min": 8,
+     "grau": "prova"
+    }
+   ]
   },
   {
    "titulo": "Interpretação de texto",
@@ -3626,6 +3998,48 @@ export const aulas = {
      "canal": "FPTV | Fernanda Pessoa TV",
      "min": 73,
      "grau": "prova"
+    },
+    {
+     "id": "w1TbQEPP020",
+     "nome": "Aprenda TODOS os Tempos Verbais em Inglês em Menos de 30 Minutos! | Teacher Elza",
+     "canal": "Teacher Elza",
+     "min": 17,
+     "grau": "base"
+    },
+    {
+     "id": "UV2sTEwjuIU",
+     "nome": "Todos os tempos verbais em Inglês fácil - ( Aula de Inglês )",
+     "canal": "Julika M. Explica",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "nuPzhjBhb8U",
+     "nome": "ENTENDA TUDO sobre as CONDITIONALS em INGLÊS [If Clauses]",
+     "canal": "Cintya Sabino",
+     "min": 15,
+     "grau": "vestibular"
+    },
+    {
+     "id": "JX0zj3aSsDk",
+     "nome": "Condicionais 0, 1, 2 e 3. completo!",
+     "canal": "Inglês Informal",
+     "min": 10,
+     "grau": "vestibular"
+    },
+    {
+     "id": "YAPWf9H132w",
+     "nome": "Simple Conditional [Exercises] - Professor Jomar - English Grammar - Theory and Exercises",
+     "canal": "EFA [English For All] - by Professor Jomar",
+     "min": 23,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Wk0zwljzsqk",
+     "nome": "IF-CLAUSES Exercícios",
+     "canal": "Foco AprovAção",
+     "min": 7,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3731,6 +4145,34 @@ export const aulas = {
      "canal": "Mapa De Estudo",
      "min": 23,
      "grau": "prova"
+    },
+    {
+     "id": "4VzqshtvrcE",
+     "nome": "Filosofia Antiga | Períodos da História da Filosofia - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "0GzM4BYwGOg",
+     "nome": "Sócrates, Platão e Aristóteles (Filosofia) - Pergunta Pro Toid",
+     "canal": "Pergunta Pro Toid",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "ZwX3UVW19Rw",
+     "nome": "Filosofia - Platão e Aristóteles - Oficina do Estudante",
+     "canal": "TV Oficina",
+     "min": 15,
+     "grau": "vestibular"
+    },
+    {
+     "id": "MjImpk9XXeE",
+     "nome": "71 – Do filosofar platônico à Filosofia aristotélica (Aristóteles) - História da Filosofia Antiga",
+     "canal": "Filosofia com Willian Godoi",
+     "min": 38,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3771,6 +4213,41 @@ export const aulas = {
      "nome": "FUVEST 2027: TUDO SOBRE FILOSOFIA MEDIEVAL E MODERNA",
      "canal": "Mapa De Estudo",
      "min": 24,
+     "grau": "prova"
+    },
+    {
+     "id": "_Rk7yRwrpQA",
+     "nome": "Contratualismo | Filosofia | QUER QUE DESENHE?",
+     "canal": "Descomplica",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "nA9XUaFd3iw",
+     "nome": "Filosofia: Descartes, Locke e Kant",
+     "canal": "Curso Exatas",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "8t2545nxRSg",
+     "nome": "Filosofia Moderna - Racionalismo (Descartes e Spinoza)",
+     "canal": "Guiga Marchi",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "o0nzrUSXQfQ",
+     "nome": "Como Hobbes cai no enem? Guia completo",
+     "canal": "Maxmillan Sales",
+     "min": 33,
+     "grau": "vestibular"
+    },
+    {
+     "id": "OfiZJOgzDrg",
+     "nome": "OS RACIONALISTAS | DESCARTES | ESPINOSA | LEIBNIZ | ENEM | FUVEST",
+     "canal": "5 MINUTOS DE FILOSOFIA",
+     "min": 7,
      "grau": "prova"
     }
    ]
@@ -3847,6 +4324,76 @@ export const aulas = {
      "canal": "Partiu Universidade",
      "min": 42,
      "grau": "vestibular"
+    },
+    {
+     "id": "UG6PTnPpYrM",
+     "nome": "TEORIA DO TRABALHO: DURKHEIM, MARX E WEBER | Resumo de Sociologia Enem. Anna Amorim",
+     "canal": "Curso Enem Gratuito",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "N6FSOCflYMc",
+     "nome": "MOVIMENTOS SOCIAIS | Resumo de Sociologia para o Enem",
+     "canal": "Curso Enem Gratuito",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "3VQXVcPLTdY",
+     "nome": "Movimentos Sociais",
+     "canal": "Partiu Universidade",
+     "min": 19,
+     "grau": "vestibular"
+    },
+    {
+     "id": "s7mJRTWBiW4",
+     "nome": "DURKHEIM, WEBER e MARX - Os Clássicos da Sociologia - Teoria do Trabalho",
+     "canal": "Me Julga - Cíntia Brunelli",
+     "min": 10,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Ag2K2cjYJ30",
+     "nome": "O TRABALHO EM MARX,WEBER E DURKHEIM",
+     "canal": "Doxa e Episteme",
+     "min": 12,
+     "grau": "vestibular"
+    },
+    {
+     "id": "5gIQ1RDa_Wc",
+     "nome": "Resolução Comentada da FUVEST 2024 - 1ª Fase - Sociologia e Filosofia",
+     "canal": "ObjetivoOficial",
+     "min": 18,
+     "grau": "prova"
+    },
+    {
+     "id": "2RUiqgNYBWU",
+     "nome": "Premonição FUVEST 2026 1ª Fase  - Sociologia - Prof. Alê Lopes",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 94,
+     "grau": "prova"
+    },
+    {
+     "id": "sireAOEP17Y",
+     "nome": "Correção FUVEST 2026 | Sociologia e Filosofia",
+     "canal": "Plataforma AZ",
+     "min": 12,
+     "grau": "prova"
+    },
+    {
+     "id": "vmBiKvO0qfU",
+     "nome": "Fuvest 2027 – Questão 11 resolvida | Sociologia: jornada 6x1 e Marx",
+     "canal": "Vestibular USP Questão a Questão",
+     "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "NBA1UgyCEeI",
+     "nome": "FUVEST 2027 - Como as relações de trabalho se transformam?",
+     "canal": "Learny",
+     "min": 7,
+     "grau": "prova"
     }
    ]
   }

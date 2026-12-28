@@ -4349,6 +4349,55 @@ export const videos = {
         "canal": "Química do Amigo",
         "min": 20,
         "grau": "base"
+      },
+      {
+        "id": "ew5UB_8tASA",
+        "nome": "Química Ambiental - Brasil Escola",
+        "canal": "Brasil Escola Oficial",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "vd_t6JUnLgs",
+        "nome": "EFEITO ESTUFA E AQUECIMENTO GLOBAL",
+        "canal": "Café com química - Prof Michel",
+        "min": 17,
+        "grau": "base"
+      },
+      {
+        "id": "7Z5tAOcJhR0",
+        "nome": "Camada de ozônio X CFC",
+        "canal": "Café com química - Prof Michel",
+        "min": 16,
+        "grau": "base"
+      },
+      {
+        "id": "heJe8iBQMO8",
+        "nome": "QUÍMICA AMBIENTAL: O QUE VOCÊ PRECISA SABER | PasseiMed!",
+        "canal": "Passei! - ENEM E VESTIBULARES",
+        "min": 35,
+        "grau": "vestibular"
+      },
+      {
+        "id": "UfxXeFJQeag",
+        "nome": "REVISÃO ENEM - QUÍMICA AMBIENTAL",
+        "canal": "Professor Gabriel Cabral",
+        "min": 18,
+        "grau": "vestibular"
+      },
+      {
+        "id": "Ld9A4-vngVM",
+        "nome": "Revisão ENEM 2026: Química Ambiental, tratamento de água e pH | Guilherme Vargas",
+        "canal": "Descomplica",
+        "min": 119,
+        "grau": "vestibular"
+      },
+      {
+        "id": "JfTWSnjhoT0",
+        "nome": "ÓXIDOS I - Óxidos ácidos e básicos",
+        "canal": "Café com química - Prof Michel",
+        "min": 24,
+        "grau": "vestibular"
       }
     ],
     "Isomeria": [
@@ -4595,6 +4644,41 @@ export const videos = {
         "canal": "DESOBNUBILANDO",
         "min": 15,
         "grau": "ita"
+      },
+      {
+        "id": "q2uujIjlwZI",
+        "nome": "Craqueamento catalítico do Petróleo, Isomerização, Reforma Catalítica  Fontes de Energia #4",
+        "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ZesyZiq48xQ",
+        "nome": "Petróleo - Pt. 4 - Craqueamento Catalítico (Fontes de Energia #04)",
+        "canal": "Química Online - Prof. João",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "o7nf9qRyfLE",
+        "nome": "Química - Semana 15: Química Orgânica: Hidrocarbonetos (Derivados do petróleo)",
+        "canal": "Pré-Vestibular Cecierj",
+        "min": 21,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ba8y6CejVCg",
+        "nome": "Craqueamento e reforma catalítica do petróleo! Química Orgânica | Química ENEM",
+        "canal": "O Químico_Adriano Guimarães",
+        "min": 6,
+        "grau": "vestibular"
+      },
+      {
+        "id": "mhMa8ecybh8",
+        "nome": "O que é OCTANAGEM? Desvendando a OCTANAGEM da GASOLINA.",
+        "canal": "Engenharia Detalhada",
+        "min": 10,
+        "grau": "base"
       }
     ]
   },
@@ -4671,6 +4755,97 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 166,
         "grau": "ita"
+      },
+      {
+        "id": "ZR_Ou01WsK0",
+        "nome": "Análise Sintática [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "UpmRqeX0Bes",
+        "nome": "O que é Sujeito e Predicado?",
+        "canal": "Toda Matéria",
+        "min": 10,
+        "grau": "base"
+      },
+      {
+        "id": "2JeNi0LlpUU",
+        "nome": "Período Composto: Orações Coordenadas e Orações Subordinadas",
+        "canal": "Trilhante",
+        "min": 7,
+        "grau": "base"
+      },
+      {
+        "id": "_kzTFOzf-_w",
+        "nome": "Orações Subordinadas Substantivas [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "UbrR7An5ZfY",
+        "nome": "Período Composto por Coordenação (Orações coordenadas) ♫ Paródia \"Morro do Dendê\" ♫ [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "d3n-w6YHwOc",
+        "nome": "SUJEITO E PREDICADO – Como Identificar o Sujeito e Predicado? Aprenda PASSO A PASSO Com EXEMPLOS!",
+        "canal": "Português sem Enrolação - Professora Lis",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "1IRO-p95oo0",
+        "nome": "REGÊNCIA VERBAL E NOMINAL - Muitos exemplos e questões",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 44,
+        "grau": "vestibular"
+      },
+      {
+        "id": "YY8CqGBc9B8",
+        "nome": "Exercícios de Crase [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "vestibular"
+      },
+      {
+        "id": "eY51h52MMX8",
+        "nome": "TERMOS DA ORAÇÃO [Pablo Jamilk] #português",
+        "canal": "Pablo Jamilk",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "49lg4v_sTss",
+        "nome": "Português - Resolução ITA 2015  - Profª Erica Herédia",
+        "canal": "Kuadro Oficial",
+        "min": 35,
+        "grau": "ita"
+      },
+      {
+        "id": "6SztEm235-k",
+        "nome": "Correção da Prova do ITA 2018 de Língua Portuguesa",
+        "canal": "Apoio Enem",
+        "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "cTYLE3-zyxU",
+        "nome": "Transitividade Verbal - questão ITA #75",
+        "canal": "Caco Penna",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "RnRCrct9JnI",
+        "nome": "Simulado Nacional ITA | Resoluções | 1ª fase | Português | Questão 24",
+        "canal": "Poliedro Educação",
+        "min": 8,
+        "grau": "ita"
       }
     ],
     "Figuras de linguagem": [
@@ -4694,6 +4869,27 @@ export const videos = {
         "canal": "Professora Pamba",
         "min": 18,
         "grau": "ita"
+      },
+      {
+        "id": "iJ3yzYMwpPg",
+        "nome": "FIGURAS DE LINGUAGEM: Aprenda As Figuras de Linguagem MAIS COBRADAS em Apenas 11 Minutos!",
+        "canal": "Português sem Enrolação - Professora Lis",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "glPhVO3NbM4",
+        "nome": "Resolvendo questões de FIGURAS DE LINGUAGEM [Professor Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "vestibular"
+      },
+      {
+        "id": "_M2-OXDdPMc",
+        "nome": "Aula 111 (2ª parte) - Figuras de Linguagem nos Vestibulares",
+        "canal": "Prof. Jorge Miguel",
+        "min": 39,
+        "grau": "vestibular"
       }
     ],
     "Interpretação de texto": [
@@ -4798,6 +4994,69 @@ export const videos = {
         "canal": "Professor Noslen",
         "min": 13,
         "grau": "base"
+      },
+      {
+        "id": "VO-jfa7IcCE",
+        "nome": "TROVADORISMO | A Sofrência da Idade Média",
+        "canal": "Toda Matéria",
+        "min": 6,
+        "grau": "base"
+      },
+      {
+        "id": "75nKc5UWc9o",
+        "nome": "Fernando Pessoa e seus Heterônimos (Modernismo em Portugal)",
+        "canal": "Professor Beto Brito - Literatura Legal",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "LIaRi6NLBxA",
+        "nome": "POESIA ÉPICA DE CAMÕES (OS LUSÍADAS) | Resumo de Literatura para o Enem",
+        "canal": "Curso Enem Gratuito",
+        "min": 6,
+        "grau": "base"
+      },
+      {
+        "id": "Pro2fKqymEw",
+        "nome": "CAMÕES: POESIA LÍRICA | Resumo de Literatura para o Enem",
+        "canal": "Curso Enem Gratuito",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "LAcUXX0ljJk",
+        "nome": "Luis de Camões I: Poesia Lírica",
+        "canal": "TV Oficina",
+        "min": 9,
+        "grau": "vestibular"
+      },
+      {
+        "id": "gdawbm80y-0",
+        "nome": "O QUE FOI O REALISMO EM PORTUGAL",
+        "canal": "Literatura com Alencar",
+        "min": 10,
+        "grau": "vestibular"
+      },
+      {
+        "id": "9c_SvRG7AJg",
+        "nome": "Vestibulando: Literatura - Aula 22.2 - Realismo em Portugal - Prosa - Eça de Queirós",
+        "canal": "Samuel Lima",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "53oaMPtZzDw",
+        "nome": "Mensagem, de Fernando Pessoa - questões comentadas",
+        "canal": "Profa Marijane Fernandes",
+        "min": 78,
+        "grau": "vestibular"
+      },
+      {
+        "id": "XQKneGg63T8",
+        "nome": "Classicismo português    Camões épico e lírico",
+        "canal": "JOSE ROBERTO CESTARIOLI JUNIOR",
+        "min": 73,
+        "grau": "vestibular"
       }
     ],
     "Redação": [
