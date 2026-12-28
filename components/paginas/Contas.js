@@ -8,6 +8,7 @@ const problemas = {
   fisica: ["Treino de Física", "Use g = 10 m/s²."],
   matematica: ["Treino de Matemática", "Do tipo que cai no meio de uma questão maior."],
   quimica: ["Treino de Química", "As massas molares vêm no enunciado."],
+  biologia: ["Treino de Biologia", "São os assuntos que pedem conta."],
 };
 
 export function Problemas({ carta, slug }) {
@@ -21,10 +22,12 @@ export function Problemas({ carta, slug }) {
       <div className="pagina">
         <Treino tipo={slug} carta={carta.id} />
         <p className="acoes contas-links">
-          <Link href={`${carta.base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {nome.nome}</Link>
+          {slug === "biologia"
+            ? <Link href={`${carta.base}/aulas/biologia/genetica`} className="botao secundario">Aulas de Genética</Link>
+            : <Link href={`${carta.base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {nome.nome}</Link>}
           {slug === "quimica" && <Link href={`${carta.base}/aulas/balanceamento`} className="botao secundario">Balanceamento</Link>}
           {slug === "matematica" && <Link href={`${carta.base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
-          <Link href={`${carta.base}/aulas/fichas/${slug}`} className="botao secundario">Fichas das fórmulas</Link>
+          <Link href={`${carta.base}/aulas/fichas/${slug === "biologia" ? "celula" : slug}`} className="botao secundario">{slug === "biologia" ? "Fichas da célula" : "Fichas das fórmulas"}</Link>
         </p>
       </div>
     </>

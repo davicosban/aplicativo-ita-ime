@@ -7,6 +7,7 @@ import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
 import { baralhosDe } from "@/data/baralhos";
+import { temBiologia } from "@/data/pratica";
 import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
@@ -23,6 +24,7 @@ export function Aulas({ carta, children }) {
       ["Matemática", "/treino-de-matematica"],
       ["Física", "/treino-de-fisica"],
       ["Química", "/treino-de-quimica"],
+      temBiologia(carta) && ["Biologia", "/treino-de-biologia"],
       ["Balanceamento", "/balanceamento"],
       temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
     ]],

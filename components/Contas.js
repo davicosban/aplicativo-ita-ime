@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
@@ -21,6 +22,7 @@ const treinos = {
   fisica: { lista: areas, prefixo: "f-", um: "Problema", varios: "problemas" },
   matematica: { lista: areasMatematica, prefixo: "m-", um: "Problema", varios: "problemas" },
   quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
+  biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
 };
 
 export function Contas({ tipo = "contas", carta }) {

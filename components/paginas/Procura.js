@@ -2,6 +2,8 @@ import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
 import { baralhosDe } from "@/data/baralhos";
 import { formulasDe } from "@/data/formulas";
+import { temBiologia } from "@/data/pratica";
+import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
@@ -36,7 +38,7 @@ export function Procura({ carta }) {
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/balanceamento`, titulo: "Balanceamento de equações: tentativa, oxirredução e iônicas", materia: "Química", aulas: [], extra: true },
-    ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica]].flatMap(([slug, materia, lista]) => [
+    ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : [])].flatMap(([slug, materia, lista]) => [
       { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: problemas curtos com números sorteados`, materia, aulas: [], extra: true },
       ...daCarta(lista, carta.id).map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Problemas: ${a.nome}`, materia, aulas: [], extra: true })),
     ]),

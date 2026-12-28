@@ -87,8 +87,8 @@ export const assuntos = [
 ];
 
 export const quantas = 10;
-// marcas dos dois treinos: as dos problemas levam a inicial da matéria: f-, m-, q-
-const existe = (id) => /^([fmq]-)?[a-z]{1,20}$/.test(id) && (id[1] === "-" || id === "tudo" || assuntos.some((a) => a.id === id));
+// marcas dos dois treinos: as dos problemas levam a inicial da matéria: f-, m-, q-, b-
+const existe = (id) => /^([fmqb]-)?[a-z]{1,20}$/.test(id) && (id[1] === "-" || id === "tudo" || assuntos.some((a) => a.id === id));
 
 // dez perguntas diferentes de uma lista de assuntos; em "tudo", eles se revezam
 export function rodada(id, todos = assuntos, sorte = Math.random) {
