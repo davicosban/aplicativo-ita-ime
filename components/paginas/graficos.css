@@ -114,3 +114,8 @@
 .circ-tangente { stroke: var(--curva); }
 .circ-nomes text { fill: var(--tinta); font: 600 12px var(--fonte); }
 .circ-notaveis span { min-width: 3.75rem; justify-content: center; font-variant-numeric: tabular-nums; }
+.conica svg { cursor: default; }
+.conica-raio { fill: none; stroke: var(--tinta); stroke-width: 4; }
+.conica-nome { fill: var(--tinta); font: 600 26px var(--fonte); }
+.conica .graf-coefs label > span { white-space: nowrap; }
+@media (max-width: 30rem) { .conica-nome { font-size: 40px; } }

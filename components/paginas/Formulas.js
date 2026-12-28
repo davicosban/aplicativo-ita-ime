@@ -6,7 +6,13 @@ import { Faixa } from "@/components/Faixa";
 import { Formula } from "@/components/Formula";
 import { Seta } from "@/components/Seta";
 import { Coberta, Treino } from "@/components/Treino";
+import { temConicas } from "@/data/conicas";
 import { formulasDe } from "@/data/formulas";
+
+const extrasDe = (carta) => [
+  ["Tabelas", [["Tabela periódica", "tabela-periodica"], ["Unidades e constantes", "unidades"]]],
+  ["Simulações", [["Gráficos de funções", "graficos"], ["Círculo trigonométrico", "circulo-trigonometrico"], ...(temConicas(carta) ? [["Cônicas", "conicas"]] : []), ["Lançamento oblíquo", "simulacoes#lancamento"], ["Circuito com resistores", "simulacoes#circuito"], ["Lentes e espelhos", "simulacoes#optica"], ["Curva de titulação", "titulacao"]]],
+];
 
 export function Formulas({ carta }) {
   const { base } = carta;
@@ -23,8 +29,13 @@ export function Formulas({ carta }) {
               <ul>{m.temas.map((t) => <li key={t.id}><Link href={`${base}/aulas/formulas/${m.slug}#${t.id}`}>{t.titulo}</Link></li>)}</ul>
             </section>
           ))}
+          {extrasDe(carta).map(([nome, links]) => (
+            <section key={nome}>
+              <h2>{nome}</h2>
+              <ul>{links.map(([titulo, rota]) => <li key={rota}><Link href={`${base}/aulas/formulas/${rota}`}>{titulo}</Link></li>)}</ul>
+            </section>
+          ))}
         </div>
-        <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao">Tabela periódica</Link><Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link><Link href={`${base}/aulas/formulas/graficos`} className="botao secundario">Gráficos de funções</Link><Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações de Física</Link><Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link><Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link></p>
       </div>
     </>
   );
@@ -51,6 +62,7 @@ export function FormulasDaMateria({ carta, slug }) {
         <p className="acoes">
           <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com fichas</Link>
           {slug === "matematica" && <Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link>}
+          {slug === "matematica" && temConicas(carta) && <Link href={`${base}/aulas/formulas/conicas`} className="botao secundario">Cônicas</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link>}
           {slug === "matematica" && <Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}

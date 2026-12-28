@@ -1,4 +1,6 @@
 // o inglês do Enem fica junto com o espanhol
+import { temConicas } from "./conicas";
+
 export const materiaDoIngles = (carta) => carta.materias.find((m) => m.slug === "ingles" || m.slug === "linguas");
 export const temGeografia = (carta) => carta.materias.some((m) => m.slug === "geografia");
 export const temBiologia = (carta) => carta.materias.some((m) => m.slug === "biologia");
@@ -34,6 +36,7 @@ const pares = [
   ["matematica", /^(combinatoria|contagem|probabilidade)/, "Problemas de contagem e probabilidade", "/treino-de-matematica#contagem"],
   ["matematica", /^geometria-plana/, "Problemas de geometria plana", "/treino-de-matematica#plana"],
   ["matematica", /^geometria-espacial/, "Problemas de geometria espacial", "/treino-de-matematica#espacial"],
+  ["matematica", /^geometria-analitica$/, "Cônicas para mexer", "/formulas/conicas"],
   ["matematica", /^geometria-analitica$/, "Problemas de geometria analítica", "/treino-de-matematica#analitica"],
   ["matematica", /^(funcoes|conjuntos-e-funcoes|matrizes|numeros-complexos|polinomios-e)/, "Problemas de funções e matrizes", "/treino-de-matematica#funcoes"],
   ["matematica", /(logaritmo|^trigonometria)/, "Problemas de trigonometria e logaritmos", "/treino-de-matematica#trigonometria"],
@@ -91,7 +94,7 @@ const pares = [
   ["filosofia", /^(filosofia|classicos|etica|cultura)/, "Fichas dos pensadores", "/fichas/pensadores"],
 ];
 
-export const praticaDo = (materia, topico) => pares.filter(([m, t]) => m === materia && t.test(topico)).map(([, , nome, href]) => ({ nome, href }));
+export const praticaDo = (carta, materia, topico) => pares.filter(([m, t, , href]) => m === materia && t.test(topico) && (href !== "/formulas/conicas" || temConicas(carta))).map(([, , nome, href]) => ({ nome, href }));
 
 // na página da matéria, os baralhos que não são de fórmulas
 export const baralhosDaMateria = {

@@ -276,9 +276,10 @@ select, input, textarea { min-height: 3rem; padding: .5rem .75rem; background: v
 }
 /* sumário da busca: matéria à esquerda, tópicos em linha */
 .sumario section { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--borda); }
-.sumario h2 { font-size: 1.35rem; }
+.sumario h2 { padding: .3rem 0; font-size: 1.35rem; }
 .sumario ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.sumario a { display: inline-block; padding: .3rem 0; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.sumario li a { display: inline-block; padding: .3rem 0; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.sumario h2 a { text-underline-offset: .25em; text-decoration-thickness: 1px; }
 .sumario a:hover { color: var(--estrada); }
 @media (max-width: 700px) { .sumario section { grid-template-columns: 1fr; } }
 /* no celular, capa ao lado do título; com o vídeo aberto, o player usa a largura toda */

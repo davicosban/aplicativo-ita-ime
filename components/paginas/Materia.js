@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
+import { temConicas } from "@/data/conicas";
 import { Caminho } from "@/components/Caminho";
 import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
@@ -78,6 +79,7 @@ export function Materia({ carta, slug }) {
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link>}
           {slug === "biologia" && <Link href={`${base}/aulas/cruzamentos`} className="botao secundario">Quadro de cruzamentos</Link>}
           {slug === "matematica" && <Link href={`${base}/aulas/formulas/circulo-trigonometrico`} className="botao secundario">Círculo trigonométrico</Link>}
+          {slug === "matematica" && temConicas(carta) && <Link href={`${base}/aulas/formulas/conicas`} className="botao secundario">Cônicas</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/balanceamento`} className="botao secundario">Treinar balanceamento</Link>}
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}

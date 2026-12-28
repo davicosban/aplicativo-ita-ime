@@ -9,6 +9,7 @@ import { Troca } from "@/components/Troca";
 import { baralhosDe } from "@/data/baralhos";
 import { temBiologia, temGeografia } from "@/data/pratica";
 import { temRedacao } from "@/data/redacao";
+import { temConicas } from "@/data/conicas";
 import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
 
@@ -36,7 +37,7 @@ export function Aulas({ carta, children }) {
       temRedacao(carta) && ["Redação", "/treino-de-redacao"],
     ]],
     ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
-    ["Simular", [["Gráficos de funções", "/formulas/graficos"], ["Círculo trigonométrico", "/formulas/circulo-trigonometrico"], ["Física", "/formulas/simulacoes"], ["Titulação", "/formulas/titulacao"], temBiologia(carta) && ["Cruzamentos", "/cruzamentos"]]],
+    ["Simular", [["Gráficos de funções", "/formulas/graficos"], ["Círculo trigonométrico", "/formulas/circulo-trigonometrico"], temConicas(carta) && ["Cônicas", "/formulas/conicas"], ["Física", "/formulas/simulacoes"], ["Titulação", "/formulas/titulacao"], temBiologia(carta) && ["Cruzamentos", "/cruzamentos"]]],
   ];
 
   return (

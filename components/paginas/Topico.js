@@ -31,7 +31,7 @@ export function Topico({ carta, slug, topico: alvo }) {
     .filter((g) => g.grupos.length);
 
   const temas = temasDoTopico(carta, slug, topico.slug);
-  const pratica = praticaDo(slug, topico.slug);
+  const pratica = praticaDo(carta, slug, topico.slug);
   const i = lista.findIndex((t) => t.slug === topico.slug);
   const vizinhos = [
     { t: lista[i - 1], para: "esquerda", rotulo: "Tópico anterior" },
