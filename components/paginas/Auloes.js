@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Faixa } from "@/components/Faixa";
+import { Cena } from "@/components/Cena";
 import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
 import { Progresso } from "@/components/Visto";
@@ -15,11 +15,11 @@ export function Auloes({ carta }) {
 
   return (
     <>
-      <Faixa carta={carta} x={1420} y={5100} titulo="Aulões" volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+      <Cena tipo="horas" destaque="2 h+" titulo="Aulões" volta={<Link href={`${base}/aulas`} className="volta"><Seta para="esquerda" />Aulas</Link>}>
         <p>Aulas de 2 horas ou mais, para ver a matéria quase toda de uma vez.</p>
         <Progresso ids={Object.values(auloes).flat().map((v) => v.id)} />
-      </Faixa>
-      <div className="pagina longa">
+      </Cena>
+      <div className="pagina longa auloes">
         <nav aria-label="Matérias">
           <ul className="niveis">
             {secoes.map((m) => <li key={m.slug}><a href={`#${m.slug}`}>{m.nome}</a></li>)}
@@ -34,7 +34,7 @@ export function Auloes({ carta }) {
               return itens.length > 0 && (
                 <Cabe de={so(itens)} key={g.id}>
                   <h3><Nivel id={g.id} carta={carta} />{g.nome}</h3>
-                  <Videos itens={itens} />
+                  <Videos itens={itens} porHoras />
                 </Cabe>
               );
             })}

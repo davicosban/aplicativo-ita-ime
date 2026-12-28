@@ -27,6 +27,8 @@ const curvas = {
 
 const desenhos = {
   quadro: ({ destaque }) => <span className="cena-conta" style={{ "--n": Math.max(4, String(destaque).length) }}>{destaque}</span>,
+  horas: ({ destaque }) => <span>{destaque}</span>,
+  passos: ({ destaque }) => destaque.map((p, i) => <span key={i}>{p}</span>),
   papel: ({ destaque }) => <span className="cena-formula">{destaque}</span>,
   fichas: ({ destaque }) => destaque.map((t) => <span key={t} className="cena-ficha">{t}</span>),
   relogio: ({ destaque }) => <Relogio horas={destaque} />,
