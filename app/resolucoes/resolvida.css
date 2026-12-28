@@ -59,6 +59,7 @@
 .resolvida .questoes .obs-prova { color: var(--suave); font-size: 1rem; }
 .questoes .itens[data-tipo="romanos"] > li { grid-template-columns: 2.75rem minmax(0, 1fr); }
 .questoes .itens[data-tipo="romanos"] > li::before { content: counter(item, upper-roman) "."; }
+.questoes .itens[data-tipo="numeros"] > li::before { content: counter(item) "."; }
 .questoes .itens[data-tipo="simples"] > li { display: block; }
 .questoes .itens[data-tipo="simples"] > li::before { content: none; }
 .resolvida .alternativas.longas { display: grid; gap: .6rem; line-height: 1.55; }
