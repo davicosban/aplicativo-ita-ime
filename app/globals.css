@@ -443,6 +443,17 @@ textarea { resize: vertical; line-height: 1.5; }
 .aviso:empty + .total { margin-top: 1rem; }
 
 /* aulas: o plano em destaque e as outras ferramentas em lista */
+.para-hoje { margin-bottom: 2rem; }
+.para-hoje h2 { font-size: 1.5rem; }
+.para-hoje ul { display: flex; flex-wrap: wrap; margin: .6rem 0 0; padding: 0; list-style: none; border: 1px solid var(--borda); }
+.para-hoje li { flex: 1 1 11.5rem; display: grid; border: 1px solid var(--borda); margin: -1px 0 0 -1px; }
+.para-hoje ul { padding: 1px 0 0 1px; }
+.para-hoje a { padding: .75rem 1rem; text-decoration: none; }
+.para-hoje a:hover { background: var(--tinta); color: var(--folha); }
+.para-hoje :is(small, strong) { display: block; }
+.para-hoje small { font-size: .92rem; }
+.para-hoje strong { font: 750 1.15rem/1.25 var(--titulo, var(--fonte)); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .para-hoje a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; } }
 .estojo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-bottom: 1.5rem; }
 .estojo dl { flex: 1 1 30rem; margin: 0; }
 .estojo dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }

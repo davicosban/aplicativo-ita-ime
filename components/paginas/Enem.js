@@ -73,13 +73,13 @@ export function Enem({ carta }) {
         </div>
         <div>
           <h2>Revisão</h2>
-          <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
-          <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Ver as fórmulas</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+          <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
+          <p className="acoes"><Link href="/enem/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/enem/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
         </div>
         <div>
           <h2>Consulta rápida</h2>
-          <p>A tabela periódica com as propriedades de cada elemento e os fatos de História em ordem, com treino de datas.</p>
-          <p className="acoes"><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
+          <p>As fórmulas por assunto, a tabela periódica e os fatos de História em ordem, com treino de datas.</p>
+          <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
         </div>
       </section>
     </>

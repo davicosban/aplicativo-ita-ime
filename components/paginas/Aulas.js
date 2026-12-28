@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Progresso } from "@/components/Visto";
 import { LinkErros } from "@/components/Erros";
 import { LinkFichas } from "@/components/Fichas";
+import { Hoje } from "@/components/Hoje";
 import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
@@ -12,10 +13,11 @@ import { Simbolo } from "@/components/Simbolo";
 
 export function Aulas({ carta, children }) {
   const todos = Object.values(carta.auloes).flat();
+  const prontos = baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }));
   const grupos = [
     ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
     ["Treinar", [
-      <LinkFichas key="fichas" base={carta.base} prontos={baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }))} />,
+      <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
       <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
       ["Treino de contas", "/treino-de-contas"],
       temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
@@ -29,6 +31,7 @@ export function Aulas({ carta, children }) {
         <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       </Faixa>
       <div className="pagina">
+        <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
         <div className="estojo">
           <LinkPlano carta={carta.id} base={carta.base} />
           <dl>

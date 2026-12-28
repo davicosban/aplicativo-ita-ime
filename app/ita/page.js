@@ -66,11 +66,12 @@ export default function Inicio() {
       <section className="parada" aria-labelledby="t-revisao">
         <div className="quadro">
         <h2 id="t-revisao">Revisão</h2>
-        <p>Fórmulas por assunto e um caderno que traz cada erro de volta na hora de rever.</p>
+        <p>Fichas que voltam no dia certo, contas para treinar sem calculadora e um caderno para os seus erros.</p>
         <div className="acoes">
-          <Link href="/aulas/formulas" className="botao secundario">Ver as fórmulas</Link>
+          <Link href="/aulas/fichas" className="botao secundario">Fichas de memória</Link>
+          <Link href="/aulas/treino-de-contas" className="botao secundario">Treino de contas</Link>
           <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
-          <Link href="/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link>
+          <Link href="/aulas/formulas" className="botao secundario">Fórmulas</Link>
         </div>
         </div>
       </section>
