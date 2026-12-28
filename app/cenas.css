@@ -249,8 +249,10 @@
 .atalhos { margin: 1.75rem 0 0; }
 .atalhos dl { width: 100%; }
 .formulario .atalhos { margin: 1.25rem 0 1.5rem; }
-.de-prova li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .4rem; }
-.de-prova li > span { width: 100%; font-size: .95rem; }
+.de-prova li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); align-items: center; gap: .4rem; margin-top: .4rem; }
+.de-prova li:has(a:nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
+.de-prova li > span { font-size: .95rem; white-space: nowrap; }
+.de-prova li > div { display: flex; flex-wrap: wrap; gap: .4rem; }
 .apoio .de-prova a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid var(--borda); font-variant-numeric: tabular-nums; text-decoration: none; }
 .apoio .de-prova a:hover { border-color: var(--estrada); color: var(--estrada); }
 [data-carta="militares"] .faixa[data-porte="capa"] h1 { font-size: clamp(2.4rem, 6.2vw, 5rem); }
