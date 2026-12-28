@@ -232,4 +232,20 @@ const Cubo = () => (
   </figure>
 );
 
-export const figuras = { engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
+const Sombra = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 262" role="img" aria-label="Sala com a parede à esquerda. A lâmpada cai na vertical a uma distância 3a da parede. O objeto de altura h está a 2a da parede. O raio que passa pelo topo do objeto chega à parede perto do chão.">
+      <path className="parede" d="M40,14V212H400" />
+      <path className="guia" d="M340,24V206" />
+      <path className="reta-b" d="M340,105L40,205" />
+      <path d="M240,210V138.3" style={{ strokeWidth: 9 }} />
+      <circle cx="340" cy="105" r="8" />
+      <path className="seta" d={seta(364, 80, 364, 128)} />
+      <text x="258" y="180">h</text><text x="328" y="22" textAnchor="end">teto, altura H</text>
+      <path className="eixo" d="M40,228V240M140,228V240M240,228V240M340,228V240M40,234H340" />
+      <text x="90" y="258" textAnchor="middle">a</text><text x="190" y="258" textAnchor="middle">a</text><text x="290" y="258" textAnchor="middle">a</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { sombra: Sombra, engrenagens: Engrenagens, cargas: Cargas, trapezio: Trapezio, cubo: Cubo, quadrado: Quadrado, fio: Fio, gangorra: Gangorra, cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };
