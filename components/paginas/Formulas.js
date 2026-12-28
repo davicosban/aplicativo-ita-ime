@@ -24,7 +24,7 @@ export function Formulas({ carta }) {
             </section>
           ))}
         </div>
-        <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao">Tabela periódica</Link><Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link><Link href={`${base}/aulas/formulas/graficos`} className="botao secundario">Gráficos de funções</Link><Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações de Física</Link></p>
+        <p className="acoes"><Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao">Tabela periódica</Link><Link href={`${base}/aulas/formulas/unidades`} className="botao secundario">Unidades e constantes</Link><Link href={`${base}/aulas/formulas/graficos`} className="botao secundario">Gráficos de funções</Link><Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações de Física</Link><Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link></p>
       </div>
     </>
   );
@@ -51,6 +51,7 @@ export function FormulasDaMateria({ carta, slug }) {
         <p className="acoes">
           <Link href={`${base}/aulas/fichas/${slug}`} className="botao secundario">Estudar com fichas</Link>
           {slug === "quimica" && <Link href={`${base}/aulas/formulas/tabela-periodica`} className="botao secundario">Tabela periódica</Link>}
+          {slug === "quimica" && <Link href={`${base}/aulas/formulas/titulacao`} className="botao secundario">Curva de titulação</Link>}
           {slug === "matematica" && <Link href={`${base}/aulas/treino-de-contas`} className="botao secundario">Treino de contas</Link>}
           {slug === "matematica" && <Link href={`${base}/aulas/formulas/graficos`} className="botao secundario">Gráficos de funções</Link>}
           {slug === "fisica" && <Link href={`${base}/aulas/formulas/simulacoes`} className="botao secundario">Simulações de Física</Link>}

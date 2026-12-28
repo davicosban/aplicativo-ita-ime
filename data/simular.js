@@ -30,3 +30,9 @@ export function formar({ p, f }) {
 }
 
 export { numero };
+
+export function circuito({ U, R1, R2, serie }) {
+  const Req = serie ? R1 + R2 : (R1 * R2) / (R1 + R2), i = U / Req;
+  const i1 = serie ? i : U / R1, i2 = serie ? i : U / R2;
+  return { Req, i, i1, i2, U1: R1 * i1, U2: R2 * i2, P1: R1 * i1 * i1, P2: R2 * i2 * i2, P: U * i };
+}

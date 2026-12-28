@@ -83,8 +83,8 @@ export function Enem({ carta }) {
         </div>
         <div>
           <h2>Consulta rápida</h2>
-          <p>As fórmulas por assunto, a tabela periódica e os fatos de História em ordem, com treino de datas.</p>
-          <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link></p>
+          <p>As fórmulas por assunto, a História em ordem e desenhos que mudam quando você mexe nos valores.</p>
+          <p className="acoes"><Link href="/enem/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/enem/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/enem/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link><Link href="/enem/aulas/formulas/graficos" className="botao secundario">Gráficos de funções</Link><Link href="/enem/aulas/formulas/simulacoes" className="botao secundario">Simulações de Física</Link></p>
         </div>
         <div>
           <h2>Relógio de estudo</h2>

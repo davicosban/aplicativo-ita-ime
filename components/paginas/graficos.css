@@ -65,3 +65,15 @@
 .parte + .acoes { margin-top: 2.5rem; }
 .parte > .graf { margin-top: 1.25rem; }
 @media (max-width: 600px) { .sim-numeros text { font-size: 38px; } }
+.graf-coefs sub { font-size: .75em; line-height: 0; }
+.graf .sim-circuito { cursor: default; }
+.sim-fio { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+.sim-fundo { fill: var(--folha); }
+.sim-corrente { fill: none; stroke: var(--estrada); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 24; animation: corrente 1s linear infinite; }
+@keyframes corrente { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .sim-corrente { animation: none; } }
+.sim-circuito text { fill: var(--suave); font: 500 24px var(--fonte); font-variant-numeric: tabular-nums; }
+.sim-circuito .sim-valor { fill: var(--tinta); font-weight: 700; }
+.tit-faixa { fill: var(--estrada); opacity: .16; }
+.tit-indicador { display: grid; gap: .25rem; font-weight: 600; }
+.tit-indicador select { width: 100%; min-width: 0; }

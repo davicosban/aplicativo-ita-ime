@@ -80,6 +80,8 @@ export default function Inicio() {
           <Link href="/aulas/fichas" className="botao secundario">Fichas de memória</Link>
           <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
           <Link href="/aulas/formulas" className="botao secundario">Fórmulas</Link>
+          <Link href="/aulas/formulas/graficos" className="botao secundario">Gráficos de funções</Link>
+          <Link href="/aulas/formulas/simulacoes" className="botao secundario">Simulações de Física</Link>
         </div>
         </div>
       </section>

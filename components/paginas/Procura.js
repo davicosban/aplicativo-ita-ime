@@ -39,6 +39,8 @@ export function Procura({ carta }) {
     }))),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#lancamento`, titulo: "Simulação de lançamento oblíquo", materia: "Física", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/simulacoes#circuito`, titulo: "Simulação de circuito com resistores em série e em paralelo", materia: "Física", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/titulacao`, titulo: "Curva de titulação: pH, equivalência e indicador", materia: "Química", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#optica`, titulo: "Simulação de lentes e espelhos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },

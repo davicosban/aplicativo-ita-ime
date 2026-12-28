@@ -1,6 +1,7 @@
 import "./graficos.css";
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
+import { Circuito } from "@/components/Circuito";
 import { Lancamento } from "@/components/Lancamento";
 import { Optica } from "@/components/Optica";
 import { Seta } from "@/components/Seta";
@@ -17,6 +18,11 @@ export function Simular({ carta }) {
           <h2 id="t-lancamento">Lançamento oblíquo</h2>
           <p>Sem resistência do ar e com g = 10 m/s². Guarde um lançamento a 30° e compare com o de 60°.</p>
           <Lancamento />
+        </section>
+        <section className="parte" id="circuito" aria-labelledby="t-circuito">
+          <h2 id="t-circuito">Circuito com dois resistores</h2>
+          <p>Passe de série para paralelo sem mudar os valores e compare as correntes.</p>
+          <Circuito />
         </section>
         <section className="parte" id="optica" aria-labelledby="t-optica">
           <h2 id="t-optica">Lentes e espelhos</h2>
