@@ -3,7 +3,32 @@ import Link from "next/link";
 import { Contas as Treino } from "@/components/Contas";
 import { Faixa } from "@/components/Faixa";
 import { Seta } from "@/components/Seta";
-import { temBiologia } from "@/data/pratica";
+import { materiaDoIngles, temBiologia } from "@/data/pratica";
+
+const linguas = {
+  portugues: ["Treino de Português", "Vale a norma-padrão, a que a prova cobra.", [["Fichas dos conectivos", "/fichas/conectivos"], ["Fichas das figuras", "/fichas/figuras"]]],
+  ingles: ["Treino de Inglês", "Gramática que ajuda a entender o texto.", [["Falsos cognatos", "/fichas/falsos-cognatos"], ["Verbos irregulares", "/fichas/verbos-irregulares"]]],
+};
+
+export function Linguas({ carta, slug }) {
+  const [titulo, aviso, fichas] = linguas[slug];
+  const materia = slug === "ingles" ? materiaDoIngles(carta) : carta.materias.find((m) => m.slug === slug);
+  const base = `${carta.base}/aulas`;
+  return (
+    <>
+      <Faixa carta={carta} materia={materia} titulo={titulo} volta={<Link href={base} className="volta"><Seta para="esquerda" />Aulas</Link>}>
+        <p>Dez frases por vez. Errou, aparece a regra. {aviso}</p>
+      </Faixa>
+      <div className="pagina">
+        <Treino tipo={slug} carta={carta.id} />
+        <p className="acoes contas-links">
+          <Link href={`${base}/${materia.slug}`} className="botao secundario">Aulas de {materia.nome}</Link>
+          {fichas.map(([nome, para]) => <Link key={para} href={`${base}${para}`} className="botao secundario">{nome}</Link>)}
+        </p>
+      </div>
+    </>
+  );
+}
 
 const problemas = {
   fisica: ["Treino de Física", "Use g = 10 m/s²."],

@@ -8,13 +8,17 @@ import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, respost
 import { desafioDe, desafiosValidos, seguidos } from "@/data/desafio";
 import { nomes } from "@/data/nomes";
 import { hojeIso, somar } from "@/data/plano";
-import { Como, Conta } from "./Conta";
+import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
+import { Conta, Porque } from "./Conta";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
 const vezes = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const porExtenso = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 const minutos = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+// o hífen digitado vira sinal de menos; nas alternativas, o texto fica como está
+const comSinal = (q, dada) => (q.opcoes ? dada : dada.replace(/-/g, "−"));
 
 const Marca = ({ certa }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
@@ -27,6 +31,8 @@ const treinos = {
   fisica: { lista: areas, prefixo: "f-", um: "Problema", varios: "problemas" },
   matematica: { lista: areasMatematica, prefixo: "m-", um: "Problema", varios: "problemas" },
   quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
+  portugues: { lista: areasPortugues, prefixo: "p-", um: "Frase", varios: "frases" },
+  ingles: { lista: areasIngles, prefixo: "i-", um: "Frase", varios: "frases" },
   desafio: { lista: [], prefixo: "", um: "Problema", varios: "problemas" },
   biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
 };
@@ -101,6 +107,7 @@ export function Contas({ tipo = "contas", carta }) {
     if (lista.some((a) => a.id === h)) setId(h);
   }, [lista]);
 
+  const lingua = tipo === "ingles" ? "en" : undefined;
   const correndo = vez && !vez.fim;
   useEffect(() => {
     if (!correndo) return;
@@ -195,7 +202,7 @@ export function Contas({ tipo = "contas", carta }) {
           <>
             <h3>Para rever</h3>
             <ul className="contas-erradas">
-              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b>{r.q.como && <Como q={r.q} />}<small>Você respondeu <Conta t={r.dada.replace(/-/g, "−")} /></small></li>)}
+              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b><Porque q={r.q} /><small>Você respondeu <Conta t={comSinal(r.q, r.dada)} /></small></li>)}
             </ul>
           </>
         )}
@@ -217,7 +224,7 @@ export function Contas({ tipo = "contas", carta }) {
   }
 
   const q = errada ? errada.q : vez.perguntas[n];
-  const [conta, pergunta] = q.como ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
+  const [conta, pergunta] = q.como || q.regra ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
@@ -227,15 +234,15 @@ export function Contas({ tipo = "contas", carta }) {
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}
         </ol>
       </div>
-      <p className="conta" data-frase={q.como ? "" : undefined} id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
+      <p className="conta" data-frase={q.regra ? "curta" : q.como ? "" : undefined} id="conta-da-vez" lang={lingua} ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
       {errada ? (
         <div className="conta-errada">
-          <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
-          {q.como && <Como q={q} />}
+          <p role="status">Você respondeu <Conta t={comSinal(q, errada.dada)} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
+          <Porque q={q} />
           <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < quantas ? "Próxima" : "Ver o resultado"}</button>
         </div>
       ) : q.opcoes ? (
-        <div className="conta-opcoes" role="group" aria-labelledby="conta-da-vez">
+        <div className="conta-opcoes" data-texto={q.regra ? "" : undefined} lang={lingua} role="group" aria-labelledby="conta-da-vez">
           {q.opcoes.map((o) => <button key={o} type="button" onClick={() => responder(o)}><Conta t={o} /></button>)}
         </div>
       ) : (

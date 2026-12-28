@@ -54,3 +54,7 @@
 [data-carta="enem"] .desafio-dias b { border-radius: .4rem; }
 [data-carta="fuvest"] .desafio-dias b { border-radius: .8rem; }
 @media (max-width: 600px) { .desafio-dias { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem .25rem; } }
+.conta-opcoes[data-texto] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.conta-opcoes[data-texto] button { min-height: 3.5rem; padding: .5rem 1rem; }
+.contas-erradas .conta-regra { grid-column: 1 / -1; margin: .1rem 0; font-size: 1rem; }
+.conta[data-frase="curta"] { min-height: 4rem; }

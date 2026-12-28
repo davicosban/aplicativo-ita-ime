@@ -17,15 +17,19 @@ export function Aulas({ carta, children }) {
   const prontos = baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }));
   const grupos = [
     ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
-    ["Treinar", [
+    ["Todo dia", [
       ["Desafio do dia", "/desafio-do-dia"],
       <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
       <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
-      ["Treino de contas", "/treino-de-contas"],
+    ]],
+    ["Treinar", [
+      ["Contas", "/treino-de-contas"],
       ["Matemática", "/treino-de-matematica"],
       ["Física", "/treino-de-fisica"],
       ["Química", "/treino-de-quimica"],
       temBiologia(carta) && ["Biologia", "/treino-de-biologia"],
+      ["Português", "/treino-de-portugues"],
+      ["Inglês", "/treino-de-ingles"],
       ["Balanceamento", "/balanceamento"],
       temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
     ]],

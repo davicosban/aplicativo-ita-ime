@@ -1,3 +1,5 @@
+// o inglês do Enem fica junto com o espanhol
+export const materiaDoIngles = (carta) => carta.materias.find((m) => m.slug === "ingles" || m.slug === "linguas");
 export const temBiologia = (carta) => carta.materias.some((m) => m.slug === "biologia");
 
 // O que treinar em cada tópico: [matéria, trecho do endereço do tópico, nome, caminho dentro de /aulas]. Vale para todas as cartas.
@@ -42,6 +44,14 @@ const pares = [
   ["quimica", /(tabela|ligacoes-quimicas)/, "Fichas dos símbolos", "/fichas/elementos"],
   ["quimica", /(tabela)/, "Tabela periódica", "/formulas/tabela-periodica"],
   ["quimica", /^(acidos|funcoes-inorganicas)/, "Fichas dos íons", "/fichas/ions"],
+  ["portugues", /^(gramatica|sintaxe)/, "Treino de gramática", "/treino-de-portugues"],
+  ["portugues", /^sintaxe/, "Frases de concordância", "/treino-de-portugues#concordancia"],
+  ["portugues", /^(redacao|gramatica-e-coesao)/, "Frases sobre a vírgula", "/treino-de-portugues#virgula"],
+  ["redacao", /^(estrutura|conectivos)/, "Frases sobre a vírgula", "/treino-de-portugues#virgula"],
+  ["ingles", /^(gramatica|curso)/, "Treino de gramática", "/treino-de-ingles"],
+  ["ingles", /^leitura/, "Frases com conectivos", "/treino-de-ingles#conectivos"],
+  ["linguas", /^gramatica-do-ingles/, "Treino de gramática", "/treino-de-ingles"],
+  ["linguas", /^leitura-em-ingles/, "Frases com conectivos", "/treino-de-ingles#conectivos"],
   ["portugues", /figuras/, "Fichas das figuras de linguagem", "/fichas/figuras"],
   ["portugues", /^(gramatica|sintaxe|redacao)/, "Fichas dos conectivos", "/fichas/conectivos"],
   ["redacao", /^(estrutura|introducao|desenvolvimento|conectivos)/, "Fichas dos conectivos", "/fichas/conectivos"],

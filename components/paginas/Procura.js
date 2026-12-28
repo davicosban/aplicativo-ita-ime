@@ -6,6 +6,7 @@ import { temBiologia } from "@/data/pratica";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
+import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
@@ -42,6 +43,10 @@ export function Procura({ carta }) {
     ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : [])].flatMap(([slug, materia, lista]) => [
       { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: problemas curtos com números sorteados`, materia, aulas: [], extra: true },
       ...daCarta(lista, carta.id).map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Problemas: ${a.nome}`, materia, aulas: [], extra: true })),
+    ]),
+    ...[["portugues", "Português", areasPortugues], ["ingles", "Inglês", areasIngles]].flatMap(([slug, materia, lista]) => [
+      { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: complete a frase e veja a regra`, materia, aulas: [], extra: true },
+      ...lista.map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Frases: ${a.nome}`, materia, aulas: [], extra: true })),
     ]),
     ...baralhosDe(carta).map((b) => ({ href: `${base}/aulas/fichas/${b.id}`, titulo: `Fichas: ${b.nome}`, materia: b.area ?? "", aulas: [], extra: true })),
     ...[["/aulas/progresso", "Meu progresso: aulas assistidas, treinos e simulados"], ["/aulas/estudo", "Relógio de estudo"], ["/aulas/anotacoes", "Anotações das aulas"], ["/aulas/erros", "Caderno de erros"], ["/aulas/plano", "Plano de estudos por semana"], ["/simulado", "Simulado com relógio e cartão-resposta"], ["/provas", "Provas antigas e gabaritos"]]
