@@ -12,7 +12,6 @@
   .site .faixa h1 { font-size: 1.8rem; }
   /* listas de aulas: só os títulos e os canais */
   .site .visto, .semanas, .site .parte:has(.conversor), .capa, .videos iframe { display: none !important; }
-  .longa .aula > div { content-visibility: visible !important; }
   .site .videos { display: block; }
   .site .videos figure { display: block; padding: .2rem 0; break-inside: avoid; }
   .site .videos figcaption { margin: 0; }

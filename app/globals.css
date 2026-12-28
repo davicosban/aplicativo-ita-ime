@@ -148,8 +148,6 @@ p { max-width: 68ch; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .aula { margin-top: 3.5rem; scroll-margin-top: 7.5rem; }
 .aula:first-of-type { margin-top: 2.5rem; }
-/* nos Aulões, mais de cem capas: o que está longe da tela só é montado quando chega perto */
-.longa .aula > div { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
 .aula h2 { display: flex; align-items: center; gap: .6rem; font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: .35rem; }
 .nivel { flex: none; color: var(--curva); }
 .niveis { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -308,6 +306,11 @@ select, input, textarea { min-height: 3rem; padding: .5rem .75rem; background: v
   .topo .inicio { justify-content: center; min-width: 2rem; }
   .topo .inicio span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* a carta ITA–IME tem uma aba a mais: onde aperta, a letra estreita, para as seis caberem em uma linha */
+@media (max-width: 560px) { [data-carta="ita"] .topo nav { font-stretch: 82%; } }
+@media (min-width: 461px) and (max-width: 560px) { [data-carta="ita"] .topo nav { gap: 1rem; } }
+@media (max-width: 340px) { [data-carta="ita"] .topo nav { gap: .3rem; font-stretch: 78%; } }
+@media (min-width: 861px) and (max-width: 940px) { [data-carta="ita"] .topo nav { gap: 1.1rem; font-stretch: 90%; } }
 @media (max-width: 340px) {
   .topo nav { font-size: .86rem; }
   .topo { column-gap: 0; }
@@ -502,6 +505,7 @@ textarea { resize: vertical; line-height: 1.5; }
 .nota[open] summary span { display: none; }
 .nota textarea { display: block; width: 100%; max-width: 46rem; min-height: 9rem; resize: vertical; }
 .nota p { padding: .5rem 0 .75rem; color: var(--suave); font-size: .95rem; }
+.nota p a { display: inline-block; padding: .65rem 0; }
 .nota-lida { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--borda); }
 .nota-lida p { max-width: 46rem; margin-top: .35rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 

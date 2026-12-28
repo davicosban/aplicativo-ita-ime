@@ -2,7 +2,7 @@
 const comuns = [["", "Início"], ["/aulas", "Aulas"], ["/aulas/auloes", "Aulões"], ["/provas", "Provas"], ["/simulado", "Simulado"]];
 
 export const nomes = [
-  { id: "ita", base: "", inicio: "/ita", nome: "ITA–IME", resumo: "ITA e IME", menu: [["", "Início"], ["/aulas", "Aulas"], ["/provas", "Provas"], ["/simulado", "Simulado"], ["/resolucoes", "Resoluções"]], vinculo: "o ITA ou o IME" },
+  { id: "ita", base: "", inicio: "/ita", nome: "ITA–IME", resumo: "ITA e IME", menu: [...comuns, ["/resolucoes", "Resoluções"]], vinculo: "o ITA ou o IME" },
   { id: "militares", base: "/militares", inicio: "/militares", nome: "Militares", resumo: "AFA, EFOMM, Escola Naval e EsPCEx", menu: comuns, vinculo: "a AFA, a EFOMM, a Escola Naval ou a EsPCEx" },
   { id: "fuvest", base: "/fuvest", inicio: "/fuvest", nome: "Fuvest", resumo: "Vestibular da USP", menu: comuns, vinculo: "a Fuvest ou a USP" },
   { id: "enem", base: "/enem", inicio: "/enem", nome: "Enem", resumo: "Exame Nacional do Ensino Médio", menu: comuns, vinculo: "o Enem, o Inep ou o MEC" },

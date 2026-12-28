@@ -66,22 +66,14 @@ export function Topico({ carta, slug, topico: alvo }) {
         <Progresso ids={ids(topico)} />
       </Faixa>
       <div className="pagina larga topico">
-        <aside className="apoio" aria-label="Neste tópico">
-          <nav aria-label="Níveis">
-            <ul className="niveis">
-              {niveis.map((g) => (
-                <li key={g.id}><a href={`#${g.id}`} data-b={tom(g)}><Nivel id={g.id} carta={carta} />{g.nome}<small>{g.grupos.reduce((n, x) => n + x.itens.length, 0)}<span className="oculto"> aulas e playlists</span></small></a></li>
-              ))}
-            </ul>
-          </nav>
-          {juntos.map(([nome, links]) => links.length > 0 && (
-            <div key={nome} className="ao-formulario">
-              <h2>{nome}</h2>
-              <ul>{links.map(([titulo, para]) => <li key={para}><Link href={`${base}/aulas${para}`}>{titulo}</Link></li>)}</ul>
-            </div>
-          ))}
-          <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
-        </aside>
+        <nav className="por-nivel" aria-label="Níveis" style={{ "--n": niveis.length }}>
+          <ul className="niveis">
+            {niveis.map((g) => (
+              <li key={g.id}><a href={`#${g.id}`} data-b={tom(g)}><Nivel id={g.id} carta={carta} />{g.nome}<small>{g.grupos.reduce((n, x) => n + x.itens.length, 0)}<span className="oculto"> aulas e playlists</span></small></a></li>
+            ))}
+            <li className="ir-ao-apoio"><a href="#apoio">{temas.length ? "Fórmulas e anotações" : pratica.length ? "Treinos e anotações" : "Anotações"}</a></li>
+          </ul>
+        </nav>
         <div className="aulas-do-topico">
         <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (
@@ -97,6 +89,15 @@ export function Topico({ carta, slug, topico: alvo }) {
         ))}
         </Filtro>
         </div>
+        <aside className="apoio" id="apoio" aria-label="Neste tópico" style={{ "--n": niveis.length }}>
+          {juntos.map(([nome, links]) => links.length > 0 && (
+            <div key={nome} className="ao-formulario">
+              <h2>{nome}</h2>
+              <ul>{links.map(([titulo, para]) => <li key={para}><Link href={`${base}/aulas${para}`}>{titulo}</Link></li>)}</ul>
+            </div>
+          ))}
+          <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
+        </aside>
         <nav className="vizinhos" aria-label="Outros tópicos">
           {vizinhos.map(({ t, para, rotulo }) => (
             <Link key={para} href={`${base}/aulas/${slug}/${t.slug}`} data-para={para}>
