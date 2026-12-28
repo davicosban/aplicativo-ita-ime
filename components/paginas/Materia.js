@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
+import { Caminho } from "@/components/Caminho";
 import { Faixa } from "@/components/Faixa";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
@@ -19,6 +20,7 @@ export function Materia({ carta, slug }) {
 
   return (
     <>
+      <Caminho passos={[[`Carta ${carta.nome}`, carta.inicio], ["Aulas", `${base}/aulas`], [materia.nome, `${base}/aulas/${slug}`]]} />
       <Faixa
         carta={carta}
         materia={materia}

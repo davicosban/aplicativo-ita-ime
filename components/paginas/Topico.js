@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
 import { Lembrar } from "@/components/Recente";
+import { Caminho } from "@/components/Caminho";
 import { Faixa } from "@/components/Faixa";
 import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
@@ -39,6 +40,7 @@ export function Topico({ carta, slug, topico: alvo }) {
 
   return (
     <>
+      <Caminho passos={[[`Carta ${carta.nome}`, carta.inicio], ["Aulas", `${base}/aulas`], [materia.nome, `${base}/aulas/${slug}`], [topico.titulo, `${base}/aulas/${slug}/${topico.slug}`]]} />
       <Lembrar carta={carta.id} slug={slug} topico={topico.slug} titulo={topico.titulo} materia={materia.nome} ids={ids(topico)} idsMateria={[...new Set(lista.flatMap(ids))]} />
       <Faixa
         carta={carta}

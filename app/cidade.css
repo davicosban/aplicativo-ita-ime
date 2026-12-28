@@ -68,6 +68,7 @@
   & .estacao circle { fill: #fff; stroke: var(--linha, var(--placa)); stroke-width: 3; }
   & .paradas .estacao { margin-bottom: .2rem; } /* a Overpass assenta alto na linha */
   & .indice .estacao { width: 38px; height: 38px; }
+  @media (min-width: 701px) { & .indice .linha { align-items: center; } }
 
   & .dias { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 0; }
   & .dias h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); margin-bottom: 1rem; }
