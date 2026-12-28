@@ -59,7 +59,7 @@ export function Busca({ indice }) {
         <input type="search" value={texto} onChange={(e) => mudar(e.target.value)} placeholder="gravitação" maxLength={80} autoFocus />
       </label>
       <p role="status">
-        {vazia ? "" : achados.length ? `${aproximado ? `Nada com “${procurado.trim()}”. O mais parecido: ` : ""}${achados.length} ${achados.length > 1 ? "tópicos" : "tópico"}` : "Nada encontrado. Tente outra palavra."}
+        {vazia ? "" : achados.length ? `${aproximado ? `Nada com “${procurado.trim()}”. O mais parecido: ` : ""}${achados.length} ${achados.length > 1 ? "resultados" : "resultado"}` : "Nada encontrado. Tente outra palavra."}
       </p>
       {/* antes de digitar, a página já serve de sumário */}
       {vazia && (

@@ -1,6 +1,10 @@
 import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
+import { baralhosDe } from "@/data/baralhos";
 import { formulasDe } from "@/data/formulas";
+import { areas, daCarta } from "@/data/problemas";
+import { areasMatematica } from "@/data/problemasmatematica";
+import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temTempo } from "@/data/tempo";
 
@@ -31,10 +35,14 @@ export function Procura({ carta }) {
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
-    { href: `${base}/aulas/treino-de-matematica`, titulo: "Treino de Matemática: problemas curtos com números sorteados", materia: "Matemática", aulas: [], extra: true },
-    { href: `${base}/aulas/treino-de-quimica`, titulo: "Treino de Química: mol, estequiometria, soluções, pH e gases", materia: "Química", aulas: [], extra: true },
-    { href: `${base}/aulas/treino-de-fisica`, titulo: "Treino de Física: problemas curtos com números sorteados", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/balanceamento`, titulo: "Balanceamento de equações: tentativa, oxirredução e iônicas", materia: "Química", aulas: [], extra: true },
+    ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica]].flatMap(([slug, materia, lista]) => [
+      { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: problemas curtos com números sorteados`, materia, aulas: [], extra: true },
+      ...daCarta(lista, carta.id).map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Problemas: ${a.nome}`, materia, aulas: [], extra: true })),
+    ]),
+    ...baralhosDe(carta).map((b) => ({ href: `${base}/aulas/fichas/${b.id}`, titulo: `Fichas: ${b.nome}`, materia: b.area ?? "", aulas: [], extra: true })),
+    ...[["/aulas/progresso", "Meu progresso: aulas assistidas, treinos e simulados"], ["/aulas/estudo", "Relógio de estudo"], ["/aulas/anotacoes", "Anotações das aulas"], ["/aulas/erros", "Caderno de erros"], ["/aulas/plano", "Plano de estudos por semana"], ["/simulado", "Simulado com relógio e cartão-resposta"], ["/provas", "Provas antigas e gabaritos"]]
+      .map(([rota, titulo]) => ({ href: base + rota, titulo, materia: "", aulas: [], extra: true })),
     { href: `${base}/aulas/treino-de-contas`, titulo: "Treino de contas sem calculadora: frações, potências, logaritmos e trigonometria", materia: "Matemática", aulas: [], extra: true },
     ...(temRedacao(carta) ? [{ href: `${base}/aulas/treino-de-redacao`, titulo: "Treino de redação com temas do Enem", materia: "Redação", aulas: [], extra: true }] : []),
     ...(temTempo(carta) ? [{ href: `${base}/aulas/linha-do-tempo`, titulo: "Linha do tempo de História, com treino de datas", materia: "História", aulas: [], extra: true }] : []),
