@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { achou, curva, funcoes, janela, numero, sortear } from "@/data/graficos";
+import { achou, curva, funcoes, igual, janela, numero, reguaDoCoef, sortear } from "@/data/graficos";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const passo = 40; // unidades do desenho por unidade do gráfico
 const lado = janela * passo;
@@ -30,8 +31,9 @@ export function Grafico() {
   const mexer = (k, v) => {
     if (alvo?.certa) return;
     const c = { ...coef, [k]: v };
-    setCoef(c);
-    if (alvo && achou(alvo.c, c)) setAlvo({ ...alvo, feitas: alvo.feitas + 1, certa: true });
+    const certa = alvo && achou(fn, alvo.c, c);
+    setCoef(certa ? alvo.c : c); // encaixa na tracejada
+    if (certa) setAlvo({ ...alvo, feitas: alvo.feitas + 1, certa: true });
   };
   const jogar = () => {
     setCoef(fn.inicio);
@@ -42,7 +44,8 @@ export function Grafico() {
     if (e.type === "pointermove" && e.pointerType !== "mouse" && !e.buttons) return;
     const r = e.currentTarget.getBoundingClientRect();
     const v = ((e.clientX - r.left) / r.width) * (2 * janela + 1) - janela - 0.5;
-    setX(Math.max(-janela, Math.min(janela, Math.round(v * 4) / 4)));
+    const meio = Math.round(v * 2) / 2;
+    setX(Math.max(-janela, Math.min(janela, Math.abs(v - meio) < 0.05 ? meio : Math.round(v * 100) / 100)));
   };
 
   const y = fn.f(x, coef);
@@ -50,7 +53,7 @@ export function Grafico() {
   const reta = fn.assintota?.(coef);
   const lei = fn.lei(coef);
   return (
-    <div className="graf">
+    <div className="graf funcao">
       <fieldset className="graf-tipos">
         <legend>Função</legend>
         {funcoes.map((f) => <label key={f.id}><input type="radio" name={`${id}-tipo`} value={f.id} checked={f.id === qual} onChange={() => trocar(f.id)} /><span>{f.nome}</span></label>)}
@@ -83,11 +86,8 @@ export function Grafico() {
       <div className="graf-lado">
         <p className="graf-lei"><small>f(x) = <Conta t={fn.geral} /></small><output><Conta t={`f(x) = ${lei}`} /></output></p>
         <div className="graf-coefs">
-          {Object.entries(fn.coef).map(([k, valores]) => (
-            <label key={k}>
-              <span><i>{k}</i> = {numero(coef[k])}</span>
-              <input type="range" min="0" max={valores.length - 1} step="1" value={valores.indexOf(coef[k])} aria-label={`Coeficiente ${k}`} aria-valuetext={numero(coef[k])} onChange={(e) => mexer(k, valores[Number(e.target.value)])} />
-            </label>
+          {Object.keys(fn.coef).map((k) => (
+            <Regua key={`${qual}-${k}`} rotulo={<><i>{k}</i> = {numero(coef[k])}</>} nome={`Coeficiente ${k}`} texto={numero(coef[k])} valor={coef[k]} {...reguaDoCoef(fn, k)} mudar={(v) => mexer(k, v)} />
           ))}
         </div>
 
@@ -105,10 +105,9 @@ export function Grafico() {
             <dl className="graf-ler">
               {fn.ler(coef).map(([nome, valor]) => <div key={nome}><dt><Conta t={nome} /></dt><dd>{valor}</dd></div>)}
             </dl>
-            <label className="graf-andar">
-              <span>Andar na curva: <b>f({numero(x)}) {existe ? `= ${numero(y)}` : "não existe"}</b></span>
-              <input type="range" min={-janela} max={janela} step="0.25" value={x} aria-label="Andar na curva, valor de x" aria-valuetext={`x = ${numero(x)}, ${existe ? `y = ${numero(y)}` : "fora do domínio"}`} onChange={(e) => setX(Number(e.target.value))} />
-            </label>
+            <div className="graf-andar">
+              <Regua rotulo={<>Andar na curva: <b>f({numero(x)}) {existe ? igual(y) : "não existe"}</b></>} nome="Andar na curva, valor de x" texto={`x = ${numero(x)}, ${existe ? `y ${igual(y)}` : "fora do domínio"}`} valor={x} de={-janela} ate={janela} ima={0.5} mudar={setX} />
+            </div>
             <p className="acoes">
               <button type="button" className="botao" onClick={jogar}>Descobrir a função</button>
               <button type="button" className="botao secundario" onClick={() => setCoef(fn.inicio)}>Voltar ao começo</button>

@@ -1,5 +1,5 @@
 // Titulação de um ácido monoprótico com NaOH, a 25 °C: balanço de cargas resolvido por bisseção, sem aproximação.
-import { numero } from "./graficos";
+import { igual, numero } from "./graficos";
 
 const Kw = 1e-14;
 export const acidos = [
@@ -27,4 +27,4 @@ export const equivalencia = ({ Ca, Va, Cb }) => (Ca * Va) / Cb;
 export const larguras = [10, 20, 50, 100, 200, 500];
 export const larguraDe = (veq) => larguras.find((l) => l >= 1.6 * veq) ?? 500;
 export const cor = (i, valor) => (valor < i.de ? i.antes : valor > i.ate ? i.depois : "na viragem");
-export { numero };
+export { igual, numero };

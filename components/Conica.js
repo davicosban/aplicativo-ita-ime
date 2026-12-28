@@ -2,6 +2,7 @@
 import { useId, useState } from "react";
 import { conicas, limite, numero } from "@/data/conicas";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const u = 40, lado = limite * u, q = ([x, y]) => `${(x * u).toFixed(1)},${(-y * u).toFixed(1)}`;
 const marcas = Array.from({ length: 2 * limite + 1 }, (_, i) => i - limite);
@@ -36,8 +37,8 @@ export function Conica() {
       <div className="graf-lado">
         <p className="graf-lei"><output>{c.lei}</output></p>
         <div className="graf-coefs">
-          {tipo.coefs.map(([k, nome, de, ate]) => <label key={k}><span>{qual === "elipse" ? (k === "m" ? "em x" : "em y") : <i>{k}</i>} = {coef[k]}</span><input type="range" min={de} max={ate} step="1" value={coef[k]} aria-label={nome} onChange={(e) => setCoef({ ...coef, [k]: Number(e.target.value) })} /></label>)}
-          <label><span>ponto P</span><input type="range" min="0" max="100" step="1" value={t} aria-label="Posição do ponto P na curva" aria-valuetext={`x ${numero(p[0])}, y ${numero(p[1])}`} onChange={(e) => setT(Number(e.target.value))} /></label>
+          {tipo.coefs.map(([k, nome, de, ate]) => <Regua key={`${qual}-${k}`} rotulo={<>{qual === "elipse" ? (k === "m" ? "em x" : "em y") : <i>{k}</i>} = {numero(coef[k])}</>} nome={nome} texto={numero(coef[k])} valor={coef[k]} de={de} ate={ate} ima={0.5} alvos={Object.values(coef)} mudar={(v) => setCoef({ ...coef, [k]: v })} />)}
+          <Regua rotulo="ponto P" nome="Posição do ponto P na curva" texto={`x ${numero(p[0])}, y ${numero(p[1])}`} valor={t} de={0} ate={100} ima={1} mudar={setT} />
         </div>
         <dl className="graf-ler sim-contas">{[...c.medir(p), ...c.contas].map(([nome, ...l]) => <div key={nome}><dt>{nome}</dt>{l.map((x) => <dd key={x}><Conta t={x} /></dd>)}</div>)}</dl>
       </div>

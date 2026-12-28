@@ -1,10 +1,13 @@
 "use client";
 import { useId, useState } from "react";
-import { gas, numero, topoDe, transformacoes } from "@/data/simular";
+import { gas, igual, numero, topoDe, transformacoes } from "@/data/simular";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const larg = 1000, alt = 700, T1 = 300;
 const inteiro = (x) => numero(Math.round(x)).replace("-", "−");
+// joules sem casas: "≈" quando arredondou
+const joules = (x) => `${Math.abs(Math.round(x) - x) < 1e-6 ? "=" : "≈"} ${inteiro(x)} J`;
 const par = (x) => (x < 0 ? `(${inteiro(x)})` : inteiro(x));
 
 export function Gas() {
@@ -19,18 +22,18 @@ export function Gas() {
   const area = tipo === "isocorica" ? "" : `${caminho}L${x(V2).toFixed(1)},0L${x(V1).toFixed(1)},0Z`;
   const cresce = V2 > V1;
   const mudou = {
-    isobarica: ["Volume e temperatura", `V_{1} ÷ T_{1} = V_{2} ÷ T_{2}: ${n(V1)} ÷ ${T1} = ${n(V2)} ÷ T_{2}`, `T_{2} = ${n(r.T2)} K`],
-    isotermica: ["Pressão e volume", `P_{1} · V_{1} = P_{2} · V_{2}: ${n(P1)} · ${n(V1)} = P_{2} · ${n(V2)}`, `P_{2} ≈ ${n(P2)} · 10⁵ Pa`],
-    isocorica: ["Pressão e temperatura", `P_{1} ÷ T_{1} = P_{2} ÷ T_{2}: ${n(P1)} ÷ ${T1} = ${n(P2)} ÷ T_{2}`, `T_{2} = ${n(r.T2)} K`],
+    isobarica: ["Volume e temperatura", `V_{1} ÷ T_{1} = V_{2} ÷ T_{2}: ${n(V1)} ÷ ${T1} = ${n(V2)} ÷ T_{2}`, `T_{2} ${igual(r.T2)} K`],
+    isotermica: ["Pressão e volume", `P_{1} · V_{1} = P_{2} · V_{2}: ${n(P1)} · ${n(V1)} = P_{2} · ${n(V2)}`, `P_{2} ${igual(P2)} · 10⁵ Pa`],
+    isocorica: ["Pressão e temperatura", `P_{1} ÷ T_{1} = P_{2} ÷ T_{2}: ${n(P1)} ÷ ${T1} = ${n(P2)} ÷ T_{2}`, `T_{2} ${igual(r.T2)} K`],
     adiabatica: ["Pressão e volume", "P_{1} · V_{1}^{γ} = P_{2} · V_{2}^{γ}, com γ = 5 ÷ 3", `P_{2} ≈ ${n(P2)} · 10⁵ Pa e T_{2} ≈ ${n(r.T2)} K`],
   }[tipo];
   const trabalho = {
-    isobarica: [`W = P · ΔV = ${n(P1)} · 10⁵ · (${n(V2)} − ${n(V1)}) · 10^{−3} = ${inteiro(r.W)} J`],
-    isotermica: ["W = n · R · T · ln(V_{2} ÷ V_{1}), com n · R · T = P_{1} · V_{1}", `W = ${n(100 * P1 * V1)} · ln(${n(V2)} ÷ ${n(V1)}) ≈ ${inteiro(r.W)} J`],
+    isobarica: [`W = P · ΔV = ${n(P1)} · 10⁵ · (${n(V2)} − ${n(V1)}) · 10^{−3} ${joules(r.W)}`],
+    isotermica: ["W = n · R · T · ln(V_{2} ÷ V_{1}), com n · R · T = P_{1} · V_{1}", `W = ${n(100 * P1 * V1)} · ln(${n(V2)} ÷ ${n(V1)}) ${joules(r.W)}`],
     isocorica: ["O volume não muda, então W = 0"],
-    adiabatica: [`Q = 0, então W = −ΔU ≈ ${inteiro(r.W)} J`],
+    adiabatica: [`Q = 0, então W = −ΔU ${joules(r.W)}`],
   }[tipo];
-  const energia = tipo === "isotermica" ? ["A temperatura não muda, então ΔU = 0"] : ["ΔU = 3 · n · R · ΔT ÷ 2 = 3 · (P_{2} · V_{2} − P_{1} · V_{1}) ÷ 2", `ΔU ${tipo === "adiabatica" ? "≈" : "="} ${inteiro(r.dU)} J`];
+  const energia = tipo === "isotermica" ? ["A temperatura não muda, então ΔU = 0"] : ["ΔU = 3 · n · R · ΔT ÷ 2 = 3 · (P_{2} · V_{2} − P_{1} · V_{1}) ÷ 2", `ΔU ${joules(r.dU)}`];
   const resumo = parado ? "Nada mudou" : { isobarica: cresce ? "Recebe calor e expande" : "Perde calor e encolhe", isotermica: cresce ? "Todo o calor vira trabalho" : "Todo o trabalho sai como calor", isocorica: P2 > P1 ? "Todo o calor esquenta o gás" : "O gás esfria e perde calor", adiabatica: cresce ? "Expande e esfria" : "É comprimido e esquenta" }[tipo];
   const controles = [["P1", "Pressão inicial", " · 10⁵ Pa", 1, 5], ["V1", "Volume inicial", " L", 1, 6], tipo === "isocorica" ? ["P2", "Pressão final", " · 10⁵ Pa", 1, 10] : ["V2", "Volume final", " L", 1, 10]];
   return (
@@ -59,10 +62,10 @@ export function Gas() {
       <div className="graf-lado">
         <p className="graf-lei"><small>{transformacoes.find((t) => t.id === tipo).fixo}</small><output>{resumo}</output></p>
         <div className="graf-coefs">
-          {controles.map(([k, nome, u, de, ate]) => <label key={k}><span><i>{k[0]}</i><sub>{k[1]}</sub> = {v[k]}{k[0] === "V" && u}</span><input type="range" min={de} max={ate} step="1" value={v[k]} aria-label={nome} aria-valuetext={`${v[k]}${u}`} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} /></label>)}
+          {controles.map(([k, nome, u, de, ate]) => <Regua key={k} rotulo={<><i>{k[0]}</i><sub>{k[1]}</sub> = {n(v[k])}{k[0] === "V" && u}</>} nome={nome} texto={`${n(v[k])}${u}`} valor={v[k]} de={de} ate={ate} ima={0.5} alvos={k === "V2" ? [V1] : k === "P2" ? [P1] : []} mudar={(q) => setV({ ...v, [k]: q })} />)}
         </div>
         <dl className="graf-ler sim-contas">
-          {[mudou, ["Trabalho feito pelo gás", ...trabalho], ["Energia interna", ...energia], ["Primeira lei", `Q = ΔU + W = ${inteiro(r.dU)} + ${par(r.W)} ${tipo === "isotermica" || tipo === "adiabatica" ? "≈" : "="} ${inteiro(r.Q)} J`]].map(([nome, ...l]) => <div key={nome}><dt>{nome}</dt>{l.map((t) => <dd key={t}><Conta t={t} /></dd>)}</div>)}
+          {[mudou, ["Trabalho feito pelo gás", ...trabalho], ["Energia interna", ...energia], ["Primeira lei", `Q = ΔU + W = ${inteiro(r.dU)} + ${par(r.W)} ${joules(r.Q)}`]].map(([nome, ...l]) => <div key={nome}><dt>{nome}</dt>{l.map((t) => <dd key={t}><Conta t={t} /></dd>)}</div>)}
         </dl>
       </div>
     </div>

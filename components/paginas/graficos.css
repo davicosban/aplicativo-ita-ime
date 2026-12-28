@@ -25,14 +25,17 @@
 .graf-lei output { min-height: 1.3em; font: 750 clamp(1.5rem, 3.4vw, 2rem)/1.3 var(--fonte); overflow-wrap: anywhere; }
 .graf-lei :is(sup, sub) { font-size: .65em; line-height: 0; }
 .graf-coefs { display: grid; gap: .5rem; }
-.graf-coefs label { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.graf-coefs label { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.graf-coefs label > span { white-space: nowrap; }
+/* o texto cresce e encolhe enquanto se arrasta: o lugar dele é fixo, para o controle não fugir do dedo */
+:is(.funcao, .conica, .gas, .optica) .graf-lei output { min-height: 2.6em; }
 .graf input[type="range"] { width: 100%; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--estrada); cursor: pointer; }
 .graf-ler { margin: 0; border-top: 1px solid var(--borda); }
 .graf-ler div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .5rem 0; border-bottom: 1px solid var(--borda); }
 .graf-ler dt { color: var(--suave); }
 .graf-ler dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .graf-ler sup { font-size: .7em; line-height: 0; }
-.graf-andar { display: grid; font-variant-numeric: tabular-nums; }
+.graf-andar label { display: grid; } .graf-andar { font-variant-numeric: tabular-nums; }
 .graf .acoes, .graf-jogo p { margin: 0; }
 .graf-jogo { display: grid; gap: .5rem; min-height: 9rem; align-content: start; font-size: 1.1rem; }
 @media (max-width: 800px) { .graf { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .graf-quadro { max-width: none; } }
@@ -117,7 +120,7 @@
 .conica svg { cursor: default; }
 .conica-raio { fill: none; stroke: var(--tinta); stroke-width: 4; }
 .conica-nome { fill: var(--tinta); font: 600 26px var(--fonte); }
-.conica .graf-coefs label > span { white-space: nowrap; }
+
 @media (max-width: 30rem) { .conica-nome { font-size: 40px; } }
 .sim-indice { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.5rem; }
 .sim-indice a { padding: .6rem 0; font-weight: 600; text-underline-offset: .25em; }

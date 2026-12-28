@@ -123,27 +123,50 @@
 .trecho .rotulo small { margin-top: .3rem; color: var(--suave); font-size: .95rem; }
 .trecho .recorte { --l: max(1100px, 130cqw); left: clamp(100cqw - var(--l), 58cqw - var(--x) / 1600 * var(--l), 0px); top: calc(38cqh - (var(--y) + 1600) / 1600 * var(--l)); }
 .trecho .marco { width: 2.75rem; height: 2.75rem; }
-[data-carta="enem"] .trecho .recorte, [data-carta="militares"] .trecho .recorte { width: var(--l); --l: 1500px; aspect-ratio: 2200 / 1400; left: calc(60cqw - var(--x) / 2200 * var(--l)); top: calc(36cqh - var(--y) / 2200 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100%; }
+[data-carta="enem"] .trecho .recorte, [data-carta="militares"] .trecho .recorte { width: var(--l); --l: 1500px; aspect-ratio: 2200 / 1400; left: calc(var(--onde) - var(--x) / 2200 * var(--l)); top: calc(50cqh - var(--y) / 2200 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100%; }
 :root[data-tema="escuro"] :is([data-carta="enem"], [data-carta="militares"]) .trecho .recorte { background-image: var(--mapa-escuro); }
 [data-carta="enem"] .trecho .marco, [data-carta="militares"] .trecho .marco { left: calc(var(--x) / 2200 * 100%); top: calc(var(--y) / 1400 * 100%); width: auto; height: auto; background: none; border: 0; }
+/* o símbolo tem o lado direito só para ele: --onde é o centro, e o nome quebra antes de chegar lá */
+:is([data-carta="enem"], [data-carta="militares"]) .trecho { --onde: min(100cqw - 2.75rem, max(60cqw, 24rem)); }
+:is([data-carta="enem"], [data-carta="militares"]) .trecho:not(.trecho-auloes) .rotulo { max-width: calc(var(--onde) - 2.5rem); }
 [data-carta="enem"] .trecho { border-radius: 1rem; }
 [data-carta="enem"] .trecho .estacao { width: 4.5rem; height: 4.5rem; }
+[data-carta="enem"] .trecho:not(.trecho-auloes) .rotulo { max-width: calc(var(--onde) - 3.25rem); }
 [data-carta="enem"] .trecho .rotulo { margin: .75rem; border: 0; border-radius: .7rem; }
 [data-carta="militares"] .trecho .farol { width: 4rem; height: 4rem; }
+[data-carta="militares"] .trecho .nome { font-size: min(2.5rem, 9cqw); }
 [data-carta="militares"] .trecho .rotulo { background: var(--terra); }
 [data-carta="militares"] .trecho .rotulo small { color: inherit; }
 [data-carta="fuvest"] .trecho { background: #121c62; border: 0; border-radius: 1.25rem; color: #fff; }
 [data-carta="fuvest"] .trecho .fundo { background: var(--ceu) var(--px, 50%) var(--py, 50%) / 1500px auto; display: grid; }
-[data-carta="fuvest"] .trecho .constelacao { width: auto; height: 62cqh; max-width: 60cqw; margin: 6cqh 6cqw 0 auto; color: var(--sol); }
+[data-carta="fuvest"] .trecho .constelacao { width: auto; height: 48cqh; max-width: 60cqw; margin: 6cqh 6cqw 0 auto; color: var(--sol); }
 [data-carta="fuvest"] .trecho .rotulo { background: none; border: 0; padding: 1rem 1.4rem 1.2rem; }
 [data-carta="fuvest"] .trecho .rotulo small { color: #d5dbff; }
 @media (max-width: 720px) { .folhas > li { grid-column: 1 / -1; } .trecho { height: 10.5rem; } }
+@media (max-width: 720px) {
+  :is([data-carta="enem"], [data-carta="militares"], [data-carta="fuvest"]) .trecho .nome { font-size: min(2.1rem, 9cqw); }
+  [data-carta="fuvest"] .trecho .constelacao { height: 62cqh; }
+  [data-carta="fuvest"] .trecho:not(.trecho-auloes) .rotulo { max-width: calc(100% - 6.5rem); padding-right: .5rem; }
+  [data-carta="enem"] .trecho .estacao { width: 4rem; height: 4rem; }
+  [data-carta="enem"] .trecho .rotulo { padding-inline: .85rem; }
+}
+/* cartão estreito: baixo, o nome encolhe; alto, o símbolo sobe e o nome usa a largura toda */
+@container (max-width: 290px) and (max-height: 190px) {
+  :is([data-carta="enem"], [data-carta="militares"], [data-carta="fuvest"]) .trecho .nome { font-size: 8cqw; }
+}
+@container (max-width: 290px) and (min-height: 190px) {
+  :is([data-carta="enem"], [data-carta="militares"]) .trecho .recorte { top: calc(26cqh - var(--y) / 2200 * var(--l)); }
+  :is([data-carta="enem"], [data-carta="militares"]) .trecho:not(.trecho-auloes) .rotulo { max-width: 100%; }
+  [data-carta="fuvest"] .trecho .constelacao { height: 40cqh; }
+  [data-carta="enem"] .trecho .estacao { width: 3.75rem; height: 3.75rem; }
+}
 @media (min-width: 480px) and (max-width: 720px) { .folhas > li { grid-column: span 3; } }
 .trecho-auloes { background: var(--calor); color: var(--sobre-calor); }
 .trecho-auloes:hover { color: var(--sobre-calor); }
 .trecho.trecho-auloes .rotulo { background: none; border: 0; margin: 0; }
 .trecho.trecho-auloes .rotulo small { color: inherit; }
-.trecho-auloes .horas { white-space: nowrap; position: absolute; top: .1em; right: .12em; z-index: -1; font: 800 min(10rem, 32cqw) / 1 var(--titulo, var(--fonte)); font-stretch: 75%; opacity: .9; }
+/* o "2 h+" ocupa só o que sobra acima do nome: nunca passa por cima dele */
+.trecho-auloes .horas { white-space: nowrap; position: absolute; top: .1em; right: .12em; z-index: -1; font: 800 min(10rem, 32cqw, 100cqh - 6.5rem) / 1 var(--titulo, var(--fonte)); font-stretch: 75%; opacity: .9; }
 
 /* porte da abertura com mapa: a matéria é capa, o tópico é passagem */
 .faixa[data-porte="capa"] { min-height: clamp(18rem, 38vw, 27rem); }

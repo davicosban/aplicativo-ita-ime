@@ -1,7 +1,8 @@
 "use client";
 import { useId, useState } from "react";
-import { aparelhos, formar, numero } from "@/data/simular";
+import { aparelhos, formar, igual, numero } from "@/data/simular";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const o = 10; // altura do objeto, em cm
 
@@ -16,7 +17,9 @@ export function Optica() {
   // lente: imagem real do outro lado; espelho: imagem real do lado do objeto
   const lado = ap.lente ? 1 : -1;
   const xi = im.infinito ? null : lado * im.q, hi = im.infinito ? null : im.A * o;
-  const L = Math.max(p, 2 * foco, Math.abs(xi ?? 0), Math.abs(hi ?? 0) / 0.4) * 1.12, H = L * 0.5;
+  // perto do foco a imagem vai para o infinito: o quadro cresce só até aqui, e ela sai do desenho
+  const L = Math.min(112, im.infinito ? 112 : Math.max(p, 2 * foco, Math.abs(xi), Math.abs(hi) / 0.4) * 1.12), H = L * 0.5;
+  const longe = im.infinito || Math.abs(xi) > L || Math.abs(hi) > H;
   const letra = L * 0.055, traco = L * 0.008;
   const reta = (inclina, corta, de, ate) => `M${de},${-(corta + inclina * de)}L${ate},${-(corta + inclina * ate)}`;
   // raios que saem da ponta do objeto: o paralelo ao eixo e o que passa pelo centro
@@ -31,18 +34,18 @@ export function Optica() {
   const focos = ap.lente ? [-foco, foco] : [-f];
   const par = (n) => (n < 0 ? `(${numero(n)})` : numero(n));
   const contas = im.infinito ? [["Posição", "1/p' = 1/f − 1/p = 0: p' não existe"]] : [
-    ["Posição da imagem", `1/f = 1/p + 1/p', então p' = p · f ÷ (p − f) = ${p} · ${par(f)} ÷ (${p} − ${par(f)}) = ${numero(im.q)} cm`],
-    ["Aumento", `A = −p' ÷ p = −${par(im.q)} ÷ ${p} = ${numero(im.A)}`],
-    ["Tamanho da imagem", `i = |A| · o = ${numero(Math.abs(im.A))} · ${o} = ${numero(Math.abs(hi))} cm`],
+    ["Posição da imagem", `1/f = 1/p + 1/p', então p' = p · f ÷ (p − f) = ${numero(p)} · ${par(f)} ÷ (${numero(p)} − ${par(f)}) ${igual(im.q)} cm`],
+    ["Aumento", `A = −p' ÷ p = −${par(im.q)} ÷ ${numero(p)} ${igual(im.A)}`],
+    ["Tamanho da imagem", `i = |A| · o = ${numero(Math.abs(im.A))} · ${o} ${igual(Math.abs(hi))} cm`],
   ];
   return (
-    <div className="graf">
+    <div className="graf optica">
       <fieldset className="graf-tipos">
         <legend>Aparelho</legend>
         {aparelhos.map((a) => <label key={a.id}><input type="radio" name={`${id}-ap`} value={a.id} checked={a.id === qual} onChange={() => setQual(a.id)} /><span>{a.nome}</span></label>)}
       </fieldset>
       <div className="graf-quadro">
-        <svg viewBox={`${-L} ${-H} ${2 * L} ${2 * H}`} role="img" aria-label={`${ap.nome}: objeto a ${p} cm, foco de ${foco} cm. ${im.texto}.`} style={{ "--traco": traco, "--letra": `${letra}px` }}>
+        <svg viewBox={`${-L} ${-H} ${2 * L} ${2 * H}`} role="img" aria-label={`${ap.nome}: objeto a ${numero(p)} cm, foco de ${numero(foco)} cm. ${im.texto}.`} style={{ "--traco": traco, "--letra": `${letra}px` }}>
           <path className="sim-eixo" d={`M${-L},0H${L}`} />
           <path className="sim-aparelho" d={desenho} />
           <path className="sim-raio" d={raios} />
@@ -57,10 +60,10 @@ export function Optica() {
       <div className="graf-lado">
         <p className="graf-lei"><small>Imagem</small><output>{im.texto}</output></p>
         <div className="graf-coefs">
-          <label><span><i>p</i> = {p} cm</span><input type="range" min="5" max="60" step="5" value={p} aria-label="Distância do objeto" aria-valuetext={`${p} cm`} onChange={(e) => setP(Number(e.target.value))} /></label>
-          <label><span><i>f</i> = {numero(f)} cm</span><input type="range" min="10" max="20" step="5" value={foco} aria-label="Distância focal, sem o sinal" aria-valuetext={`${numero(f)} cm`} onChange={(e) => setFoco(Number(e.target.value))} /></label>
+          <Regua rotulo={<><i>p</i> = {numero(p)} cm</>} nome="Distância do objeto" texto={`${numero(p)} cm`} valor={p} de={5} ate={60} ima={5} alvos={[foco, 2 * foco]} mudar={setP} />
+          <Regua rotulo={<><i>f</i> = {numero(f)} cm</>} nome="Distância focal, sem o sinal" texto={`${numero(f)} cm`} valor={foco} de={10} ate={20} ima={1} alvos={[p, p / 2]} mudar={setFoco} />
         </div>
-        <dl className="graf-ler sim-contas">{contas.map(([nome, c]) => <div key={nome}><dt>{nome}</dt><dd><Conta t={c} /></dd></div>)}</dl>
+        <dl className="graf-ler sim-contas">{contas.map(([nome, c], i) => <div key={nome}><dt>{nome}</dt><dd><Conta t={c} /></dd>{i === 0 && longe && !im.infinito && <dd>Longe demais para caber no desenho</dd>}</div>)}</dl>
         <p className="sim-regra">Sinais: <i>f</i> é positivo na lente convergente e no espelho côncavo. <i>p&apos;</i> positivo é imagem real.</p>
       </div>
     </div>

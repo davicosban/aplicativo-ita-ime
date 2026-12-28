@@ -1,16 +1,16 @@
 "use client";
 import { useId, useState } from "react";
-import { acidos, cor, equivalencia, indicadores, larguraDe, numero, ph } from "@/data/titular";
+import { acidos, cor, equivalencia, igual, indicadores, larguraDe, numero, ph } from "@/data/titular";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const larg = 1000, alt = 700, y = (v) => -(v / 14) * alt;
-const cs = [0.1, 0.2, 0.5];
 
 export function Titulacao() {
   const id = useId();
   const [tipo, setTipo] = useState("forte");
   const [v, setV] = useState({ Ca: 0.1, Va: 20, Cb: 0.1 });
-  const [parte, setParte] = useState(60); // de 0 a 200, fração da largura do quadro
+  const [parte, setParte] = useState(60); // posição na largura do quadro, de 0 a 200
   const [qual, setQual] = useState("fenolftaleina");
   const m = { ...v, Ka: acidos.find((a) => a.id === tipo).Ka };
   const veq = equivalencia(m), L = larguraDe(veq), Vb = (parte / 200) * L, agora = ph(m, Vb), noPonto = ph(m, veq);
@@ -19,11 +19,11 @@ export function Titulacao() {
   const pontos = [...Array.from({ length: 81 }, (_, i) => (i * L) / 80), ...Array.from({ length: 41 }, (_, i) => veq * (0.98 + i * 0.001))].filter((x) => x <= L).sort((a, b) => a - b);
   const curva = pontos.map((x, i) => `${i ? "L" : "M"}${((x / L) * larg).toFixed(1)},${y(ph(m, x)).toFixed(1)}`).join("");
   const riscos = Array.from({ length: 6 }, (_, i) => (i * L) / 5);
-  const onde = Math.abs(Vb - veq) < L / 401 ? "No ponto de equivalência" : Vb < veq ? "Antes da equivalência: sobra ácido" : "Depois da equivalência: sobra base";
+  const onde = Math.abs(Vb - veq) < L / 1e6 ? "No ponto de equivalência" : Vb < veq ? "Antes da equivalência: sobra ácido" : "Depois da equivalência: sobra base";
   const salto = [ph(m, veq * 0.995), ph(m, veq * 1.005)], serve = ind.ate > salto[0] && ind.de < salto[1] && ind.de >= salto[0] - 0.6 && ind.ate <= salto[1] + 0.6;
   const contas = [
     ["No ponto de equivalência", "n_{ácido} = n_{base}, então C_{a} · V_{a} = C_{b} · V_{b}"],
-    ["Volume de base", `V_{b} = C_{a} · V_{a} ÷ C_{b} = ${numero(v.Ca)} · ${v.Va} ÷ ${numero(v.Cb)} = ${numero(veq)} mL`],
+    ["Volume de base", `V_{b} = C_{a} · V_{a} ÷ C_{b} = ${numero(v.Ca)} · ${numero(v.Va)} ÷ ${numero(v.Cb)} ${igual(veq)} mL`],
     ["pH na equivalência", `${numero(noPonto)}${tipo === "forte" ? ": o sal não muda o pH da água" : ": o acetato reage com a água e forma OH^{−}"}`],
   ];
   return (
@@ -53,9 +53,9 @@ export function Titulacao() {
       <div className="graf-lado">
         <p className="graf-lei"><small>{onde}</small><output>pH = {numero(agora)}</output></p>
         <div className="graf-coefs">
-          <label><span><i>V</i> = {numero(Vb)} mL</span><input type="range" min="0" max="200" step="1" value={parte} aria-label="Volume de NaOH adicionado" aria-valuetext={`${numero(Vb)} mL, pH ${numero(agora)}`} onChange={(e) => setParte(Number(e.target.value))} /></label>
-          {[["Ca", "a", "Concentração do ácido"], ["Cb", "b", "Concentração da base"]].map(([k, s, nome]) => <label key={k}><span><i>C</i><sub>{s}</sub> = {numero(v[k])} M</span><input type="range" min="0" max={cs.length - 1} step="1" value={cs.indexOf(v[k])} aria-label={nome} aria-valuetext={`${numero(v[k])} mol/L`} onChange={(e) => setV({ ...v, [k]: cs[Number(e.target.value)] })} /></label>)}
-          <label><span><i>V</i><sub>a</sub> = {v.Va} mL</span><input type="range" min="10" max="50" step="10" value={v.Va} aria-label="Volume do ácido" aria-valuetext={`${v.Va} mL`} onChange={(e) => setV({ ...v, Va: Number(e.target.value) })} /></label>
+          <Regua rotulo={<><i>V</i> = {numero(Vb)} mL</>} nome="Volume de NaOH adicionado" texto={`${numero(Vb)} mL, pH ${numero(agora)}`} valor={Vb} de={0} ate={L} ima={L / 50} alvos={[veq]} mudar={(x) => setParte((x / L) * 200)} />
+          {[["Ca", "a", "Concentração do ácido"], ["Cb", "b", "Concentração da base"]].map(([k, s, nome]) => <Regua key={k} rotulo={<><i>C</i><sub>{s}</sub> = {numero(v[k])} M</>} nome={nome} texto={`${numero(v[k])} mol/L`} valor={v[k]} de={0.1} ate={0.5} ima={0.05} mudar={(x) => setV({ ...v, [k]: x })} />)}
+          <Regua rotulo={<><i>V</i><sub>a</sub> = {numero(v.Va)} mL</>} nome="Volume do ácido" texto={`${numero(v.Va)} mL`} valor={v.Va} de={10} ate={50} ima={5} mudar={(x) => setV({ ...v, Va: x })} />
         </div>
         <label className="tit-indicador">Indicador<select value={qual} onChange={(e) => setQual(e.target.value)}>{indicadores.map((i) => <option key={i.id} value={i.id}>{i.nome} ({numero(i.de)} a {numero(i.ate)})</option>)}</select></label>
         <p>Cor agora: <strong>{cor(ind, agora)}</strong>. {serve ? "Serve: vira dentro do salto da curva." : "Não serve: vira longe da equivalência."}</p>

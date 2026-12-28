@@ -1,7 +1,8 @@
 "use client";
 import { useId, useState } from "react";
-import { numero, vibrantes, vibrar } from "@/data/simular";
+import { igual, numero, vibrantes, vibrar } from "@/data/simular";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const larg = 1000, amp = 130;
 
@@ -14,6 +15,7 @@ export function Ondas() {
   const meio = vibrantes.find((m) => m.id === qual);
   const [v, setV] = useState(meio.v);
   const r = vibrar({ meio, n, v, L }), num = numero;
+  const metros = String(Number((L / 100).toFixed(4))).replace(".", ",");
   const traco = (s) => `M${Array.from({ length: 101 }, (_, i) => `${i * 10},${(-s * amp * meio.forma(i / 100, n)).toFixed(1)}`).join("L")}`;
   const tubo = qual === "corda" ? "M0,-30V30M1000,-30V30" : `M0,-170H1000${qual === "fechado" ? "V170H0" : "M0,170H1000"}`;
   return (
@@ -39,15 +41,15 @@ export function Ondas() {
         <p className="graf-lei"><small>{meio.pontas}</small><output>{r.k}º harmônico: {num(r.f)} Hz</output></p>
         <div className="graf-coefs">
           <label><span>{r.k}º harm.</span><input type="range" min="1" max="6" step="1" value={n} aria-label="Harmônico" aria-valuetext={`${r.k}º harmônico`} onChange={(e) => setN(Number(e.target.value))} /></label>
-          <label><span><i>L</i> = {L} cm</span><input type="range" min="20" max="200" step="10" value={L} aria-label="Comprimento" aria-valuetext={`${L} centímetros`} onChange={(e) => setL(Number(e.target.value))} /></label>
-          <label><span><i>v</i> = {v} m/s</span><input type="range" min={meio.vs[0]} max={meio.vs[1]} step={meio.vs[2]} value={v} aria-label="Velocidade da onda" aria-valuetext={`${v} metros por segundo`} onChange={(e) => setV(Number(e.target.value))} /></label>
+          <Regua rotulo={<><i>L</i> = {num(L)} cm</>} nome="Comprimento" texto={`${num(L)} centímetros`} valor={L} de={20} ate={200} ima={10} mudar={setL} />
+          <Regua rotulo={<><i>v</i> = {num(v)} m/s</>} nome="Velocidade da onda" texto={`${num(v)} metros por segundo`} valor={v} de={meio.vs[0]} ate={meio.vs[1]} ima={meio.vs[2]} mudar={setV} />
         </div>
         <dl className="graf-ler sim-contas">
           {[
             [r.partes === 2 ? "Meios comprimentos de onda que cabem" : "Quartos de comprimento de onda que cabem", `L = ${r.k} · λ ÷ ${r.partes}`],
-            ["Comprimento de onda", `λ = ${r.partes} · L ÷ ${r.k} = ${r.partes} · ${num(L / 100)} ÷ ${r.k} ≈ ${num(r.onda)} m`],
-            ["Frequência", `f = v ÷ λ = ${r.k} · v ÷ (${r.partes} · L)`, `f = ${r.k} · ${v} ÷ (${r.partes} · ${num(L / 100)}) ≈ ${num(r.f)} Hz`],
-            ["Fundamental", `f_{1} = v ÷ (${r.partes} · L) ≈ ${num(r.f1)} Hz${qual === "fechado" ? ", e só existem os harmônicos ímpares" : ""}`],
+            ["Comprimento de onda", `λ = ${r.partes} · L ÷ ${r.k} = ${r.partes} · ${metros} ÷ ${r.k} ${igual(r.onda)} m`],
+            ["Frequência", `f = v ÷ λ = ${r.k} · v ÷ (${r.partes} · L)`, `f = ${r.k} · ${num(v)} ÷ (${r.partes} · ${metros}) ${igual(r.f)} Hz`],
+            ["Fundamental", `f_{1} = v ÷ (${r.partes} · L) ${igual(r.f1)} Hz${qual === "fechado" ? ", e só existem os harmônicos ímpares" : ""}`],
           ].map(([nome, ...l]) => <div key={nome}><dt>{nome}</dt>{l.map((t) => <dd key={t}><Conta t={t} /></dd>)}</div>)}
         </dl>
       </div>

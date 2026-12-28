@@ -1,9 +1,21 @@
 // Funções da página de gráficos: cada uma tem os coeficientes que a pessoa mexe, a conta, a lei escrita e o que ler na curva.
 const faixa = (de, ate, passo = 1) => Array.from({ length: Math.round((ate - de) / passo) + 1 }, (_, i) => de + i * passo);
+// o controle vai do menor ao maior valor da lista; a lista é de onde o jogo sorteia
+export const reguaDoCoef = (fn, k) => {
+  const l = fn.coef[k];
+  return { de: l[0], ate: l.at(-1), ima: l.includes(0.5) || l.includes(1.5) ? 0.5 : 1, fora: l[0] < 0 && !l.includes(0) ? 0 : undefined, ...fn.regua?.[k] };
+};
 const semZero = (l) => l.filter((x) => x !== 0);
 
-export const numero = (x) => { const r = Math.round(x * 100) / 100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
-const cerca = (x) => (Math.abs(Math.round(x * 100) / 100 - x) < 1e-9 ? "" : "≈ ") + numero(x);
+// duas casas; o que é pequeno demais para elas aparece com dois algarismos, para não virar zero
+export const numero = (x) => { const m = Math.abs(x), r = m < 0.005 && m > 1e-6 ? Number(x.toPrecision(2)) : Math.round(x * 100) / 100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+const exato = (x) => Math.abs(Number(numero(x).replace("−", "-").replace(",", ".")) - x) < 1e-9;
+const cerca = (x) => (exato(x) ? "" : "≈ ") + numero(x);
+// "= 2,5" quando o número está inteiro ali; "≈ 14,14" quando foi arredondado
+export const igual = (x) => `${exato(x) ? "=" : "≈"} ${numero(x)}`;
+// sobra da conta em ponto flutuante não conta como diferente de zero
+const limpo = (x) => (Math.abs(x) < 1e-9 ? 0 : x);
+const delta = ({ a, b, c }) => limpo(b * b - 4 * a * c);
 const ponto = (x, y) => `(${numero(x)}; ${numero(y)})`;
 // [[2, "x^{2}"], [-1, "x"], [3, ""]] vira 2x² − x + 3
 const soma = (termos) => {
@@ -33,17 +45,17 @@ export const funcoes = [
     f: (x, { a, b, c }) => a * x * x + b * x + c,
     lei: ({ a, b, c }) => soma([[a, "x^{2}"], [b, "x"], [c, ""]]),
     ler: ({ a, b, c }) => {
-      const d = b * b - 4 * a * c, r = d < 0 ? [] : d === 0 ? [-b / (2 * a)] : [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)].sort((x, y) => x - y);
+      const d = delta({ a, b, c }), r = d < 0 ? [] : d === 0 ? [-b / (2 * a)] : [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)].sort((x, y) => x - y);
       return [
         ["Concavidade", a > 0 ? "a > 0: para cima" : "a < 0: para baixo"],
-        ["Δ = b^{2} − 4ac", `${numero(d)}, ${d > 0 ? "duas raízes" : d === 0 ? "uma raiz dupla" : "nenhuma raiz real"}`],
+        ["Δ = b^{2} − 4ac", `${cerca(d)}, ${d > 0 ? "duas raízes" : d === 0 ? "uma raiz dupla" : "nenhuma raiz real"}`],
         ["Raízes", zeros(r)],
         ["Vértice (−b ÷ 2a; −Δ ÷ 4a)", ponto(-b / (2 * a), -d / (4 * a))],
         ["Corta o eixo y em", numero(c)],
       ];
     },
     marcas: ({ a, b, c }) => {
-      const d = b * b - 4 * a * c;
+      const d = delta({ a, b, c });
       return [[-b / (2 * a), -d / (4 * a)], [0, c], ...(d > 0 ? [-1, 1].map((s) => [(-b + s * Math.sqrt(d)) / (2 * a), 0]) : [])];
     } },
   { id: "modular", nome: "Modular", geral: "a|x − h| + k",
@@ -58,9 +70,10 @@ export const funcoes = [
     ],
     marcas: ({ a, h, k }) => [[h, k], ...(-k / a > 0 ? [[h + k / a, 0], [h - k / a, 0]] : [])] },
   { id: "exponencial", nome: "Exponencial", geral: "a^{x} + k",
+    regua: { a: { log: true, ima: 0.25, fora: 1 } },
     coef: { a: [0.25, 0.5, 0.75, 1.5, 2, 3, 4], k: faixa(-5, 5) }, inicio: { a: 2, k: 0 },
     f: (x, { a, k }) => a ** x + k,
-    lei: ({ a, k }) => `${numero(a)}^{x}${k ? ` ${k < 0 ? "−" : "+"} ${Math.abs(k)}` : ""}`,
+    lei: ({ a, k }) => `${numero(a)}^{x}${k ? ` ${k < 0 ? "−" : "+"} ${numero(Math.abs(k))}` : ""}`,
     ler: ({ a, k }) => [
       ["Comportamento", a > 1 ? "a > 1: crescente" : "0 < a < 1: decrescente"],
       ["Assíntota", `y = ${numero(k)}`],
@@ -70,6 +83,7 @@ export const funcoes = [
     ],
     marcas: ({ k }) => [[0, 1 + k]], assintota: ({ k }) => ({ y: k }) },
   { id: "logaritmica", nome: "Logarítmica", geral: "log_{a} (x − h)",
+    regua: { a: { log: true, ima: 0.25, fora: 1 } },
     coef: { a: [0.25, 0.5, 2, 3, 4, 10], h: faixa(-5, 5) }, inicio: { a: 2, h: 0 },
     f: (x, { a, h }) => (x > h ? Math.log(x - h) / Math.log(a) : NaN),
     lei: ({ a, h }) => `log_{${numero(a)}} ${h ? `(${desvio(h)})` : "x"}`,
@@ -108,7 +122,11 @@ export function curva(fn, c) {
 }
 
 const iguais = (a, b) => Object.keys(a).every((k) => a[k] === b[k]);
-export const achou = iguais;
+// no jogo vale chegar a 1% da régua: a essa distância as duas curvas já se cobrem
+export const achou = (fn, a, b) => Object.keys(a).every((k) => {
+  const { de, ate, log } = reguaDoCoef(fn, k), ir = log ? Math.log : (v) => v;
+  return Math.abs(ir(a[k]) - ir(b[k])) <= 0.01 * (ir(ate) - ir(de));
+});
 
 // função sorteada para o jogo: diferente da inicial e com boa parte da curva à vista
 export function sortear(fn, sorte = Math.random) {

@@ -174,10 +174,10 @@ p { max-width: 68ch; }
 .sem { display: inline-block; width: .6rem; border-top: 1px solid var(--suave); vertical-align: middle; }
 /* provas: ano numa coluna, provas e gabaritos nas outras */
 .edicoes { margin-top: 1rem; border-top: 2px solid var(--borda); }
-.edicoes > li { display: grid; grid-template-columns: 7.5rem 3fr 2fr; gap: 0 1.5rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--borda); }
-.edicoes h3 { font-size: 1.35rem; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.edicoes > li { display: grid; grid-template-columns: 7.5rem 3fr 2fr; gap: 0 1.5rem; align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--borda); }
+.site .edicoes h3 { font-size: 1.35rem; line-height: 1.55; font-stretch: 80%; font-variant-numeric: tabular-nums; }
 .edicoes ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.edicoes a { display: inline-block; padding: .4rem 0; }
+.edicoes a { display: block; padding: .4rem 0; }
 @media (min-width: 861px) { .edicoes .cronometrar { grid-area: 2 / 3; justify-self: start; } .edicoes .feitas { grid-area: 2 / 2; } }
 .edicoes .cronometrar { color: var(--suave); }
 .edicoes .cronometrar:hover { color: var(--estrada); }

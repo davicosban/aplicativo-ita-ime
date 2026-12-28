@@ -1,16 +1,10 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { g, lancar, numero, reguaDe } from "@/data/simular";
+import { g, igual, lancar, numero, reguaDe } from "@/data/simular";
 import { Conta } from "./Conta";
+import { Regua } from "./Regua";
 
 const larg = 1000, alt = 600; // unidades do desenho; embaixo sobra lugar para os números
-
-const Regua = ({ nome, valor, unidade, de, ate, passo, mudar }) => (
-  <label>
-    <span><i>{nome[0]}</i> = {numero(valor)}{unidade}</span>
-    <input type="range" min={de} max={ate} step={passo} value={valor} aria-label={nome[1]} aria-valuetext={`${numero(valor)}${unidade}`} onChange={(e) => mudar(Number(e.target.value))} />
-  </label>
-);
 
 export function Lancamento() {
   const id = useId();
@@ -42,16 +36,16 @@ export function Lancamento() {
   const [x, y] = l.em(t), vy = l.vy - g * t;
   const riscos = Array.from({ length: Math.floor(regua / risco) + 1 }, (_, i) => i * risco);
   const contas = [
-    ["Velocidade na horizontal", `v_{x} = v · cos θ = ${e.v} · cos ${e.a}° = ${numero(l.vx)} m/s`],
-    ["Velocidade inicial na vertical", `v_{y} = v · sen θ = ${e.v} · sen ${e.a}° = ${numero(l.vy)} m/s`],
-    ["Altura máxima", `H = h + v_{y}^{2} ÷ (2g) = ${e.h} + ${numero(l.vy)}^{2} ÷ ${2 * g} = ${numero(l.altura)} m`],
-    ["Tempo no ar", `${e.h ? "0 = h + v_{y} · t − g · t^{2} ÷ 2, então t" : `t = 2 · v_{y} ÷ g = 2 · ${numero(l.vy)} ÷ ${g}`} = ${numero(l.tempo)} s`],
-    ["Alcance", `A = v_{x} · t = ${numero(l.vx)} · ${numero(l.tempo)} ≈ ${numero(l.alcance)} m`],
+    ["Velocidade na horizontal", `v_{x} = v · cos θ = ${numero(e.v)} · cos ${numero(e.a)}° ${igual(l.vx)} m/s`],
+    ["Velocidade inicial na vertical", `v_{y} = v · sen θ = ${numero(e.v)} · sen ${numero(e.a)}° ${igual(l.vy)} m/s`],
+    ["Altura máxima", `H = h + v_{y}^{2} ÷ (2g) = ${numero(e.h)} + ${numero(l.vy)}^{2} ÷ ${2 * g} ${igual(l.altura)} m`],
+    ["Tempo no ar", `${e.h ? "0 = h + v_{y} · t − g · t^{2} ÷ 2, então t" : `t = 2 · v_{y} ÷ g = 2 · ${numero(l.vy)} ÷ ${g}`} ${igual(l.tempo)} s`],
+    ["Alcance", `A = v_{x} · t = ${numero(l.vx)} · ${numero(l.tempo)} ${igual(l.alcance)} m`],
   ];
   return (
     <div className="graf">
       <div className="graf-quadro">
-        <svg viewBox={`-90 ${-alt - 20} ${larg + 130} ${alt + 90}`} role="img" aria-label={`Trajetória de um lançamento a ${e.v} metros por segundo, com ângulo de ${e.a} graus, da altura de ${e.h} metros`}>
+        <svg viewBox={`-90 ${-alt - 20} ${larg + 130} ${alt + 90}`} role="img" aria-label={`Trajetória de um lançamento a ${numero(e.v)} metros por segundo, com ângulo de ${numero(e.a)} graus, da altura de ${numero(e.h)} metros`}>
           <clipPath id={`${id}-corte`}><rect x="-20" y={-alt - 10} width={larg + 40} height={alt + 40} /></clipPath>
           <path className="graf-malha" d={riscos.map((r) => `M${r * m},0V${-alt}${r * m <= alt ? `M0,${-r * m}H${larg}` : ""}`).join("")} />
           <path className="graf-eixos" d={`M0,${-alt}V0H${larg}`} />
@@ -73,16 +67,16 @@ export function Lancamento() {
       </div>
       <div className="graf-lado">
         <div className="graf-coefs">
-          <Regua nome={["v", "Velocidade"]} valor={e.v} unidade=" m/s" de="5" ate="30" passo="1" mudar={mudar("v")} />
-          <Regua nome={["θ", "Ângulo"]} valor={e.a} unidade="°" de="0" ate="90" passo="5" mudar={mudar("a")} />
-          <Regua nome={["h", "Altura inicial"]} valor={e.h} unidade=" m" de="0" ate="30" passo="5" mudar={mudar("h")} />
+          {[["v", "v", "Velocidade", " m/s", 5, 30, 1], ["a", "θ", "Ângulo", "°", 0, 90, 5], ["h", "h", "Altura inicial", " m", 0, 30, 1]].map(([k, letra, nome, u, de, ate, ima]) => (
+            <Regua key={k} rotulo={<><i>{letra}</i> = {numero(e[k])}{u}</>} nome={nome} texto={`${numero(e[k])}${u}`} valor={e[k]} de={de} ate={ate} ima={ima} mudar={mudar(k)} />
+          ))}
         </div>
         <p className="acoes">
           <button type="button" className="botao" disabled={l.tempo === 0} onClick={() => { if (!voando) setT(0); setVoando(!voando); }}>{voando ? "Parar" : "Lançar"}</button>
           <button type="button" className="botao secundario" onClick={() => setOutra(outra ? null : e)}>{outra ? "Tirar a tracejada" : "Guardar para comparar"}</button>
         </p>
         <dl className="graf-ler sim-contas">{contas.map(([nome, c]) => <div key={nome}><dt>{nome}</dt><dd><Conta t={c} /></dd></div>)}</dl>
-        {outra && <p>Tracejada: {outra.v} m/s, {outra.a}°, h = {outra.h} m. Alcance de {numero(o.alcance)} m em {numero(o.tempo)} s.</p>}
+        {outra && <p>Tracejada: {numero(outra.v)} m/s, {numero(outra.a)}°, h = {numero(outra.h)} m. Alcance de {numero(o.alcance)} m em {numero(o.tempo)} s.</p>}
       </div>
     </div>
   );

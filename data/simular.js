@@ -1,5 +1,5 @@
 // Contas das simulações de Física. g = 10 m/s², como nos treinos.
-import { numero } from "./graficos";
+import { igual, numero } from "./graficos";
 
 export const g = 10;
 const rad = (a) => (a * Math.PI) / 180;
@@ -29,7 +29,7 @@ export function formar({ p, f }) {
   return { q, A, texto: `${q > 0 ? "Real, invertida" : "Virtual, direita"} e ${tamanho}` };
 }
 
-export { numero };
+export { igual, numero };
 
 export function circuito({ U, R1, R2, serie }) {
   const Req = serie ? R1 + R2 : (R1 * R2) / (R1 + R2), i = U / Req;
