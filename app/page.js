@@ -23,6 +23,13 @@ const Borda = ({ d }) => <svg className="borda" viewBox="0 0 1000 100" preserveA
 
 const texto = (campo) => mudancas.inicio[campo] ?? textosInicio[campo].padrao;
 const { ita, militares, fuvest, enem } = cartas;
+// a ordem em que se estuda: cada parada abre na carta escolhida
+const trilha = [
+  ["Divida as semanas", "Diga o dia da prova e quantas horas você tem. O site distribui as aulas pelas semanas.", "/aulas/plano", "Plano de estudos"],
+  ["Assista e marque", "Marque o que já viu. O andamento de cada matéria fica guardado no seu aparelho.", "/aulas/progresso", "Meu progresso"],
+  ["Revise as fórmulas", "Matemática, Física e Química por assunto, com versão para imprimir.", "/aulas/formulas", "Fórmulas"],
+  ["Faça uma prova antiga", "O relógio marca o tempo da prova e o gabarito só aparece no fim.", "/simulado", "Simulado"],
+];
 const exemplo = ita.topicos("fisica").find((t) => t.titulo === "Óptica");
 
 export default function Escolha() {
@@ -83,7 +90,6 @@ export default function Escolha() {
         <div>
           <p>O YouTube tem aula grátis de quase tudo o que cai no vestibular, espalhada em centenas de canais. Quem estuda sozinho gasta tempo procurando e nem sempre sabe por onde começar.</p>
           <p>Aqui elas estão separadas por prova, matéria e tópico. São {todas.size.toLocaleString("pt-BR")} aulas avulsas em {topicos} tópicos, além das playlists. Você escolhe o assunto e começa a assistir, sem cadastro.</p>
-          <p>Cada carta também tem aulões de 2 horas ou mais, provas antigas e um simulado com relógio.</p>
         </div>
       </section>
 
@@ -105,7 +111,22 @@ export default function Escolha() {
         <Link href={`/aulas/fisica/${exemplo.slug}`} className="botao">Ver todas as aulas de {exemplo.titulo}</Link>
       </section>
 
-      <section className="porque" aria-labelledby="t-canais">
+      <section className="trilha" aria-labelledby="t-trilha">
+        <h2 id="t-trilha">Da primeira aula à prova</h2>
+        <ol>
+          {trilha.map(([titulo, texto, caminho, nome]) => (
+            <li key={caminho}>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+              <ul aria-label={`${nome}, por carta`}>
+                {[enem, fuvest, ita, militares].map((c) => <li key={c.id}><Link href={c.base + caminho} aria-label={`${nome}: ${c.nome}`}>{c.nome}</Link></li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="porque credito" aria-labelledby="t-canais">
         <h2 id="t-canais">O crédito é de quem dá a aula</h2>
         <div>
           <p>Os vídeos tocam no player oficial do YouTube, com o nome do canal. As visualizações e a monetização vão para o dono de cada canal.</p>

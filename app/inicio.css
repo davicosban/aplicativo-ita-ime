@@ -72,6 +72,28 @@
 .por-dentro li > p { min-height: 3.1em; }
 .por-dentro .capa { background: var(--folha); }
 
+/* as quatro paradas numa rota tracejada, como as das cartas */
+.trilha { padding: clamp(3rem, 6vw, 5rem) max(clamp(1.25rem, 3.5vw, 3.5rem), 50vw - 36.5rem); }
+.trilha h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.trilha ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.5rem; padding: 0; list-style: none; }
+.trilha ol > li { position: relative; padding: 2.5rem 1.75rem 0 0; }
+.trilha ol > li::before { content: ""; position: absolute; top: .5rem; left: 0; right: 0; border-top: 3px dashed var(--estrada); }
+.trilha ol > li:last-child::before { right: auto; width: 0; border: 0; }
+.trilha ol > li::after { content: ""; position: absolute; top: 0; left: 0; width: 1.2rem; height: 1.2rem; box-sizing: border-box; border: 3px solid var(--borda); border-radius: 50%; background: var(--folha); }
+.trilha ol > li:last-child::after { background: var(--estrada); }
+.trilha h3 { font-size: 1.45rem; font-weight: 800; font-stretch: 75%; line-height: 1.2; }
+.trilha p { margin-top: .5rem; line-height: 1.55; }
+.trilha ul { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .6rem; padding: 0; list-style: none; }
+.trilha ul a { display: inline-block; padding: .5rem 0; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.trilha ul a:hover { color: var(--estrada); }
+.credito { border-top: 2px solid var(--borda); }
+@media (max-width: 1000px) {
+  .trilha ol { grid-template-columns: minmax(0, 1fr); }
+  .trilha ol > li { padding: 0 0 2.25rem 2.5rem; }
+  .trilha ol > li::before { top: .5rem; bottom: -.5rem; left: calc(.6rem - 1.5px); right: auto; border-top: 0; border-left: 3px dashed var(--estrada); }
+  .trilha ol > li:last-child { padding-bottom: 0; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .paisagem li { transition: flex-grow .45s var(--solta); }
   .paisagem li:hover { flex-grow: 1.35; }
