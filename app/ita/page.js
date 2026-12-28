@@ -91,6 +91,7 @@ export default function Inicio() {
         <h2 id="t-res">Resoluções de prova</h2>
         <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
         <ul className="indice">
+          <li><strong><Link href="/resolucoes/ita-2027">ITA 2027, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
           {resolucoes.map((r) => (
             <li key={r.id}>
               <strong>{r.vestibular} {r.ano}, {r.fase}: {nome(r.materia)}, {r.questao}</strong>

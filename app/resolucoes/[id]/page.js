@@ -3,9 +3,9 @@ import "../resolvida.css";
 import Link from "next/link";
 import { AcheiErro } from "@/components/AcheiErro";
 import { Cena } from "@/components/Cena";
-import { figuras } from "@/components/FigurasResolvidas";
 import { Formula } from "@/components/Formula";
 import { Imprimir } from "@/components/Imprimir";
+import { Bloco, Figura, Texto } from "@/components/Resolucao";
 import { Seta } from "@/components/Seta";
 import { materias } from "@/data/materias";
 import { resolucoes } from "@/data/resolucoes";
@@ -20,18 +20,6 @@ const nomeDe = (r) => `${r.questao.replace(" ", "\u00a0")} do ${r.vestibular} ${
 export async function generateMetadata({ params }) {
   const r = achar((await params).id);
   return { title: `Resolução: ${nomeDe(r)}`, description: `Resolução passo a passo da ${r.questao.toLowerCase()} de ${materias.find((m) => m.slug === r.materia).nome}, ${r.vestibular} ${r.ano}, ${r.fase}.` };
-}
-
-// a fórmula fica junto da pontuação que vem depois dela
-const Texto = ({ t }) => t.split(/(\$[^$]+\$[,.:;?)]?)/).map((parte, i) => (i % 2 ? <span key={i} className="junto"><Formula tex={parte.split("$")[1]} />{parte.split("$")[2]}</span> : parte));
-
-const Figura = ({ nome }) => { const Desenho = figuras[nome]; return <Desenho />; };
-
-function Bloco({ b }) {
-  if (typeof b === "string") return <p><Texto t={b} /></p>;
-  if (b.tex) return <p className="passo"><Formula tex={b.tex} /></p>;
-  if (b.figura) return <Figura nome={b.figura} />;
-  return <dl className="resposta-final">{b.resposta.map(([caso, texto]) => <div key={caso}><dt><Formula tex={caso} /></dt>{texto && <dd><Texto t={texto} /></dd>}</div>)}</dl>;
 }
 
 export default async function Resolucao({ params }) {

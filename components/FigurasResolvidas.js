@@ -69,4 +69,70 @@ const Drone = () => (
   </figure>
 );
 
-export const figuras = { cruzamentos: Cruzamentos, energias: Energias, drone: Drone };
+const seta = (x1, y1, x2, y2) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (d) => `${f1(x2 - 10 * Math.cos(a + d))},${f1(y2 - 10 * Math.sin(a + d))}`;
+  return `M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}M${p(.55)}L${f1(x2)},${f1(y2)}L${p(-.55)}`;
+};
+
+const Esferas = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 410 325" role="img" aria-label="Forças na esfera menor: a força F para a direita, acima do centro; o peso para baixo; a normal do piso para cima e o atrito do piso para a direita; no contato com a esfera maior, a normal para a esquerda e para baixo e o atrito para cima.">
+      <path d="M10,260H400" />
+      <circle className="aro" cx="110" cy="200" r="60" /><circle className="aro" cx="279.7" cy="140" r="120" />
+      <path className="seta" d={[seta(4, 170, 57, 170), seta(110, 200, 110, 243), seta(110, 308, 110, 264), seta(110, 260, 156, 260), seta(166.6, 180, 128, 193.6), seta(166.6, 180, 152, 138.5)].join("")} />
+      <text x="16" y="158">F</text><text x="102" y="222" textAnchor="end">mg</text><text x="98" y="304" textAnchor="end">N₂</text><text x="146" y="286">f₂</text><text x="134" y="180" textAnchor="middle">N₁</text><text x="140" y="128" textAnchor="middle">f₁</text>
+    </svg>
+  </figure>
+);
+
+function Tempo({ titulo, f, saltos, lo, hi, marcas }) {
+  const X = (t) => 45 + t * 110, Y = (v) => 175 - ((v - lo) / (hi - lo)) * 150;
+  const linha = (de, ate) => "M" + Array.from({ length: 41 }, (_, i) => { const t = de + (i * (ate - de)) / 40; return `${f1(X(t))},${f1(Y(f(t, de)))}`; }).join("L");
+  return (
+    <figure className="desenho">
+      <svg viewBox="0 0 230 210" role="img" aria-label={saltos ? "Velocidade vertical pelo tempo: cai de 0 a menos 5, salta para 6,25 e cai até menos 3,75 metros por segundo em 1,5 segundo." : "Altura pelo tempo: cai de 1,75 a 0,5 metro em meio segundo, sobe a 2,45 e volta a 1,75 metro em 1,5 segundo."}>
+        <path className="eixo" d={`M45,14V178M45,${f1(Y(0))}H222`} />
+        {marcas.map(([t, v, texto]) => <g key={texto}><path className="guia" d={`M45,${f1(Y(v))}H${f1(X(t))}`} /><text x="39" y={f1(Y(v) + 5)} textAnchor="end">{texto}</text></g>)}
+        {saltos && <path className="guia" d={`M${X(.5)},${f1(Y(-5))}V${f1(Y(6.25))}`} />}
+        <path className="curva" d={linha(0, .5) + linha(.5, 1.5)} />
+        {[.5, 1, 1.5].map((t) => <text key={t} x={X(t)} y="200" textAnchor="middle">{String(t).replace(".", ",")}</text>)}
+      </svg>
+      <figcaption><strong>{titulo}</strong>tempo em segundos</figcaption>
+    </figure>
+  );
+}
+const Rebatida = () => (
+  <div className="tres-desenhos">
+    <Tempo titulo="Altura (m)" lo={0} hi={2.6} f={(t, de) => (de ? .5 + 6.25 * (t - .5) - 5 * (t - .5) ** 2 : 1.75 - 5 * t * t)} marcas={[[1.5, 1.75, "1,75"], [.5, .5, "0,5"], [1.125, 2.453, "2,45"]]} />
+    <Tempo titulo="Velocidade vertical (m/s)" saltos lo={-6} hi={7} f={(t, de) => (de ? 6.25 - 10 * (t - .5) : -10 * t)} marcas={[[.5, 6.25, "6,25"], [.5, -5, "−5"], [1.5, -3.75, "−3,75"]]} />
+  </div>
+);
+
+const Micanga = () => (
+  <figure className="desenho" style={{ maxWidth: "20rem" }}>
+    <svg viewBox="0 0 300 265" role="img" aria-label="Aro que gira em torno do diâmetro vertical. Na miçanga, a um ângulo teta zero do ponto mais baixo, atuam o peso para baixo, a força centrífuga para fora e a normal para o centro do aro.">
+      <path className="guia" d="M130,6V250M130,120L202.8,181.1" />
+      <circle className="aro" cx="130" cy="120" r="95" />
+      <path d="M130,160A40,40 0 0 0 160.6,145.7" />
+      <path className="seta" d={[seta(202.8, 181.1, 202.8, 226), seta(202.8, 181.1, 256.3, 181.1), seta(202.8, 181.1, 149.3, 136.2)].join("")} />
+      <circle cx="202.8" cy="181.1" r="6" />
+      <text x="150" y="176" textAnchor="middle">θ₀</text><text x="211" y="238">mg</text><text x="236" y="169">mΩ²r</text><text x="178" y="140">N</text><text x="138" y="18">Ω</text>
+    </svg>
+    <figcaption>r = R sen θ₀ é a distância até o eixo.</figcaption>
+  </figure>
+);
+
+const Placa = () => (
+  <figure className="desenho">
+    <svg className="largo" viewBox="0 0 420 175" role="img" aria-label="Raios que saem de S, entram na placa e se cruzam a três quartos de d da primeira face; ao sair, cruzam-se de novo a um quarto de d da segunda face.">
+      <rect className="vidro" x="140" y="8" width="160" height="124" />
+      <path className="eixo" d="M8,70H414M140,8V132M300,8V132" />
+      <path className="seta" d={[1, -1].map((s) => `M20,70L140,${70 - 48 * s}L300,${70 + 16 * s}L${340},70` + seta(340, 70, 400, 70 - 24 * s)).join("")} />
+      {[20, 260, 340].map((x) => <circle key={x} cx={x} cy="70" r="5" />)}
+      <path className="guia" d="M20,78V146M140,132V146M260,78V146M300,132V146M340,78V146" />
+      <text x="14" y="58">S</text><text x="80" y="164" textAnchor="middle">3d/4</text><text x="200" y="164" textAnchor="middle">3d/4</text><text x="280" y="164" textAnchor="middle">d/4</text><text x="322" y="164" textAnchor="middle">d/4</text>
+    </svg>
+  </figure>
+);
+
+export const figuras = { cruzamentos: Cruzamentos, energias: Energias, drone: Drone, esferas: Esferas, rebatida: Rebatida, micanga: Micanga, placa: Placa };

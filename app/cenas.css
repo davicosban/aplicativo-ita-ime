@@ -361,3 +361,7 @@
 /* a aula aberta ocupa a linha toda */
 @media (min-width: 601px) { .videos figure:has(iframe) { grid-column: 1 / -1; } .videos iframe { max-height: calc(100vh - 9rem); } }
 :root[data-tema="escuro"] [data-carta="fuvest"] [data-b="1"] { --b: color-mix(in srgb, var(--curva) 38%, var(--folha)); }
+.abas-resolucoes { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--borda); font-size: 1.15rem; font-weight: 700; }
+.abas-resolucoes a { margin-bottom: -2px; padding: .7rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
+.abas-resolucoes a[aria-current] { border-color: var(--estrada); }
+@media (max-width: 360px) { .abas-resolucoes { gap: 0 .9rem; font-size: .92rem; } }

@@ -2,6 +2,7 @@ import "katex/dist/katex-swap.min.css";
 import Link from "next/link";
 import { resolucoes } from "@/data/resolucoes";
 import { resolvidas } from "@/data/resolvidas";
+import { AbasResolucoes } from "@/components/AbasResolucoes";
 import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
 import { materias } from "@/data/materias";
@@ -23,6 +24,7 @@ export default function Resolucoes() {
         <p>Cada resolução é conferida antes de ser publicada.</p>
       </Cena>
       <div className="pagina">
+        <AbasResolucoes aqui="/resolucoes" />
         <ul className="cadernos">
           {resolucoes.map((r) => (
             <li key={r.id} data-aberta={(r.publicada && r.gratis) || undefined}>

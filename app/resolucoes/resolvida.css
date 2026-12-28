@@ -24,6 +24,8 @@
 .desenho path { fill: none; stroke: currentColor; stroke-width: 2; }
 .desenho text { fill: currentColor; }
 .desenho circle { fill: var(--estrada); }
+.desenho .aro { fill: none; stroke: currentColor; stroke-width: 2; }
+.desenho .vidro { fill: currentColor; opacity: .1; }
 .desenho .fonte { fill: currentColor; }
 .desenho .eixo { stroke: var(--suave); stroke-width: 1.5; }
 .desenho .guia { stroke: var(--suave); stroke-width: 1.5; stroke-dasharray: 5 5; }
@@ -39,3 +41,40 @@
 .tres-desenhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.5rem; margin: 1.1rem 0; }
 .tres-desenhos .desenho { width: 100%; max-width: 15rem; margin: 0 auto; text-align: center; }
 @media (max-width: 600px) { .desenho > .largo { font-size: 19px; } }
+/* prova inteira numa página só */
+.prova-resolvida > section { max-width: 50rem; margin-top: 3.5rem; }
+.prova-resolvida > section > h2 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.prova-resolvida .aviso-prova { max-width: 46rem; line-height: 1.65; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.75rem; }
+.numeros .nome { display: inline-block; padding: .35rem 0; font-weight: 750; font-size: 1.15rem; }
+.numeros ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+.numeros li a { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--borda); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
+.numeros li a:hover { border-color: var(--estrada); color: var(--estrada); }
+.questoes { margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.questoes > li { padding: 1.75rem 0; border-bottom: 1px solid var(--borda); }
+.questoes h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .9rem; font-size: 1.45rem; }
+.questoes h3 small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
+.questoes .contexto { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border: 1px solid var(--borda); }
+.resolvida .questoes .obs-prova { color: var(--suave); font-size: 1rem; }
+.questoes .itens[data-tipo="romanos"] > li { grid-template-columns: 2.75rem minmax(0, 1fr); }
+.questoes .itens[data-tipo="romanos"] > li::before { content: counter(item, upper-roman) "."; }
+.questoes .itens[data-tipo="simples"] > li { display: block; }
+.questoes .itens[data-tipo="simples"] > li::before { content: none; }
+.resolvida .alternativas.longas { display: grid; gap: .6rem; line-height: 1.55; }
+.resolvida .alternativas.longas li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; }
+.resolvida .alternativas.longas li:has(.formula) { align-items: center; }
+.questoes details { margin-top: 1.25rem; }
+.questoes summary { display: inline-block; min-height: 2.75rem; padding: .6rem 1.1rem; border: 2px solid var(--tinta); font-weight: 700; cursor: pointer; }
+.questoes summary:hover { border-color: var(--estrada); color: var(--estrada); }
+.solucao { padding-top: .75rem; }
+.resolvida .vereditos { display: grid; gap: .9rem; margin: 1rem 0; font-size: 1.1rem; line-height: 1.7; }
+.resolvida .vereditos > div { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+.resolvida .vereditos dt { font-weight: 700; }
+.resolvida .vereditos dd { margin: 0; }
+.resolvida .solucao .letra { margin-top: 1.25rem; font-size: 1.35rem; font-weight: 700; }
+.solucao .letra b { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: .25rem; background: var(--tinta); color: var(--folha); }
+@media print {
+  .numeros, .abas-resolucoes, .questoes summary, .questoes .visto { display: none; }
+  .questoes details::details-content { content-visibility: visible; block-size: auto; }
+}
+@media (max-width: 340px) { .prova-resolvida .alternativas .formula { font-size: .92em; } }
