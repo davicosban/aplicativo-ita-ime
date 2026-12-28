@@ -49,6 +49,11 @@ export function Redacao({ base }) {
   const dadas = notas.filter((x) => x !== "");
   return (
     <>
+      {/* só aparece no papel (redacao.css) */}
+      <div className="folha-pautada" aria-hidden="true">
+        <p>{temaDe(tema)}</p>
+        <ol>{Array.from({ length: 30 }, (_, i) => <li key={i}>{i + 1}</li>)}</ol>
+      </div>
       <form className="redigir" onSubmit={guardar}>
         <h2 className="tema-da-vez" aria-live="polite">{temaDe(tema)}</h2>
         <div className="escolha-do-tema">
@@ -58,6 +63,7 @@ export function Redacao({ base }) {
             </select>
           </label>
           <button type="button" className="botao secundario" onClick={sortear}>Sortear um tema</button>
+          <button type="button" className="botao secundario" onClick={() => print()}>Imprimir folha de 30 linhas</button>
         </div>
         <label htmlFor="redacao">Sua redação</label>
         <textarea ref={campo} id="redacao" rows={18} spellCheck={false} maxLength={limiteDoTexto} aria-describedby="medida-da-redacao" value={texto} onChange={(e) => { const t = e.target.value; mudar(() => ({ texto: t })); }} />

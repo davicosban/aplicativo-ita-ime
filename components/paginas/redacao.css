@@ -35,3 +35,13 @@
 .zera { max-width: 42rem; padding-left: 1.2rem; list-style: disc; }
 .zera + p { max-width: 42rem; margin-top: 1rem; }
 @media (max-width: 600px) { .escritas details > :not(summary) { margin-left: 0; } .escritas summary { grid-template-columns: 3.4rem minmax(0, 1fr); } .competencias li { grid-template-columns: minmax(0, 1fr) 5.75rem; gap: .15rem .9rem; } .competencias li p { grid-column: 1 / -1; } .competencias select { grid-row: 1; } }
+.folha-pautada { display: none; }
+/* no papel sai a folha pautada, para treinar à mão */
+@media print {
+  .pagina:has(.folha-pautada) > :not(.folha-pautada) { display: none !important; }
+  .folha-pautada { display: block; break-inside: avoid; }
+  .folha-pautada p { max-width: none; margin-bottom: .6rem; font-weight: 700; }
+  .folha-pautada ol { margin: 0; padding: 0; border: 1px solid; }
+  .folha-pautada li { display: flex; align-items: end; height: 7.6mm; padding: 0 0 .5mm 2mm; border-bottom: 1px solid; font-size: .7rem; }
+  .folha-pautada li:last-child { border: 0; }
+}
