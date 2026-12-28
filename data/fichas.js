@@ -39,3 +39,16 @@ export function filaDe(ids, baralho, vistas, agora) {
   const hoje = vencidas(ids, baralho, vistas, agora).sort((a, b) => v(a)[1] - v(b)[1]);
   return [...hoje, ...ids.filter((i) => !v(i))].slice(0, porVez);
 }
+
+// teste de alternativas: até dez fichas, cada uma com quatro respostas diferentes do mesmo baralho
+export const porTeste = 10;
+const embaralhar = (l, sorte) => l.map((x) => [sorte(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+export function testeDe(fichas, sorte = Math.random) {
+  const chave = (f) => (f.chave ?? f.verso).trim().toLowerCase();
+  const unicas = [...new Map(embaralhar(fichas, sorte).map((f) => [chave(f), f])).values()];
+  if (unicas.length < 4) return [];
+  return embaralhar(fichas, sorte).slice(0, porTeste).map((f) => ({
+    id: f.id,
+    opcoes: embaralhar([f, ...embaralhar(unicas.filter((x) => chave(x) !== chave(f)), sorte).slice(0, 3)], sorte).map((x) => x.id),
+  }));
+}

@@ -31,7 +31,7 @@ export function FichasDoBaralho({ carta, slug }) {
     <>
       <Faixa carta={carta} x={1420} y={5100} titulo={b.nome} volta={<Link href={`${carta.base}/aulas/fichas`} className="volta"><Seta para="esquerda" />Fichas</Link>} />
       <div className="pagina">
-        <Estudar base={carta.base} baralho={{ ...b, fichas: b.fichas.map(({ tex, verso, ...f }) => ({ ...f, verso: tex ? <Formula tex={tex} /> : verso })) }} />
+        <Estudar base={carta.base} baralho={{ ...b, fichas: b.fichas.map(({ tex, verso, ...f }) => ({ ...f, chave: tex ?? verso, verso: tex ? <Formula tex={tex} /> : verso })) }} />
       </div>
     </>
   );

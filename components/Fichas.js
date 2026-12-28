@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { avancar, fichasValidas, filaDe, limites, porVez, vencidas } from "@/data/fichas";
+import { avancar, fichasValidas, filaDe, limites, porVez, testeDe, vencidas } from "@/data/fichas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
@@ -103,6 +103,70 @@ export function Baralhos({ base, prontos }) {
   );
 }
 
+// dez perguntas com alternativas; o que a pessoa erra entra na revisão de amanhã
+function Teste({ fichas, baralho, sair }) {
+  const [vez, setVez] = useState(() => ({ perguntas: testeDe([...fichas.values()]), dadas: [] }));
+  const [dada, setDada] = useState(null);
+  const alvo = useRef(null);
+  const n = vez.dadas.length;
+  const p = vez.perguntas[n];
+  const passo = `${n}|${dada}`;
+  useEffect(() => { alvo.current?.focus({ preventScroll: true }); }, [passo]);
+  const escolher = (id) => {
+    if (dada) return;
+    setDada(id);
+    if (id !== p.id) mudar((d) => { const k = `${baralho.id}/${p.id}`; return { vistas: { ...d.vistas, [k]: avancar(d.vistas[k], false, Date.now()) } }; });
+  };
+  const seguir = () => {
+    setVez({ ...vez, dadas: [...vez.dadas, dada] });
+    setDada(null);
+  };
+  if (!p) {
+    const erradas = vez.perguntas.filter((q, i) => vez.dadas[i] !== q.id);
+    return (
+      <div className="fichas-resumo">
+        <h2 ref={alvo} tabIndex={-1}>{n - erradas.length} de {n} no teste</h2>
+        {erradas.length > 0 && (
+          <>
+            <p>Estas voltam na revisão de amanhã:</p>
+            <dl className="teste-erradas">{erradas.map((q) => <div key={q.id}><dt>{fichas.get(q.id)?.frente}</dt><dd>{fichas.get(q.id)?.verso}</dd></div>)}</dl>
+          </>
+        )}
+        <div className="acoes">
+          <button type="button" className="botao" onClick={() => setVez({ perguntas: testeDe([...fichas.values()]), dadas: [] })}>Outro teste</button>
+          <button type="button" className="botao secundario" onClick={sair}>Voltar às fichas</button>
+        </div>
+      </div>
+    );
+  }
+  const f = fichas.get(p.id);
+  return (
+    <div className="fichas-vez">
+      <p className="fichas-quantas"><span>Pergunta {n + 1} de {vez.perguntas.length}</span><progress max={vez.perguntas.length} value={n} aria-label="Andamento" /></p>
+      <h2 className="teste-pergunta" ref={dada ? null : alvo} tabIndex={-1}>{f.frente}</h2>
+      <p className="teste-tipo">{baralho.pergunta}</p>
+      <ul className="teste-opcoes">
+        {p.opcoes.map((id, i) => {
+          const certa = dada && id === p.id;
+          const errada = dada === id && !certa;
+          return (
+            <li key={id}>
+              <button type="button" onClick={() => escolher(id)} aria-disabled={Boolean(dada)} data-certa={certa || undefined} data-errada={errada || undefined}>
+                <b>{"ABCD"[i]}</b><span>{fichas.get(id)?.verso}</span>{(certa || errada) && <small>{certa ? "certa" : "a sua"}</small>}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div role="status" className="teste-aviso">{dada && <p>{dada === p.id ? "Certa." : "Não é essa."}{f.nota && ` ${f.nota.replace(/\.$/, "")}.`}</p>}</div>
+      <div className="acoes">
+        {dada && <button type="button" className="botao" ref={alvo} onClick={seguir}>{n + 1 < vez.perguntas.length ? "Próxima" : "Ver o resultado"}</button>}
+        <button type="button" className="botao secundario" onClick={sair}>Sair do teste</button>
+      </div>
+    </div>
+  );
+}
+
 // baralho.fichas: { id, frente, tema, nota, verso }, com o verso já desenhado quando é fórmula
 export function Estudar({ base, baralho }) {
   const [{ minhas, vistas }, agora] = useFichas();
@@ -110,6 +174,7 @@ export function Estudar({ base, baralho }) {
   const ids = [...fichas.keys()];
   const [vez, setVez] = useState(null); // { fila, erradas, feitas, total }
   const [aberta, setAberta] = useState(false);
+  const [teste, setTeste] = useState(false);
   const alvo = useRef(null);
   const passo = vez ? `${vez.feitas}|${vez.fila.length}|${aberta}` : "";
   useEffect(() => {
@@ -117,6 +182,7 @@ export function Estudar({ base, baralho }) {
   }, [passo]);
 
   if (!agora) return <p className="fichas-espera">Carregando as fichas.</p>;
+  if (teste) return <Teste fichas={fichas} baralho={baralho} sair={() => setTeste(false)} />;
   const hoje = vencidas(ids, baralho.id, vistas, agora).length;
   const novas = ids.filter((i) => !vistas[`${baralho.id}/${i}`]).length;
   const comecar = () => {
@@ -178,6 +244,7 @@ export function Estudar({ base, baralho }) {
       </p>
       <div className="acoes">
         {hoje + novas > 0 && <button type="button" className="botao" onClick={comecar}>{vez ? "Continuar" : "Começar"} com {contar(Math.min(porVez, hoje + novas), "ficha", "fichas")}</button>}
+        {!baralho.semTeste && ids.length > 3 && <button type="button" className="botao secundario" onClick={() => { setVez(null); setTeste(true); }}>Teste com alternativas</button>}
         <Link href={`${base}/aulas/fichas`} className="botao secundario">Outros baralhos</Link>
       </div>
       {!vez && <p className="fichas-como">Pense na resposta antes de ver. O que você acerta volta em 1, 3, 7, 16 e 35 dias. O que erra volta na mesma rodada e no dia seguinte.</p>}
