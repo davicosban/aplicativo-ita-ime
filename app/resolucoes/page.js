@@ -5,6 +5,7 @@ import { resolvidas } from "@/data/resolvidas";
 import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
 import { ListaProvas } from "@/components/ProvaResolvida";
+import { assuntosQueCairam } from "@/data/questoesresolvidas";
 import { materias } from "@/data/materias";
 
 export const metadata = { title: "Resoluções" };
@@ -29,8 +30,16 @@ export default function Resolucoes() {
         </div>
         <section className="chamada-assunto">
           <h2>Só um assunto?</h2>
-          <p>As mesmas questões, separadas por tópico, com as aulas de cada um.</p>
-          <p className="acoes"><Link href="/resolucoes/por-assunto" className="botao">Ver o que caiu, por assunto</Link></p>
+          <p>As mesmas questões, separadas por assunto. Estes são os que mais caíram:</p>
+          <div className="mais-caiu">
+            {["matematica", "fisica", "quimica"].map((s) => assuntosQueCairam().find((m) => m.slug === s)).map((m) => (
+              <div key={m.slug}>
+                <h3>{m.nome}</h3>
+                <ul>{m.assuntos.slice(0, 4).map((t) => <li key={t.slug}><Link href={`/resolucoes/por-assunto/${m.slug}/${t.slug}`} prefetch={false}>{t.titulo}</Link><small>{t.quantas} questões</small></li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p className="acoes"><Link href="/resolucoes/por-assunto" className="botao">Ver todos os assuntos</Link></p>
         </section>
         <h2 className="titulo-soltas">Questões soltas</h2>
         <ul className="cadernos">

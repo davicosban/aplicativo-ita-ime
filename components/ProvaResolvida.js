@@ -134,8 +134,8 @@ export function AssuntosFracos({ provas, titulos }) {
   return (
     <section className="rever" aria-labelledby="t-rever">
       <h2 id="t-rever">Para rever primeiro</h2>
-      <p>Os assuntos em que você mais errou, somando as provas resolvidas.</p>
-      <ul>{lista.map(([assunto, { erros, feitas }]) => <li key={assunto}><div><Link href={`/aulas/${assunto}`} prefetch={false}>{titulos[assunto][0]}</Link> <small>{titulos[assunto][1]}</small></div><span>errou {erros} de {feitas}</span></li>)}</ul>
+      <p>Os assuntos em que você mais errou, somando as provas resolvidas. Toque num deles para refazer as questões.</p>
+      <ul>{lista.map(([assunto, { erros, feitas }]) => <li key={assunto}><div><Link href={`/resolucoes/por-assunto/${assunto}`} prefetch={false}>{titulos[assunto][0]}</Link> <small>{titulos[assunto][1]}</small></div><span>errou {erros} de {feitas}</span></li>)}</ul>
     </section>
   );
 }
