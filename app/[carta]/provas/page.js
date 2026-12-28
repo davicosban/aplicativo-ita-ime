@@ -1,32 +1,63 @@
-import { cartas } from "@/data/cartas";
-import { enem, fuvest, militares } from "@/data/exames";
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
+import { cartas } from "@/data/cartas";
+import { enem, fuvest, militares } from "@/data/exames";
+import { simulados } from "@/data/simulados";
 
 export const metadata = { title: "Provas antigas" };
+
+const site = (href) => new URL(href).hostname.replace("www.", "");
+
+// os PDFs que o simulado já conhece, mais a página oficial de cada edição
+function edicoes(anos, paginas = []) {
+  return [...new Set([...anos, ...paginas].map((a) => a.ano))].sort((a, b) => b - a).map((ano) => {
+    const { provas = [], gabaritos = [] } = anos.find((a) => a.ano === ano) ?? {};
+    const pagina = paginas.find((p) => p.ano === ano);
+    return {
+      ano,
+      provas: [...provas.filter((p) => p.arquivo), ...(pagina ? [{ nome: `Tudo de ${ano}`, arquivo: pagina.href }] : [])],
+      gabaritos,
+    };
+  });
+}
 
 export default async function Pagina({ params }) {
   const carta = cartas[(await params).carta];
   const porAno = { fuvest, enem }[carta.id];
-  const linhas = porAno
-    ? [...porAno.anos.map((a) => ({ nome: `${carta.nome} ${a.ano}`, nota: "Provas e gabaritos", href: a.href })), { nome: "Acervo completo", nota: "Edições anteriores", href: porAno.acervo }]
-    : militares.map((e) => ({ nome: e.nome, nota: e.inteiro, href: e.provas }));
+  const secoes = porAno
+    ? [{ id: carta.id, nome: carta.nome, acervo: porAno.acervo, rotulo: "Edições anteriores", anos: edicoes(simulados[carta.id][carta.nome].anos, porAno.anos) }]
+    : militares.map((e) => ({ id: e.id, nome: e.nome, nota: e.inteiro, acervo: e.provas, rotulo: `Página de provas da ${e.nome}`, anos: edicoes(simulados.militares[e.nome].anos).filter((a) => a.provas.length || a.gabaritos.length) }));
   return (
     <>
       <Faixa carta={carta} titulo="Provas antigas">
         <p>{{ fuvest: "Direto do acervo da Fuvest.", enem: "Direto do site do Inep." }[carta.id] ?? "Direto do site de cada escola."}</p>
       </Faixa>
       <div className="pagina">
-        <p><Link href={`${carta.base}/simulado`} className="botao">Fazer um simulado com relógio</Link></p>
-        <ul className="indice">
-          {linhas.map((l) => (
-            <li key={l.href} className="linha">
-              <a href={l.href}>{l.nome}</a>
-              <p>{l.nota}</p>
-              <span>{new URL(l.href).hostname.replace("www.", "")}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="barra">
+          {secoes.length > 1 && <ul className="niveis">{secoes.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.nome}</a></li>)}</ul>}
+          <Link href={`${carta.base}/simulado`} className="botao">Fazer um simulado com relógio</Link>
+        </div>
+        {secoes.map((s) => (
+          <section key={s.id} id={s.id} className="aula">
+            <h2>{s.nome}</h2>
+            {s.nota && <p>{s.nota}</p>}
+            {s.anos.length > 0 && (
+              <ul className="edicoes">
+                {s.anos.map((a) => (
+                  <li key={a.ano}>
+                    <h3>{a.ano}</h3>
+                    {[["Provas", a.provas], ["Gabaritos", a.gabaritos]].map(([rotulo, lista]) => lista.length ? (
+                      <ul key={rotulo} aria-label={`${rotulo} de ${a.ano}`}>
+                        {lista.map((p) => <li key={p.arquivo}><a href={p.arquivo}>{p.nome}</a></li>)}
+                      </ul>
+                    ) : rotulo === "Provas" && <p key={rotulo}><a href={s.acervo}>Prova na página oficial</a></p>)}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="oficial"><a href={s.acervo}>{s.rotulo}</a> <small>{site(s.acervo)}</small></p>
+          </section>
+        ))}
       </div>
     </>
   );
