@@ -472,9 +472,19 @@ textarea { resize: vertical; line-height: 1.5; }
 .para-hoje strong { font: 750 1.15rem/1.25 var(--titulo, var(--fonte)); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .para-hoje a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; } }
 .estojo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-bottom: 1.5rem; }
-.estojo dl { flex: 1 1 30rem; margin: 0; }
+/* no celular as ferramentas ficam recolhidas, para as matérias aparecerem logo; na tela larga, sempre à vista */
+.estojo details { flex: 1 1 30rem; }
+.estojo summary { padding: .65rem 0; font-weight: 650; cursor: pointer; }
+.estojo dl { margin: 0; }
+@media (min-width: 601px) {
+  @supports selector(::details-content) {
+    .estojo summary { display: none; }
+    .estojo details::details-content { content-visibility: visible; block-size: auto; }
+  }
+}
 .estojo dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
 .estojo dt { width: 6rem; color: var(--suave); }
+@media (min-width: 601px) { .estojo { align-items: flex-start; } .estojo dl > div { position: relative; padding-left: 7.5rem; } .estojo dt { position: absolute; top: .65rem; left: 0; } }
 .estojo dd { margin: 0; }
 .estojo dd a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .estojo dd a:hover { color: var(--estrada); }

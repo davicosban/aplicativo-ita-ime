@@ -38,6 +38,8 @@ export function Aulas({ carta, children }) {
         <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
         <div className="estojo">
           <LinkPlano carta={carta.id} base={carta.base} />
+          <details>
+          <summary>Ferramentas de estudo</summary>
           <dl>
             {grupos.map(([grupo, links]) => (
               <div key={grupo}>
@@ -46,6 +48,7 @@ export function Aulas({ carta, children }) {
               </div>
             ))}
           </dl>
+          </details>
         </div>
         <ul className="indice">
           {carta.materias.map((m) => {
