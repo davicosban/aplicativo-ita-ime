@@ -118,6 +118,28 @@ export function Numeros({ prova, topicos }) {
   );
 }
 
+// os assuntos com mais erros, somando todas as provas do site
+export function AssuntosFracos({ provas, titulos }) {
+  const tudo = useRespostas();
+  const contas = new Map();
+  for (const { id, gabarito } of provasResolvidas)
+    for (const [n, letra] of Object.entries(tudo[id] ?? vazio)) {
+      const certa = gabarito[n - 1], assunto = provas[id][n - 1];
+      if (certa === "*") continue;
+      const c = contas.get(assunto) ?? { erros: 0, feitas: 0 };
+      contas.set(assunto, { erros: c.erros + (letra !== certa), feitas: c.feitas + 1 });
+    }
+  const lista = [...contas].filter(([, c]) => c.erros).sort((a, b) => b[1].erros - a[1].erros || b[1].erros / b[1].feitas - a[1].erros / a[1].feitas).slice(0, 6);
+  if (!lista.length) return null;
+  return (
+    <section className="rever" aria-labelledby="t-rever">
+      <h2 id="t-rever">Para rever primeiro</h2>
+      <p>Os assuntos em que você mais errou, somando as provas resolvidas.</p>
+      <ul>{lista.map(([assunto, { erros, feitas }]) => <li key={assunto}><div><Link href={`/aulas/${assunto}`} prefetch={false}>{titulos[assunto][0]}</Link> <small>{titulos[assunto][1]}</small></div><span>errou {erros} de {feitas}</span></li>)}</ul>
+    </section>
+  );
+}
+
 // no Meu progresso: só as provas em que a pessoa respondeu algo
 export function ProvasFeitas({ vazio: nada }) {
   const tudo = useRespostas();

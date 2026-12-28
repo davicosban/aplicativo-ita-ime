@@ -15,7 +15,7 @@ import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
 import { LinkErros } from "./Erros";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
-import { ProvasFeitas } from "./ProvaResolvida";
+import { AssuntosFracos, ProvasFeitas } from "./ProvaResolvida";
 import { Resultados, useResultados } from "./Resultados";
 
 const nenhum = [];
@@ -49,7 +49,7 @@ function Treinos({ base, treinos, equacoes }) {
   );
 }
 
-export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
+export function MeuProgresso({ carta, base, materias, treinos, equacoes, assuntos }) {
   const vistos = useGuardado("vistos", nenhum);
   const visto = useMemo(() => new Set(vistos), [vistos]);
   const [pronto, setPronto] = useState(false);
@@ -101,6 +101,7 @@ export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
       {carta === "ita" && <section className="parte" aria-labelledby="t-provas">
         <h2 id="t-provas">Provas resolvidas</h2>
         <ProvasFeitas vazio={<p>Responda uma prova inteira no site e veja a nota por matéria. Comece pelo <Link href="/resolucoes/ita-2027">ITA 2027</Link> ou pelo <Link href="/resolucoes/ime-2025-2026">IME 2025-2026</Link>.</p>} />
+        <AssuntosFracos {...assuntos} />
       </section>}
 
       <section className="parte" aria-labelledby="t-simulados">

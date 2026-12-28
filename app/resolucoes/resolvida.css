@@ -91,12 +91,6 @@
 .placar { margin-top: 1.5rem; }
 .placar > p[role="status"] { max-width: 46rem; line-height: 1.65; }
 .placar > .acoes { margin-top: 1.5rem; }
-.rever { max-width: 46rem; margin-top: 1.75rem; }
-.rever h2 { font-size: 1.45rem; }
-.rever ul { margin: .5rem 0 0; padding: 0; list-style: none; }
-.rever li { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; border-bottom: 1px solid var(--borda); }
-.rever a { padding: .65rem 0; font-weight: 650; }
-.rever span { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ir-materia { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
 .ir-materia a { padding: .6rem 1rem; border: 2px solid var(--tinta); color: inherit; font-weight: 700; text-decoration: none; }
 .ir-materia a:hover { background: var(--tinta); color: var(--folha); }

@@ -6,6 +6,8 @@ import { ita2024 } from "./ita2024";
 import { ita2025 } from "./ita2025";
 import { ita2026 } from "./ita2026";
 import { ita2027 } from "./ita2027";
+import { materias } from "./materias";
+import { topicos } from "./topicos";
 
 export const questoesResolvidas = [
   { id: "ita-2027", nome: "ITA 2027", questoes: ita2027 },
@@ -14,10 +16,18 @@ export const questoesResolvidas = [
   { id: "ita-2024", nome: "ITA 2024", questoes: ita2024 },
   { id: "ime-2025-2026", nome: "IME 2025-2026", questoes: ime2026 },
   { id: "ime-2024-2025", nome: "IME 2024-2025", questoes: ime2025 },
-  { id: "ime-2023-2024", nome: "IME 2024", questoes: ime2024 },
+  { id: "ime-2023-2024", nome: "IME 2023-2024", questoes: ime2024 },
 ];
 
 // as questões de prova de um tópico de aula, por prova
 export const resolvidasDoTopico = (materia, topico) => questoesResolvidas
   .map(({ id, nome, questoes }) => ({ id, nome, lista: questoes.filter((g) => g.materia === materia).flatMap((g) => g.questoes).filter((q) => q.topico === topico) }))
   .filter((p) => p.lista.length);
+
+// só o assunto de cada questão, para o navegador contar os erros: provas = { "ita-2027": ["fisica/optica", ...] }
+export const assuntosDasProvas = () => {
+  const provas = Object.fromEntries(questoesResolvidas.map(({ id, questoes }) => [id, questoes.flatMap((g) => g.questoes.map((q) => `${g.materia}/${q.topico}`))]));
+  const usados = new Set(Object.values(provas).flat());
+  const titulos = Object.fromEntries(materias.flatMap((m) => topicos(m.slug).map((t) => [`${m.slug}/${t.slug}`, [t.titulo, m.nome]])).filter(([c]) => usados.has(c)));
+  return { provas, titulos };
+};

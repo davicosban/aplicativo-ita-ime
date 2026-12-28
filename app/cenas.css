@@ -390,3 +390,15 @@
   .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; padding: .4rem; border: 1px solid var(--borda); text-align: center; }
   .abas-resolucoes a[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 }
+
+/* assuntos com erro nas provas resolvidas */
+.rever { max-width: 46rem; margin-top: 1.75rem; }
+.rever h2 { font-size: 1.45rem; }
+.rever > p { margin: .35rem 0 0; }
+.rever ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.rever li { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; border-bottom: 1px solid var(--borda); }
+.rever a { padding: .65rem 0; font-weight: 650; }
+.rever span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rever div { padding: .65rem 0; }
+.rever small { display: inline-block; color: var(--suave); font-size: 1rem; font-weight: 400; }
+.rever + .ir-materia { margin-top: 2rem; }

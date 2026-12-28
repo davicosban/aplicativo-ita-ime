@@ -2,9 +2,9 @@ import Link from "next/link";
 import "../resolvida.css";
 import { AbasResolucoes } from "@/components/AbasResolucoes";
 import { Cena } from "@/components/Cena";
-import { LinkQuestao, Sortear } from "@/components/ProvaResolvida";
+import { AssuntosFracos, LinkQuestao, Sortear } from "@/components/ProvaResolvida";
 import { materias } from "@/data/materias";
-import { questoesResolvidas, resolvidasDoTopico } from "@/data/questoesresolvidas";
+import { assuntosDasProvas, questoesResolvidas, resolvidasDoTopico } from "@/data/questoesresolvidas";
 import { topicos } from "@/data/topicos";
 
 const total = questoesResolvidas.reduce((n, p) => n + p.questoes.reduce((m, g) => m + g.questoes.length, 0), 0);
@@ -30,6 +30,7 @@ export default function PorAssunto() {
       <div className="pagina prova-resolvida">
         <AbasResolucoes aqui="/resolucoes/por-assunto" />
         <p className="aviso-prova">Contamos só a 1ª fase destas provas: {nomes}. Um assunto que não apareceu nelas ainda pode cair. Toque no número para ir à questão.</p>
+        <AssuntosFracos {...assuntosDasProvas()} />
         <nav className="ir-materia" aria-label="Ir para a matéria">
           {grupos.map((m) => <a key={m.slug} href={`#${m.slug}`}>{m.nome}</a>)}
         </nav>
