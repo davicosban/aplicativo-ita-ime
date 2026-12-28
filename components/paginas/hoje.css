@@ -1,0 +1,16 @@
+/* o que estudar hoje */
+.roteiro > h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); }
+.roteiro > h2::first-letter { text-transform: uppercase; }
+.roteiro-feito { margin-top: .35rem; color: var(--suave); }
+.roteiro ol { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: passo; border-top: 2px solid var(--borda); }
+.roteiro li { position: relative; padding: 1.4rem 0 1.5rem 4rem; border-bottom: 1px solid var(--borda); counter-increment: passo; }
+.roteiro li::before { content: counter(passo); position: absolute; left: 0; top: 1.15rem; width: 2.75rem; font: 750 2.4rem/1 var(--titulo, var(--fonte)); font-variant-numeric: lining-nums tabular-nums; }
+.roteiro h3 { font-size: 1.35rem; line-height: 1.25; }
+.roteiro li p { max-width: 40rem; margin-top: .3rem; }
+.roteiro li p:has(.botao) { margin-top: .9rem; }
+.roteiro .videos { margin-top: 1rem; }
+@media (max-width: 600px) { .roteiro li { padding-left: 2.6rem; } .roteiro li::before { font-size: 1.9rem; width: 2rem; } }
+/* resultado do diagnóstico */
+.diagnosticado { max-width: 46rem; }
+.diagnosticado ul { display: grid; gap: 1.1rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.diagnosticado .acoes { margin-top: 1.25rem; }

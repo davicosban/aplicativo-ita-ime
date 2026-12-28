@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AcheiErro } from "@/components/AcheiErro";
 import { Progresso } from "@/components/Visto";
 import { Lembrar } from "@/components/Recente";
 import { Caminho } from "@/components/Caminho";
@@ -97,6 +98,7 @@ export function Topico({ carta, slug, topico: alvo }) {
             </div>
           ))}
           <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
+          <p className="erro-na-aula">Vídeo fora do ar ou no tópico errado? <AcheiErro sobre={`${topico.titulo}, ${materia.nome} (${carta.nome})`} linhas={["Aula:"]} /></p>
         </aside>
         <nav className="vizinhos" aria-label="Outros tópicos">
           {vizinhos.map(({ t, para, rotulo }) => (

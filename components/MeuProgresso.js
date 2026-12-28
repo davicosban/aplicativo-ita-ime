@@ -9,6 +9,7 @@ import { desafiosValidos, juntarDesafios } from "@/data/desafio";
 import { contasValidas, juntarContas } from "@/data/contas";
 import { fichasValidas, juntarFichas } from "@/data/fichas";
 import { juntarRedacoes, redacoesValidas } from "@/data/redacao";
+import { diagnosticosValidos, juntarDiagnosticos } from "@/data/nivel";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
 import { LinkErros } from "./Erros";
@@ -111,7 +112,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), desafio: desafiosValidos(lerGuardado("desafio")), fichas: fichasValidas(lerGuardado("fichas")), balanceadas: feitasValidas(lerGuardado("balanceadas")), ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), desafio: desafiosValidos(lerGuardado("desafio")), fichas: fichasValidas(lerGuardado("fichas")), balanceadas: feitasValidas(lerGuardado("balanceadas")), diagnostico: diagnosticosValidos(lerGuardado("diagnostico")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -134,6 +135,7 @@ function Copia() {
     gravar("desafio", juntarDesafios(desafiosValidos(lerGuardado("desafio")), copia.desafio));
     gravar("fichas", juntarFichas(fichasValidas(lerGuardado("fichas")), copia.fichas));
     gravar("balanceadas", feitasValidas([...feitasValidas(lerGuardado("balanceadas")), ...copia.balanceadas]));
+    gravar("diagnostico", juntarDiagnosticos(diagnosticosValidos(lerGuardado("diagnostico")), copia.diagnostico));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);

@@ -63,7 +63,7 @@ export function Militares({ carta }) {
           <h2 id="t-plano">Plano de estudos</h2>
           <div>
             <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
-            <p className="acoes"><Link href="/militares/aulas/plano" className="botao">Montar o plano</Link></p>
+            <p className="acoes"><Link href="/militares/aulas/plano" className="botao">Montar o plano</Link><Link href="/militares/aulas/diagnostico" className="botao secundario">Fazer o diagnóstico</Link></p>
           </div>
         </section>
 

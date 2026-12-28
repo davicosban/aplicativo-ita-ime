@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Imprimir } from "./Imprimir";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { agendaDoPlano } from "@/data/agenda";
+import { fracas } from "@/data/nivel";
 import { nomes } from "@/data/nomes";
 import { hojeIso, LIMITES, planejar, semanaDe, somar, valido } from "@/data/plano";
 import { baixar } from "./baixar";
+import { juntarNomes, useDiagnostico } from "./Diagnostico";
 import { gravar, useGuardado } from "./guardado";
 import { Seta } from "./Seta";
 import { Videos } from "./Videos";
@@ -22,6 +24,7 @@ export function MeuPlano({ id, base, conteudo, niveis }) {
   const chave = `plano-${id}`;
   const guardado = useGuardado(chave, null);
   const vistos = useGuardado("vistos", nenhum);
+  const d = useDiagnostico(id);
   const [hoje, setHoje] = useState(null); // a data só existe no navegador
   const [editando, setEditando] = useState(false);
   useEffect(() => setHoje(hojeIso()), []);
@@ -33,22 +36,23 @@ export function MeuPlano({ id, base, conteudo, niveis }) {
     setEditando(false);
   };
 
-  if (!plano || editando) return <Formulario {...{ conteudo, niveis, hoje, plano, salvar }} cancelar={plano && (() => setEditando(false))} />;
-  return <Semanas key={plano.inicio + plano.prova + plano.horas} {...{ id, base, conteudo, niveis, plano, hoje, vistos, salvar }} editar={() => setEditando(true)} apagar={() => confirm("Apagar este plano? As aulas marcadas como assistidas continuam marcadas.") && salvar(null)} />;
+  if (!plano || editando) return <Formulario sugestao={fracas(d)} {...{ conteudo, niveis, hoje, plano, salvar }} cancelar={plano && (() => setEditando(false))} />;
+  return <Semanas key={plano.inicio + plano.prova + plano.horas + plano.foco} {...{ id, base, conteudo, niveis, plano, hoje, vistos, salvar }} editar={() => setEditando(true)} apagar={() => confirm("Apagar este plano? As aulas marcadas como assistidas continuam marcadas.") && salvar(null)} />;
 }
 
-function Formulario({ conteudo, niveis, hoje, plano, salvar, cancelar }) {
+function Formulario({ sugestao, conteudo, niveis, hoje, plano, salvar, cancelar }) {
   const [prova, setProva] = useState(plano && plano.prova > hoje ? plano.prova : "");
   const [horas, setHoras] = useState(String(plano?.horas ?? 6));
   const [nivel, setNivel] = useState(plano?.nivel ?? 0);
   const [materias, setMaterias] = useState(plano?.materias ?? conteudo.map((m) => m.slug));
+  const [foco, setFoco] = useState(plano?.foco ?? sugestao);
   const [aviso, setAviso] = useState("");
 
   return (
     <form className="fazer-plano" onSubmit={(e) => {
       e.preventDefault();
       if (!materias.length) return setAviso("Escolha pelo menos uma matéria.");
-      salvar({ prova, horas: Number(horas), nivel, materias });
+      salvar({ prova, horas: Number(horas), nivel, materias, foco: foco.filter((x) => materias.includes(x)) });
     }}>
       <div className="simulado">
         <label>Dia da prova
@@ -77,6 +81,20 @@ function Formulario({ conteudo, niveis, hoje, plano, salvar, cancelar }) {
           ))}
         </div>
       </fieldset>
+      {materias.length > 1 && (
+        <fieldset className="prioridade">
+          <legend>Dar prioridade a</legend>
+          <p>Estas matérias andam na frente, começam um nível antes e são as primeiras a ganhar mais aulas.{!plano && sugestao.length > 0 && " Já vêm marcadas as mais fracas do seu diagnóstico."}</p>
+          <div className="escolher">
+            {conteudo.filter((m) => materias.includes(m.slug)).map((m) => (
+              <label key={m.slug}>
+                <input type="checkbox" checked={foco.includes(m.slug)} onChange={(e) => setFoco(e.target.checked ? [...foco, m.slug] : foco.filter((x) => x !== m.slug))} />
+                {m.nome}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <p className="aviso" role="alert">{aviso}</p>
       <div className="acoes">
         <button type="submit" className="botao">Montar o plano</button>
@@ -90,6 +108,7 @@ function Formulario({ conteudo, niveis, hoje, plano, salvar, cancelar }) {
 function Semanas({ id, base, conteudo, niveis, plano, hoje, vistos, salvar, editar, apagar }) {
   const feito = useMemo(() => planejar(conteudo, plano), [conteudo, plano]);
   const { semanas, semAula } = feito;
+  const prioridade = conteudo.filter((m) => plano.foco?.includes(m.slug)).map((m) => m.nome);
   const acabou = hoje >= plano.prova;
   const atual = semanaDe(plano, hoje, semanas.length);
   const [aberta, setAberta] = useState(atual);
@@ -114,7 +133,7 @@ function Semanas({ id, base, conteudo, niveis, plano, hoje, vistos, salvar, edit
       <div className="resumo">
         <p>
           <strong>{acabou ? "A data da prova passou" : `Prova em ${data(plano.prova, { day: "numeric", month: "long", year: "numeric" })}`}</strong>
-          {plural(feito.aulas, "aula", "aulas")} de {plural(feito.topicos, "tópico", "tópicos")}, {plural(plano.horas, "hora", "horas")} por semana, a partir de {niveis[plano.nivel]}.{feitas > 0 && ` ${plural(feitas, "assistida", "assistidas")} até agora.`}
+          {plural(feito.aulas, "aula", "aulas")} de {plural(feito.topicos, "tópico", "tópicos")}, {plural(plano.horas, "hora", "horas")} por semana, a partir de {niveis[plano.nivel]}{prioridade.length > 0 && `, com prioridade para ${juntarNomes(prioridade)}`}.{feitas > 0 && ` ${plural(feitas, "assistida", "assistidas")} até agora.`}
         </p>
         <div className="acoes">
           {!acabou && <button type="button" className="botao secundario" onClick={() => baixar("plano-de-estudos.ics", agendaDoPlano({ carta: id, nome: nomes.find((c) => c.id === id).nome, plano, semanas, endereco: location.origin + location.pathname }), "text/calendar;charset=utf-8")}>Pôr na agenda</button>}

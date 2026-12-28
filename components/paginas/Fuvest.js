@@ -51,7 +51,7 @@ export function Fuvest({ carta }) {
         <div>
           <h2>Plano de estudos</h2>
           <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
-          <p className="acoes"><Link href="/fuvest/aulas/plano" className="botao secundario">Montar o plano</Link><Link href="/fuvest/aulas/estudo" className="botao secundario">Relógio de estudo</Link></p>
+          <p className="acoes"><Link href="/fuvest/aulas/plano" className="botao secundario">Montar o plano</Link><Link href="/fuvest/aulas/diagnostico" className="botao secundario">Fazer o diagnóstico</Link><Link href="/fuvest/aulas/estudo" className="botao secundario">Relógio de estudo</Link></p>
         </div>
         <div>
           <h2>Provas antigas</h2>

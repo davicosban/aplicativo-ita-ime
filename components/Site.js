@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, ViewTransition } from "react";
 import { cartaDaPagina, nomes, rota } from "@/data/nomes";
+import { AcheiErro } from "./AcheiErro";
 import { BotaoTema } from "./BotaoTema";
 import { Instalar } from "./Instalar";
 import { SemInternet } from "./SemInternet";
@@ -164,6 +165,7 @@ export function Site({ children }) {
           <Link href={`${carta.base}/privacidade`}>Privacidade</Link>
           <Link href={`${carta.base}/privacidade#cookies`}>Cookies</Link>
           <Link href={`${carta.base}/direitos-autorais`}>Direitos autorais</Link>
+          <AcheiErro sobre="uma página" />
           <Instalar />
         </nav>
       </footer>

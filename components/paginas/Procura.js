@@ -65,7 +65,7 @@ export function Procura({ carta }) {
       ...lista.map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Frases: ${a.nome}`, materia, aulas: [], extra: true })),
     ]),
     ...baralhosDe(carta).map((b) => ({ href: `${base}/aulas/fichas/${b.id}`, titulo: `Flashcards: ${b.nome}`, materia: b.area ?? "", aulas: [], extra: true })),
-    ...[["/aulas/progresso", "Meu progresso: aulas assistidas, treinos e simulados"], ["/aulas/estudo", "Relógio de estudo"], ["/aulas/anotacoes", "Anotações das aulas"], ["/aulas/erros", "Caderno de erros"], ["/aulas/plano", "Plano de estudos por semana"], ["/simulado", "Simulado com relógio e cartão-resposta"], ["/provas", "Provas antigas e gabaritos"]]
+    ...[["/aulas/hoje", "O que estudar hoje"], ["/aulas/diagnostico", "Diagnóstico: por onde começar"], ["/aulas/progresso", "Meu progresso: aulas assistidas, treinos e simulados"], ["/aulas/estudo", "Relógio de estudo"], ["/aulas/anotacoes", "Anotações das aulas"], ["/aulas/erros", "Caderno de erros"], ["/aulas/plano", "Plano de estudos por semana"], ["/simulado", "Simulado com relógio e cartão-resposta"], ["/provas", "Provas antigas e gabaritos"]]
       .map(([rota, titulo]) => ({ href: base + rota, titulo, materia: "", aulas: [], extra: true })),
     { href: `${base}/aulas/treino-de-contas`, titulo: "Treino de contas sem calculadora: frações, potências, logaritmos e trigonometria", materia: "Matemática", aulas: [], extra: true },
     ...(temRedacao(carta) ? [{ href: `${base}/aulas/treino-de-redacao`, titulo: "Treino de redação com temas do Enem", materia: "Redação", aulas: [], extra: true }] : []),

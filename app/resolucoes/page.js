@@ -1,6 +1,7 @@
 import "katex/dist/katex-swap.min.css";
 import Link from "next/link";
 import { resolucoes } from "@/data/resolucoes";
+import { resolvidas } from "@/data/resolvidas";
 import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
 import { materias } from "@/data/materias";
@@ -29,6 +30,7 @@ export default function Resolucoes() {
               <p><strong>{nome(r.materia)}</strong>{r.vestibular} {r.ano}, {r.fase}</p>
               {r.publicada && r.gratis ? (
                 <p className="arquivos">
+                  {resolvidas[r.id] && <Link href={`/resolucoes/${r.id}`}>Ler a resolução</Link>}
                   {r.pdf && <a href={arquivo(r.pdf)}>Abrir PDF</a>}
                   {r.video && <a href={arquivo(r.video)}>Ver vídeo</a>}
                 </p>

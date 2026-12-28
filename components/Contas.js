@@ -7,11 +7,15 @@ import { areasHistoria, areasHistoriaMilitares } from "@/data/problemashistoria"
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
 import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, resposta, rodada } from "@/data/contas";
+import { provaDoDiagnostico, resultadoDoDiagnostico } from "@/data/bancos";
+import { diagnosticosValidos } from "@/data/nivel";
 import { desafioDe, desafiosValidos, seguidos } from "@/data/desafio";
 import { nomes } from "@/data/nomes";
 import { hojeIso, somar } from "@/data/plano";
 import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
+import { AcheiErro } from "./AcheiErro";
 import { Conta, Porque } from "./Conta";
+import { Resultado, useDiagnostico } from "./Diagnostico";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
@@ -20,7 +24,7 @@ const porExtenso = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("pt-B
 const minutos = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 // o hífen digitado vira sinal de menos; nas alternativas, o texto fica como está
-const comSinal = (q, dada) => (q.opcoes ? dada : dada.replace(/-/g, "−"));
+const comSinal = (q, dada) => (q.opcoes || !dada ? dada : dada.replace(/-/g, "−"));
 
 const Marca = ({ certa }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
@@ -39,6 +43,7 @@ const treinos = {
   geografia: { lista: areasGeografia, prefixo: "g-", um: "Problema", varios: "problemas" },
   desafio: { lista: [], prefixo: "", um: "Problema", varios: "problemas" },
   biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
+  diagnostico: { lista: [], prefixo: "", um: "Questão", varios: "questões" },
 };
 
 const materias = [["Matemática", areasMatematica], ["Física", areas], ["Química", areasQuimica], ["Biologia", areasBiologia]];
@@ -76,6 +81,26 @@ function Hoje({ carta, comBiologia, comecar }) {
   );
 }
 
+// a abertura do diagnóstico: o último resultado, se houver, e o botão
+function Abertura({ comecar, ...resto }) {
+  const d = useDiagnostico(resto.carta);
+  return (
+    <div className="desafio">
+      {d ? (
+        <>
+          <h2>Resultado de {porExtenso(d.dia)}</h2>
+          <Resultado d={d} {...resto} />
+        </>
+      ) : (
+        <p>Responda sem consultar nada. Se não souber, toque em “Não sei”: o chute atrapalha o resultado. A explicação das que você errar aparece no fim.</p>
+      )}
+      <button type="button" className={`botao${d ? " secundario" : ""}`} onClick={comecar}>{d ? "Fazer de novo, com outras questões" : "Começar o diagnóstico"}</button>
+    </div>
+  );
+}
+
+const Resposta = ({ q, dada }) => (dada ? <>Você respondeu <Conta t={comSinal(q, dada)} /></> : "Você não soube responder");
+
 function Mandar({ vez, carta }) {
   const [aviso, setAviso] = useState("");
   const mandar = async () => {
@@ -91,7 +116,8 @@ function Mandar({ vez, carta }) {
   return <><button type="button" className="botao secundario" onClick={mandar}>Mandar o resultado</button><span role="status">{aviso}</span></>;
 }
 
-export function Contas({ tipo = "contas", carta }) {
+export function Contas({ tipo = "contas", carta, base, materias: daCartaToda, treinos: treinosDaCarta }) {
+  const diagnostico = tipo === "diagnostico";
   const { prefixo, um, varios } = treinos[tipo];
   const todas = treinos[tipo][carta] ?? treinos[tipo].lista; // a carta pode ter uma lista só dela
   const lista = useMemo(() => daCarta(todas, carta), [todas, carta]);
@@ -112,7 +138,6 @@ export function Contas({ tipo = "contas", carta }) {
     if (lista.some((a) => a.id === h)) setId(h);
   }, [lista]);
 
-  const lingua = tipo === "ingles" ? "en" : undefined;
   const correndo = vez && !vez.fim;
   useEffect(() => {
     if (!correndo) return;
@@ -148,13 +173,20 @@ export function Contas({ tipo = "contas", carta }) {
     setAviso("");
     setVez({ dia, id: "tudo", perguntas: desafioDe(valem, carta, dia), respostas: [], inicio });
   };
+  const comecarDiagnostico = () => {
+    const inicio = Date.now();
+    setAgora(inicio);
+    setTexto("");
+    setAviso("");
+    setVez({ diagnostico, id: "tudo", perguntas: provaDoDiagnostico(daCartaToda, carta), respostas: [], inicio });
+  };
   // só as erradas, em outra ordem; não vale marca
   const refazer = (erradas) => {
     const inicio = Date.now();
     setAgora(inicio);
     setTexto("");
     setAviso("");
-    setVez({ ...vez, refeita: true, perguntas: erradas.map((r) => [Math.random(), r.q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), respostas: [], inicio, fim: null });
+    setVez({ ...vez, refeita: true, diagnostico: false, perguntas: erradas.map((r) => [Math.random(), r.q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), respostas: [], inicio, fim: null });
   };
   const seguir = (v) => {
     setTexto("");
@@ -170,25 +202,32 @@ export function Contas({ tipo = "contas", carta }) {
       }
       return setVez({ ...v, errada: null, fim: marca, seguidos: valeu && seguidos(feitos[carta], v.dia) });
     }
+    if (v.diagnostico) {
+      const novo = resultadoDoDiagnostico(daCartaToda, v.respostas.map((r, i) => ({ q: v.perguntas[i], certa: r.certa })), hojeIso());
+      gravar("diagnostico", { ...diagnosticosValidos(lerGuardado("diagnostico")), [carta]: novo });
+      return setVez({ ...v, fim: marca, resultado: novo });
+    }
     const antes = contasValidas(lerGuardado("contas"));
     const recorde = marca.acertos > 0 && melhor(antes[prefixo + v.id], marca) === marca;
     if (recorde) gravar("contas", { ...antes, [prefixo + v.id]: marca });
     setVez({ ...v, errada: null, fim: marca, recorde: recorde && (antes[prefixo + v.id] ? "melhor" : "primeira") });
   };
+  // dada vazia: a pessoa tocou em “Não sei”
   const responder = (dada) => {
     const q = vez.perguntas[n];
-    if (!q.opcoes && lerResposta(dada) === null) {
+    if (dada !== null && !q.opcoes && lerResposta(dada) === null) {
       setAviso(`Escreva ${q.u ? "só o número, sem a unidade" : "um número"}, como 12, −3, 0,75 ou 3/4.`);
       return campo.current?.focus();
     }
-    const certa = acertou(q, dada);
+    const certa = dada !== null && acertou(q, dada);
     const v = { ...vez, respostas: [...vez.respostas, { dada, certa }] };
-    setAviso(certa ? "Certa." : "");
-    if (certa) seguir(v);
+    setAviso(certa && !vez.diagnostico ? "Certa." : "");
+    if (certa || vez.diagnostico) seguir(v); // no diagnóstico, a explicação fica para o fim
     else setVez({ ...v, errada: { q, dada } });
   };
 
   if (!vez && tipo === "desafio") return <Hoje carta={carta} comBiologia={comBiologia} comecar={comecarDesafio} />;
+  if (!vez && diagnostico) return <Abertura {...{ carta, base }} materias={daCartaToda} treinos={treinosDaCarta} comecar={comecarDiagnostico} />;
   if (!vez)
     return (
       <form className="contas-inicio" onSubmit={(e) => { e.preventDefault(); comecar(id); }}>
@@ -211,18 +250,18 @@ export function Contas({ tipo = "contas", carta }) {
     return (
       <div className="contas-fim">
         <h2 ref={titulo} tabIndex={-1}>{vez.fim.acertos} de {vez.perguntas.length} em {minutos(vez.fim.tempo)}</h2>
-        <p>{vez.refeita ? (erradas.length ? `Ainda ${erradas.length === 1 ? "falta 1" : `faltam ${erradas.length}`}. Leia a explicação e tente de novo.` : "Agora você acertou todas as que tinha errado.") : vez.dia ? (vez.seguidos ? `${vezes(vez.seguidos, "dia seguido", "dias seguidos")}. O próximo desafio sai à meia-noite.` : "O de hoje já estava feito: vale a primeira vez.") : vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
+        {vez.resultado && !vez.refeita ? <Resultado d={vez.resultado} materias={daCartaToda} treinos={treinosDaCarta} {...{ carta, base }} /> : <p>{vez.refeita ? (erradas.length ? `Ainda ${erradas.length === 1 ? "falta 1" : `faltam ${erradas.length}`}. Leia a explicação e tente de novo.` : "Agora você acertou todas as que tinha errado.") : vez.dia ? (vez.seguidos ? `${vezes(vez.seguidos, "dia seguido", "dias seguidos")}. O próximo desafio sai à meia-noite.` : "O de hoje já estava feito: vale a primeira vez.") : vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>}
         {erradas.length > 0 && (
           <>
             <h3>Para rever</h3>
             <ul className="contas-erradas">
-              {erradas.map((r) => <li key={r.q.p} data-texto={r.q.regra ? "" : undefined}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b><Porque q={r.q} /><small>Você respondeu <Conta t={comSinal(r.q, r.dada)} /></small></li>)}
+              {erradas.map((r) => <li key={r.q.p} data-texto={r.q.regra ? "" : undefined}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b><Porque q={r.q} /><small><Resposta q={r.q} dada={r.dada} /></small></li>)}
             </ul>
           </>
         )}
         <div className="acoes">
           {erradas.length > 0 && <button type="button" className="botao" onClick={() => refazer(erradas)}>{erradas.length === 1 ? "Refazer a que errei" : `Refazer as ${erradas.length} que errei`}</button>}
-          {vez.dia ? (
+          {diagnostico ? <button type="button" className="botao secundario" onClick={() => setVez(null)}>Voltar ao resultado</button> : vez.dia ? (
             <>
               {!vez.refeita && <Mandar vez={vez} carta={carta} />}
               <button type="button" className="botao secundario" onClick={() => setVez(null)}>Ver os últimos dias</button>
@@ -233,26 +272,28 @@ export function Contas({ tipo = "contas", carta }) {
               <button type="button" className="botao secundario" onClick={() => setVez(null)}>Trocar de assunto</button>
             </>
           )}
+          {erradas.length > 0 && <AcheiErro className="visto" sobre={diagnostico ? "uma questão do diagnóstico" : "uma questão do treino"} linhas={["Questões que apareceram para rever:", ...erradas.slice(0, 5).map((r) => `- ${r.q.p} (resposta do site: ${resposta(r.q)})`)]} />}
         </div>
       </div>
     );
   }
 
   const q = errada ? errada.q : vez.perguntas[n];
+  const lingua = tipo === "ingles" || q.chave?.startsWith("i-") ? "en" : undefined;
   const [conta, pergunta] = q.como || q.regra ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
         <p>{um} {errada ? n : n + 1} de {vez.perguntas.length}{q.materia && `, ${q.materia}`}</p>
         <p role="timer">{minutos(Math.max(0, Math.floor((agora - vez.inicio) / 1000)))}</p>
-        <ol aria-hidden="true">
+        <ol aria-hidden="true" style={vez.perguntas.length > 10 ? { gridTemplateColumns: `repeat(${Math.ceil(vez.perguntas.length / 2)}, 1fr)` } : undefined}>
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}
         </ol>
       </div>
       <p className="conta" data-frase={q.regra ? "curta" : q.como ? "" : undefined} id="conta-da-vez" lang={lingua} ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
       {errada ? (
         <div className="conta-errada">
-          <p role="status">Você respondeu <Conta t={comSinal(q, errada.dada)} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
+          <p role="status"><Resposta q={q} dada={errada.dada} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
           <Porque q={q} />
           <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < vez.perguntas.length ? "Próxima" : "Ver o resultado"}</button>
         </div>
@@ -268,7 +309,11 @@ export function Contas({ tipo = "contas", carta }) {
         </form>
       )}
       <p className="conta-aviso" role="status">{aviso}</p>
-      <p><button type="button" className="visto" onClick={() => setVez(null)}>Sair</button></p>
+      <p className="conta-saidas">
+        {vez.diagnostico && <button type="button" className="visto" onClick={() => responder(null)}>Não sei</button>}
+        <button type="button" className="visto" onClick={() => setVez(null)}>Sair</button>
+        {!vez.diagnostico && <AcheiErro className="visto" sobre={q.materia ? `uma questão de ${q.materia}` : "uma questão do treino"} linhas={[`Questão: ${q.p}`, ...(errada ? [`Resposta do site: ${resposta(q)}${q.u ? ` ${q.u}` : ""}`, `Minha resposta: ${errada.dada}`] : [])]} />}
+      </p>
     </div>
   );
 }

@@ -23,8 +23,9 @@ export function Aulas({ carta, children }) {
   const todos = Object.values(carta.auloes).flat();
   const prontos = baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }));
   const grupos = [
-    ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
+    ["Acompanhar", [["Diagnóstico", "/diagnostico"], ["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
     ["Todo dia", [
+      ["O que estudar hoje", "/hoje"],
       ["Desafio do dia", "/desafio-do-dia"],
       <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
       <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,

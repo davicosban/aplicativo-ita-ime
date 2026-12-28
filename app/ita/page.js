@@ -50,7 +50,7 @@ export default function Inicio() {
           </li>
         </ul>
         <p>Diga o dia da prova e quantas horas você tem: o site divide as aulas pelas semanas.</p>
-        <p className="acoes"><Link href="/aulas/plano" className="botao">Montar meu plano de estudos</Link></p>
+        <p className="acoes"><Link href="/aulas/plano" className="botao">Montar meu plano de estudos</Link><Link href="/aulas/diagnostico" className="botao secundario">Fazer o diagnóstico</Link></p>
         </div>
       </section>
 

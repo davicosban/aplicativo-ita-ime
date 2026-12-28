@@ -1,7 +1,7 @@
 // Textos legais, iguais em todas as cartas. Ao mudar o que o site guarda ou envia, atualize aqui e troque a data.
 // Cada parágrafo aceita links no formato [texto](endereço).
 export const atualizado = "28 de dezembro de 2026";
-export const contato = "https://github.com/davicosban/aplicativo-ita-ime/issues";
+import { contato } from "./endereco";
 
 export const legal = {
   termos: {
@@ -50,7 +50,7 @@ export const legal = {
         "Não pedimos nome, e-mail, telefone nem senha. Não usamos ferramentas de estatística, não montamos perfil de ninguém e não vendemos dados. O que você marca no site fica no seu aparelho.",
       ]],
       ["O que fica guardado no seu aparelho", [
-        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o plano de estudos, o modo claro ou escuro, o simulado em andamento, os resultados, o caderno de erros, o tempo de estudo, as anotações, as redações e os flashcards que você escreveu, as revisões dos flashcards, as equações que você balanceou e as suas marcas nos treinos e no desafio do dia. Essas informações não são enviadas a nós e ficam lá até você apagar. Em “Meu progresso”, você pode salvar um arquivo com elas para abrir em outro aparelho; o arquivo também não passa por nós.",
+        "O site guarda no navegador (localStorage) só o que você escolhe usar: as aulas marcadas como assistidas, o último tópico que você abriu, o plano de estudos, o modo claro ou escuro, o simulado em andamento, os resultados, o caderno de erros, o tempo de estudo, as anotações, as redações e os flashcards que você escreveu, as revisões dos flashcards, as equações que você balanceou e as suas marcas nos treinos, no desafio do dia e no diagnóstico. Essas informações não são enviadas a nós e ficam lá até você apagar. Em “Meu progresso”, você pode salvar um arquivo com elas para abrir em outro aparelho; o arquivo também não passa por nós.",
         "O navegador também guarda uma cópia das páginas do site que você abriu, para elas funcionarem sem internet. O botão abaixo apaga essa cópia junto com o resto.",
         "@apagar",
       ]],
@@ -61,7 +61,7 @@ export const legal = {
       ]],
       ["Quem mais recebe dados", [
         "**Google (YouTube).** As capas dos vídeos vêm dos servidores do YouTube. Ao abrir uma página com capas, o Google recebe seu endereço IP e dados básicos do navegador. Ao abrir um vídeo, recebe também dados sobre o que você assiste. Veja a [Política de Privacidade do Google](https://policies.google.com/privacy).",
-        "**GitHub.** O site fica hospedado no GitHub Pages, que registra o endereço IP dos visitantes por segurança. Veja a [Declaração de Privacidade do GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement).",
+        "**GitHub.** O site fica hospedado no GitHub Pages, que registra o endereço IP dos visitantes por segurança. O link “Achei um erro” abre um aviso no GitHub, já com o endereço da página e, nos treinos, a questão. Nada é enviado até você publicar, com a sua conta de lá, e o aviso fica público. Veja a [Declaração de Privacidade do GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement).",
         "Essas empresas tratam os dados por conta própria e podem guardá-los fora do Brasil. Os links para provas levam a sites oficiais, que têm suas próprias políticas.",
       ]],
       ["Por que isso é permitido pela LGPD", [

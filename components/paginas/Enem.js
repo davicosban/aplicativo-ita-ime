@@ -55,7 +55,7 @@ export function Enem({ carta }) {
         <div>
           <h2>Plano de estudos</h2>
           <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
-          <p className="acoes"><Link href="/enem/aulas/plano" className="botao secundario">Montar o plano</Link></p>
+          <p className="acoes"><Link href="/enem/aulas/plano" className="botao secundario">Montar o plano</Link><Link href="/enem/aulas/diagnostico" className="botao secundario">Fazer o diagnóstico</Link></p>
         </div>
         <div>
           <h2>Redação</h2>

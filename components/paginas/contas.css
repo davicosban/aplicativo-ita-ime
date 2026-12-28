@@ -62,3 +62,4 @@
 .conta-opcoes[data-texto="longo"] button { font-size: 1.1rem; overflow-wrap: anywhere; }
 .contas-erradas li[data-texto] { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 .conta[data-frase="curta"] ~ .conta-errada strong { white-space: normal; }
+.conta-saidas { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }

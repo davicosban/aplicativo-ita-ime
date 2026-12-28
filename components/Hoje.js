@@ -45,7 +45,7 @@ export function Hoje({ carta, base, prontos }) {
   if (!itens.length) return null;
   return (
     <section className="para-hoje" aria-labelledby="t-hoje">
-      <h2 id="t-hoje">Para hoje</h2>
+      <div><h2 id="t-hoje">Para hoje</h2><Link href={`${base}/aulas/hoje`}>O que estudar hoje, em ordem</Link></div>
       <ul>{itens.map(([nome, valor, para]) => <li key={para}><Link href={`${base}/aulas${para}`}><small>{nome}</small> <strong>{valor}</strong></Link></li>)}</ul>
     </section>
   );
