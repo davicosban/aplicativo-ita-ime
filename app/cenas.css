@@ -353,9 +353,9 @@
 [data-cena="passos"] .cena-desenho { display: grid; justify-items: end; gap: 1.1rem; font-size: min(2.3rem, 3.7cqw); }
 [data-cena="passos"] .cena-desenho > span:last-child { padding: .3rem 1.1rem; background: var(--cheia); color: var(--sobre-cheia); }
 .cadernos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
-.cadernos li { display: grid; grid-template-rows: 1fr auto auto; gap: .75rem; min-height: 23rem; padding: 1.25rem 1.4rem; background: linear-gradient(225deg, transparent 1.4rem, var(--borda) 0 calc(1.4rem + 2px), transparent 0) border-box, var(--folha); clip-path: polygon(0 0, calc(100% - 1.98rem) 0, 100% 1.98rem, 100% 100%, 0 100%); border: 2px solid var(--borda); }
-.cadernos h2 { font-size: 8.5rem; line-height: .85; }
-.cadernos h2 small { display: block; margin-bottom: .75rem; font: 700 1.1rem/1.2 var(--fonte); }
+.cadernos li { display: grid; grid-template-rows: 1fr auto auto; gap: .75rem; min-height: 15rem; padding: 1.25rem 1.4rem; background: linear-gradient(225deg, transparent 1.4rem, var(--borda) 0 calc(1.4rem + 2px), transparent 0) border-box, var(--folha); clip-path: polygon(0 0, calc(100% - 1.98rem) 0, 100% 1.98rem, 100% 100%, 0 100%); border: 2px solid var(--borda); }
+.cadernos h3 { font-size: 4.75rem; font-stretch: 75%; line-height: .85; }
+.cadernos h3 small { display: block; margin-bottom: .75rem; font: 700 1.1rem/1.2 var(--fonte); font-stretch: 100%; }
 .cadernos strong { display: block; font: 800 1.6rem/1.2 var(--fonte); font-stretch: 80%; }
 .cadernos .situacao { padding-top: .75rem; border-top: 1px solid var(--borda); color: var(--suave); }
 .cadernos .arquivos { padding-top: .5rem; border-top: 1px solid var(--borda); font-weight: 650; }
@@ -363,7 +363,7 @@
 @media (max-width: 720px) {
   [data-cena="horas"] .cena-desenho { font-size: 34cqw; text-align: left; }
   .cena[data-cena="passos"] .cena-desenho { display: grid; justify-items: start; gap: .6rem; font-size: 1.35rem; }
-  .cadernos li { min-height: 0; } .cadernos h2 { font-size: 5.5rem; }
+  .cadernos li { min-height: 0; }
 }
 
 @media (min-width: 960px) {
@@ -402,3 +402,21 @@
 .rever div { padding: .65rem 0; }
 .rever small { display: inline-block; color: var(--suave); font-size: 1rem; font-weight: 400; }
 .rever + .ir-materia { margin-top: 2rem; }
+
+/* a lista das provas resolvidas: uma tira com um quadrinho por questão */
+.provas-inteiras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2.5rem 4rem; }
+.lista-provas { margin: .6rem 0 0; padding: 0; border-top: 2px solid var(--borda); list-style: none; }
+.lista-provas li { border-bottom: 1px solid var(--borda); }
+.lista-provas a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .7rem 1rem; padding: 1rem 0 1.15rem; text-decoration: none; }
+.lista-provas strong { font: 800 1.5rem/1.1 var(--fonte); font-stretch: 80%; }
+.lista-provas a > span { color: var(--suave); font-variant-numeric: tabular-nums; }
+.lista-provas a:hover strong { color: var(--estrada); }
+.lista-provas .tira { display: flex; flex-basis: 100%; gap: .5rem; }
+.tira > span { display: flex; flex: 1 1 0; gap: 2px; min-width: 0; }
+.tira i { flex: 1; height: .8rem; background: color-mix(in srgb, var(--suave) 26%, transparent); }
+.tira i[data-r="certa"] { background: var(--tinta); }
+.tira i[data-r="errada"] { background: var(--estrada); }
+.chamada-assunto { max-width: 46rem; margin-top: 3.5rem; }
+.chamada-assunto > p { margin-top: .4rem; }
+.chamada-assunto .acoes { margin-top: 1.1rem; }
+.titulo-soltas { margin: 3.5rem 0 1rem; }

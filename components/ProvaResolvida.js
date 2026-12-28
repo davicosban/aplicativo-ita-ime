@@ -156,3 +156,29 @@ export function ProvasFeitas({ vazio: nada }) {
     </dl>
   );
 }
+
+// A lista das provas inteiras. A tira tem um quadrinho por questão: cheio quando a pessoa acertou, vermelho quando errou.
+export function ListaProvas({ vest }) {
+  const tudo = useRespostas();
+  return (
+    <ul className="lista-provas">
+      {provasResolvidas.filter((p) => p.vest === vest).map((p) => {
+        const r = tudo[p.id] ?? vazio, { feitas, acertos } = placar(p, r);
+        return (
+          <li key={p.id}>
+            <Link href={`/resolucoes/${p.id}`} prefetch={false}>
+              <strong>{p.nome.split(",")[0]}</strong>
+              <span>{feitas ? `${acertos === 1 ? "1 acerto" : `${acertos} acertos`} em ${feitas} de ${p.gabarito.length}` : `${p.gabarito.length} questões`}</span>
+              <span className="tira" aria-hidden="true">
+                {p.partes.map(([slug, , de, ate]) => <span key={slug} style={{ flexGrow: ate - de + 1 }}>{Array.from({ length: ate - de + 1 }, (_, i) => {
+                  const certa = p.gabarito[de + i - 1], dada = certa !== "*" && r[de + i];
+                  return <i key={i} data-r={dada ? (dada === certa ? "certa" : "errada") : undefined} />;
+                })}</span>)}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

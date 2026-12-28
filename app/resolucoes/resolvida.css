@@ -100,12 +100,12 @@
 .por-assunto > li { padding: 1.35rem 0; border-bottom: 1px solid var(--borda); }
 .por-assunto h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; font-size: 1.3rem; }
 .por-assunto h3 small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
-.por-assunto ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .5rem 1.5rem; margin-top: .75rem; }
-.por-assunto ul li { display: grid; grid-template-columns: 7.75rem minmax(0, 1fr); align-items: center; gap: .4rem 1rem; }
+.por-assunto ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .75rem; }
+.por-assunto ul li { display: flex; align-items: center; gap: .6rem; }
+.por-assunto ul li > span { flex: none; }
 .numeros-soltos { display: flex; flex-wrap: wrap; gap: .4rem; }
 .numeros-soltos a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--borda); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
 .numeros-soltos a:hover { border-color: var(--estrada); color: var(--estrada); }
-@media (max-width: 480px) { .por-assunto ul li { grid-template-columns: 7.6rem minmax(0, 1fr); gap: .4rem .6rem; } }
 .numeros > div > p { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 :is(.numeros, .numeros-soltos) a[data-r="certa"] { background: var(--tinta); color: var(--folha); }
 :is(.numeros, .numeros-soltos) a[data-r="errada"] { border: 2px solid var(--estrada); color: var(--estrada); text-decoration: line-through; }

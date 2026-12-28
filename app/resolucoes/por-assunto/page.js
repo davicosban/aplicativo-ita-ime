@@ -8,7 +8,8 @@ import { assuntosDasProvas, questoesResolvidas, resolvidasDoTopico } from "@/dat
 import { topicos } from "@/data/topicos";
 
 const total = questoesResolvidas.reduce((n, p) => n + p.questoes.reduce((m, g) => m + g.questoes.length, 0), 0);
-const nomes = questoesResolvidas.map((p) => p.nome).join(", ").replace(/, ([^,]+)$/, " e $1");
+// "ITA de 2023 a 2027": as provas vêm da mais nova para a mais antiga e sem falhar ano
+const faixas = ["ITA", "IME"].map((v) => questoesResolvidas.filter((p) => p.nome.startsWith(v)).map((p) => p.nome.slice(4))).map((anos, i) => `${["ITA", "IME"][i]} de ${anos.at(-1)} a ${anos[0]}`).join(" e ");
 
 export const metadata = { title: "O que caiu, por assunto", description: `As ${total} questões resolvidas do ITA e do IME separadas por assunto, com as aulas de cada um.` };
 
@@ -29,7 +30,7 @@ export default function PorAssunto() {
       </Cena>
       <div className="pagina prova-resolvida">
         <AbasResolucoes aqui="/resolucoes/por-assunto" />
-        <p className="aviso-prova">Contamos só a 1ª fase destas provas: {nomes}. Um assunto que não apareceu nelas ainda pode cair. Toque no número para ir à questão.</p>
+        <p className="aviso-prova">Contamos só a 1ª fase: {faixas}. Um assunto que não apareceu nelas ainda pode cair. Toque no número para ir à questão.</p>
         <AssuntosFracos {...assuntosDasProvas()} />
         <nav className="ir-materia" aria-label="Ir para a matéria">
           {grupos.map((m) => <a key={m.slug} href={`#${m.slug}`}>{m.nome}</a>)}
@@ -44,7 +45,7 @@ export default function PorAssunto() {
                   <h3><Link href={`/aulas/${m.slug}/${t.slug}`}>{t.titulo}</Link> <small>{t.quantas === 1 ? "1 questão" : `${t.quantas} questões`}</small></h3>
                   <ul>
                     {t.provas.map((p) => (
-                      <li key={p.id}><span>{p.nome}</span><div className="numeros-soltos">{p.lista.map((q) => <LinkQuestao key={q.n} prova={p.id} n={q.n} rotulo={`Questão ${q.n} do ${p.nome}: ${q.assunto}`} />)}</div></li>
+                      <li key={p.id}><span>{p.nome.replace(/\d+-/, "")}</span><div className="numeros-soltos">{p.lista.map((q) => <LinkQuestao key={q.n} prova={p.id} n={q.n} rotulo={`Questão ${q.n} do ${p.nome}: ${q.assunto}`} />)}</div></li>
                     ))}
                   </ul>
                 </li>

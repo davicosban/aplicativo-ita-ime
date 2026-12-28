@@ -2,9 +2,9 @@ import "katex/dist/katex-swap.min.css";
 import Link from "next/link";
 import { resolucoes } from "@/data/resolucoes";
 import { resolvidas } from "@/data/resolvidas";
-import { AbasResolucoes } from "@/components/AbasResolucoes";
 import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
+import { ListaProvas } from "@/components/ProvaResolvida";
 import { materias } from "@/data/materias";
 
 export const metadata = { title: "Resoluções" };
@@ -21,14 +21,22 @@ export default function Resolucoes() {
   return (
     <>
       <Cena tipo="passos" destaque={passos.map((tex) => <Formula key={tex} tex={tex} />)} titulo="Resoluções de prova">
-        <p>Cada resolução é conferida antes de ser publicada.</p>
+        <p>Responda a prova inteira aqui e abra a resolução de cada questão. As letras são as do gabarito oficial.</p>
       </Cena>
       <div className="pagina">
-        <AbasResolucoes aqui="/resolucoes" />
+        <div className="provas-inteiras">
+          {["ITA", "IME"].map((v) => <section key={v} aria-labelledby={`r-${v}`}><h2 id={`r-${v}`}>{v}, 1ª fase</h2><ListaProvas vest={v} /></section>)}
+        </div>
+        <section className="chamada-assunto">
+          <h2>Só um assunto?</h2>
+          <p>As mesmas questões, separadas por tópico, com as aulas de cada um.</p>
+          <p className="acoes"><Link href="/resolucoes/por-assunto" className="botao">Ver o que caiu, por assunto</Link></p>
+        </section>
+        <h2 className="titulo-soltas">Questões soltas</h2>
         <ul className="cadernos">
           {resolucoes.map((r) => (
             <li key={r.id} data-aberta={(r.publicada && r.gratis) || undefined}>
-              <h2><small>{r.questao.replace(/\s*\d+$/, "")}</small> {r.questao.match(/\d+$/)}</h2>
+              <h3><small>{r.questao.replace(/\s*\d+$/, "")}</small> {r.questao.match(/\d+$/)}</h3>
               <p><strong>{nome(r.materia)}</strong>{r.vestibular} {r.ano}, {r.fase}</p>
               {r.publicada && r.gratis ? (
                 <p className="arquivos">
