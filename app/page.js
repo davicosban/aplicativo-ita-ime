@@ -5,21 +5,23 @@ import { textosInicio } from "@/data/regras";
 import { emOrdem } from "@/data/preferidos";
 import { Constelacao } from "@/components/Constelacao";
 import { Continuar } from "@/components/Recente";
+import { Estacao } from "@/components/Estacao";
 import { Nivel } from "@/components/Nivel";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
-import { ceu, mar } from "@/components/relevos";
+import { ceu, cidade, mar } from "@/components/relevos";
 
 // silhuetas que separam as faixas, numa caixa 1000 x 100
 const crista = "M0 70C40 62 70 40 110 44S180 74 230 66 320 14 372 8 450 52 498 56 590 30 640 34 700 60 742 50 820 2 866 6 950 48 1000 58";
 const costa = "M0 34C60 22 120 30 170 46S280 74 350 62 470 26 550 34 680 72 770 66 900 30 1000 40";
+const predios = "M0 74H18V52H40V74H52V30H74V74H96V60H128V74H140V18H150V8H158V18H168V74H196V46H232V74H250V34H262V24H284V34H296V74H330V58H372V74H384V12H410V74H436V50H468V74H486V28H508V74H540V62H580V74H594V20H606V4H612V20H624V74H652V42H684V74H706V56H744V74H758V26H782V74H812V48H846V74H862V14H886V74H914V54H948V74H964V36H986V74H1000";
 const recorte = (d) => ({ "--recorte": `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'><path d='${d}V101H0Z'/></svg>`)}")` });
 const serra = Object.fromEntries(["claro", "escuro"].map((tom) => [`--mapa-${tom}`, `url(${process.env.NEXT_PUBLIC_BASE}/relevo/${tom}-2.svg)`]));
 
 const Borda = ({ d }) => <svg className="borda" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>;
 
 const texto = (campo) => mudancas.inicio[campo] ?? textosInicio[campo].padrao;
-const { ita, militares, fuvest } = cartas;
+const { ita, militares, fuvest, enem } = cartas;
 const exemplo = ita.topicos("fisica").find((t) => t.titulo === "Óptica");
 
 export default function Escolha() {
@@ -53,6 +55,14 @@ export default function Escolha() {
             <Link href={ita.inicio}>
               <Borda d={crista} />
               <span className="letreiro"><strong>ITA–IME</strong><span>Engenharia no ITA e no IME</span></span>
+              <Seta para="direita" />
+            </Link>
+          </li>
+          <li className="da-cidade" style={{ ...cidade, ...recorte(predios) }}>
+            <Link href={enem.inicio}>
+              <Borda d={predios} />
+              <span className="letreiro"><strong>Enem</strong><span>{enem.resumo}</span></span>
+              <span className="ramal" aria-hidden="true">{["redacao", "matematica", "historia"].map((m) => <Estacao key={m} materia={m} />)}</span>
               <Seta para="direita" />
             </Link>
           </li>

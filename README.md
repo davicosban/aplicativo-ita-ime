@@ -8,7 +8,7 @@ npm run dev
 ```
 
 - Playlists: `data/aulas.js`
-- Aulas avulsas: `data/videos.js`, `data/militares.js` e `data/fuvest.js`. Ao escolher aulas, dê preferência aos canais de `data/preferidos.js` (Universo Narrado, Universo Narrado Militares, Caio Bianchi, Caio Temponi e Estratégia Militares)
+- Aulas avulsas: `data/videos.js`, `data/militares.js`, `data/fuvest.js` e `data/enem.js`. Ao escolher aulas, dê preferência aos canais de `data/preferidos.js` (Universo Narrado, Universo Narrado Militares, Caio Bianchi, Caio Temponi e Estratégia Militares)
 - Resoluções: `data/resolucoes.js` (só mude `publicada` para `true` depois de conferir)
 - Matérias e posição no mapa: `data/materias.js`
 - Segurança: `scripts/csp.mjs` põe a Content Security Policy em cada página no `npm run build:pages`; serviço novo precisa ser liberado ali

@@ -20,7 +20,7 @@ export const legal = {
         "Ao usar este site, você também concorda com os [Termos de Serviço do YouTube](https://www.youtube.com/t/terms).",
       ]],
       ["Provas, nomes e marcas", [
-        "As provas e os gabaritos ficam nos sites oficiais; aqui há apenas links. ITA, IME, AFA, EFOMM, Escola Naval, EsPCEx, Fuvest, USP e YouTube são nomes de seus donos, citados só para identificar cada prova ou serviço. Não temos vínculo com nenhum deles.",
+        "As provas e os gabaritos ficam nos sites oficiais; aqui há apenas links. ITA, IME, AFA, EFOMM, Escola Naval, EsPCEx, Fuvest, USP, Enem, Inep e YouTube são nomes de seus donos, citados só para identificar cada prova ou serviço. Não temos vínculo com nenhum deles.",
         "Datas, matérias, durações e listas de livros podem mudar ou conter erros. Vale sempre o edital oficial.",
       ]],
       ["Resoluções do autor", [

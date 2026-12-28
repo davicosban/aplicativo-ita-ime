@@ -1,0 +1,146 @@
+/* Carta Enem: planta da cidade. Placas verdes de rodovia e uma linha de metrô para cada dia de prova. */
+:root:has(.site[data-carta="enem"]), .saindo[data-carta="enem"] {
+  --folha: #fdfcf8;
+  --baixada: #ecebe2;
+  --tinta: #1a1f1c;
+  --suave: #4a524d;
+  --curva: #00643b;
+  --estrada: #00643b;
+  --borda: #1a1f1c;
+  --placa: #00643b;
+  --dia1: #f5b400;
+  --dia2: #7a3fb5;
+  --contorno: #1a1f1c;
+  --titulo: "Overpass Variable", "Highway Gothic", system-ui, sans-serif;
+}
+:root[data-tema="escuro"]:has(.site[data-carta="enem"]), :root[data-tema="escuro"] .saindo[data-carta="enem"] {
+  --folha: #11161a;
+  --baixada: #1e272d;
+  --tinta: #e9ece6;
+  --suave: #aeb8b6;
+  --curva: #6fd39d;
+  --estrada: #6fd39d;
+  --borda: #6d7a80;
+  --sobre-tinta: #11161a;
+  --sobre-estrada: #06251a;
+  --placa: #005231;
+  --dia1: #ffc526;
+  --dia2: #b98af0;
+  --contorno: #0a0d10;
+}
+[data-linha="dia1"] { --linha: var(--dia1); --sobre-linha: #1a1f1c; }
+[data-linha="dia2"] { --linha: var(--dia2); --sobre-linha: #fff; }
+:root[data-tema="escuro"] [data-linha="dia2"] { --sobre-linha: #1b0f2b; }
+
+[data-carta="enem"] {
+  & h1, & h2, & h3 { font-family: var(--titulo); font-stretch: 100%; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
+  & .marca { font-family: var(--titulo); font-weight: 800; font-stretch: 100%; letter-spacing: -.01em; }
+  & .botao, & .niveis a, & .capa, & .visto, & select, & input { border-radius: .5rem; }
+  & .videos iframe { border-radius: .5rem; }
+  & .tocar { left: .5rem; bottom: .5rem; border-radius: 50%; }
+
+  /* placa de rodovia: verde, cantos redondos e o filete branco por dentro */
+  & .sinal, & .placa > * { color: #fff; background: var(--placa); }
+  & .sinal { position: absolute; z-index: 1; left: clamp(1.25rem, 4vw, 4.5rem); top: clamp(3rem, 6.5vw, 7rem); width: min(34vw, 36rem); padding: clamp(1.75rem, 2.8vw, 2.75rem); border-radius: 1.4rem; box-shadow: inset 0 0 0 5px var(--placa), inset 0 0 0 8px #fff, 0 22px 44px -18px rgb(0 0 0 / .5); }
+  & .sinal h1 { font-size: clamp(2.1rem, 3.9vw, 4.25rem); }
+  & .sinal p { margin: 1.1rem 0 1.6rem; font-size: 1.1rem; }
+  & .sinal .botao { background: #fff; border-color: #fff; color: #00482a; }
+  & .sinal .secundario { background: transparent; color: #fff; }
+  & .sinal .botao:hover { background: #12301f; border-color: #12301f; color: #fff; }
+  & .sinal :focus-visible, & .placa :focus-visible { outline-color: #fff; outline-offset: -5px; }
+  & .sinal .botao:focus-visible { outline-offset: 3px; }
+
+  & .centro { position: relative; isolation: isolate; overflow: hidden; height: max(54vw, 40rem); background: var(--folha); border-bottom: 2px solid var(--borda); }
+  & .planta { position: absolute; z-index: -1; width: 137.5vw; aspect-ratio: 2200 / 1400; left: -18.75vw; top: -15.6vw; background: var(--mapa-claro) 0 0 / 100% 100%; }
+  & .linhas path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  & .contorno { stroke: var(--contorno); stroke-width: 13; }
+  & .trilho { stroke: var(--linha); stroke-width: 8; }
+
+  & .paradas li, & .paradas > .dia { position: absolute; left: calc((var(--x) - 300) / 1600 * 100vw); top: calc((var(--y) - 250) / 1600 * 100vw); }
+  & .paradas li { translate: -1.65rem -50%; }
+  & .paradas > .dia { translate: -50% -50%; }
+  & .paradas a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .6rem; font: 750 clamp(1.05rem, 1.45vw, 1.5rem)/1.1 var(--titulo); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; paint-order: stroke; -webkit-text-stroke: 6px var(--folha); }
+  & .paradas a:is(:hover, :focus-visible, [data-dedo]) { color: var(--estrada); text-decoration: underline; text-decoration-thickness: 2px; }
+  & .dia { display: inline-block; padding: .4rem .7rem .2rem; border-radius: .4rem; background: var(--linha); color: var(--sobre-linha); font: 800 1rem/1.2 var(--titulo); white-space: nowrap; }
+
+  & .estacao { flex: none; overflow: visible; fill: none; stroke: #1a1f1c; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  & .estacao circle { fill: #fff; stroke: var(--linha, var(--placa)); stroke-width: 3; }
+  & .paradas .estacao { margin-bottom: .2rem; } /* a Overpass assenta alto na linha */
+  & .indice .estacao { width: 38px; height: 38px; }
+
+  & .dias { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 0; }
+  & .dias h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); margin-bottom: 1rem; }
+  & .percurso-do-dia { padding: 2rem 0 .5rem; }
+  & .percurso-do-dia h3 { display: flex; align-items: center; gap: .75rem; font-size: 1.5rem; }
+  & .percurso-do-dia > p { margin-top: .5rem; color: var(--suave); }
+  & .percurso-do-dia .dia { font-size: 1.15rem; }
+  /* a mesma linha do mapa, agora na horizontal */
+  & .percurso-do-dia ul { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+  & .percurso-do-dia li:not(:last-child)::before { content: ""; position: absolute; left: .5rem; right: -.5rem; top: 3px; height: 13px; background: var(--linha); border-block: 2px solid var(--contorno); }
+  & .percurso-do-dia li { position: relative; flex: 1 1 0; }
+  & .percurso-do-dia li:last-child { flex: 0 1 auto; }
+  & .percurso-do-dia a { display: block; min-height: 2.75rem; padding: 1.75rem .75rem 0 0; font: 700 1.05rem/1.2 var(--titulo); text-decoration: none; }
+  & .percurso-do-dia a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  & .percurso-do-dia a::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 3px solid #1a1f1c; }
+
+  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); }
+  & .dupla h2 { font-size: 1.9rem; margin-bottom: .5rem; }
+
+  /* páginas internas: a placa sobre a planta, com a estação ao lado */
+  & .rua .recorte { --l: max(1900px, 190cqw); aspect-ratio: 2200 / 1400; left: clamp(100cqw - var(--l), 76cqw - var(--x) / 2200 * var(--l), 0px); top: calc(clamp(6rem, 14cqw, 9rem) - var(--y) / 2200 * var(--l)); background: var(--mapa-claro) 0 0 / 100% 100%; }
+  & .rua .marco { left: calc(var(--x) / 2200 * 100%); top: calc(var(--y) / 1400 * 100%); width: auto; height: auto; background: none; border: 0; }
+  & .rua .estacao { width: 4.5rem; height: 4.5rem; }
+  & .placa { display: grid; justify-items: start; gap: .4rem; }
+  & .placa > * { max-width: min(100%, 38rem); margin: 0; border: 0; border-radius: .8rem; box-shadow: inset 0 0 0 3px var(--placa), inset 0 0 0 5px #fff; }
+  & .placa h1 { padding: 1rem 1.5rem .85rem; font-size: clamp(2.1rem, 5vw, 3.6rem); overflow-wrap: break-word; }
+  & .placa p, & .placa .progresso { padding: .7rem 1.25rem; }
+  & .placa .progresso:empty { display: none; }
+  & .volta { padding: 0 1.25rem; }
+  & .volta:hover { background: #12301f; color: #fff; }
+
+  & .indice li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 750; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
+  & .tabela tbody th { font-family: var(--titulo); font-stretch: 100%; font-weight: 700; font-size: 1.12rem; }
+  & .legenda dt, & .vizinhos strong { font-family: var(--titulo); font-stretch: 100%; }
+}
+:root[data-tema="escuro"] [data-carta="enem"] :is(.planta, .rua .recorte) { background-image: var(--mapa-escuro); }
+/* a estação cresce a partir do disco, que não sai da linha */
+.paradas a { transition: scale .22s var(--solta), color .18s; transform-origin: 1.65rem 50%; }
+.paradas li:has(a:is(:hover, :focus-visible, [data-dedo])) { z-index: 2; }
+.paradas li a:is(:focus-visible, [data-dedo]) { scale: 1.2; }
+@media (hover: hover) and (pointer: fine) { .paradas li a:hover { scale: 1.2; } }
+
+@media (max-width: 860px) {
+  [data-carta="enem"] {
+    & .centro { height: auto; }
+    & .sinal { position: relative; left: 0; top: 0; width: auto; margin: .75rem; padding: 1.6rem 1.4rem; border-radius: 1.1rem; }
+    & .sinal h1 { font-size: clamp(2.1rem, 9.5vw, 3.25rem); }
+    /* recorte x 940–1840, y 260–1100 da planta */
+    & .paradas { position: relative; isolation: isolate; height: calc(840 / 900 * 100vw); }
+    & .planta { width: calc(2200 / 900 * 100vw); left: calc(-940 / 900 * 100vw); top: auto; bottom: calc((1100 - 1400) / 900 * 100vw); }
+    & .paradas li, & .paradas > .dia { left: calc((var(--x) - 940) / 900 * 100vw); top: calc((var(--y) - 260) / 900 * 100vw); }
+    & .paradas li { translate: -1.15rem -50%; }
+    & .paradas > .dia { font-size: .85rem; }
+    & .paradas a { gap: .3rem; padding: 0 .3rem; font-size: clamp(.92rem, 4vw, 1.4rem); -webkit-text-stroke-width: 5px; }
+    & .paradas .estacao { width: 27px; height: 27px; }
+    & .contorno { stroke-width: 10; }
+    & .trilho { stroke-width: 6; }
+    & .rua .recorte { --l: 1500px; left: calc(82cqw - var(--x) / 2200 * var(--l)); top: calc(3.5rem - var(--y) / 2200 * var(--l)); }
+    & .rua .estacao { width: 3.5rem; height: 3.5rem; }
+    /* a linha desce */
+    & .percurso-do-dia ul { flex-direction: column; }
+    & .percurso-do-dia li:not(:last-child)::before { left: 3px; right: auto; top: 50%; bottom: -50%; width: 13px; height: auto; border-block: 0; border-inline: 2px solid var(--contorno); }
+    & .percurso-do-dia a { display: flex; align-items: center; padding: 0 0 0 2rem; }
+    & .percurso-do-dia a::before { top: calc(50% - 9.5px); }
+    & .sinal .botao { padding-inline: 1.05rem; }
+  }
+}
+
+/* troca de carta: abre do meio para os lados, como a porta do vagão */
+:root[data-rumo="carta"][data-destino="enem"]::view-transition-new(.pagina) { animation: portas .5s cubic-bezier(.4, 0, .1, 1) both; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-leve][data-rumo="carta"][data-destino="enem"] .site > .deslize { animation: portas .5s cubic-bezier(.4, 0, .1, 1) backwards; }
+  [data-abertura] .linhas { mask: url(#percurso); }
+  [data-abertura] .paradas .estacao { animation: chegar .4s var(--solta) calc(.2s + var(--i) * .15s) backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .paradas a { transition: none; } }
+@keyframes portas { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }

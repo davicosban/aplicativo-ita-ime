@@ -1,12 +1,13 @@
 # Produto
 
 ## O que é
-Site de estudos em três cartas, cada uma com desenho próprio:
+Site de estudos em quatro cartas, cada uma com desenho próprio:
 - **ITA–IME** (`/ita`): carta topográfica, matérias são picos.
 - **Militares** (`/militares`): carta náutica, matérias são faróis. AFA, EFOMM, Escola Naval e EsPCEx.
 - **Fuvest** (`/fuvest`): carta celeste, matérias são constelações.
+- **Enem** (`/enem`): planta da cidade, matérias são estações; uma linha amarela para o 1º dia e uma roxa para o 2º.
 
-A página inicial (`/`) explica a proposta e leva à carta: uma paisagem com céu (Fuvest), serra (ITA–IME) e mar (Militares).
+A página inicial (`/`) explica a proposta e leva à carta: uma paisagem com céu (Fuvest), serra (ITA–IME), cidade (Enem) e mar (Militares).
 
 Proposta: reunir por tópico as aulas gratuitas do YouTube, para que estudar para o vestibular fique mais simples e fácil para qualquer pessoa.
 
@@ -26,7 +27,7 @@ Vestibulando de ITA/IME no Brasil, que estuda muitas horas por dia, no computado
 Deixar claro em segundos que as aulas são grátis e organizadas por matéria, e levar a pessoa à matéria ou às resoluções.
 
 ## Depois
-Enem e outros vestibulares tradicionais. Uma carta nova entra em `data/nomes.js` e `data/cartas.js`.
+Outros vestibulares tradicionais. Uma carta nova entra em `data/nomes.js` e `data/cartas.js`.
 
 ## Limites
 - Sem números, depoimentos, aprovações ou preços inventados.

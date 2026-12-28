@@ -1,4 +1,4 @@
-/* Página inicial: a proposta de um lado e, do outro, uma paisagem só. O céu é a Fuvest, a serra é o ITA–IME, o mar é Militares. */
+/* Página inicial: a proposta de um lado e, do outro, uma paisagem só. O céu é a Fuvest, a serra é o ITA–IME, a cidade é o Enem, o mar é Militares. */
 .escolha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(calc(100svh - 4rem), 52rem); border-bottom: 2px solid var(--borda); }
 .proposta { align-self: center; padding: 2.5rem clamp(1.25rem, 3.5vw, 3.5rem); }
 .proposta h1 { font-size: clamp(2.5rem, 4.9vw, 4.75rem); line-height: 1; }
@@ -12,16 +12,21 @@
 .paisagem li:not(.do-ceu)::before { top: calc(var(--alto) * -1); mask: var(--recorte) top / 100% var(--alto) no-repeat, linear-gradient(#000 0 0) 0 calc(var(--alto) - 1px) / 100% 100% no-repeat; }
 .do-ceu::before { background: #121c62 var(--ceu) 40% 30% / 1100px auto; }
 .da-serra::before { background: var(--mapa-claro) 70% 26% / 1150px auto; }
+.da-cidade::before { background: var(--mapa-claro) 60% 30% / 1500px auto; }
 .do-mar::before { background: var(--mapa-claro) 32% 40% / 1500px auto; }
-:root[data-tema="escuro"] :is(.da-serra, .do-mar)::before { background-image: var(--mapa-escuro); }
+:root[data-tema="escuro"] :is(.da-serra, .da-cidade, .do-mar)::before { background-image: var(--mapa-escuro); }
 .borda { position: absolute; z-index: -1; left: 0; bottom: 100%; width: 100%; height: var(--alto); overflow: visible; pointer-events: none; }
 .borda path { fill: none; stroke: var(--traco); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .da-serra { --traco: #9a5723; }
+.da-cidade { --traco: #1a1f1c; }
 .do-mar { --traco: #10212e; }
 :root[data-tema="escuro"] .da-serra { --traco: #dba46b; }
+:root[data-tema="escuro"] .da-cidade { --traco: #6d7a80; }
 :root[data-tema="escuro"] .do-mar { --traco: #6f8794; }
 
 .paisagem a { position: relative; display: flex; align-items: center; gap: 1.25rem; height: 100%; padding: 1rem clamp(1.25rem, 3vw, 2.75rem); text-decoration: none; color: inherit; }
+/* a faixa de baixo invade esta: o letreiro fica acima dela */
+.paisagem li:not(:last-child) a { padding-bottom: 4.5rem; }
 .paisagem a:focus-visible { outline-offset: -8px; outline-color: currentColor; }
 .letreiro { display: grid; gap: .15rem; transform-origin: 0 50%; }
 .letreiro strong { font-size: clamp(2.1rem, 3.6vw, 3.4rem); line-height: 1.05; }
@@ -30,6 +35,15 @@
 .do-ceu strong { font-family: "Jost Variable", "Century Gothic", sans-serif; font-weight: 600; letter-spacing: -.02em; }
 .da-serra .letreiro { padding: .6rem 1.1rem .7rem; background: var(--folha); border: 2px solid var(--borda); }
 .da-serra strong { font-stretch: 75%; font-weight: 800; }
+.da-cidade strong { font-family: "Overpass Variable", system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; }
+.da-cidade .letreiro { padding: .85rem 1.3rem .75rem; background: #00643b; color: #fff; border-radius: .9rem; box-shadow: inset 0 0 0 3px #00643b, inset 0 0 0 5px #fff; }
+:root[data-tema="escuro"] .da-cidade .letreiro { background: #005231; box-shadow: inset 0 0 0 3px #005231, inset 0 0 0 5px #fff; }
+/* a linha sai de trás da placa e segue até a seta */
+.ramal { position: relative; flex: 1; display: flex; justify-content: space-evenly; margin-left: -1.25rem; z-index: -1; }
+.ramal::before { content: ""; position: absolute; inset: calc(50% - 6px) 0 auto; height: 12px; background: #f5b400; border-block: 2px solid #1a1f1c; }
+.ramal .estacao { position: relative; width: clamp(2rem, 3vw, 2.6rem); height: auto; fill: none; stroke: #1a1f1c; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ramal circle { fill: #fff; stroke: #1a1f1c; stroke-width: 2.4; }
+.paisagem .ramal + svg:last-child { margin-left: 0; }
 .do-mar { color: #10212e; }
 .do-mar strong { font-family: "Besley Variable", Georgia, serif; font-style: italic; font-weight: 650; }
 .do-mar .letreiro { padding: .6rem 1.1rem .7rem; background: #f0dfae; border: 2px solid #10212e; border-radius: 2.2rem 1.6rem 2.6rem 1.8rem; }
@@ -80,8 +94,10 @@
   .do-ceu .figuras { gap: .9rem; }
   .do-ceu .figuras svg { width: 2.75rem; }
   .do-ceu .figuras svg:nth-child(3) { display: none; }
-  .do-ceu a { padding-bottom: 3rem; }
-  .da-serra a { padding-bottom: 2.75rem; }
+  .paisagem li:not(:last-child) a { padding-bottom: 3rem; }
+  .ramal { visibility: hidden; min-width: 0; }
+  .ramal .estacao { display: none; }
+  .da-cidade .letreiro { flex: none; max-width: calc(100% - 3.5rem); }
   .porque { grid-template-columns: minmax(0, 1fr); }
   .por-dentro ol { grid-template-columns: minmax(0, 1fr); }
   .por-dentro li:nth-child(n) { margin-top: 0; }
@@ -89,10 +105,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* abertura: a serra se ergue e o mar enche, uma vez por visita */
+  /* abertura: a serra e a cidade se erguem e o mar enche, uma vez por visita */
   [data-abertura] {
     & .da-serra { animation: erguer .8s var(--solta) .05s backwards; }
-    & .do-mar { animation: erguer .8s var(--solta) .2s backwards; }
+    & .da-cidade { animation: erguer .8s var(--solta) .15s backwards; }
+    & .do-mar { animation: erguer .8s var(--solta) .25s backwards; }
     & .do-ceu .figuras circle { animation: surgir .4s var(--solta) .3s backwards; }
     & .do-ceu .figuras polyline { stroke-dasharray: 1; animation: percorrer .7s var(--solta) .45s backwards; }
   }
