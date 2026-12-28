@@ -789,6 +789,83 @@ export const aulas = {
      "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
      "min": 15,
      "grau": "prova"
+    },
+    {
+     "id": "8jaLYCGG7io",
+     "nome": "LIMITE: a Ideia Fundamental do Cálculo [LIMITES]",
+     "canal": "Tem Ciência",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "DkCHV5Kbx4o",
+     "nome": "Cálculo: Introdução e Noção Intuitiva de Limites (Aula 1 de 15)",
+     "canal": "Professor Ferretto | ENEM e Vestibulares",
+     "min": 24,
+     "grau": "base"
+    },
+    {
+     "id": "wkijt8-uxpY",
+     "nome": "INTEGRAL - Noções básicas para iniciantes",
+     "canal": "Marcos Aba Matemática",
+     "min": 32,
+     "grau": "base"
+    },
+    {
+     "id": "2IrLIAhyEZw",
+     "nome": "O que é uma INTEGRAL?",
+     "canal": "Tem Ciência",
+     "min": 14,
+     "grau": "base"
+    },
+    {
+     "id": "a_nmq8qznLQ",
+     "nome": "O que é uma INTEGRAL? (aprenda finalmente e veja de onde ela surge)",
+     "canal": "Principia Matemática",
+     "min": 23,
+     "grau": "base"
+    },
+    {
+     "id": "iFSj1fWxdG0",
+     "nome": "Minicurso de Cálculo - Aula 1 - LIMITES",
+     "canal": "Tem Ciência",
+     "min": 142,
+     "grau": "vestibular"
+    },
+    {
+     "id": "voBexx2V7gw",
+     "nome": "📚 Definição de Limite - Cálculo 1 (#3)",
+     "canal": "Equaciona Com Paulo Pereira",
+     "min": 18,
+     "grau": "vestibular"
+    },
+    {
+     "id": "vcysUOSL7lo",
+     "nome": "Exercícios resolvidos sobre derivada de uma função (usando as regras básicas de derivação).",
+     "canal": "Matsolve com Prof. José Sérgio",
+     "min": 19,
+     "grau": "vestibular"
+    },
+    {
+     "id": "WCAFExiX9jA",
+     "nome": "Aprenda Derivadas com 20 Exercícios Práticos e Fáceis",
+     "canal": "Professor Wesley Isidoro - E Vamos de Matemática!",
+     "min": 38,
+     "grau": "vestibular"
+    },
+    {
+     "id": "2NBVVW3XvZc",
+     "nome": "📚 REGRAS DE DERIVAÇÃO -  Cálculo 1 (#18)",
+     "canal": "Equaciona Com Paulo Pereira",
+     "min": 21,
+     "grau": "vestibular"
+    },
+    {
+     "id": "M_xCxHcBdBo",
+     "nome": "📚 INTEGRAL INDEFINIDA - Cálculo 1  (#41)Se souber derivada, fica fácil!!",
+     "canal": "Equaciona Com Paulo Pereira",
+     "min": 24,
+     "grau": "vestibular"
     }
    ]
   }
@@ -1062,6 +1139,62 @@ export const aulas = {
      "canal": "Prof Téo Física",
      "min": 11,
      "grau": "prova"
+    },
+    {
+     "id": "eiOw1fmwx5g",
+     "nome": "COMO CALCULAR O TRABALHO DE UMA FORÇA? - [FÍSICA DO ZERO]",
+     "canal": "Eureka Matemática",
+     "min": 23,
+     "grau": "base"
+    },
+    {
+     "id": "ltHzo7j_6Wc",
+     "nome": "Trabalho e Energia",
+     "canal": "Física com Barba Negra",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "Ht-a2_yNuec",
+     "nome": "AULA FÍSICA - ENERGIA CINÉTICA: Trabalho e Energia  - STOODI",
+     "canal": "Stoodi",
+     "min": 15,
+     "grau": "base"
+    },
+    {
+     "id": "h0W5Z4tTqjc",
+     "nome": "O TEOREMA DO TRABALHO-ENERGIA | Episódio 8",
+     "canal": "Ciência Todo Dia",
+     "min": 12,
+     "grau": "base"
+    },
+    {
+     "id": "B2FlucyTSIs",
+     "nome": "ENERGIA MECÂNICA - EXERCÍCIOS - DINÂMICA - AULA 24   Prof  Boaro ILIMIT EDUCATION",
+     "canal": "Professor Boaro",
+     "min": 24,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Zs10b-gU9gc",
+     "nome": "Energia Mecânica - Aula 14 (Exercícios)",
+     "canal": "Davi Oliveira - Física 2.0",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "r_ZmEbu2u7E",
+     "nome": "Física - Energia Mecânica",
+     "canal": "Hexag Educacional",
+     "min": 19,
+     "grau": "vestibular"
+    },
+    {
+     "id": "9Kwe2_l3UVk",
+     "nome": "ENEM e Vestibulares | Exercícios Trabalho e Energia Mecânica - Parte 1",
+     "canal": "Maurício Física",
+     "min": 21,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2789,6 +2922,41 @@ export const aulas = {
      "canal": "Estratégia Militares",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "-X-0ehRC92E",
+     "nome": "Química Simples #48 - Introdução a Eletroquímica",
+     "canal": "Química Simples",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "NnA2x4YAylQ",
+     "nome": "ELETROQUÍMICA - PILHA",
+     "canal": "Professor Gabriel Cabral",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "qT67f39ym1E",
+     "nome": "AULA de ELETROQUÍMICA para ENEM e VESTIBULARES",
+     "canal": "Vinícius Oliveira | ENEM 2027",
+     "min": 129,
+     "grau": "vestibular"
+    },
+    {
+     "id": "sES_U_fUZUw",
+     "nome": "Aprenda a fazer os Cálculos da Eletrólise com esse passo a passo.",
+     "canal": "Professor Gabriel Cabral",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "oBAJ9nzBLVc",
+     "nome": "Exercícios em Eletrólise",
+     "canal": "Química In 12",
+     "min": 13,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2926,6 +3094,27 @@ export const aulas = {
      "canal": "Reuniões da Tropa EAD",
      "min": 29,
      "grau": "prova"
+    },
+    {
+     "id": "xYRsIQT-Qmc",
+     "nome": "Idade Média | Resumo Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "BgLjAREkUJk",
+     "nome": "ENEM - Resolução de questões em História - IDADE MÉDIA",
+     "canal": "Profa Anelize",
+     "min": 14,
+     "grau": "vestibular"
+    },
+    {
+     "id": "acDVqg2AruI",
+     "nome": "Feudalismo e Cristianismo - Idade Média DO ZERO | História do zero para o ENEM",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 138,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3701,6 +3890,13 @@ export const aulas = {
      "canal": "Estratégia Militares",
      "min": 132,
      "grau": "prova"
+    },
+    {
+     "id": "FGylejFPGEw",
+     "nome": "Exercícios Geografia Agrária - Preparatório Enem",
+     "canal": "Curso Dominantes Online",
+     "min": 14,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3756,6 +3952,27 @@ export const aulas = {
      "canal": "Estratégia Militares",
      "min": 131,
      "grau": "prova"
+    },
+    {
+     "id": "deKjene1Epo",
+     "nome": "🔴 Geografia do Brasil - Processo de Industrialização Brasileira - EXERCÍCIOS",
+     "canal": "Prof Silvester Geografia",
+     "min": 57,
+     "grau": "vestibular"
+    },
+    {
+     "id": "OTJXmnjDMxA",
+     "nome": "Revisão Geografia pro ENEM 2019 | Industrialização Brasileira | Revise com questões |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 6,
+     "grau": "vestibular"
+    },
+    {
+     "id": "1VeKWlMA-eg",
+     "nome": "FONTES DE ENERGIA - AULA DE EXERCÍCIOS",
+     "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 20,
+     "grau": "vestibular"
     }
    ]
   },

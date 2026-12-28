@@ -7558,6 +7558,34 @@ export const aulas = {
      "canal": "SeduES",
      "min": 21,
      "grau": "vestibular"
+    },
+    {
+     "id": "ITTNZeK_nWc",
+     "nome": "Gênero textual: anúncio publicitário - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "GELbJmnmHEM",
+     "nome": "Interpretação de textos publicitários no Enem - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 10,
+     "grau": "vestibular"
+    },
+    {
+     "id": "9CTOYg3-pTI",
+     "nome": "INTERPRETAÇÃO TEXTUAL – Interpretação de Textos Publicitários ENEM",
+     "canal": "Educa Mais Brasil",
+     "min": 6,
+     "grau": "vestibular"
+    },
+    {
+     "id": "b7Q84aa8XNQ",
+     "nome": "QUARENTENA: Textos Publicitários | Linguagens",
+     "canal": "Portal do Enem",
+     "min": 7,
+     "grau": "vestibular"
     }
    ]
   },
@@ -8372,6 +8400,48 @@ export const aulas = {
      "nome": "CUIDADO! Parece, mas não é | Falsos cognatos em inglês",
      "canal": "William Rossi",
      "min": 30,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Tz5WW3xPzqY",
+     "nome": "FALSE FRIENDS: Os Falsos Cognatos do Inglês 🤯🤯 | Teacher Elza",
+     "canal": "Teacher Elza",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "8O_9NK3iUJ0",
+     "nome": "Falsos cognatos em inglês | English in Brazil",
+     "canal": "English in Brazil by Carina Fragozo",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "32YhvYh9AZk",
+     "nome": "COGNATOS E FALSOS COGNATOS EM INGLÊS",
+     "canal": "Inglês para Concursos",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "kVUKDwPMwd0",
+     "nome": "Cognatos e Falsos Cognatos - Inglês ENEM (Aula 15)",
+     "canal": "Canal Descomplicado",
+     "min": 17,
+     "grau": "vestibular"
+    },
+    {
+     "id": "WY4_0ChWFVo",
+     "nome": "AULA DE ESPANHOL - Falsos Cognatos - Falsos Amigos - Heterosemânticos",
+     "canal": "Praticandoo",
+     "min": 10,
+     "grau": "vestibular"
+    },
+    {
+     "id": "kaA5fhibCss",
+     "nome": "20 palavras em Espanhol que ENGANAM os Brasileiros - Falsos Amigos",
+     "canal": "Vamos a Hablar Español",
+     "min": 11,
      "grau": "vestibular"
     }
    ]
@@ -9343,6 +9413,41 @@ export const aulas = {
      "canal": "Prof. Raphael Reis | O Mago da Redação",
      "min": 86,
      "grau": "vestibular"
+    },
+    {
+     "id": "SrJrI9AqzFQ",
+     "nome": "Repertório sociocultural Enem (veja logo)",
+     "canal": "Profinho",
+     "min": 21,
+     "grau": "base"
+    },
+    {
+     "id": "AgsmYsZq2fU",
+     "nome": "REPERTÓRIOS por EIXO TEMÁTICO para REDAÇÃO NOTA 1000 no ENEM 2026",
+     "canal": "Luma e ponto",
+     "min": 12,
+     "grau": "base"
+    },
+    {
+     "id": "CWHloDGp_cE",
+     "nome": "7 Temas que PODEM CAIR no ENEM 2027 (com argumento pronto)",
+     "canal": "Profinho",
+     "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "3T9cmU3TiOg",
+     "nome": "6 TEMAS que podem cair na REDAÇÃO DO ENEM 2027 | Profinho",
+     "canal": "Profinho",
+     "min": 16,
+     "grau": "prova"
+    },
+    {
+     "id": "j-hOB-PV-3I",
+     "nome": "Uberização no ENEM 2026: o tema de redação que está em ALTA",
+     "canal": "Professor Ferretto | ENEM e Vestibulares",
+     "min": 10,
+     "grau": "prova"
     }
    ]
   }

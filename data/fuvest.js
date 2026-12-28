@@ -125,6 +125,48 @@ export const aulas = {
      "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
      "min": 11,
      "grau": "prova"
+    },
+    {
+     "id": "4dqxauw3ZRo",
+     "nome": "SENO, COSSENO e TANGENTE NO TRIÂNGULO RETÂNGULO",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "nlJaRrB0nyg",
+     "nome": "Aula de trigonometria completa! 🙏 Trigonometria básica!",
+     "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+     "min": 49,
+     "grau": "base"
+    },
+    {
+     "id": "4sTUs4ll3dI",
+     "nome": "Razões Trigonométricas (seno, cosseno e tangente) - Trigonometria no Triângulo Retângulo",
+     "canal": "Equaciona Com Paulo Pereira",
+     "min": 14,
+     "grau": "base"
+    },
+    {
+     "id": "9ixDmWyofd8",
+     "nome": "Trigonometria ENCALHADA UNICAMP 2022 - Matemática 24 - Arco Duplo - 1ª fase - Aulas A+ Resolve",
+     "canal": "Aulas A+",
+     "min": 12,
+     "grau": "vestibular"
+    },
+    {
+     "id": "q-RVT8J6gEM",
+     "nome": "UNICAMP 2015 (1ª FASE) | TRIGONOMETRIA e LEI dos COSSENOS | Canal Waldemática",
+     "canal": "Waldemática",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "r3qemrh4DsM",
+     "nome": "UNICAMP/2025 As funções trigonométricas cos(x) e sen(x) são muito estudadas no Ensino Médio.",
+     "canal": "Prof. Victor Pompêo",
+     "min": 8,
+     "grau": "vestibular"
     }
    ]
   },
@@ -211,6 +253,48 @@ export const aulas = {
      "canal": "Pedro Kalile",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "kDr1CdPuVXo",
+     "nome": "MATRIZES MATEMÁTICA #01",
+     "canal": "Gis com Giz",
+     "min": 17,
+     "grau": "base"
+    },
+    {
+     "id": "ktr4wfXi9xg",
+     "nome": "MATRIZES | APRENDA MATRIZ RÁPIDO",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 20,
+     "grau": "base"
+    },
+    {
+     "id": "iXUGadXsBd0",
+     "nome": "DETERMINANTES | APRENDA FÁCIL e RÁPIDO",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 17,
+     "grau": "base"
+    },
+    {
+     "id": "hP59QyuhTbc",
+     "nome": "SISTEMAS LINEARES 3x3 | ESCALONAMENTO | RÁPIDO E FÁCIL",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "9ATZyBcgq4g",
+     "nome": "SISTEMAS LINEARES 2x2 | FÁCIL E RÁPIDO",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 15,
+     "grau": "base"
+    },
+    {
+     "id": "0-A20W9YWIM",
+     "nome": "TUDO de SISTEMAS para o ENEM 2027 (Matemática, conteúdo OBRIGATÓRIO)",
+     "canal": "Pedro Assaad | ENEM 2027",
+     "min": 129,
+     "grau": "vestibular"
     }
    ]
   },
@@ -254,6 +338,13 @@ export const aulas = {
      "canal": "Juliana Aparecida",
      "min": 7,
      "grau": "prova"
+    },
+    {
+     "id": "8snsXvp8etk",
+     "nome": "UNICAMP 2017 (2ª Fase) - Resolução - Geometria Plana e Sistema Linear",
+     "canal": "Waldemática",
+     "min": 8,
+     "grau": "vestibular"
     }
    ]
   },
@@ -340,6 +431,34 @@ export const aulas = {
      "canal": "Waldemática",
      "min": 20,
      "grau": "prova"
+    },
+    {
+     "id": "lHqTFWNBtmQ",
+     "nome": "GEOMETRIA ANALÍTICA | RÁPIDO E FÁCIL",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 19,
+     "grau": "base"
+    },
+    {
+     "id": "n5LxwcpyfDA",
+     "nome": "Geometria analítica - Inclinação e coeficiente angular Equação da reta sabendo ponto e a declividade",
+     "canal": "Matemática no Papel",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "sTJYHSAEpS8",
+     "nome": "GEOMETRIA ANALÍTICA: Estudo de Retas (MATÉRIA COMPLETA!) - Prof. Rafa Jesus",
+     "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+     "min": 34,
+     "grau": "vestibular"
+    },
+    {
+     "id": "ItWiSvXxsww",
+     "nome": "Equação Geral da Circunferência | Geometria Analítica",
+     "canal": "Dicasdemat Sandro Curió",
+     "min": 10,
+     "grau": "vestibular"
     }
    ]
   },
@@ -632,6 +751,41 @@ export const aulas = {
      "canal": "Física Passo a Passo com Jeferson Felix",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "pQlCv40jTCc",
+     "nome": "HIDROSTÁTICA - MEGA AULA COMPLETA -  Professor Boaro",
+     "canal": "Professor Boaro",
+     "min": 44,
+     "grau": "base"
+    },
+    {
+     "id": "AGRGRLX5A8k",
+     "nome": "PRESSÃO E PRESSÃO HIDROSTÁTICA - Lei de Stevin",
+     "canal": "Felipe Sampaio - Física",
+     "min": 26,
+     "grau": "base"
+    },
+    {
+     "id": "X7T72lmVl18",
+     "nome": "🛀 HIDROSTÁTICA PARA ENSINO MÉDIO: Empuxo, Densidade, Volume e Pressão! AULA COMPLETA",
+     "canal": "Umberto Mannarino - Mestres do ENEM",
+     "min": 148,
+     "grau": "base"
+    },
+    {
+     "id": "5cmtwJcTXzw",
+     "nome": "DENSIDADE, PRESSÃO e o PRINCÍPIO DE PASCAL",
+     "canal": "Ciência Todo Dia",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "HmujHjsSF00",
+     "nome": "Exercícios Resolvidos - Hidrostática | Parte 1",
+     "canal": "Maurício Física",
+     "min": 26,
+     "grau": "vestibular"
     }
    ]
   },
@@ -668,6 +822,34 @@ export const aulas = {
      "canal": "Física Passo a Passo com Jeferson Felix",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "hiLjcPh4oTY",
+     "nome": "Termologia | Calorimetria - Parte I (RESUMÃO)",
+     "canal": "Física 220 V",
+     "min": 17,
+     "grau": "base"
+    },
+    {
+     "id": "ELbpzqE-vVo",
+     "nome": "CALORIMETRIA | AULA TEÓRICA",
+     "canal": "Canal Exatas ",
+     "min": 14,
+     "grau": "base"
+    },
+    {
+     "id": "QUvmXOY2WvI",
+     "nome": "TERMOLOGIA - CONCEITOS FUNDAMENTAIS - Aula 1 - Prof.  Boaro",
+     "canal": "Professor Boaro",
+     "min": 28,
+     "grau": "base"
+    },
+    {
+     "id": "90dTWdqztoY",
+     "nome": "1ª LEI da TERMODINÂMICA - TERMOLOGIA - (TEORIA + EXERCÍCIOS) - #MILITAR2020-  AULA 30",
+     "canal": "Professor Boaro",
+     "min": 62,
+     "grau": "vestibular"
     }
    ]
   },
@@ -791,6 +973,62 @@ export const aulas = {
      "canal": "professor biga",
      "min": 11,
      "grau": "prova"
+    },
+    {
+     "id": "BMrIHgI0PlU",
+     "nome": "CARGA ELÉTRICA - ELETRIZAÇÃO - FÍSICA BÁSICA (Física do Zero) - Teoria e Exercícios - AULA 01",
+     "canal": "Professor Boaro",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "MyhfHd0iD0Q",
+     "nome": "ELETROSTÁTICA - Conceitos Iniciais (Carga elétrica)",
+     "canal": "fisicraft",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "ai_TZefqpNM",
+     "nome": "Eletrostática (Conceitos Iniciais) - Aula 01",
+     "canal": "Davi Oliveira - Física 2.0",
+     "min": 26,
+     "grau": "base"
+    },
+    {
+     "id": "9WSQMvA20g8",
+     "nome": "TIPOS DE ELETRIZAÇÃO: POR ATRITO, CONTATO E INDUÇÃO (ELETROSTÁTICA) | Resumo de Física para o Enem",
+     "canal": "Curso Enem Gratuito",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "Fg6SHCYBIOo",
+     "nome": "CAMPO ELÉTRICO 2 - Exercício de Aprofundamento",
+     "canal": "Felipe Sampaio - Física",
+     "min": 21,
+     "grau": "vestibular"
+    },
+    {
+     "id": "5UdMypteVMI",
+     "nome": "CAMPO ELÉTRICO - ELETROSTÁTICA - (TEORIA + EXERCÍCIOS) - AULA 4",
+     "canal": "Professor Boaro",
+     "min": 72,
+     "grau": "vestibular"
+    },
+    {
+     "id": "cuhrCf5PZXY",
+     "nome": "FORÇA ELÉTRICA (LEI DE COULOMB) - Teoria e Exercícios",
+     "canal": "Felipe Sampaio - Física",
+     "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "3dm8JE3W3yU",
+     "nome": "CAMPO ELÉTRICO UNIFORME - Teoria e Exercícios",
+     "canal": "Felipe Sampaio - Física",
+     "min": 25,
+     "grau": "vestibular"
     }
    ]
   },
@@ -857,6 +1095,34 @@ export const aulas = {
      "canal": "Professor Filatte",
      "min": 11,
      "grau": "prova"
+    },
+    {
+     "id": "0Vnfm7v9K3Y",
+     "nome": "Física Moderna - Introdução",
+     "canal": "Kuadro Oficial",
+     "min": 87,
+     "grau": "base"
+    },
+    {
+     "id": "aYwkmcyMwKQ",
+     "nome": "Conceitos de Física Moderna: Efeito Fotoelétrico e Relatividade | Física #30 | Yuri Alves | Enem",
+     "canal": "Não Perca a Cabeça",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "fXykmdoIW3I",
+     "nome": "Revisão de Física Moderna - Efeito Fotoelétrico, Relatividade, Radiação e Bohr (Prof. Rodrigo Fraga)",
+     "canal": "Rodrigo Fraga da Silva",
+     "min": 14,
+     "grau": "base"
+    },
+    {
+     "id": "bNQ4mV9qSOI",
+     "nome": "Física | ENEM - Física Moderna: Efeito Fotoelétrico - Exercícios | CURSOS GRATUITOS",
+     "canal": "Kultivi",
+     "min": 17,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1008,6 +1274,41 @@ export const aulas = {
      "canal": "Hércules Dourado",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "2OS_tVes5gI",
+     "nome": "Funções Inorgânicas: óxidos, ácidos, bases e sais em 15 minutos",
+     "canal": "Descomplica",
+     "min": 15,
+     "grau": "base"
+    },
+    {
+     "id": "lgBaMg7rs4o",
+     "nome": "Química Simples #07 - Resumos - Funções Inorgânicas",
+     "canal": "Química Simples",
+     "min": 17,
+     "grau": "base"
+    },
+    {
+     "id": "ZRtajLORUrc",
+     "nome": "FUNÇÕES INORGÂNICAS  - EXERCÍCIOS DE VESTIBULAR - Aula 2- BASES - Professor Vinícius Dias",
+     "canal": "PROFESSOR VINÍCIUS QUÍMICA",
+     "min": 14,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Mhe0WkIDkP8",
+     "nome": "Funções Inorgânicas - Ácidos e Óxidos (resolução de exercícios)",
+     "canal": "QuiFacil",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "o_CrPqV-tVQ",
+     "nome": "FUNÇÕES INORGÂNICAS PARA PROVAS DISCURSIVAS | Live #040",
+     "canal": "Discursivas",
+     "min": 146,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1162,6 +1463,27 @@ export const aulas = {
      "canal": "Química com Vinicius",
      "min": 10,
      "grau": "prova"
+    },
+    {
+     "id": "6Ur6w0lZQ2k",
+     "nome": "Resolução UNICAMP 2026 2ºFASE Química 01/12/2026",
+     "canal": "Aqui Tem Química",
+     "min": 41,
+     "grau": "vestibular"
+    },
+    {
+     "id": "kdr5NH_sDBg",
+     "nome": "Hora da Verdade - Jornada UNICAMP 2027 - Química - Prof. Guilherme",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 102,
+     "grau": "vestibular"
+    },
+    {
+     "id": "sUbvVBepUEM",
+     "nome": "Questão FUVEST/2012 - Equilíbrio Químico",
+     "canal": "A tal da Química",
+     "min": 6,
+     "grau": "prova"
     }
    ]
   },
@@ -1212,6 +1534,55 @@ export const aulas = {
      "canal": "Prof. Marcos Autuori",
      "min": 15,
      "grau": "prova"
+    },
+    {
+     "id": "-RU1ywag0Dg",
+     "nome": "ELETROQUÍMICA | QUER QUE DESENHE | MAPA MENTAL",
+     "canal": "Descomplica",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "NnA2x4YAylQ",
+     "nome": "ELETROQUÍMICA - PILHA",
+     "canal": "Professor Gabriel Cabral",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "sES_U_fUZUw",
+     "nome": "Aprenda a fazer os Cálculos da Eletrólise com esse passo a passo.",
+     "canal": "Professor Gabriel Cabral",
+     "min": 9,
+     "grau": "vestibular"
+    },
+    {
+     "id": "oBAJ9nzBLVc",
+     "nome": "Exercícios em Eletrólise",
+     "canal": "Química In 12",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "3aTP2ckNQiY",
+     "nome": "LIVE - EXERCÍCIOS DE ELETRÓLISE ÍGNEA E AQUOSA - SEMANA 6",
+     "canal": "QUÍMICA DO MONSTRO",
+     "min": 76,
+     "grau": "vestibular"
+    },
+    {
+     "id": "d9Xz0R9I_78",
+     "nome": "PILHAS III - EXERCÍCIOS IMPERDÍVEIS PARA O ENEM!!",
+     "canal": "Café com química - Prof Michel",
+     "min": 28,
+     "grau": "vestibular"
+    },
+    {
+     "id": "XbReJ27ff9k",
+     "nome": "TUDO de PILHAS e BATERIAS para o ENEM",
+     "canal": "Vinícius Oliveira | ENEM 2027",
+     "min": 70,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1539,6 +1910,48 @@ export const aulas = {
      "canal": "SE LIGA NA BIO",
      "min": 8,
      "grau": "prova"
+    },
+    {
+     "id": "kLWqnYHu6fI",
+     "nome": "Fotossíntese - Aula 27 - Módulo I: Biologia Celular | Prof. Gui",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 32,
+     "grau": "base"
+    },
+    {
+     "id": "qHR8fLAP9kA",
+     "nome": "Fotossíntese - Bioenergética - Aula 7",
+     "canal": "BIOLOGIA com o TUBARÃO",
+     "min": 55,
+     "grau": "vestibular"
+    },
+    {
+     "id": "WFdF3BtG1Jw",
+     "nome": "FOTOSSÍNTESE - FASE FOTOQUÍMICA E QUÍMICA - COMPLETA - Prof. Emerson Inácio",
+     "canal": "Prof. Emerson Inácio - Biologia ",
+     "min": 45,
+     "grau": "vestibular"
+    },
+    {
+     "id": "zYlX6NlFcic",
+     "nome": "5 QUESTÕES PARA APRENDER RESPIRAÇÃO CELULAR",
+     "canal": "Biologia com Patrick Gomes",
+     "min": 18,
+     "grau": "vestibular"
+    },
+    {
+     "id": "SXmqTB6ZsLM",
+     "nome": "SÓ EXERCÍCIOS - Respiração Celular (Glicólise)",
+     "canal": "Prof Paulo Roberto BIO",
+     "min": 23,
+     "grau": "vestibular"
+    },
+    {
+     "id": "vsfePL1fs2I",
+     "nome": "Fotossíntese - FUVEST 2015",
+     "canal": "Professor Guerra",
+     "min": 6,
+     "grau": "prova"
     }
    ]
   },
@@ -1587,6 +2000,48 @@ export const aulas = {
      "canal": "SE LIGA NA BIO",
      "min": 16,
      "grau": "prova"
+    },
+    {
+     "id": "KNrCv-Iw2Yo",
+     "nome": "SÍNTESE PROTEICA: Transcrição e Tradução Aula Completa | Ciência Traduzida com Professor Hilton",
+     "canal": "Ciência Traduzida",
+     "min": 31,
+     "grau": "base"
+    },
+    {
+     "id": "lZStH_Be1mw",
+     "nome": "Transcrição e Tradução: síntese de proteínas COMPLETO (Mais Biologia, com Roger Maia)",
+     "canal": "Mais Biologia",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "gB4YJoMZRsM",
+     "nome": "Ácidos nucleicos (DNA e RNA) - resumo professor Gustavo",
+     "canal": "Me Gusta Bio",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "hkm2kFHJGpI",
+     "nome": "Tradução (síntese proteica) e código genético - Aula 12 - Módulo 1: Bioquímica - Prof. Guilherme",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "UHWB4wjItCQ",
+     "nome": "5 QUESTÕES PARA APRENDER DNA E RNA",
+     "canal": "Biologia com Patrick Gomes",
+     "min": 15,
+     "grau": "vestibular"
+    },
+    {
+     "id": "VE5NfRi4MwU",
+     "nome": "Resolução de Questões DNA e RNA ENEM",
+     "canal": "Aprendendo Ciências com Doutora Mamãe ",
+     "min": 11,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1642,6 +2097,55 @@ export const aulas = {
      "canal": "Biologames",
      "min": 6,
      "grau": "prova"
+    },
+    {
+     "id": "UGj4x0uAuio",
+     "nome": "1ª Lei de Mendel - Genética - Resumo Professor Gustavo",
+     "canal": "Me Gusta Bio",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "4c3bEWWvA9c",
+     "nome": "1a Lei de Mendel | Prof. Paulo Jubilut",
+     "canal": "Paulo Jubilut",
+     "min": 50,
+     "grau": "base"
+    },
+    {
+     "id": "bxTsEeQ2amE",
+     "nome": "1ª Lei de Mendel de um jeito fácil e bem objetivo.",
+     "canal": "Senhor Biologia",
+     "min": 7,
+     "grau": "base"
+    },
+    {
+     "id": "9WfJhG8jI1g",
+     "nome": "Segunda Lei de Mendel [Muito fácil!] - Aula 10 - Mód. 2 - Genética | Prof. Guilherme",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 23,
+     "grau": "vestibular"
+    },
+    {
+     "id": "37dIvMSpe8s",
+     "nome": "Genética: 2a Lei de Mendel e casos especiais | Prof Gui Resolve",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 67,
+     "grau": "vestibular"
+    },
+    {
+     "id": "o4_vwSdd14o",
+     "nome": "Exercícios de Segunda Lei de Mendel",
+     "canal": "QueroFisio",
+     "min": 6,
+     "grau": "vestibular"
+    },
+    {
+     "id": "8seGZSUkCYU",
+     "nome": "Resolução de Questões - Genética - 2a Lei de Mendel",
+     "canal": "Mesa de Estudos - Tira dúvidas",
+     "min": 21,
+     "grau": "vestibular"
     }
    ]
   },
@@ -1690,6 +2194,27 @@ export const aulas = {
      "canal": "Prof. Pedro Vendramini",
      "min": 6,
      "grau": "prova"
+    },
+    {
+     "id": "KvxeYq4cAwI",
+     "nome": "Darwin e Lamarck - EVOLUÇÃO | Resumo Completo",
+     "canal": "Estudar Mais Biologia com Prof. Fontinele",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "4WO-A_GaA1o",
+     "nome": "RESUMO SOBRE EVOLUÇÃO | QUER QUE DESENHE | DESCOMPLICA",
+     "canal": "Descomplica",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "8zrbP2jz-U4",
+     "nome": "Teorias evolutivas - Biologia - Ensino Médio",
+     "canal": "Canal Futura",
+     "min": 12,
+     "grau": "base"
     }
    ]
   },
@@ -1745,6 +2270,27 @@ export const aulas = {
      "canal": "Prof. Pedro Vendramini",
      "min": 6,
      "grau": "prova"
+    },
+    {
+     "id": "TMxy3Efo4uQ",
+     "nome": "♻️ CADEIA ALIMENTAR E TEIA ALIMENTAR - ECOLOGIA | Biologia com Renato Palmeira",
+     "canal": "Dr. Renato Palmeira | ENEM Medicina",
+     "min": 27,
+     "grau": "base"
+    },
+    {
+     "id": "Kn0naS7PiUs",
+     "nome": "CADEIAS ALIMENTARES | Resumo de Biologia para o Enem",
+     "canal": "Curso Enem Gratuito",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "zoEh1Rao61o",
+     "nome": "Premonição FUVEST 2026 1ª Fase  - Biologia - Prof. Bruna klassa",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 114,
+     "grau": "prova"
     }
    ]
   },
@@ -1799,6 +2345,20 @@ export const aulas = {
      "nome": "FUVEST 2021 - 1ª Fase (primeira fase) - Prova V - Questão 31 (#31) - Vegetais, botânica, cladograma",
      "canal": "Biologia com o Prof. Gleidson",
      "min": 8,
+     "grau": "prova"
+    },
+    {
+     "id": "pYIynmRhS4M",
+     "nome": "Introdução à Botânica: Grupos vegetais - Aula 1 - Módulo V: Botânica | Prof. Gui",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 20,
+     "grau": "base"
+    },
+    {
+     "id": "tpj_CXfIEuc",
+     "nome": "FUVEST: questões de Biologia",
+     "canal": "Aulalivre - Enem e vestibulares",
+     "min": 50,
      "grau": "prova"
     }
    ]
@@ -1979,6 +2539,48 @@ export const aulas = {
      "nome": "BIOLOGIA FUVEST 2: fisiologia humana e ecologia | em 22 minutos",
      "canal": "Rota Sem Cursinho - ENEM e Concursos Nível Médio",
      "min": 22,
+     "grau": "prova"
+    },
+    {
+     "id": "89aQ8HufFy8",
+     "nome": "Sistema circulatório: Circulação sanguínea - Aula 24 - Módulo 7: Fisiologia Humana",
+     "canal": "Prof. Guilherme Goulart - Biologia",
+     "min": 15,
+     "grau": "base"
+    },
+    {
+     "id": "8T-y6XQRYF0",
+     "nome": "Sistema Cardiovascular - Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "anxRe1zRU0Y",
+     "nome": "FISIOLOGIA HUMANA - EXERCÍCIOS",
+     "canal": "Central do Enem - AP",
+     "min": 16,
+     "grau": "vestibular"
+    },
+    {
+     "id": "eNdp1uuotW8",
+     "nome": "Fisiologia humana: Questões comentadas - Biologia - ENEM - Profª. Miriam Cardoso",
+     "canal": "Biologia e Ciências (BioScience)",
+     "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "2PaCdQfuVgQ",
+     "nome": "Aulão 4 SP Discursivas - Sistema Renal e Endócrino - Fisiologia Humana - Vestibular 2027",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 130,
+     "grau": "vestibular"
+    },
+    {
+     "id": "pkoxn69uFXE",
+     "nome": "Resumão do Vitão - Fisiologia Humana - Sistema Respiratório + 7 questões ENEM, FUVEST, UERJ, UNESP",
+     "canal": "QUIBIO com Vitor Considera",
+     "min": 39,
      "grau": "prova"
     }
    ]
@@ -2196,6 +2798,62 @@ export const aulas = {
      "canal": "Canal História",
      "min": 14,
      "grau": "prova"
+    },
+    {
+     "id": "H7tY0E7--GY",
+     "nome": "Grécia Antiga - Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "xG7_VtgqYuc",
+     "nome": "Grécia Antiga: Política, Cultura e Períodos Históricos | Resumo Completo para o ENEM",
+     "canal": "Toda Matéria",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "3ol5lhMwzMA",
+     "nome": "Roma Antiga - Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 12,
+     "grau": "base"
+    },
+    {
+     "id": "vUf4_Y_7G6o",
+     "nome": "Lista de Exercícios - História - Antiguidade / Grécia",
+     "canal": "Prof. Bruno Medeiros - História",
+     "min": 38,
+     "grau": "vestibular"
+    },
+    {
+     "id": "IcmEWMjEh58",
+     "nome": "17 Revisão I - Antiguidade Clássica - História Vestibulando Digital",
+     "canal": "Fuvestibular",
+     "min": 12,
+     "grau": "vestibular"
+    },
+    {
+     "id": "iB2oRYb2jIY",
+     "nome": "Vestibular da Unicamp: questões sobre Antiguidade Clássica",
+     "canal": "História Online",
+     "min": 36,
+     "grau": "vestibular"
+    },
+    {
+     "id": "fEhBcosWr-4",
+     "nome": "Vestibular da FUVEST: Revisão de História Geral",
+     "canal": "História Online",
+     "min": 95,
+     "grau": "prova"
+    },
+    {
+     "id": "SCrvHCVEwa4",
+     "nome": "Resumo de História - Antiguidade para FUVEST 2022",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 125,
+     "grau": "prova"
     }
    ]
   },
@@ -2244,6 +2902,34 @@ export const aulas = {
      "canal": "História Online",
      "min": 24,
      "grau": "prova"
+    },
+    {
+     "id": "HihjI7ceC6E",
+     "nome": "Feudalismo - Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "QjoHiK_luxw",
+     "nome": "IDADE MÉDIA E FEUDALISMO - Resumo Desenhado",
+     "canal": "HISTORIAR-TE",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "EDZVqcvffgQ",
+     "nome": "HISTÓRIA GERAL #8 FEUDALISMO",
+     "canal": "Parabólica",
+     "min": 23,
+     "grau": "base"
+    },
+    {
+     "id": "BgLjAREkUJk",
+     "nome": "ENEM - Resolução de questões em História - IDADE MÉDIA",
+     "canal": "Profa Anelize",
+     "min": 14,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2582,6 +3268,20 @@ export const aulas = {
      "canal": "officina_jotacoral",
      "min": 7,
      "grau": "prova"
+    },
+    {
+     "id": "ywHF9paEdDA",
+     "nome": "REVISÃO DE BRASIL COLÔNIA POR EXERCÍCIOS ft. Tat, do canal Historizando",
+     "canal": "Parabólica",
+     "min": 85,
+     "grau": "vestibular"
+    },
+    {
+     "id": "vIqis3tLZ4w",
+     "nome": "Brasil Colonial - Questões de Vestibular - Exercícios de Revisão",
+     "canal": "História em Gotas",
+     "min": 10,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2630,6 +3330,41 @@ export const aulas = {
      "canal": "Eduardo Baez",
      "min": 24,
      "grau": "prova"
+    },
+    {
+     "id": "Nir4-ql0U6s",
+     "nome": "Resumo de História: SEGUNDO REINADO (Débora Aladim)",
+     "canal": "Débora Aladim",
+     "min": 28,
+     "grau": "base"
+    },
+    {
+     "id": "XmhzYbroULQ",
+     "nome": "DOM PEDRO II E O SEGUNDO REINADO || VOGALIZANDO A HISTÓRIA",
+     "canal": "Vogalizando a História",
+     "min": 22,
+     "grau": "base"
+    },
+    {
+     "id": "2skEPARnorI",
+     "nome": "O SEGUNDO REINADO - Curso de História do Brasil pelo Brasil episódio 13 (Débora Aladim)",
+     "canal": "Débora Aladim",
+     "min": 46,
+     "grau": "vestibular"
+    },
+    {
+     "id": "7zs6-atp_ik",
+     "nome": "D.PEDRO-II PARA O ENEM",
+     "canal": "Parabólica",
+     "min": 40,
+     "grau": "vestibular"
+    },
+    {
+     "id": "faTDyz8DanE",
+     "nome": "Brasil Império - História para o Enem do Zero",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 124,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2692,6 +3427,48 @@ export const aulas = {
      "canal": "Eduardo Baez",
      "min": 28,
      "grau": "prova"
+    },
+    {
+     "id": "Vw4HGHDWMjs",
+     "nome": "REPÚBLICA VELHA | QUER QUE DESENHE | DESCOMPLICA",
+     "canal": "Descomplica",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "q1knhnv_1pY",
+     "nome": "A Primeira República do Brasil (República Velha)",
+     "canal": "Toda Matéria",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "TiJBt5RrA-E",
+     "nome": "ERA VARGAS: RESUMO PARA O ENEM | QUER QUE DESENHE? | DESCOMPLICA",
+     "canal": "Descomplica",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "ii94pQrpjVU",
+     "nome": "Republica velha - Aula Completa - Historia do Brasil",
+     "canal": "História em Gotas",
+     "min": 75,
+     "grau": "vestibular"
+    },
+    {
+     "id": "aml2TtqWgY0",
+     "nome": "A PRIMEIRA REPÚBLICA",
+     "canal": "Parabólica",
+     "min": 68,
+     "grau": "vestibular"
+    },
+    {
+     "id": "VWmSO9K-Eg4",
+     "nome": "ERA VARGAS no ENEM e vestibulares: resumo completo (O que mais cai nas provas)",
+     "canal": "Professor Ferretto | ENEM e Vestibulares",
+     "min": 22,
+     "grau": "vestibular"
     }
    ]
   },
@@ -2796,6 +3573,48 @@ export const aulas = {
      "nome": "Exercício FUVEST 2023 comentado - Cartografia",
      "canal": "Prof. Gabriel Augustus",
      "min": 11,
+     "grau": "prova"
+    },
+    {
+     "id": "IRRJNdCt7rI",
+     "nome": "Escala Gráfica e Numérica - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 16,
+     "grau": "base"
+    },
+    {
+     "id": "V0CuKRyrIrc",
+     "nome": "Escala Cartográfica e o MACETÃO para você driblar a matemática. (Aula 13)",
+     "canal": "Fora de Sala",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "tR_rXa4BdpE",
+     "nome": "CARTOGRAFIA | QUER QUE DESENHE | DESCOMPLICA",
+     "canal": "Descomplica",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "SrAjhOycwUY",
+     "nome": "Escala geográfica (cartografia) - Como calcular? | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 18,
+     "grau": "vestibular"
+    },
+    {
+     "id": "GR2NZ-icPNs",
+     "nome": "RESOLVENDO QUESTÕES DO ENEM - CARTOGRAFIA",
+     "canal": "Dáskalos",
+     "min": 13,
+     "grau": "vestibular"
+    },
+    {
+     "id": "vxNgtPCIRIs",
+     "nome": "Resolução de questões FUVEST 2021 | Questão 17 | Geografia |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 9,
      "grau": "prova"
     }
    ]
@@ -2914,6 +3733,48 @@ export const aulas = {
      "canal": "Prof Silvester Geografia",
      "min": 28,
      "grau": "prova"
+    },
+    {
+     "id": "zd8R5BLWjyM",
+     "nome": "Climas do Brasil - Geobrasil",
+     "canal": "Geobrasil",
+     "min": 12,
+     "grau": "base"
+    },
+    {
+     "id": "uZHMiaZkj1U",
+     "nome": "Climas do Brasil - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "WG_8YG9nnEg",
+     "nome": "Hidrografia Brasileira - Geobrasil {Prof. Rodrigo Rodrigues}",
+     "canal": "Geobrasil",
+     "min": 15,
+     "grau": "base"
+    },
+    {
+     "id": "OMD04CU1UBs",
+     "nome": "Hidrografia - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "bvz0UigZ_1c",
+     "nome": "CLIMAS DO BRASIL (COMO VOCÊ NUNCA VIU) - GEOBRASIL {PROF  RODRIGO RODRIGUES}",
+     "canal": "Geobrasil",
+     "min": 14,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Cuq-6nXtiSE",
+     "nome": "Geografia pro ENEM - Hidrografia - Rios e Bacias Hidrográficas Brasileiras e mundiais",
+     "canal": "Prof Silvester Geografia",
+     "min": 18,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3066,6 +3927,27 @@ export const aulas = {
      "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
      "min": 13,
      "grau": "vestibular"
+    },
+    {
+     "id": "Sab8ceZKok0",
+     "nome": "Movimentos migratórios: causas e consequências​ - Geografia - Ensino Médio",
+     "canal": "Canal Futura",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "ahH91LRqxI0",
+     "nome": "Live - Demografia e Migrações",
+     "canal": "Terra Negra",
+     "min": 69,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Y9V955N13NE",
+     "nome": "Te ensino GABARITAR GEOGRAFIA HUMANA | Enem e Fuvest |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 12,
+     "grau": "prova"
     }
    ]
   },
@@ -3114,6 +3996,20 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo |",
      "min": 22,
      "grau": "prova"
+    },
+    {
+     "id": "taNEVhKuCUY",
+     "nome": "Urbanização Brasileira: Entenda o Processo e Seus Impactos",
+     "canal": "Toda Matéria",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "etxDU59ULLA",
+     "nome": "Urbanização do Brasil - Resumo Ilustrado (Geografia)",
+     "canal": "geo ilustrada",
+     "min": 8,
+     "grau": "base"
     }
    ]
   },
@@ -3183,6 +4079,20 @@ export const aulas = {
      "canal": "Professor Ricardo Marcílio",
      "min": 44,
      "grau": "prova"
+    },
+    {
+     "id": "PJvWrSnb_mE",
+     "nome": "A AGROPECUÁRIA BRASILEIRA: AGRICULTURA + PECUÁRIA - CANÁRIO PRODUTIVO DO CAMPO BRASILEIRO",
+     "canal": "Quadro Livre",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "FGylejFPGEw",
+     "nome": "Exercícios Geografia Agrária - Preparatório Enem",
+     "canal": "Curso Dominantes Online",
+     "min": 14,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3238,6 +4148,41 @@ export const aulas = {
      "canal": "NEXO PRO VESTIBULARES E CONCURSOS PÚBLICOS",
      "min": 22,
      "grau": "vestibular"
+    },
+    {
+     "id": "PAf4nl2CcLs",
+     "nome": "Industrialização Brasileira  - Toda Matéria",
+     "canal": "Toda Matéria",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "US2kDBH64gU",
+     "nome": "Fontes de energia no Brasil (matriz energética) - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "deKjene1Epo",
+     "nome": "🔴 Geografia do Brasil - Processo de Industrialização Brasileira - EXERCÍCIOS",
+     "canal": "Prof Silvester Geografia",
+     "min": 57,
+     "grau": "vestibular"
+    },
+    {
+     "id": "OTJXmnjDMxA",
+     "nome": "Revisão Geografia pro ENEM 2019 | Industrialização Brasileira | Revise com questões |",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 6,
+     "grau": "vestibular"
+    },
+    {
+     "id": "1VeKWlMA-eg",
+     "nome": "FONTES DE ENERGIA - AULA DE EXERCÍCIOS",
+     "canal": "PLATAFORMA FABRICA D - MILITARES, ITA, UERJ E ENEM",
+     "min": 20,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3286,6 +4231,62 @@ export const aulas = {
      "canal": "Prof. JeanGrafia | GabaritaGeo |",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "tFGlxXZSTqY",
+     "nome": "BLOCOS ECONÔMICOS | GEOGRAFIA | Mapa Mental | Quer Que Desenhe",
+     "canal": "Descomplica",
+     "min": 11,
+     "grau": "base"
+    },
+    {
+     "id": "L1AzPYQE1uE",
+     "nome": "Principais BLOCOS ECONÔMICOS",
+     "canal": "Toda Matéria",
+     "min": 6,
+     "grau": "base"
+    },
+    {
+     "id": "Uhgh6cAOhCg",
+     "nome": "🌍 GEOPOLÍTICA MUNDIAL - PARTE 1 | Quer Que Desenhe",
+     "canal": "Descomplica",
+     "min": 13,
+     "grau": "base"
+    },
+    {
+     "id": "CJfx3XgTjxw",
+     "nome": "Blocos econômicos: tipos, características e exemplos | Ricardo Marcílio",
+     "canal": "Professor Ricardo Marcílio",
+     "min": 31,
+     "grau": "vestibular"
+    },
+    {
+     "id": "yH93E0WLCBc",
+     "nome": "Globalização | Blocos Econômicos, Fuga de Cérebros, Desigualdades e Fronteiras Fechadas",
+     "canal": "Partiu Universidade",
+     "min": 22,
+     "grau": "vestibular"
+    },
+    {
+     "id": "16w37nsF8uY",
+     "nome": "Geopolítica no ENEM: o que estudar e como não errar mais essas questões",
+     "canal": "Professor Ferretto | ENEM e Vestibulares",
+     "min": 11,
+     "grau": "vestibular"
+    },
+    {
+     "id": "Jw6K0D58zSk",
+     "nome": "Geopolítica para Vestibulares | Tudo em Questões | Aula 27",
+     "canal": "Prof. JeanGrafia | GabaritaGeo | ",
+     "min": 58,
+     "grau": "vestibular"
+    },
+    {
+     "id": "xNTz82xuTOs",
+     "nome": "REVISÃO UNESP 2027 – AULA 20 – COM RESOLUÇÃO DE EXERCÍCIOS GEOPOLÍTICA MUNDIAL",
+     "canal": "Prof. Vareta Geo Raiz",
+     "min": 13,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3480,6 +4481,13 @@ export const aulas = {
      "canal": "Redação em Gotas",
      "min": 12,
      "grau": "prova"
+    },
+    {
+     "id": "6UdPCf__OWI",
+     "nome": "Conceitos básicos da interpretação de texto para UNICAMP",
+     "canal": "Estratégia ENEM e Vestibulares",
+     "min": 12,
+     "grau": "vestibular"
     }
    ]
   },
@@ -3976,6 +4984,34 @@ export const aulas = {
      "canal": "CAEP Interativo",
      "min": 22,
      "grau": "prova"
+    },
+    {
+     "id": "THR7ct5pfjY",
+     "nome": "Inglês Instrumental: Leitura Detalhada (Intensive Reading)",
+     "canal": "Inglês com Denilson Barbosa",
+     "min": 12,
+     "grau": "base"
+    },
+    {
+     "id": "C-Mc6SlvrfM",
+     "nome": "Técnicas de Leitura para Interpretação de Textos em Inglês - Brasil Escola",
+     "canal": "Brasil Escola Oficial",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "ainEByx2eOc",
+     "nome": "Inglês Instrumental - Aula 1 - Técnicas e Estratégias de Leitura em Inglês",
+     "canal": "Cleber Evangelista Azevedo",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "DDYfQvunj0w",
+     "nome": "UNICAMP 2026 INGLÊS RESOLVIDA E COMENTADA",
+     "canal": "Celso Vieira Jr",
+     "min": 40,
+     "grau": "vestibular"
     }
    ]
   },
@@ -4290,6 +5326,34 @@ export const aulas = {
      "canal": "Estratégia ENEM e Vestibulares",
      "min": 110,
      "grau": "prova"
+    },
+    {
+     "id": "ZHqFhI1WRfM",
+     "nome": "Sociologia - Marx, Weber e Durkeim - Visões de Sociedade",
+     "canal": "Aula De",
+     "min": 9,
+     "grau": "base"
+    },
+    {
+     "id": "WHUANJqFKd8",
+     "nome": "Tripé da Sociologia: Max Weber, Karl Marx e Émile Durkheim - Veja Hoje",
+     "canal": "Veja Hoje",
+     "min": 10,
+     "grau": "base"
+    },
+    {
+     "id": "SmFTcPvw6I0",
+     "nome": "Curso de Sociologia #2 - Introdução à Sociologia Clássica | Professor Ferrari",
+     "canal": "Professor Ferrari",
+     "min": 8,
+     "grau": "base"
+    },
+    {
+     "id": "SFca00PM7ao",
+     "nome": "QUESTÕES de SOCIOLOGIA que Você PRECISA ACERTAR!",
+     "canal": "Descomplica",
+     "min": 59,
+     "grau": "vestibular"
     }
    ]
   },

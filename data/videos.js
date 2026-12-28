@@ -2093,6 +2093,48 @@ export const videos = {
         "canal": "Brainstorm sem Limites – Prof. Telmo",
         "min": 13,
         "grau": "ita"
+      },
+      {
+        "id": "r6hBlDC5kng",
+        "nome": "ALGARISMOS SIGNIFICATIVOS | Física - Aula 1",
+        "canal": "Ciência Exata",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "EXscuHqxYDY",
+        "nome": "Aula Física - Algarismos Significativos",
+        "canal": "Física Chaban",
+        "min": 17,
+        "grau": "base"
+      },
+      {
+        "id": "0t2hGahPEbU",
+        "nome": "Análise dimensional | AULA",
+        "canal": "Fisiquei",
+        "min": 15,
+        "grau": "base"
+      },
+      {
+        "id": "AHynnlrDBu8",
+        "nome": "Medidas e erros - Algarismos significativos",
+        "canal": "Professora Leticia Coelho",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "z0kCk9DKmGs",
+        "nome": "ANÁLISE DIMENSIONAL, ORDEM DE GRANDEZA e S.I. de UNIDADES - EXERCÍCIOS - Prof  Boaro   AULA 1",
+        "canal": "Professor Boaro",
+        "min": 63,
+        "grau": "vestibular"
+      },
+      {
+        "id": "xubhHaJ1v-k",
+        "nome": "ANALISE DIMENSIONAL  - FÍSICA - FUVEST, UNESP e UNICAMP - EXERCÍCIOS RESOLVIDOS - AULA 1",
+        "canal": "Professor Boaro",
+        "min": 18,
+        "grau": "vestibular"
       }
     ],
     "Cinemática": [
@@ -4282,6 +4324,27 @@ export const videos = {
         "canal": "Professor Fabricio Valverde",
         "min": 55,
         "grau": "ita"
+      },
+      {
+        "id": "BwkO8r_IU-Q",
+        "nome": "AMINOÁCIDOS - Bioquímica | Biologia com Samuel Cunha",
+        "canal": "Biologia com Samuel Cunha",
+        "min": 26,
+        "grau": "base"
+      },
+      {
+        "id": "9P0eo4LUWHw",
+        "nome": "Lipídios (Componentes Orgânicos) - Aula 05 - Módulo 1 - Bioquímica - Prof. Guilherme",
+        "canal": "Prof. Guilherme Goulart - Biologia",
+        "min": 40,
+        "grau": "base"
+      },
+      {
+        "id": "u0it7IzIGrc",
+        "nome": "LIPÍDIOS - Bioquímica - Compostos Orgânicos - Aula | Biologia com Samuel Cunha",
+        "canal": "Biologia com Samuel Cunha",
+        "min": 19,
+        "grau": "base"
       }
     ],
     "Polímeros": [
@@ -4397,6 +4460,20 @@ export const videos = {
         "nome": "ÓXIDOS I - Óxidos ácidos e básicos",
         "canal": "Café com química - Prof Michel",
         "min": 24,
+        "grau": "vestibular"
+      },
+      {
+        "id": "gtFvNc_duhI",
+        "nome": "EFEITO ESTUFA e CHUVA ÁCIDA | Química para ENEM e Vestibulares | Prof. Paulo Valim",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 21,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ycrO5BHiZLI",
+        "nome": "Química Ambiental - Química da atmosfera - Parte 1",
+        "canal": "Prof. JP",
+        "min": 16,
         "grau": "vestibular"
       }
     ],
@@ -4606,6 +4683,55 @@ export const videos = {
         "nome": "Cálculo de pH AVANÇADO • ITA • IME • Medicina",
         "canal": "Professor Canto – Química",
         "min": 20,
+        "grau": "ita"
+      },
+      {
+        "id": "GpEN89Uc_EE",
+        "nome": "TITULAÇÃO",
+        "canal": "Professor Gabriel Cabral",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "RL8oNO45aPc",
+        "nome": "TITULAÇÃO - QUÍMICA PARA QUEM TEM DIFICULDADE!",
+        "canal": "Diego Fares",
+        "min": 19,
+        "grau": "base"
+      },
+      {
+        "id": "k1-jydZJ9mc",
+        "nome": "TITULAÇÃO: ácidos e bases | RESUMO DE QUÍMICA ENEM. Professor Felipe Sobis",
+        "canal": "Curso Enem Gratuito",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "5Y19aC5tZQs",
+        "nome": "TITULAÇÃO  ÁCIDO-BASE",
+        "canal": "Café com química - Prof Michel",
+        "min": 17,
+        "grau": "vestibular"
+      },
+      {
+        "id": "fnJlF2JpJGg",
+        "nome": "TITULAÇÃO (Explicando Passo a Passo) e Mistura de Soluções com REAÇÃO QUÍMICA | Aula 06 (Química IV)",
+        "canal": "Marcelão da Química",
+        "min": 30,
+        "grau": "vestibular"
+      },
+      {
+        "id": "C-lEAFuObyY",
+        "nome": "Questão ITA/2017 - Titulação",
+        "canal": "A tal da Química",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "rvQvTtoV50M",
+        "nome": "TITULAÇÃO e HIDRÓLISE SALINA | Caiu no ITA",
+        "canal": "Professor Igor Química",
+        "min": 11,
         "grau": "ita"
       }
     ],
@@ -4890,6 +5016,20 @@ export const videos = {
         "canal": "Prof. Jorge Miguel",
         "min": 39,
         "grau": "vestibular"
+      },
+      {
+        "id": "seyEkRFKi6Y",
+        "nome": "Exercícios de Figura de Linguagem [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 10,
+        "grau": "vestibular"
+      },
+      {
+        "id": "1ZeHlddxeSg",
+        "nome": "Português - Estilística - Exercícios",
+        "canal": "Tenente Thiago Henrique",
+        "min": 114,
+        "grau": "ita"
       }
     ],
     "Interpretação de texto": [
@@ -4978,6 +5118,55 @@ export const videos = {
         "canal": "Estratégia Militares",
         "min": 121,
         "grau": "ita"
+      },
+      {
+        "id": "4DyqFAIUHg4",
+        "nome": "O QUE SÃO E QUAIS SÃO AS ESCOLAS LITERÁRIAS? Resumo da linha do tempo",
+        "canal": "Literatura com Alencar",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "vE0mUhqfyf4",
+        "nome": "RESUMÃO: O QUE SÃO E QUAIS SÃO AS ESCOLAS LITERÁRIAS? Linha do tempo",
+        "canal": "Proenem - Enem 2027",
+        "min": 18,
+        "grau": "base"
+      },
+      {
+        "id": "FEx0rIcWhGY",
+        "nome": "O MODERNISMO No Brasil | Literatura",
+        "canal": "Toda Matéria",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "NPrE2IsrqLM",
+        "nome": "Modernismo | Resumo",
+        "canal": "Partiu Universidade",
+        "min": 32,
+        "grau": "vestibular"
+      },
+      {
+        "id": "42cszYofye8",
+        "nome": "1ª fase do MODERNISMO NO BRASIL | Escolas Literárias",
+        "canal": "Literatura com Alencar",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "WmOICqpg4Rg",
+        "nome": "Modernismo 1ª geração [Prof. Noslen]",
+        "canal": "Professor Noslen",
+        "min": 15,
+        "grau": "vestibular"
+      },
+      {
+        "id": "xGyji7Er69M",
+        "nome": "Modernismo Brasileiro no ENEM 2026: as 3 fases, da Semana de 22 a Clarice | Henrique Landim",
+        "canal": "Descomplica",
+        "min": 112,
+        "grau": "vestibular"
       }
     ],
     "Literatura portuguesa": [
@@ -5056,6 +5245,27 @@ export const videos = {
         "nome": "Classicismo português    Camões épico e lírico",
         "canal": "JOSE ROBERTO CESTARIOLI JUNIOR",
         "min": 73,
+        "grau": "vestibular"
+      },
+      {
+        "id": "Gp2rp3jlnEM",
+        "nome": "A vida e a obra de Luís de Camões, o Poeta de Portugal",
+        "canal": "Nerdologia",
+        "min": 10,
+        "grau": "base"
+      },
+      {
+        "id": "yeb6nO9yito",
+        "nome": "Literatura no vestibular: \"Mensagem\" - Fernando Pessoa - com Senhorita Bira",
+        "canal": "Biblioteca Mário de Andrade",
+        "min": 80,
+        "grau": "vestibular"
+      },
+      {
+        "id": "v2W7KoJWW4Q",
+        "nome": "Análise e Resumo do Livro MENSAGEM, de Fernando Pessoa | FUVEST 2022 | USP 2023",
+        "canal": "Professor Henrique Landim",
+        "min": 13,
         "grau": "vestibular"
       }
     ],
