@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { avancar, fichasValidas, filaDe, limites, porVez, testeDe, vencidas } from "@/data/fichas";
+import { avancar, fichasValidas, filaDe, lerLista, limites, porVez, testeDe, vencidas } from "@/data/fichas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
@@ -82,6 +82,7 @@ export function Baralhos({ base, prontos }) {
           <button type="submit" className="botao">Criar ficha</button>
           <p role="status">{aviso}</p>
         </form>
+        <ColarLista quantas={minhas.length} />
         {minhas.length > 0 && (
           <details className="fichas-minhas">
             <summary>Ver {contar(minhas.length, "ficha criada", "fichas criadas")}</summary>
@@ -100,6 +101,36 @@ export function Baralhos({ base, prontos }) {
         )}
       </section>
     </>
+  );
+}
+
+function ColarLista({ quantas }) {
+  const [texto, setTexto] = useState("");
+  const [aviso, setAviso] = useState("");
+  const campo = useRef(null);
+  const { boas, ruins } = useMemo(() => lerLista(texto), [texto]);
+  const criar = (e) => {
+    e.preventDefault();
+    if (!boas.length) { setAviso("Cole pelo menos uma linha com frente e verso."); return campo.current.focus(); }
+    if (quantas + boas.length > limites.minhas) return setAviso(`O limite é de ${limites.minhas} fichas e você já tem ${quantas}.`);
+    const agora = Date.now();
+    mudar((d) => ({ minhas: [...d.minhas, ...boas.map((f, i) => ({ id: `m${agora + i}`, ...f }))] }));
+    // o que não deu para ler continua no campo, para a pessoa arrumar
+    setTexto(ruins.join("\n"));
+    setAviso(`${contar(boas.length, "ficha criada", "fichas criadas")}.${ruins.length ? ` ${contar(ruins.length, "linha ficou", "linhas ficaram")} no campo.` : ""}`);
+    campo.current.focus();
+  };
+  return (
+    <details className="fichas-minhas">
+      <summary>Colar várias de uma vez</summary>
+      <form className="fichas-colar" onSubmit={criar}>
+        <label htmlFor="lista-de-fichas">Uma ficha por linha, com frente e verso separados por ponto e vírgula</label>
+        <textarea ref={campo} id="lista-de-fichas" rows={6} aria-describedby="como-colar" value={texto} onChange={(e) => { setTexto(e.target.value); setAviso(""); }} placeholder={"mitocôndria; respiração celular\nribossomo; síntese de proteínas"} />
+        <p id="como-colar">Listas exportadas do Quizlet, do Anki ou de uma planilha também funcionam: copie e cole aqui.</p>
+        <button type="submit" className="botao secundario">{boas.length ? `Criar ${contar(boas.length, "ficha", "fichas")}` : "Criar fichas"}</button>
+        <p role="status">{aviso || (ruins.length > 0 && boas.length + ruins.length > 1 ? `${contar(ruins.length, "linha está", "linhas estão")} sem frente ou verso, ou com mais de ${limites.lado} letras.` : "")}</p>
+      </form>
+    </details>
   );
 }
 

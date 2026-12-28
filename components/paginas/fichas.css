@@ -20,6 +20,12 @@
 .fichas-criar p { align-self: center; font-weight: 600; }
 .fichas-minhas { max-width: 46rem; margin-top: 1.5rem; }
 .fichas-minhas summary { padding: .6rem 0; font-weight: 600; cursor: pointer; }
+.fichas-minhas + .fichas-minhas { margin-top: 0; }
+.fichas-colar { display: grid; justify-items: start; gap: .5rem; margin-bottom: 1rem; }
+.fichas-colar label { font-weight: 600; }
+.fichas-colar textarea { width: 100%; }
+.fichas-colar p { color: var(--suave); }
+.fichas-colar p[role="status"] { min-height: 1.55em; color: inherit; font-weight: 600; }
 .fichas-minhas ul { margin: .5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--borda); }
 .fichas-minhas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--borda); }
 .fichas-minhas :is(strong, small) { display: block; overflow-wrap: anywhere; }

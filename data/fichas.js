@@ -20,6 +20,19 @@ export function fichasValidas(o) {
     vistas: Object.fromEntries(Object.entries(objeto(vistas)).filter(([k, v]) => chave(k) && visto(v)).slice(0, limites.vistas)),
   };
 }
+// lista colada, uma ficha por linha: frente e verso separados por tabulação (Quizlet, Anki e planilhas), ponto e vírgula, igual ou travessão
+export function lerLista(texto) {
+  const linhas = texto.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !/^#(separator|html|columns|tags|deck|notetype)\b/.test(l));
+  const boas = [], ruins = [];
+  for (const l of linhas) {
+    const corte = ["\t", ";", " = ", " – ", " — ", " - "].find((s) => l.includes(s));
+    const i = corte ? l.indexOf(corte) : -1;
+    const f = { frente: l.slice(0, Math.max(i, 0)).trim(), verso: corte ? l.slice(i + corte.length).trim() : "" };
+    (lado(f.frente) && lado(f.verso) ? boas : ruins).push(lado(f.frente) && lado(f.verso) ? f : l);
+  }
+  return { boas, ruins };
+}
+
 // de dois aparelhos, fica a revisão marcada para mais longe
 export function juntarFichas(a, b) {
   const vistas = { ...a.vistas };
