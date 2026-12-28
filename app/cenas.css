@@ -379,5 +379,6 @@
 @media (max-width: 560px) {
   .abas-resolucoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; border: 0; font-size: 1rem; }
   .abas-resolucoes a { display: grid; place-items: center; min-height: 2.75rem; margin: 0; padding: .4rem; border: 1px solid var(--borda); text-align: center; }
+  .abas-resolucoes a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .abas-resolucoes a[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 }

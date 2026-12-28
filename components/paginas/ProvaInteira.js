@@ -56,7 +56,7 @@ export function ProvaInteira({ id, titulo, questoes, children }) {
       <div className="pagina resolvida prova-resolvida">
         <AbasResolucoes aqui={`/resolucoes/${id}`} />
         <p className="aviso-prova">{children}</p>
-        <Numeros prova={id} />
+        <Numeros prova={id} topicos={questoes.flatMap((g) => g.questoes.map((q) => [g.materia, q.topico, topicos(g.materia).find((t) => t.slug === q.topico)?.titulo]))} />
         {questoes.map(({ materia, questoes: lista }) => (
           <section key={materia} id={materia}>
             <h2>{nome(materia)}</h2>

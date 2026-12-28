@@ -91,9 +91,25 @@
 .placar { margin-top: 1.5rem; }
 .placar > p[role="status"] { max-width: 46rem; line-height: 1.65; }
 .placar > .acoes { margin-top: 1.5rem; }
+.rever { max-width: 46rem; margin-top: 1.75rem; }
+.rever h2 { font-size: 1.45rem; }
+.rever ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.rever li { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; border-bottom: 1px solid var(--borda); }
+.rever a { padding: .65rem 0; font-weight: 650; }
+.rever span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.por-assunto, .por-assunto ul { margin: 0; padding: 0; list-style: none; }
+.por-assunto > li { padding: 1.35rem 0; border-bottom: 1px solid var(--borda); }
+.por-assunto h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; font-size: 1.3rem; }
+.por-assunto h3 small { color: var(--suave); font: 500 1rem/1.4 var(--fonte); }
+.por-assunto ul { display: grid; gap: .5rem; margin-top: .75rem; }
+.por-assunto ul li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: .4rem 1rem; }
+.numeros-soltos { display: flex; flex-wrap: wrap; gap: .4rem; }
+.numeros-soltos a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--borda); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
+.numeros-soltos a:hover { border-color: var(--estrada); color: var(--estrada); }
+@media (max-width: 480px) { .por-assunto ul li { grid-template-columns: 7.6rem minmax(0, 1fr); gap: .4rem .6rem; } }
 .numeros > div > p { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.numeros a[data-r="certa"] { background: var(--tinta); color: var(--folha); }
-.numeros a[data-r="errada"] { border: 2px solid var(--estrada); color: var(--estrada); text-decoration: line-through; }
+:is(.numeros, .numeros-soltos) a[data-r="certa"] { background: var(--tinta); color: var(--folha); }
+:is(.numeros, .numeros-soltos) a[data-r="errada"] { border: 2px solid var(--estrada); color: var(--estrada); text-decoration: line-through; }
 .prova-resolvida:has([data-so-erradas]) .questoes > li:not(:has([data-r="errada"])), .prova-resolvida:has([data-so-erradas]) > section:not(:has([data-r="errada"])) { display: none; }
 .resolvida .solucao .depois { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
 .depois a { padding: .45rem 0; }

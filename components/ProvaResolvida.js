@@ -54,14 +54,29 @@ export function Alternativas({ prova, n, letra, longas, caderno, children }) {
   );
 }
 
-// O índice das questões, que também é o placar.
-export function Numeros({ prova }) {
+// o número de uma questão, com a marca de certa ou errada se a pessoa já respondeu
+export function LinkQuestao({ prova, n, rotulo }) {
+  const dada = useRespostas()[prova]?.[n];
+  const certa = provasResolvidas.find((p) => p.id === prova).gabarito[n - 1];
+  const estado = dada && certa !== "*" ? (dada === certa ? "certa" : "errada") : undefined;
+  return <Link href={`/resolucoes/${prova}#q${n}`} prefetch={false} data-r={estado} aria-label={`${rotulo}${estado ? `, ${estado}` : ""}`}>{n}</Link>;
+}
+
+// O índice das questões, que também é o placar. topicos: por questão, [matéria, slug, título].
+export function Numeros({ prova, topicos }) {
   const p = provasResolvidas.find((x) => x.id === prova);
   const r = useRespostas()[prova] ?? vazio;
   const [soErradas, setSoErradas] = useState(false);
   const geral = placar(p, r);
   const erradas = geral.feitas - geral.acertos;
   const filtrando = soErradas && erradas > 0;
+  const rever = new Map();
+  topicos.forEach(([materia, slug, titulo], i) => {
+    const certa = p.gabarito[i], dada = r[i + 1];
+    if (!dada || certa === "*" || dada === certa) return;
+    const href = `/aulas/${materia}/${slug}`;
+    rever.set(href, { titulo, vezes: (rever.get(href)?.vezes ?? 0) + 1 });
+  });
   return (
     <div className="placar" data-so-erradas={filtrando || undefined}>
       <p role="status">{geral.feitas ? <><strong>{geral.acertos === 1 ? "1 acerto" : `${geral.acertos} acertos`}</strong> em {geral.feitas === 1 ? "1 questão respondida" : `${geral.feitas} questões respondidas`}.</> : "Toque numa alternativa para conferir e ver a sua nota aqui. As respostas ficam só neste aparelho."}</p>
@@ -79,6 +94,10 @@ export function Numeros({ prova }) {
           );
         })}
       </nav>
+      {rever.size > 0 && <div className="rever">
+        <h2>Para rever</h2>
+        <ul>{[...rever].sort((a, b) => b[1].vezes - a[1].vezes).map(([href, { titulo, vezes }]) => <li key={href}><Link href={href} prefetch={false}>{titulo}</Link><span>{vezes === 1 ? "1 erro" : `${vezes} erros`}</span></li>)}</ul>
+      </div>}
       {geral.feitas > 0 && <p className="acoes">
         {erradas > 0 && <button type="button" className="botao secundario" aria-pressed={filtrando} onClick={() => setSoErradas(!filtrando)}>{filtrando ? "Mostrar todas" : `Ver só as que errei (${erradas})`}</button>}
         <button type="button" className="botao secundario" onClick={() => { if (confirm("Apagar as suas respostas desta prova?")) { gravar("provas", { ...respostasValidas(lerGuardado("provas")), [prova]: {} }); setSoErradas(false); } }}>Recomeçar</button>

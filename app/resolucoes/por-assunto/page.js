@@ -1,0 +1,53 @@
+import Link from "next/link";
+import "../resolvida.css";
+import { AbasResolucoes } from "@/components/AbasResolucoes";
+import { Cena } from "@/components/Cena";
+import { LinkQuestao } from "@/components/ProvaResolvida";
+import { materias } from "@/data/materias";
+import { questoesResolvidas, resolvidasDoTopico } from "@/data/questoesresolvidas";
+import { topicos } from "@/data/topicos";
+
+const total = questoesResolvidas.reduce((n, p) => n + p.questoes.reduce((m, g) => m + g.questoes.length, 0), 0);
+const nomes = questoesResolvidas.map((p) => p.nome).join(", ").replace(/, ([^,]+)$/, " e $1");
+
+export const metadata = { title: "O que caiu, por assunto", description: `As ${total} questões resolvidas do ITA e do IME separadas por assunto, com as aulas de cada um.` };
+
+const grupos = materias.map((m) => ({
+  ...m,
+  assuntos: topicos(m.slug)
+    .map((t) => ({ slug: t.slug, titulo: t.titulo, provas: resolvidasDoTopico(m.slug, t.slug) }))
+    .map((t) => ({ ...t, quantas: t.provas.reduce((n, p) => n + p.lista.length, 0) }))
+    .filter((t) => t.quantas)
+    .sort((a, b) => b.quantas - a.quantas),
+})).filter((m) => m.assuntos.length);
+
+export default function PorAssunto() {
+  return (
+    <>
+      <Cena tipo="horas" destaque={String(total)} titulo="O que caiu, por assunto">
+        <p>As questões que o site já resolveu, do assunto que mais apareceu ao que menos apareceu.</p>
+      </Cena>
+      <div className="pagina prova-resolvida">
+        <AbasResolucoes aqui="/resolucoes/por-assunto" />
+        <p className="aviso-prova">Contamos só a 1ª fase destas provas: {nomes}. Um assunto que não apareceu nelas ainda pode cair. Toque no número para ir à questão.</p>
+        {grupos.map((m) => (
+          <section key={m.slug} id={m.slug}>
+            <h2>{m.nome}</h2>
+            <ol className="por-assunto">
+              {m.assuntos.map((t) => (
+                <li key={t.slug}>
+                  <h3><Link href={`/aulas/${m.slug}/${t.slug}`}>{t.titulo}</Link> <small>{t.quantas === 1 ? "1 questão" : `${t.quantas} questões`}</small></h3>
+                  <ul>
+                    {t.provas.map((p) => (
+                      <li key={p.id}><span>{p.nome}</span><div className="numeros-soltos">{p.lista.map((q) => <LinkQuestao key={q.n} prova={p.id} n={q.n} rotulo={`Questão ${q.n} do ${p.nome}: ${q.assunto}`} />)}</div></li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

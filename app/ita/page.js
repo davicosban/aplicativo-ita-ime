@@ -100,7 +100,7 @@ export default function Inicio() {
             </li>
           ))}
         </ul>
-        <p className="acoes"><Link href="/resolucoes/ita-2027" className="botao">Responder o ITA 2027</Link><Link href="/resolucoes" className="botao secundario">Todas as resoluções</Link></p>
+        <p className="acoes"><Link href="/resolucoes/ita-2027" className="botao">Responder o ITA 2027</Link><Link href="/resolucoes/por-assunto" className="botao secundario">O que caiu, por assunto</Link></p>
         </div>
       </section>
     </div>
