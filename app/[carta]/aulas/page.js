@@ -8,9 +8,11 @@ export default async function Pagina({ params }) {
   return (
     <Aulas carta={cartas[carta]}>
       <p className="fonte">
-        {carta === "fuvest"
-          ? "Arte e Educação Física também entram na prova e ainda não têm aulas aqui. Confira o programa no site da Fuvest."
-          : "Química, História e Geografia caem só na EsPCEx. Confira o programa no edital de cada escola."}
+        {{
+          fuvest: "Arte e Educação Física também entram na prova e ainda não têm aulas aqui. Confira o programa no site da Fuvest.",
+          militares: "Química, História e Geografia caem só na EsPCEx. Confira o programa no edital de cada escola.",
+          enem: "Na inscrição você escolhe inglês ou espanhol. Confira a matriz de referência no site do Inep.",
+        }[carta]}
       </p>
     </Aulas>
   );

@@ -1,6 +1,8 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { Mapa } from "@/components/Mapa";
 import { Pico } from "@/components/Pico";
+import { cartas } from "@/data/cartas";
 import { materias } from "@/data/materias";
 import { aulas } from "@/data/aulas";
 import { resolucoes } from "@/data/resolucoes";
@@ -47,6 +49,8 @@ export default function Inicio() {
             <span>2 horas ou mais</span>
           </li>
         </ul>
+        <p>Diga o dia da prova e quantas horas você tem: o site divide as aulas pelas semanas.</p>
+        <p className="acoes"><Link href="/aulas/plano" className="botao">Montar meu plano de estudos</Link></p>
         </div>
       </section>
 
@@ -57,6 +61,27 @@ export default function Inicio() {
         <div className="acoes">
           <Link href="/simulado" className="botao">Fazer um simulado</Link>
           <Link href="/provas" className="botao secundario">Ver as provas</Link>
+        </div>
+        </div>
+      </section>
+
+      <section className="parada" aria-labelledby="t-treinos">
+        <div className="quadro">
+        <h2 id="t-treinos">Treinos</h2>
+        <Treinos carta={cartas.ita} />
+        </div>
+      </section>
+
+      <section className="parada" aria-labelledby="t-revisao">
+        <div className="quadro">
+        <h2 id="t-revisao">Revisão</h2>
+        <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
+        <div className="acoes">
+          <Link href="/aulas/fichas" className="botao secundario">Fichas de memória</Link>
+          <Link href="/aulas/erros" className="botao secundario">Caderno de erros</Link>
+          <Link href="/aulas/formulas" className="botao secundario">Fórmulas</Link>
+          <Link href="/aulas/formulas/graficos" className="botao secundario">Gráficos de funções</Link>
+          <Link href="/aulas/formulas/simulacoes" className="botao secundario">Simulações de Física</Link>
         </div>
         </div>
       </section>

@@ -2,10 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progresso } from "@/components/Visto";
 import { Lembrar } from "@/components/Recente";
+import { Caminho } from "@/components/Caminho";
 import { Faixa } from "@/components/Faixa";
+import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
+import { Nota } from "@/components/Notas";
 import { Seta } from "@/components/Seta";
 import { Videos } from "@/components/Videos";
+import { capas } from "@/data/capas";
+import { temasDoTopico } from "@/data/formulas";
+import { praticaDo } from "@/data/pratica";
 import { emOrdem } from "@/data/preferidos";
 
 export function Topico({ carta, slug, topico: alvo }) {
@@ -19,21 +25,25 @@ export function Topico({ carta, slug, topico: alvo }) {
       ...g,
       grupos: [
         { titulo: "Aulas avulsas", itens: emOrdem(topico.videos.filter((v) => v.grau === g.id)) },
-        { titulo: "Playlists", itens: emOrdem(topico.playlists.filter((v) => v.grau === g.id)), lista: true },
+        { titulo: "Playlists", itens: emOrdem(topico.playlists.filter((v) => v.grau === g.id)).map((v) => ({ ...v, capa: v.capa ?? capas[v.id] })), lista: true },
       ].filter((x) => x.itens.length),
     }))
     .filter((g) => g.grupos.length);
 
+  const temas = temasDoTopico(carta, slug, topico.slug);
+  const pratica = praticaDo(carta, slug, topico.slug);
   const i = lista.findIndex((t) => t.slug === topico.slug);
   const vizinhos = [
     { t: lista[i - 1], para: "esquerda", rotulo: "Tópico anterior" },
     { t: lista[i + 1], para: "direita", rotulo: "Próximo tópico" },
   ].filter((v) => v.t);
 
+  const so = (itens) => itens.map(({ id, min }) => ({ id, min }));
   const ids = (t) => [...t.videos, ...t.playlists].map((v) => v.id);
 
   return (
     <>
+      <Caminho passos={[[`Carta ${carta.nome}`, carta.inicio], ["Aulas", `${base}/aulas`], [materia.nome, `${base}/aulas/${slug}`], [topico.titulo, `${base}/aulas/${slug}/${topico.slug}`]]} />
       <Lembrar carta={carta.id} slug={slug} topico={topico.slug} titulo={topico.titulo} materia={materia.nome} ids={ids(topico)} idsMateria={[...new Set(lista.flatMap(ids))]} />
       <Faixa
         carta={carta}
@@ -52,18 +62,23 @@ export function Topico({ carta, slug, topico: alvo }) {
             ))}
           </ul>
         </nav>
+        {temas.length > 0 && <p className="ao-formulario">Fórmulas: {temas.map((t, n) => <span key={t.id}>{n > 0 && ", "}<Link href={`${base}/aulas/formulas/${slug}#${t.id}`}>{t.titulo}</Link></span>)}</p>}
+        {pratica.length > 0 && <p className="ao-formulario">Para treinar: {pratica.map((x, n) => <span key={x.href}>{n > 0 && ", "}<Link href={`${base}/aulas${x.href}`}>{x.nome}</Link></span>)}</p>}
+        <Nota chave={`${carta.id}/${slug}/${topico.slug}`} titulo={topico.titulo} base={base} />
+        <Filtro itens={so([...topico.videos, ...topico.playlists])}>
         {niveis.map((g) => (
-          <section key={g.id} id={g.id} className="aula">
+          <Cabe como="section" de={so(g.grupos.flatMap((x) => x.itens))} key={g.id} id={g.id} className="aula">
             <h2><Nivel id={g.id} carta={carta} />{g.nome}</h2>
             <p>{g.descricao}</p>
             {g.grupos.map((grupo) => (
-              <div key={grupo.titulo}>
+              <Cabe de={so(grupo.itens)} key={grupo.titulo}>
                 <h3>{grupo.titulo}</h3>
                 <Videos itens={grupo.itens} lista={grupo.lista} nome={topico.titulo} />
-              </div>
+              </Cabe>
             ))}
-          </section>
+          </Cabe>
         ))}
+        </Filtro>
         <nav className="vizinhos" aria-label="Outros tópicos">
           {vizinhos.map(({ t, para, rotulo }) => (
             <Link key={para} href={`${base}/aulas/${slug}/${t.slug}`} data-para={para}>

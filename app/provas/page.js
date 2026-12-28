@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
+import { Feitas } from "@/components/Feitas";
+import { simulados } from "@/data/simulados";
 import { provas, site, provasIme, siteIme } from "@/data/provas";
 
 const vestibulares = [
@@ -38,6 +40,8 @@ export default function Provas() {
                       ))}
                     </ul>
                   ))}
+                  {simulados.ita[v.nome].anos.some((s) => s.ano === a.ano) && <Link className="cronometrar" href={`/simulado#${v.nome}/${a.ano}`} aria-label={`Fazer com relógio: ${v.nome} ${a.ano}`}>Fazer com relógio</Link>}
+                  <Feitas carta="ita" vest={v.nome} ano={a.ano} />
                 </li>
               ))}
             </ul>

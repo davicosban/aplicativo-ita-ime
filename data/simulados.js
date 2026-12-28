@@ -1,5 +1,5 @@
 import { provas, site, provasIme, siteIme } from "./provas";
-import { fuvest as f, militares } from "./exames";
+import { enem as e, fuvest as f, militares } from "./exames";
 
 // Provas que cada carta oferece no simulado: { vestibular: { pagina, anos: [{ ano, provas, gabaritos }] } }.
 // horas: duração da prova. arquivo: PDF oficial. Sem arquivo, o simulado manda para "pagina", a página oficial de provas.
@@ -45,7 +45,22 @@ const espcex = (ano) => ({
   gabaritos: [],
 });
 
+// caderno azul, aplicação regular: o 1 no primeiro dia e o 7 no segundo
+const inep = "https://download.inep.gov.br/enem/provas_e_gabaritos/";
+const caderno = (ano) => ({
+  ano,
+  provas: [
+    { id: "dia1", nome: "1º dia: Linguagens, Humanas e Redação", horas: 5.5, arquivo: `${inep}${ano}_PV_impresso_D1_CD1.pdf` },
+    { id: "dia2", nome: "2º dia: Natureza e Matemática", horas: 5, arquivo: `${inep}${ano}_PV_impresso_D2_CD7.pdf` },
+  ],
+  gabaritos: [
+    { nome: "Gabarito oficial do 1º dia (caderno azul)", arquivo: `${inep}${ano}_GB_impresso_D1_CD1.pdf`, de: "dia1" },
+    { nome: "Gabarito oficial do 2º dia (caderno azul)", arquivo: `${inep}${ano}_GB_impresso_D2_CD7.pdf`, de: "dia2" },
+  ],
+});
+
 export const simulados = {
+  enem: { Enem: { pagina: e.acervo, anos: [2026, 2025, 2024].map(caderno) } },
   ita: {
     ITA: { pagina: site, anos: comRelogio(provas, site) },
     IME: { pagina: siteIme, anos: comRelogio(provasIme, siteIme) },

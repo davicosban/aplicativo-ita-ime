@@ -7,7 +7,7 @@
   --curva: #3346c4;
   --estrada: #2334ae;
   --sol: #ffd95a;
-  --titulo: "Jost Variable", "Century Gothic", sans-serif;
+  --titulo: "Jost Variable", "Jost Espera", "Century Gothic", sans-serif;
 }
 :root[data-tema="escuro"]:has(.site[data-carta="fuvest"]), :root[data-tema="escuro"] .saindo[data-carta="fuvest"] {
   --folha: #0a0e27;
@@ -24,7 +24,12 @@
   & h1, & h2 { font-family: var(--titulo); font-stretch: 100%; font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
   & .marca { font-family: var(--titulo); font-weight: 650; font-size: 1.25rem; }
   & .topo { border-bottom-width: 1px; }
-  & .botao, & .visto, & .icone, & .niveis a, & .selo { border-radius: 99px; }
+  & .botao, & .visto, & .icone, & .graf-tipos label > span, & .niveis a, & .selo, & .escolher label, & .semanas button { border-radius: 99px; }
+  & .estudo fieldset label:first-of-type span { border-radius: 99px 0 0 99px; }
+  & .estudo fieldset label:last-of-type span { border-radius: 0 99px 99px 0; }
+  & .recado, & dialog { border-radius: 14px; }
+  & .semanas button { overflow: hidden; }
+  & .medidor { border-radius: 99px; overflow: hidden; }
   & .botao { padding-inline: 1.6rem; }
   & .selo { right: .5rem; bottom: .5rem; }
   & .tocar { left: .6rem; bottom: .6rem; width: 3rem; height: 3rem; border-radius: 50%; }
@@ -56,7 +61,7 @@
   & .obras li { display: grid; break-inside: avoid; padding: .7rem 0; }
   & .obras li a { font: 550 1.35rem / 1.2 var(--titulo); text-decoration-thickness: 1px; }
   & .obras li span { color: var(--suave); }
-  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5.500rem); }
+  & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 20rem), 34%), 1fr)); gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5.500rem); }
   & .dupla h2 { font-size: 1.9rem; margin-bottom: .5rem; }
 
   /* páginas internas: a constelação da matéria sobe no céu, com o título embaixo */
@@ -71,8 +76,8 @@
 
   & .indice, & .edicoes { border-top: 0; }
   & .indice li { border-bottom-color: var(--baixada); }
-  & .indice li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 550; }
-  & .indice li > a > .constelacao { flex: none; width: 2.75rem; height: 2.75rem; padding: .6rem; border-radius: 50%; background: #121c62; color: var(--sol); }
+  & .indice > li > a { font-family: var(--titulo); font-stretch: 100%; font-weight: 550; }
+  & .indice > li > a > .constelacao { flex: none; width: 2.75rem; height: 2.75rem; padding: .6rem; border-radius: 50%; background: #121c62; color: var(--sol); }
   & .indice .constelacao polyline { stroke-width: 6; stroke-opacity: 1; }
   & .indice .constelacao circle { r: 7px; }
   & .indice .linha { grid-template-columns: 17rem 1fr auto; align-items: center; }

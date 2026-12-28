@@ -1,5 +1,5 @@
 // título e resumo que aparecem no Google e na prévia do link
-const prova = { ita: "o ITA e o IME", militares: "AFA, EFOMM, Escola Naval e EsPCEx", fuvest: "a Fuvest" };
+const prova = { ita: "o ITA e o IME", militares: "AFA, EFOMM, Escola Naval e EsPCEx", fuvest: "a Fuvest", enem: "o Enem" };
 
 export const daMateria = (carta, m) => m && {
   title: `${m.nome}: aulas grátis`,

@@ -1,5 +1,6 @@
 import { materias } from "@/data/materias";
 import { cartas } from "@/data/cartas";
+import { linhas } from "./linhas";
 
 const linha = (lista, ordem) => ordem.map((slug, i) => {
   const m = lista.find((x) => x.slug === slug);
@@ -24,6 +25,20 @@ function Rosa({ cx, cy, r }) {
       <path d={marcas} />
       <path className="agulha" d={pontas} style={{ transformOrigin: `${cx}px ${cy}px` }} />
     </g>
+  );
+}
+
+// Enem: uma linha por dia de prova, com contorno, sobre a planta da cidade
+export function Linhas() {
+  return (
+    <svg className="rota" viewBox="0 0 2200 1400" aria-hidden="true">
+      <mask id="percurso" maskUnits="userSpaceOnUse" x="0" y="0" width="2200" height="1400">
+        {linhas.map((l) => <path key={l.id} className="percurso" d={l.d} pathLength="1" />)}
+      </mask>
+      <g className="linhas">
+        {linhas.map((l) => <g key={l.id} data-linha={l.id}><path className="contorno" d={l.d} /><path className="trilho" d={l.d} /></g>)}
+      </g>
+    </svg>
   );
 }
 

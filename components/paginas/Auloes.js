@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
+import { Cabe, Filtro } from "@/components/Filtro";
 import { Nivel } from "@/components/Nivel";
 import { Progresso } from "@/components/Visto";
 import { Seta } from "@/components/Seta";
@@ -9,6 +10,8 @@ import { emOrdem } from "@/data/preferidos";
 export function Auloes({ carta }) {
   const { base, auloes, graus } = carta;
   const secoes = [...carta.materias, { slug: "geral", nome: "Várias matérias" }].filter((m) => auloes[m.slug]?.length);
+
+  const so = (itens) => itens.map(({ id, min }) => ({ id, min }));
 
   return (
     <>
@@ -22,20 +25,22 @@ export function Auloes({ carta }) {
             {secoes.map((m) => <li key={m.slug}><a href={`#${m.slug}`}>{m.nome}</a></li>)}
           </ul>
         </nav>
+        <Filtro itens={so(secoes.flatMap((m) => auloes[m.slug]))}>
         {secoes.map((m) => (
-          <section key={m.slug} id={m.slug} className="aula">
+          <Cabe como="section" de={so(auloes[m.slug])} key={m.slug} id={m.slug} className="aula">
             <h2>{m.nome}</h2>
             {graus.map((g) => {
               const itens = emOrdem(auloes[m.slug].filter((v) => v.grau === g.id));
               return itens.length > 0 && (
-                <div key={g.id}>
+                <Cabe de={so(itens)} key={g.id}>
                   <h3><Nivel id={g.id} carta={carta} />{g.nome}</h3>
                   <Videos itens={itens} />
-                </div>
+                </Cabe>
               );
             })}
-          </section>
+          </Cabe>
         ))}
+        </Filtro>
       </div>
     </>
   );

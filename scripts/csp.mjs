@@ -21,6 +21,8 @@ for (const pagina of paginas) {
     "img-src 'self' data: https://i.ytimg.com",
     "font-src 'self'",
     "media-src 'self'",
+    "worker-src 'self'", // public/sw.js: páginas já abertas, sem internet
+    "manifest-src 'self'",
     // só a página do autor fala com o GitHub (gravar) e com o YouTube (título e canal da aula)
     `connect-src 'self'${/^admin(\/|\.)/.test(pagina) ? " https://api.github.com https://www.youtube.com" : ""}`,
     "frame-src https://www.youtube-nocookie.com",

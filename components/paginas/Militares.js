@@ -1,3 +1,4 @@
+import { Treinos } from "@/components/Treinos";
 import Link from "next/link";
 import { militares } from "@/data/exames";
 import { Farol } from "@/components/Farol";
@@ -58,6 +59,14 @@ export function Militares({ carta }) {
           </div>
         </section>
 
+        <section aria-labelledby="t-plano">
+          <h2 id="t-plano">Plano de estudos</h2>
+          <div>
+            <p>Diga o dia da prova e quantas horas você tem. O site divide as aulas pelas semanas.</p>
+            <p className="acoes"><Link href="/militares/aulas/plano" className="botao">Montar o plano</Link></p>
+          </div>
+        </section>
+
         <section aria-labelledby="t-provas">
           <h2 id="t-provas">Provas antigas</h2>
           <dl className="portos">
@@ -75,6 +84,27 @@ export function Militares({ carta }) {
           <div>
             <p>Aulas de 2 horas ou mais, para revisar a matéria quase toda de uma vez.</p>
             <p className="acoes"><Link href="/militares/aulas/auloes" className="botao secundario">Ver os aulões</Link></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="t-revisao">
+          <h2 id="t-revisao">Revisão</h2>
+          <div>
+            <p>Fichas que voltam no dia certo para você não esquecer, e um caderno que faz o mesmo com os seus erros.</p>
+            <p className="acoes"><Link href="/militares/aulas/fichas" className="botao secundario">Fichas de memória</Link><Link href="/militares/aulas/erros" className="botao secundario">Caderno de erros</Link></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="t-treinos">
+          <h2 id="t-treinos">Treinos</h2>
+          <div><Treinos carta={carta} /></div>
+        </section>
+
+        <section aria-labelledby="t-consulta">
+          <h2 id="t-consulta">Consulta rápida</h2>
+          <div>
+            <p>As fórmulas por assunto, a História em ordem e desenhos que mudam quando você mexe nos valores.</p>
+            <p className="acoes"><Link href="/militares/aulas/formulas" className="botao secundario">Fórmulas</Link><Link href="/militares/aulas/formulas/tabela-periodica" className="botao secundario">Tabela periódica</Link><Link href="/militares/aulas/linha-do-tempo" className="botao secundario">Linha do tempo</Link><Link href="/militares/aulas/formulas/graficos" className="botao secundario">Gráficos de funções</Link><Link href="/militares/aulas/formulas/simulacoes" className="botao secundario">Simulações de Física</Link></p>
           </div>
         </section>
       </div>

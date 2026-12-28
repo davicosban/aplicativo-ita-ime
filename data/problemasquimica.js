@@ -1,0 +1,64 @@
+// Cálculos curtos de Química, com números sorteados. Mesmo formato de problemas.js. Massas atômicas arredondadas, dadas no enunciado.
+import { fr, inteiro, um } from "./contas";
+import { de, q, v } from "./problemas";
+
+const molar = [["H_{2}O", 18, "2 · 1 + 16"], ["CO_{2}", 44, "12 + 2 · 16"], ["NaOH", 40, "23 + 16 + 1"], ["CaCO_{3}", 100, "40 + 12 + 3 · 16"], ["H_{2}SO_{4}", 98, "2 · 1 + 32 + 4 · 16"], ["C_{6}H_{12}O_{6}", 180, "6 · 12 + 12 · 1 + 6 · 16"], ["NH_{3}", 17, "14 + 3 · 1"], ["CH_{4}", 16, "12 + 4 · 1"], ["Fe_{2}O_{3}", 160, "2 · 56 + 3 · 16"], ["HNO_{3}", 63, "1 + 14 + 3 · 16"], ["Ca(OH)_{2}", 74, "40 + 2 · 16 + 2 · 1"], ["C_{2}H_{6}O", 46, "2 · 12 + 6 · 1 + 16"], ["SO_{2}", 64, "32 + 2 · 16"], ["MgO", 40, "24 + 16"], ["KOH", 56, "39 + 16 + 1"]];
+const massas = { H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, S: 32, K: 39, Ca: 40, Fe: 56 };
+const massasDe = (f) => [...new Set(f.match(/[A-Z][a-z]?/g))].map((e) => `${e} = ${massas[e]}`).join(", ").replace(/, (?=[^,]*$)/, " e ");
+
+export const areasQuimica = [
+  { id: "mol", nome: "Mol e massa molar", gera: de([
+    (s) => { const [f, M, como] = um(molar, s); return q(`Qual é a massa molar de ${f}? Use ${massasDe(f)}.`, fr(M), "g/mol", `M = soma das massas dos átomos = ${como}`); },
+    (s) => { const [f, M] = um(molar, s), n = um([0.5, 2, 3, 4, 5, 0.1, 0.2, 1.5], s); return q(`Quantos gramas há em ${v(n)} mol de ${f}? A massa molar é ${M} g/mol.`, fr(Math.round(n * M * 10), 10), "g", `m = n · M = ${v(n)} · ${M}`); },
+    (s) => { const [f, M] = um(molar, s), n = um([0.5, 2, 3, 0.25, 5, 10], s), m = n * M; return q(`Quantos mols há em ${v(m)} g de ${f}? A massa molar é ${M} g/mol.`, fr(n * 100, 100), "mol", `n = m ÷ M = ${v(m)} ÷ ${M}`); },
+    (s) => { const n = inteiro(1, 10, s) / 2; return q(`Que volume ${v(n)} mol de gás ocupa nas CNTP? O volume molar é 22,4 L/mol.`, fr(Math.round(n * 224), 10), "L", `V = n · 22,4 = ${v(n)} · 22,4`); },
+    (s) => { const n = um([0.5, 2, 3, 4, 1.5, 5], s); return q(`Quantos mols são ${v(n * 6)} · 10^{23} moléculas? Use a constante de Avogadro 6 · 10^{23} por mol.`, fr(n * 10, 10), "mol", `n = N ÷ N_{A}, e o 10^{23} se cancela; n = ${v(n * 6)} ÷ 6`); },
+  ]) },
+  { id: "estequiometria", nome: "Estequiometria", gera: de([
+    (s) => { const n = inteiro(1, 12, s) * 2; return q(`2 H_{2} + O_{2} → 2 H_{2}O. Quantos mols de O_{2} reagem com ${n} mol de H_{2}?`, fr(n, 2), "mol", `n(O_{2}) = n(H_{2}) ÷ 2 = ${n} ÷ 2`); },
+    (s) => { const n = inteiro(1, 10, s) * 3; return q(`N_{2} + 3 H_{2} → 2 NH_{3}. Quantos mols de NH_{3} se formam com ${n} mol de H_{2} e N_{2} de sobra?`, fr((2 * n) / 3), "mol", `n(NH_{3}) = 2 · n(H_{2}) ÷ 3 = 2 · ${n} ÷ 3`); },
+    (s) => { const n = inteiro(1, 12, s); return q(`CaCO_{3} → CaO + CO_{2}. Quantos gramas de CO_{2} saem de ${n * 100} g de CaCO_{3}? Massas molares: 100 e 44 g/mol.`, fr(44 * n), "g", `n = m ÷ M = ${n * 100} ÷ 100 = ${n} mol; m = n · M = ${n} · 44`); },
+    (s) => { const n = inteiro(1, 8, s); return q(`CH_{4} + 2 O_{2} → CO_{2} + 2 H_{2}O. Quantos gramas de água se formam ao queimar ${16 * n} g de CH_{4}? Massas molares: CH_{4} 16 e H_{2}O 18 g/mol.`, fr(36 * n), "g", `n(CH_{4}) = m ÷ M = ${16 * n} ÷ 16 = ${n} mol; m(H_{2}O) = 2 · n · M = 2 · ${n} · 18`); },
+    (s) => { const t = inteiro(4, 20, s) * 10, r = um([50, 60, 70, 75, 80, 90], s); return q(`Uma reação deveria formar ${t} g de produto, mas o rendimento foi de ${r}%. Quantos gramas se formaram?`, fr(t * r, 100), "g", `m = m_{teórica} · rendimento ÷ 100 = ${t} · ${r} ÷ 100`); },
+    (s) => { const a = inteiro(2, 9, s), b = inteiro(1, 9, s); return q(`H_{2} + Cl_{2} → 2 HCl. Misturam-se ${a} mol de H_{2} e ${b} mol de Cl_{2}. Quantos mols de HCl se formam?`, fr(2 * Math.min(a, b)), "mol", `reagem ${Math.min(a, b)} mol de cada um${a === b ? "" : ` e sobra ${a > b ? "H_{2}" : "Cl_{2}"}`}; n(HCl) = 2 · n = 2 · ${Math.min(a, b)}`); },
+  ]) },
+  { id: "solucoes", nome: "Soluções", gera: de([
+    (s) => { const n = inteiro(1, 12, s), V = um([2, 4, 5, 10], s); return q(`Qual é a concentração, em mol/L, de ${n} mol de soluto em ${V} L de solução?`, fr(n, V), "mol/L", `C = n ÷ V = ${n} ÷ ${V}`); },
+    (s) => { const m = inteiro(2, 30, s) * 10, V = um([200, 250, 500, 400], s); return q(`Dissolvem-se ${m} g de sal até completar ${V} mL de solução. Qual é a concentração?`, fr(m * 1000, V), "g/L", `${V} mL = ${v(V / 1000)} L; C = m ÷ V = ${m} ÷ ${v(V / 1000)}`); },
+    (s) => { const V1 = inteiro(1, 10, s) * 20, k = um([2, 4, 5, 10], s), C1 = inteiro(1, 6, s); return q(`${V1} mL de solução ${C1} mol/L são diluídos até ${V1 * k} mL. Qual é a nova concentração?`, fr(C1, k), "mol/L", `C_{1} · V_{1} = C_{2} · V_{2}; C_{2} = C_{1} · V_{1} ÷ V_{2} = ${C1} · ${V1} ÷ ${V1 * k}`); },
+    (s) => { const a = inteiro(1, 5, s), Va = inteiro(1, 10, s) * 10, b = um([1, 2, 4, 5], s); return q(`Quantos mL de NaOH ${v(b / 10)} mol/L neutralizam ${Va} mL de HCl ${v(a / 10)} mol/L?`, fr(a * Va, b), "mL", `C_{a} · V_{a} = C_{b} · V_{b}; V_{b} = C_{a} · V_{a} ÷ C_{b} = ${v(a / 10)} · ${Va} ÷ ${v(b / 10)}`); },
+    (s) => { const m = inteiro(1, 9, s) * 5, t = um([200, 250, 500, 1000], s); return q(`Uma solução de ${t} g tem ${m} g de sal. Qual é a porcentagem em massa de sal?`, fr(m * 100, t), "%", `% = 100 · m_{soluto} ÷ m_{solução} = 100 · ${m} ÷ ${t}`); },
+  ]) },
+  { id: "ph", nome: "pH", gera: de([
+    (s) => { const n = inteiro(1, 13, s); return q(`A concentração de H^{+} é 10^{−${n}} mol/L. Qual é o pH?`, fr(n), "", `pH = −log [H^{+}] = ${n}`); },
+    (s) => { const n = inteiro(1, 13, s); return q(`Uma solução a 25 °C tem pOH ${n}. Qual é o pH?`, fr(14 - n), "", `pH + pOH = 14; pH = 14 − pOH = 14 − ${n}`); },
+    (s) => { const n = inteiro(1, 6, s); return q(`A concentração de OH^{−} é 10^{−${n}} mol/L, a 25 °C. Qual é o pH?`, fr(14 - n), "", `pOH = ${n}; pH = 14 − pOH = 14 − ${n}`); },
+    (s) => { const n = inteiro(1, 4, s), k = inteiro(1, 5 - n, s); return q(`Uma solução de HCl tem pH ${n} e é diluída com água até o volume ficar ${10 ** k} vezes maior. Qual é o novo pH?`, fr(n + k), "", `[H^{+}] cai 10^{${k}} vezes, então o pH sobe ${k}; pH = ${n} + ${k}`); },
+  ]) },
+  { id: "termo", nome: "Termoquímica e gases", gera: de([
+    (s) => { const p = inteiro(-9, -1, s) * 50, r = inteiro(-6, 6, s) * 25 || 25; return q(`Os produtos somam entalpia ${v(p).replace("-", "−")} kJ e os reagentes, ${v(r).replace("-", "−")} kJ. Qual é a variação de entalpia?`, fr(p - r), "kJ", `ΔH = H_{produtos} − H_{reagentes} = ${v(p).replace("-", "−")} − ${r < 0 ? `(−${-r})` : r}`); },
+    (s) => { const Q = um([890, 286, 394, 1300], s), n = um([2, 3, 4, 0.5, 10], s); return q(`A queima de 1 mol de um combustível libera ${Q} kJ. Quantos quilojoules liberam ${v(n)} mol?`, fr(Q * n), "kJ", `Q = n · calor por mol = ${v(n)} · ${Q}`); },
+    (s) => { const n = inteiro(1, 6, s), T = um([300, 400, 500], s), V = um([2, 4, 5, 10], s); return q(`${n} mol de gás ideal ocupam ${V} L a ${T} K. Qual é a pressão? Use R = 0,08 atm · L/(mol · K).`, fr(n * 8 * T, 100 * V), "atm", `P · V = n · R · T; P = n · R · T ÷ V = ${n} · 0,08 · ${T} ÷ ${V}`); },
+    (s) => { const t = inteiro(2, 9, s), k = inteiro(1, 5, s), m = 2 ** k * um([5, 10, 20], s); return q(`Um isótopo tem meia-vida de ${t} dias. Quantos gramas restam de ${m} g depois de ${t * k} dias?`, fr(m, 2 ** k), "g", `número de meias-vidas = ${t * k} ÷ ${t} = ${k}; m = m_{0} ÷ 2^{${k}} = ${m} ÷ ${2 ** k}`); },
+    (s) => { const p = inteiro(1, 6, s), V = inteiro(2, 12, s), k = um([2, 3, 4], s); return q(`Um gás a ${p * k} atm ocupa ${V} L. À mesma temperatura, que volume ocupa a ${p} atm?`, fr(V * k), "L", `P_{1} · V_{1} = P_{2} · V_{2}; V_{2} = P_{1} · V_{1} ÷ P_{2} = ${p * k} · ${V} ÷ ${p}`); },
+  ]) },
+  { id: "atomo", nome: "Átomo e número de oxidação", gera: de([
+    (s) => { const [e, Z, A] = um([["sódio", 11, 23], ["cloro", 17, 35], ["ferro", 26, 56], ["urânio", 92, 238], ["potássio", 19, 39], ["cálcio", 20, 40], ["alumínio", 13, 27], ["fósforo", 15, 31], ["iodo", 53, 127], ["cobre", 29, 63], ["carbono", 6, 14], ["cobalto", 27, 60]], s); return q(`Um átomo de ${e} tem número atômico ${Z} e número de massa ${A}. Quantos nêutrons ele tem?`, fr(A - Z), "", `A = Z + N; N = A − Z = ${A} − ${Z}`); },
+    (s) => { const [e, Z, c] = um([["Na^{+}", 11, 1], ["Ca^{2+}", 20, 2], ["Al^{3+}", 13, 3], ["Cl^{−}", 17, -1], ["O^{2−}", 8, -2], ["S^{2−}", 16, -2], ["Fe^{3+}", 26, 3], ["Fe^{2+}", 26, 2], ["N^{3−}", 7, -3], ["K^{+}", 19, 1], ["Mg^{2+}", 12, 2], ["F^{−}", 9, -1]], s); return q(`Quantos elétrons tem o íon ${e}? O número atômico é ${Z}.`, fr(Z - c), "", `elétrons = prótons − carga = ${Z} − ${c < 0 ? `(−${-c})` : c}`); },
+    (s) => { const [e, f, eq, x, r] = um([["enxofre", "H_{2}SO_{4}", "2 + x − 8 = 0", "8 − 2", 6], ["manganês", "KMnO_{4}", "1 + x − 8 = 0", "8 − 1", 7], ["crômio", "K_{2}Cr_{2}O_{7}", "2 + 2x − 14 = 0", "(14 − 2) ÷ 2", 6], ["nitrogênio", "HNO_{3}", "1 + x − 6 = 0", "6 − 1", 5], ["carbono", "CO_{2}", "x − 4 = 0", "4", 4], ["fósforo", "H_{3}PO_{4}", "3 + x − 8 = 0", "8 − 3", 5], ["enxofre", "SO_{2}", "x − 4 = 0", "4", 4], ["cloro", "HClO_{4}", "1 + x − 8 = 0", "8 − 1", 7], ["nitrogênio", "NH_{3}", "x + 3 = 0", "−3", -3], ["carbono", "CH_{4}", "x + 4 = 0", "−4", -4], ["cloro", "NaClO", "1 + x − 2 = 0", "2 − 1", 1], ["enxofre", "H_{2}S", "2 + x = 0", "−2", -2]], s); return q(`Qual é o número de oxidação do ${e} em ${f}?`, fr(r), "", `a soma dos números de oxidação é zero: ${eq}; x = ${x}`); },
+    (s) => { const A = inteiro(10, 90, s), p = um([10, 20, 25, 40, 50, 60, 75, 80, 90], s); return q(`Um elemento tem ${p}% de átomos de massa ${A} u e ${100 - p}% de massa ${A + 2} u. Qual é a massa atômica dele?`, fr(p * A + (100 - p) * (A + 2), 100), "u", `média ponderada = (${p} · ${A} + ${100 - p} · ${A + 2}) ÷ 100`); },
+    (s) => { const n = inteiro(1, 4, s); return q(`Quantos elétrons cabem, no máximo, na camada de número quântico principal n = ${n}?`, fr(2 * n * n), "", `máximo = 2 · n^{2} = 2 · ${n}^{2}`); },
+  ]) },
+  { id: "eletroquimica", nome: "Eletroquímica", gera: de([
+    (s) => { const E = [["Mg", -237], ["Al", -166], ["Zn", -76], ["Fe", -44], ["Ni", -25], ["Pb", -13], ["Cu", 34], ["Ag", 80]], i = inteiro(0, 6, s), j = inteiro(i + 1, 7, s), t = (n) => (n < 0 ? `−${v(-n / 100)}` : `+${v(n / 100)}`), [a, x] = E[i], [b, y] = E[j]; return q(`Os potenciais padrão de redução são ${t(x)} V para ${a} e ${t(y)} V para ${b}. Qual é a tensão da pilha desses dois metais?`, fr(y - x, 100), "V", `ΔE = E_{maior} − E_{menor} = ${y < 0 ? t(y) : v(y / 100)} − ${x < 0 ? `(${t(x)})` : v(x / 100)}`); },
+    (s) => { const i = inteiro(1, 10, s), t = inteiro(1, 12, s) * 5; return q(`Uma eletrólise usa corrente de ${i} A por ${t} min. Que carga passa pela cuba?`, fr(i * t * 60), "C", `${t} min = ${t * 60} s; Q = i · t = ${i} · ${t * 60}`); },
+    (s) => { const k = inteiro(1, 10, s); return q(`Cu^{2+} + 2 e^{−} → Cu. Quantos gramas de cobre se depositam quando passam ${v(k * 96500)} C? Use 1 F = 96500 C e Cu = 64 g/mol.`, fr(32 * k), "g", `n(e^{−}) = Q ÷ F = ${k} mol; m = n(e^{−}) ÷ 2 · M = ${k} ÷ 2 · 64`); },
+    (s) => { const k = inteiro(1, 10, s), M = um([108], s); return q(`Ag^{+} + e^{−} → Ag. Quantos gramas de prata se depositam quando passam ${v(k / 10)} mol de elétrons? Use Ag = ${M} g/mol.`, fr(M * k, 10), "g", `n(Ag) = n(e^{−}); m = n · M = ${v(k / 10)} · ${M}`); },
+  ]) },
+  { id: "cinetica", nome: "Velocidade e equilíbrio", gera: de([
+    (s) => { const b = inteiro(1, 9, s), d = inteiro(1, 12, s), t = um([2, 4, 5, 10], s); return q(`A concentração de um reagente cai de ${v((b + d) / 10)} para ${v(b / 10)} mol/L em ${t} min. Qual é a velocidade média de consumo?`, fr(d, 10 * t), "mol/(L · min)", `v = |ΔC| ÷ Δt = (${v((b + d) / 10)} − ${v(b / 10)}) ÷ ${t}`); },
+    (s) => { const m = inteiro(1, 2, s), n = inteiro(0, 2, s), a = um([2, 3], s), b = um([2, 3], s), e = (x) => (x === 1 ? "" : `^{${x}}`); return q(`A lei de velocidade é v = k · [A]${e(m)}${n ? ` · [B]${e(n)}` : ", sem depender de B"}. Por quanto a velocidade se multiplica se [A] for multiplicada por ${a} e [B] por ${b}?`, fr(a ** m * b ** n), "", `fator = ${a}^{m} · ${b}^{n}, com m = ${m} e n = ${n}; fator = ${a}^{${m}} · ${b}^{${n}}`); },
+    (s) => { const a = um([1, 2, 4, 5], s), b = um([1, 2, 5], s), c = inteiro(1, 9, s); return q(`A + B ⇌ 2 C. No equilíbrio há ${a} mol/L de A, ${b} mol/L de B e ${c} mol/L de C. Quanto vale K_{c}?`, fr(c * c, a * b), "", `K_{c} = [C]^{2} ÷ ([A] · [B]) = ${c}^{2} ÷ (${a} · ${b})`); },
+    (s) => { const x = inteiro(1, 9, s), k = inteiro(1, 4, s); return q(`N_{2} + 3 H_{2} → 2 NH_{3}. O H_{2} é consumido a ${v((3 * x * k) / 10)} mol/(L · min). A que velocidade se forma NH_{3}?`, fr(2 * x * k, 10), "mol/(L · min)", `v(NH_{3}) ÷ 2 = v(H_{2}) ÷ 3; v(NH_{3}) = 2 · ${v((3 * x * k) / 10)} ÷ 3`); },
+  ]) },
+];

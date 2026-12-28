@@ -1,11 +1,44 @@
 import Link from "next/link";
 import { Progresso } from "@/components/Visto";
+import { LinkErros } from "@/components/Erros";
+import { LinkFichas } from "@/components/Fichas";
+import { Hoje } from "@/components/Hoje";
+import { LinkPlano } from "@/components/LinkPlano";
 import { Faixa } from "@/components/Faixa";
 import { Troca } from "@/components/Troca";
+import { baralhosDe } from "@/data/baralhos";
+import { temBiologia, temGeografia } from "@/data/pratica";
+import { temRedacao } from "@/data/redacao";
+import { temConicas } from "@/data/conicas";
+import { temTempo } from "@/data/tempo";
 import { Simbolo } from "@/components/Simbolo";
 
 export function Aulas({ carta, children }) {
   const todos = Object.values(carta.auloes).flat();
+  const prontos = baralhosDe(carta).map((b) => ({ id: b.id, ids: b.fichas.map((f) => f.id) }));
+  const grupos = [
+    ["Acompanhar", [["Meu progresso", "/progresso"], ["Relógio de estudo", "/estudo"], ["Anotações", "/anotacoes"]]],
+    ["Todo dia", [
+      ["Desafio do dia", "/desafio-do-dia"],
+      <LinkFichas key="fichas" base={carta.base} prontos={prontos} />,
+      <LinkErros key="erros" carta={carta.id} base={carta.base} className={null} />,
+    ]],
+    ["Treinar", [
+      ["Contas", "/treino-de-contas"],
+      ["Matemática", "/treino-de-matematica"],
+      ["Física", "/treino-de-fisica"],
+      ["Química", "/treino-de-quimica"],
+      temBiologia(carta) && ["Biologia", "/treino-de-biologia"],
+      temTempo(carta) && ["História", "/treino-de-historia"],
+      temGeografia(carta) && ["Geografia", "/treino-de-geografia"],
+      ["Português", "/treino-de-portugues"],
+      ["Inglês", "/treino-de-ingles"],
+      ["Balanceamento", "/balanceamento"],
+      temRedacao(carta) && ["Redação", "/treino-de-redacao"],
+    ]],
+    ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
+    ["Simular", [["Gráficos de funções", "/formulas/graficos"], ["Círculo trigonométrico", "/formulas/circulo-trigonometrico"], temConicas(carta) && ["Cônicas", "/formulas/conicas"], ["Física", "/formulas/simulacoes"], ["Titulação", "/formulas/titulacao"], temBiologia(carta) && ["Cruzamentos", "/cruzamentos"]]],
+  ];
 
   return (
     <>
@@ -13,6 +46,21 @@ export function Aulas({ carta, children }) {
         <p>Vídeos do YouTube, gratuitos, no player oficial de cada canal.</p>
       </Faixa>
       <div className="pagina">
+        <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
+        <div className="estojo">
+          <LinkPlano carta={carta.id} base={carta.base} />
+          <details>
+          <summary>Ferramentas de estudo</summary>
+          <dl>
+            {grupos.map(([grupo, links]) => (
+              <div key={grupo}>
+                <dt>{grupo}</dt>
+                {links.filter(Boolean).map((l) => <dd key={l[1] ?? l.key}>{Array.isArray(l) ? <Link href={`${carta.base}/aulas${l[1]}`}>{l[0]}</Link> : l}</dd>)}
+              </div>
+            ))}
+          </dl>
+          </details>
+        </div>
         <ul className="indice">
           {carta.materias.map((m) => {
             const lista = carta.topicos(m.slug);

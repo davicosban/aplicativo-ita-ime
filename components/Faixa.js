@@ -1,13 +1,14 @@
 import { Constelacao } from "./Constelacao";
+import { Estacao } from "./Estacao";
 import { Farol } from "./Farol";
 import { Pico } from "./Pico";
-import { Rota } from "./Rota";
+import { Linhas, Rota } from "./Rota";
 import { Troca } from "./Troca";
 import { Terreno } from "./Terreno";
-import { ceu, mar } from "./relevos";
+import { ceu, cidade, mar } from "./relevos";
 
 // Abertura das páginas internas. Cada carta abre do seu jeito:
-// ITA–IME, placa sobre o relevo; Militares, terra com o título e mar ao lado; Fuvest, constelação no céu.
+// ITA–IME, placa sobre o relevo; Militares, terra com o título e mar ao lado; Fuvest, constelação no céu; Enem, placa de rua sobre a planta da cidade.
 export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, children }) {
   const placa = (
     <div className="placa">
@@ -39,6 +40,19 @@ export function Faixa({ carta, materia, x, y, titulo, nomeTitulo, volta, childre
         {placa}
       </header>
     );
+
+  if (carta?.id === "enem") {
+    const { x, y } = materia ?? { x: 1300, y: 640 };
+    return (
+      <header className="faixa rua">
+        <div className="recorte" aria-hidden="true" style={{ ...cidade, "--x": x, "--y": y }}>
+          <Linhas />
+          {materia && <span className="marco"><Troca nome={nome}><Estacao materia={materia.slug} /></Troca></span>}
+        </div>
+        {placa}
+      </header>
+    );
+  }
 
   const alvo = materia?.y ?? y;
   return (

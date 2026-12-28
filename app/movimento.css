@@ -16,12 +16,12 @@
 @media (hover: hover) and (pointer: fine) { /* no toque, :hover fica preso depois do dedo sair */
   :is(.picos, .farois, .disco) li a:hover { scale: 1.28; }
   .farois li a:hover { scale: 1.22; }
-  .indice li > a:hover > svg { scale: 1.3; }
+  .indice > li > a:hover > svg { scale: 1.3; }
 }
 
 /* nas listas, quem cresce é o símbolo da linha */
-.indice li > a > svg { transition: scale .22s var(--solta); }
-.indice li > a:is(:focus-visible, :active) > svg { scale: 1.3; }
+.indice > li > a > svg { transition: scale .22s var(--solta); }
+.indice > li > a:is(:focus-visible, :active) > svg { scale: 1.3; }
 
 .visto svg { display: inline-block; margin-right: .4rem; vertical-align: -.1em; stroke-dasharray: 1; }
 .capa img { transition: opacity .25s; }
@@ -196,7 +196,7 @@
 @keyframes nortear { 0% { rotate: -75deg; } 45% { rotate: 11deg; } 72% { rotate: -4deg; } 100% { rotate: 0deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .picos a, .farois a, .disco li a, .indice li > a > svg { transition: none; }
+  .picos a, .farois a, .disco li a, .indice > li > a > svg { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   ::view-transition-old(*) { display: none !important; }
   ::view-transition-new(.pagina) { animation: surgir .18s ease !important; }

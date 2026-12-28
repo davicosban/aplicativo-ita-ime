@@ -2,7 +2,7 @@
 // Só movem elementos comuns e tudo o que é criado aqui sai da página quando acaba.
 const solta = "cubic-bezier(.23, 1, .32, 1)";
 const corre = "cubic-bezier(.45, 0, .1, 1)";
-const copiar = ["color", "fill", "stroke", "stroke-width", "stroke-opacity", "r", "stroke-linejoin", "stroke-linecap", "font-family", "font-size", "font-weight", "font-stretch", "font-style", "letter-spacing", "line-height", "text-align", "text-wrap", "background-color", "border-top", "border-right", "border-bottom", "border-left", "border-radius", "padding-top", "padding-right", "padding-bottom", "padding-left", "paint-order", "overflow-wrap", "display"];
+const copiar = ["color", "fill", "stroke", "stroke-width", "stroke-opacity", "r", "stroke-linejoin", "stroke-linecap", "font-family", "font-size", "font-weight", "font-stretch", "font-style", "letter-spacing", "line-height", "text-align", "text-wrap", "background-color", "border-top", "border-right", "border-bottom", "border-left", "border-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "paint-order", "overflow-wrap", "display"];
 
 // cópia solta do elemento, com a aparência que ele tem agora
 function copia(el, r) {

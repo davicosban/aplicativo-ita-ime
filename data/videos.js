@@ -1919,6 +1919,13 @@ export const videos = {
         "canal": "De boas com o ITA",
         "min": 9,
         "grau": "ita"
+      },
+      {
+        "id": "9vr-RVUWFS8",
+        "nome": "PRODUTO ESCALAR E VETORIAL - Álgebra Vetorial - A Hora do Bizu",
+        "canal": "A Hora do Bizu",
+        "min": 8,
+        "grau": "vestibular"
       }
     ]
   },
@@ -2093,6 +2100,48 @@ export const videos = {
         "canal": "Brainstorm sem Limites – Prof. Telmo",
         "min": 13,
         "grau": "ita"
+      },
+      {
+        "id": "r6hBlDC5kng",
+        "nome": "ALGARISMOS SIGNIFICATIVOS | Física - Aula 1",
+        "canal": "Ciência Exata",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "EXscuHqxYDY",
+        "nome": "Aula Física - Algarismos Significativos",
+        "canal": "Física Chaban",
+        "min": 17,
+        "grau": "base"
+      },
+      {
+        "id": "0t2hGahPEbU",
+        "nome": "Análise dimensional | AULA",
+        "canal": "Fisiquei",
+        "min": 15,
+        "grau": "base"
+      },
+      {
+        "id": "AHynnlrDBu8",
+        "nome": "Medidas e erros - Algarismos significativos",
+        "canal": "Professora Leticia Coelho",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "z0kCk9DKmGs",
+        "nome": "ANÁLISE DIMENSIONAL, ORDEM DE GRANDEZA e S.I. de UNIDADES - EXERCÍCIOS - Prof  Boaro   AULA 1",
+        "canal": "Professor Boaro",
+        "min": 63,
+        "grau": "vestibular"
+      },
+      {
+        "id": "xubhHaJ1v-k",
+        "nome": "ANALISE DIMENSIONAL  - FÍSICA - FUVEST, UNESP e UNICAMP - EXERCÍCIOS RESOLVIDOS - AULA 1",
+        "canal": "Professor Boaro",
+        "min": 18,
+        "grau": "vestibular"
       }
     ],
     "Cinemática": [
@@ -3834,6 +3883,20 @@ export const videos = {
         "canal": "LFResolve",
         "min": 20,
         "grau": "ita"
+      },
+      {
+        "id": "OkEZBPLL0OE",
+        "nome": "Química Simples #12 - Resumos - Propriedades Coligativas",
+        "canal": "Química Simples",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "m3mUEb6ULf8",
+        "nome": "SOLUÇÕES - VAMOS ENTENDER TUDO!!!!!",
+        "canal": "Café com química - Prof Michel",
+        "min": 36,
+        "grau": "base"
       }
     ],
     "Equilíbrio químico e iônico": [
@@ -4282,6 +4345,27 @@ export const videos = {
         "canal": "Professor Fabricio Valverde",
         "min": 55,
         "grau": "ita"
+      },
+      {
+        "id": "BwkO8r_IU-Q",
+        "nome": "AMINOÁCIDOS - Bioquímica | Biologia com Samuel Cunha",
+        "canal": "Biologia com Samuel Cunha",
+        "min": 26,
+        "grau": "base"
+      },
+      {
+        "id": "9P0eo4LUWHw",
+        "nome": "Lipídios (Componentes Orgânicos) - Aula 05 - Módulo 1 - Bioquímica - Prof. Guilherme",
+        "canal": "Prof. Guilherme Goulart - Biologia",
+        "min": 40,
+        "grau": "base"
+      },
+      {
+        "id": "u0it7IzIGrc",
+        "nome": "LIPÍDIOS - Bioquímica - Compostos Orgânicos - Aula | Biologia com Samuel Cunha",
+        "canal": "Biologia com Samuel Cunha",
+        "min": 19,
+        "grau": "base"
       }
     ],
     "Polímeros": [
@@ -4326,6 +4410,41 @@ export const videos = {
         "canal": "A tal da Química",
         "min": 6,
         "grau": "ita"
+      },
+      {
+        "id": "OxQ32K84jEM",
+        "nome": "POLÍMEROS: conceito e classificação | Química para ENEM e Vestibulares | Prof. Paulo Valim",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 19,
+        "grau": "base"
+      },
+      {
+        "id": "9F_BiJXj5RI",
+        "nome": "Polímeros de Condensação | Química Orgânica",
+        "canal": "Professor Igor Química",
+        "min": 16,
+        "grau": "base"
+      },
+      {
+        "id": "Ff6alJQ_-8E",
+        "nome": "Química Simples #72 - Polímeros de Condensação (Reações Orgânicas)",
+        "canal": "Química Simples",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "MQxau1D7AVI",
+        "nome": "INTRODUÇÃO aos POLÍMEROS: Polímeros de Adição, Polimerização e Copolímeros | Aula 16  (Química III)",
+        "canal": "Marcelão da Química",
+        "min": 58,
+        "grau": "vestibular"
+      },
+      {
+        "id": "BS9wMDwuUO8",
+        "nome": "POLÍMEROS | REAÇÃO DE POLIMERIZAÇÃO | POLÍMEROS DE ADIÇÃO E CONDENSAÇÃO | REVISÃO",
+        "canal": "Professor Igor Química",
+        "min": 21,
+        "grau": "vestibular"
       }
     ],
     "Química ambiental": [
@@ -4349,6 +4468,69 @@ export const videos = {
         "canal": "Química do Amigo",
         "min": 20,
         "grau": "base"
+      },
+      {
+        "id": "ew5UB_8tASA",
+        "nome": "Química Ambiental - Brasil Escola",
+        "canal": "Brasil Escola Oficial",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "vd_t6JUnLgs",
+        "nome": "EFEITO ESTUFA E AQUECIMENTO GLOBAL",
+        "canal": "Café com química - Prof Michel",
+        "min": 17,
+        "grau": "base"
+      },
+      {
+        "id": "7Z5tAOcJhR0",
+        "nome": "Camada de ozônio X CFC",
+        "canal": "Café com química - Prof Michel",
+        "min": 16,
+        "grau": "base"
+      },
+      {
+        "id": "heJe8iBQMO8",
+        "nome": "QUÍMICA AMBIENTAL: O QUE VOCÊ PRECISA SABER | PasseiMed!",
+        "canal": "Passei! - ENEM E VESTIBULARES",
+        "min": 35,
+        "grau": "vestibular"
+      },
+      {
+        "id": "UfxXeFJQeag",
+        "nome": "REVISÃO ENEM - QUÍMICA AMBIENTAL",
+        "canal": "Professor Gabriel Cabral",
+        "min": 18,
+        "grau": "vestibular"
+      },
+      {
+        "id": "Ld9A4-vngVM",
+        "nome": "Revisão ENEM 2026: Química Ambiental, tratamento de água e pH | Guilherme Vargas",
+        "canal": "Descomplica",
+        "min": 119,
+        "grau": "vestibular"
+      },
+      {
+        "id": "JfTWSnjhoT0",
+        "nome": "ÓXIDOS I - Óxidos ácidos e básicos",
+        "canal": "Café com química - Prof Michel",
+        "min": 24,
+        "grau": "vestibular"
+      },
+      {
+        "id": "gtFvNc_duhI",
+        "nome": "EFEITO ESTUFA e CHUVA ÁCIDA | Química para ENEM e Vestibulares | Prof. Paulo Valim",
+        "canal": "Química com Prof. Paulo Valim",
+        "min": 21,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ycrO5BHiZLI",
+        "nome": "Química Ambiental - Química da atmosfera - Parte 1",
+        "canal": "Prof. JP",
+        "min": 16,
+        "grau": "vestibular"
       }
     ],
     "Isomeria": [
@@ -4558,6 +4740,55 @@ export const videos = {
         "canal": "Professor Canto – Química",
         "min": 20,
         "grau": "ita"
+      },
+      {
+        "id": "GpEN89Uc_EE",
+        "nome": "TITULAÇÃO",
+        "canal": "Professor Gabriel Cabral",
+        "min": 13,
+        "grau": "base"
+      },
+      {
+        "id": "RL8oNO45aPc",
+        "nome": "TITULAÇÃO - QUÍMICA PARA QUEM TEM DIFICULDADE!",
+        "canal": "Diego Fares",
+        "min": 19,
+        "grau": "base"
+      },
+      {
+        "id": "k1-jydZJ9mc",
+        "nome": "TITULAÇÃO: ácidos e bases | RESUMO DE QUÍMICA ENEM. Professor Felipe Sobis",
+        "canal": "Curso Enem Gratuito",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "5Y19aC5tZQs",
+        "nome": "TITULAÇÃO  ÁCIDO-BASE",
+        "canal": "Café com química - Prof Michel",
+        "min": 17,
+        "grau": "vestibular"
+      },
+      {
+        "id": "fnJlF2JpJGg",
+        "nome": "TITULAÇÃO (Explicando Passo a Passo) e Mistura de Soluções com REAÇÃO QUÍMICA | Aula 06 (Química IV)",
+        "canal": "Marcelão da Química",
+        "min": 30,
+        "grau": "vestibular"
+      },
+      {
+        "id": "C-lEAFuObyY",
+        "nome": "Questão ITA/2017 - Titulação",
+        "canal": "A tal da Química",
+        "min": 11,
+        "grau": "ita"
+      },
+      {
+        "id": "rvQvTtoV50M",
+        "nome": "TITULAÇÃO e HIDRÓLISE SALINA | Caiu no ITA",
+        "canal": "Professor Igor Química",
+        "min": 11,
+        "grau": "ita"
       }
     ],
     "Petróleo": [
@@ -4595,6 +4826,48 @@ export const videos = {
         "canal": "DESOBNUBILANDO",
         "min": 15,
         "grau": "ita"
+      },
+      {
+        "id": "q2uujIjlwZI",
+        "nome": "Craqueamento catalítico do Petróleo, Isomerização, Reforma Catalítica  Fontes de Energia #4",
+        "canal": "Aprendendo Química - Prof. Alexandre Oliveira",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ZesyZiq48xQ",
+        "nome": "Petróleo - Pt. 4 - Craqueamento Catalítico (Fontes de Energia #04)",
+        "canal": "Química Online - Prof. João",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "o7nf9qRyfLE",
+        "nome": "Química - Semana 15: Química Orgânica: Hidrocarbonetos (Derivados do petróleo)",
+        "canal": "Pré-Vestibular Cecierj",
+        "min": 21,
+        "grau": "vestibular"
+      },
+      {
+        "id": "ba8y6CejVCg",
+        "nome": "Craqueamento e reforma catalítica do petróleo! Química Orgânica | Química ENEM",
+        "canal": "O Químico_Adriano Guimarães",
+        "min": 6,
+        "grau": "vestibular"
+      },
+      {
+        "id": "mhMa8ecybh8",
+        "nome": "O que é OCTANAGEM? Desvendando a OCTANAGEM da GASOLINA.",
+        "canal": "Engenharia Detalhada",
+        "min": 10,
+        "grau": "base"
+      },
+      {
+        "id": "F9-cURQF7zo",
+        "nome": "Química aplicada - Petróleo e gasolina- 3° ano- EEEP Mário Alencar.",
+        "canal": "QUÍMICA PERFEITA",
+        "min": 30,
+        "grau": "base"
       }
     ]
   },
@@ -4671,6 +4944,111 @@ export const videos = {
         "canal": "Estratégia ENEM e Vestibulares",
         "min": 166,
         "grau": "ita"
+      },
+      {
+        "id": "ZR_Ou01WsK0",
+        "nome": "Análise Sintática [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "UpmRqeX0Bes",
+        "nome": "O que é Sujeito e Predicado?",
+        "canal": "Toda Matéria",
+        "min": 10,
+        "grau": "base"
+      },
+      {
+        "id": "2JeNi0LlpUU",
+        "nome": "Período Composto: Orações Coordenadas e Orações Subordinadas",
+        "canal": "Trilhante",
+        "min": 7,
+        "grau": "base"
+      },
+      {
+        "id": "_kzTFOzf-_w",
+        "nome": "Orações Subordinadas Substantivas [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "UbrR7An5ZfY",
+        "nome": "Período Composto por Coordenação (Orações coordenadas) ♫ Paródia \"Morro do Dendê\" ♫ [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "d3n-w6YHwOc",
+        "nome": "SUJEITO E PREDICADO – Como Identificar o Sujeito e Predicado? Aprenda PASSO A PASSO Com EXEMPLOS!",
+        "canal": "Português sem Enrolação - Professora Lis",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "1IRO-p95oo0",
+        "nome": "REGÊNCIA VERBAL E NOMINAL - Muitos exemplos e questões",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 44,
+        "grau": "vestibular"
+      },
+      {
+        "id": "YY8CqGBc9B8",
+        "nome": "Exercícios de Crase [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "vestibular"
+      },
+      {
+        "id": "eY51h52MMX8",
+        "nome": "TERMOS DA ORAÇÃO [Pablo Jamilk] #português",
+        "canal": "Pablo Jamilk",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "49lg4v_sTss",
+        "nome": "Português - Resolução ITA 2015  - Profª Erica Herédia",
+        "canal": "Kuadro Oficial",
+        "min": 35,
+        "grau": "ita"
+      },
+      {
+        "id": "6SztEm235-k",
+        "nome": "Correção da Prova do ITA 2018 de Língua Portuguesa",
+        "canal": "Apoio Enem",
+        "min": 32,
+        "grau": "ita"
+      },
+      {
+        "id": "cTYLE3-zyxU",
+        "nome": "Transitividade Verbal - questão ITA #75",
+        "canal": "Caco Penna",
+        "min": 10,
+        "grau": "ita"
+      },
+      {
+        "id": "RnRCrct9JnI",
+        "nome": "Simulado Nacional ITA | Resoluções | 1ª fase | Português | Questão 24",
+        "canal": "Poliedro Educação",
+        "min": 8,
+        "grau": "ita"
+      },
+      {
+        "id": "WZwRBcuf4hQ",
+        "nome": "SINTAXE - Entenda de uma vez por todas!",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 129,
+        "grau": "vestibular"
+      },
+      {
+        "id": "zRYeauBptu4",
+        "nome": "Orações COORDENADAS e SUBORDINADAS - Resumão para CONCURSO",
+        "canal": "Prof. Álvaro Ferreira",
+        "min": 80,
+        "grau": "vestibular"
       }
     ],
     "Figuras de linguagem": [
@@ -4694,6 +5072,55 @@ export const videos = {
         "canal": "Professora Pamba",
         "min": 18,
         "grau": "ita"
+      },
+      {
+        "id": "iJ3yzYMwpPg",
+        "nome": "FIGURAS DE LINGUAGEM: Aprenda As Figuras de Linguagem MAIS COBRADAS em Apenas 11 Minutos!",
+        "canal": "Português sem Enrolação - Professora Lis",
+        "min": 12,
+        "grau": "base"
+      },
+      {
+        "id": "glPhVO3NbM4",
+        "nome": "Resolvendo questões de FIGURAS DE LINGUAGEM [Professor Noslen]",
+        "canal": "Professor Noslen",
+        "min": 12,
+        "grau": "vestibular"
+      },
+      {
+        "id": "_M2-OXDdPMc",
+        "nome": "Aula 111 (2ª parte) - Figuras de Linguagem nos Vestibulares",
+        "canal": "Prof. Jorge Miguel",
+        "min": 39,
+        "grau": "vestibular"
+      },
+      {
+        "id": "seyEkRFKi6Y",
+        "nome": "Exercícios de Figura de Linguagem [Prof Noslen]",
+        "canal": "Professor Noslen",
+        "min": 10,
+        "grau": "vestibular"
+      },
+      {
+        "id": "1ZeHlddxeSg",
+        "nome": "Português - Estilística - Exercícios",
+        "canal": "Tenente Thiago Henrique",
+        "min": 114,
+        "grau": "ita"
+      },
+      {
+        "id": "dyhSYWyQ0Vg",
+        "nome": "Enem | Exercícios de Figuras de Linguagem - [Professor Noslen] #professornoslen #enem",
+        "canal": "Professor Noslen",
+        "min": 20,
+        "grau": "vestibular"
+      },
+      {
+        "id": "n0e75nRstcU",
+        "nome": "PASSO A PASSO para entender as FIGURAS DE LINGUAGEM!",
+        "canal": "Professor Noslen",
+        "min": 15,
+        "grau": "base"
       }
     ],
     "Interpretação de texto": [
@@ -4782,6 +5209,55 @@ export const videos = {
         "canal": "Estratégia Militares",
         "min": 121,
         "grau": "ita"
+      },
+      {
+        "id": "4DyqFAIUHg4",
+        "nome": "O QUE SÃO E QUAIS SÃO AS ESCOLAS LITERÁRIAS? Resumo da linha do tempo",
+        "canal": "Literatura com Alencar",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "vE0mUhqfyf4",
+        "nome": "RESUMÃO: O QUE SÃO E QUAIS SÃO AS ESCOLAS LITERÁRIAS? Linha do tempo",
+        "canal": "Proenem - Enem 2027",
+        "min": 18,
+        "grau": "base"
+      },
+      {
+        "id": "FEx0rIcWhGY",
+        "nome": "O MODERNISMO No Brasil | Literatura",
+        "canal": "Toda Matéria",
+        "min": 9,
+        "grau": "base"
+      },
+      {
+        "id": "NPrE2IsrqLM",
+        "nome": "Modernismo | Resumo",
+        "canal": "Partiu Universidade",
+        "min": 32,
+        "grau": "vestibular"
+      },
+      {
+        "id": "42cszYofye8",
+        "nome": "1ª fase do MODERNISMO NO BRASIL | Escolas Literárias",
+        "canal": "Literatura com Alencar",
+        "min": 16,
+        "grau": "vestibular"
+      },
+      {
+        "id": "WmOICqpg4Rg",
+        "nome": "Modernismo 1ª geração [Prof. Noslen]",
+        "canal": "Professor Noslen",
+        "min": 15,
+        "grau": "vestibular"
+      },
+      {
+        "id": "xGyji7Er69M",
+        "nome": "Modernismo Brasileiro no ENEM 2026: as 3 fases, da Semana de 22 a Clarice | Henrique Landim",
+        "canal": "Descomplica",
+        "min": 112,
+        "grau": "vestibular"
       }
     ],
     "Literatura portuguesa": [
@@ -4798,6 +5274,90 @@ export const videos = {
         "canal": "Professor Noslen",
         "min": 13,
         "grau": "base"
+      },
+      {
+        "id": "VO-jfa7IcCE",
+        "nome": "TROVADORISMO | A Sofrência da Idade Média",
+        "canal": "Toda Matéria",
+        "min": 6,
+        "grau": "base"
+      },
+      {
+        "id": "75nKc5UWc9o",
+        "nome": "Fernando Pessoa e seus Heterônimos (Modernismo em Portugal)",
+        "canal": "Professor Beto Brito - Literatura Legal",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "LIaRi6NLBxA",
+        "nome": "POESIA ÉPICA DE CAMÕES (OS LUSÍADAS) | Resumo de Literatura para o Enem",
+        "canal": "Curso Enem Gratuito",
+        "min": 6,
+        "grau": "base"
+      },
+      {
+        "id": "Pro2fKqymEw",
+        "nome": "CAMÕES: POESIA LÍRICA | Resumo de Literatura para o Enem",
+        "canal": "Curso Enem Gratuito",
+        "min": 8,
+        "grau": "base"
+      },
+      {
+        "id": "LAcUXX0ljJk",
+        "nome": "Luis de Camões I: Poesia Lírica",
+        "canal": "TV Oficina",
+        "min": 9,
+        "grau": "vestibular"
+      },
+      {
+        "id": "gdawbm80y-0",
+        "nome": "O QUE FOI O REALISMO EM PORTUGAL",
+        "canal": "Literatura com Alencar",
+        "min": 10,
+        "grau": "vestibular"
+      },
+      {
+        "id": "9c_SvRG7AJg",
+        "nome": "Vestibulando: Literatura - Aula 22.2 - Realismo em Portugal - Prosa - Eça de Queirós",
+        "canal": "Samuel Lima",
+        "min": 13,
+        "grau": "vestibular"
+      },
+      {
+        "id": "53oaMPtZzDw",
+        "nome": "Mensagem, de Fernando Pessoa - questões comentadas",
+        "canal": "Profa Marijane Fernandes",
+        "min": 78,
+        "grau": "vestibular"
+      },
+      {
+        "id": "XQKneGg63T8",
+        "nome": "Classicismo português    Camões épico e lírico",
+        "canal": "JOSE ROBERTO CESTARIOLI JUNIOR",
+        "min": 73,
+        "grau": "vestibular"
+      },
+      {
+        "id": "Gp2rp3jlnEM",
+        "nome": "A vida e a obra de Luís de Camões, o Poeta de Portugal",
+        "canal": "Nerdologia",
+        "min": 10,
+        "grau": "base"
+      },
+      {
+        "id": "yeb6nO9yito",
+        "nome": "Literatura no vestibular: \"Mensagem\" - Fernando Pessoa - com Senhorita Bira",
+        "canal": "Biblioteca Mário de Andrade",
+        "min": 80,
+        "grau": "vestibular"
+      },
+      {
+        "id": "v2W7KoJWW4Q",
+        "nome": "Análise e Resumo do Livro MENSAGEM, de Fernando Pessoa | FUVEST 2022 | USP 2023",
+        "canal": "Professor Henrique Landim",
+        "min": 13,
+        "grau": "vestibular"
       }
     ],
     "Redação": [

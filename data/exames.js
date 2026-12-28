@@ -13,6 +13,18 @@ export const fuvest = {
   obras: "https://www.fuvest.br/fuvest-renova-sua-lista-de-leituras-obrigatorias-para-o-vestibular-2026-2029/",
 };
 
+// As provas e os gabaritos foram achados pela busca no site do Inep, que também não abriu neste ambiente.
+const inep = "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos";
+export const enem = {
+  acervo: inep,
+  anos: [2026, 2025, 2024].map((ano) => ({ ano, href: `${inep}/${ano}` })),
+  // questões e duração de cada dia, como divulgadas pelo Inep em 2026
+  dias: [
+    { id: "dia1", nome: "1º dia", horas: "5h30", partes: ["45 questões de Linguagens", "45 de Ciências Humanas", "redação"] },
+    { id: "dia2", nome: "2º dia", horas: "5h", partes: ["45 questões de Matemática", "45 de Ciências da Natureza"] },
+  ],
+};
+
 export const autoras = {
   "Conselhos à minha filha": "Nísia Floresta",
   "Nebulosas": "Narcisa Amália",
