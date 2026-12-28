@@ -193,6 +193,12 @@ p { max-width: 68ch; }
 .vizinhos strong { font-size: 1.2rem; font-stretch: 85%; }
 
 .visto { margin-top: .4rem; min-height: 2.75rem; padding: .35rem .75rem; background: none; border: 1px solid var(--borda); color: inherit; font: 600 .85rem var(--fonte); cursor: pointer; }
+/* marcar aula é leve: uma caixinha com texto, para não disputar com o título do vídeo */
+.site .visto.de-aula { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .25rem .35rem 0; border-color: transparent; background: none; color: var(--suave); text-align: left; }
+.de-aula:hover, .site .de-aula[aria-pressed="true"] { color: var(--tinta); }
+.site .de-aula svg { flex: none; margin: 0; }
+.de-aula[aria-pressed="true"] rect { fill: var(--tinta); stroke: var(--tinta); }
+.de-aula[aria-pressed="true"] path { stroke: var(--folha); }
 .visto[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 .progresso { font-size: .85rem; font-weight: 700; }
 button.botao { font: 700 1rem var(--fonte); cursor: pointer; }
@@ -252,7 +258,8 @@ select, input, textarea { min-height: 3rem; padding: .5rem .75rem; background: v
   .tabela thead th span { font-size: 0; }
   .tabela tbody td { min-width: 2.75rem; }
   .tabela th, .tabela td { padding-inline: .25rem; }
-  .edicoes > li { grid-template-columns: 1fr; }
+  .edicoes > li { grid-template-columns: 4.5rem 1fr; gap: 0 1rem; }
+  .edicoes > li > :not(h3) { grid-column: 2; justify-self: start; }
   .edicoes ul + ul { font-weight: 600; }
   .trilha { padding: 0 .75rem 1.5rem; }
   .parada { padding-left: 2.25rem; }
@@ -369,7 +376,10 @@ dialog dd { margin: 0 0 .75rem; color: var(--suave); }
 .resultados strong + small { display: block; }
 .resultados .medidor { margin-bottom: .25rem; }
 .resultados .visto { margin: 0; }
-.simulado + .resultados { margin-top: 2.5rem; }
+.lembretes + h2 { margin-top: 2.5rem; }
+.termina { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lembretes { max-width: 62ch; margin-top: .75rem; padding-left: 1.1rem; list-style: disc; color: var(--suave); }
+.lembretes li + li { margin-top: .35rem; }
 .resultados + .acoes { margin-top: 1.25rem; }
 .anotar { margin-top: 2rem; }
 .oficial { margin-top: 1rem; }

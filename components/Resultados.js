@@ -13,11 +13,13 @@ export function useResultados() {
 }
 
 // os simulados desta carta, do mais novo para o mais velho
-export function Resultados({ carta, vazio = null }) {
+export function Resultados({ carta, titulo, vazio = null }) {
   const todos = useResultados();
   const lista = todos.filter((r) => r.carta === carta);
   if (!lista.length) return vazio;
   return (
+    <>
+    {titulo && <h2>{titulo}</h2>}
     <ul className="resultados">
       {lista.map((r) => {
         const nome = `${r.vest} ${r.ano}, ${r.prova}`;
@@ -30,5 +32,6 @@ export function Resultados({ carta, vazio = null }) {
         );
       })}
     </ul>
+    </>
   );
 }

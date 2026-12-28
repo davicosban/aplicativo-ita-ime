@@ -86,7 +86,15 @@ export function Simulado({ carta = "ita" }) {
         </label>
         <button type="submit" className="botao">Começar</button>
       </form>
-      <Resultados carta={carta} />
+      <p className="termina">
+        {tempo(prova.horas)} de prova{agora > 0 && `. Começando agora, termina às ${new Date(agora + prova.horas * 3600000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`}.
+      </p>
+      <ul className="lembretes">
+        <li>O link da prova oficial aparece junto do relógio.</li>
+        <li>O relógio continua certo se você fechar a página, e dá para pausar.</li>
+        <li>Se quiser, marque as respostas num cartão e corrija pelo gabarito no fim.</li>
+      </ul>
+      <Resultados carta={carta} titulo="Simulados feitos" />
       </>
     );
 

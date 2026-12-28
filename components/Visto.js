@@ -11,7 +11,7 @@ export function Visto({ id, rotulo }) {
   return (
     <button
       type="button"
-      className="visto"
+      className="visto de-aula"
       aria-pressed={visto}
       aria-label={`${visto ? "Assistida" : "Marcar como assistida"}: ${rotulo}`}
       data-agora={agora || undefined}
@@ -20,7 +20,10 @@ export function Visto({ id, rotulo }) {
         gravar("vistos", visto ? vistos.filter((x) => x !== id) : [...vistos, id]);
       }}
     >
-      {visto && <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="m2 8.5 4 4 8-9" pathLength="1" /></svg>}
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="17" height="17" strokeWidth="1.5" />
+        {visto && <path d="m5 10.5 3.5 3.5L15 6.5" pathLength="1" />}
+      </svg>
       {visto ? "Assistida" : "Marcar como assistida"}
     </button>
   );
