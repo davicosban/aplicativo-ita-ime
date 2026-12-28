@@ -2,10 +2,11 @@ import { Faixa } from "@/components/Faixa";
 import { Busca } from "@/components/Busca";
 import { baralhosDe } from "@/data/baralhos";
 import { formulasDe } from "@/data/formulas";
-import { temBiologia } from "@/data/pratica";
+import { temBiologia, temGeografia } from "@/data/pratica";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
+import { areasGeografia } from "@/data/problemasgeografia";
 import { areasHistoria } from "@/data/problemashistoria";
 import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
@@ -41,7 +42,7 @@ export function Procura({ carta }) {
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/desafio-do-dia`, titulo: "Desafio do dia: dez problemas misturados, iguais para todos", materia: "Treino", aulas: [], extra: true },
     { href: `${base}/aulas/balanceamento`, titulo: "Balanceamento de equações: tentativa, oxirredução e iônicas", materia: "Química", aulas: [], extra: true },
-    ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : [])].flatMap(([slug, materia, lista]) => [
+    ...[["matematica", "Matemática", areasMatematica], ["fisica", "Física", areas], ["quimica", "Química", areasQuimica], ...(temBiologia(carta) ? [["biologia", "Biologia", areasBiologia]] : []), ...(temGeografia(carta) ? [["geografia", "Geografia", areasGeografia]] : [])].flatMap(([slug, materia, lista]) => [
       { href: `${base}/aulas/treino-de-${slug}`, titulo: `Treino de ${materia}: problemas curtos com números sorteados`, materia, aulas: [], extra: true },
       ...daCarta(lista, carta.id).map((a) => ({ href: `${base}/aulas/treino-de-${slug}#${a.id}`, titulo: `Problemas: ${a.nome}`, materia, aulas: [], extra: true })),
     ]),

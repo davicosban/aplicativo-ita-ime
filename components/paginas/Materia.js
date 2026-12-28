@@ -67,7 +67,7 @@ export function Materia({ carta, slug }) {
         <p className="acoes">
           {slug === "historia" && <Link href={`${base}/aulas/treino-de-historia`} className="botao">Treinar com perguntas</Link>}
           {slug === "redacao" && temRedacao(carta) && <Link href={`${base}/aulas/treino-de-redacao`} className="botao">Treinar com temas do Enem</Link>}
-          {["matematica", "fisica", "quimica", "biologia"].includes(slug) && <Link href={`${base}/aulas/treino-de-${slug}`} className="botao">Treinar com problemas</Link>}
+          {["matematica", "fisica", "quimica", "biologia", "geografia"].includes(slug) && <Link href={`${base}/aulas/treino-de-${slug}`} className="botao">Treinar com problemas</Link>}
           {["portugues", "ingles", "linguas"].includes(slug) && <Link href={`${base}/aulas/treino-de-${slug === "portugues" ? slug : "ingles"}`} className="botao">{slug === "linguas" ? "Treinar o inglês" : "Treinar com frases"}</Link>}
           {auloes[slug]?.length > 0 && <Link href={`${base}/aulas/auloes#${slug}`} className="botao secundario">Aulões de {materia.nome} ({auloes[slug].length})</Link>}
           {temFormulas && <Link href={`${base}/aulas/formulas/${slug}`} className="botao secundario">Fórmulas de {materia.nome}</Link>}

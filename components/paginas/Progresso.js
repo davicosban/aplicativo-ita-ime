@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Faixa } from "@/components/Faixa";
 import { MeuProgresso } from "@/components/MeuProgresso";
 import { assuntos } from "@/data/contas";
-import { temBiologia } from "@/data/pratica";
+import { temBiologia, temGeografia } from "@/data/pratica";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
+import { areasGeografia } from "@/data/problemasgeografia";
 import { areasHistoria } from "@/data/problemashistoria";
 import { temTempo } from "@/data/tempo";
 import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
@@ -21,6 +22,7 @@ const treinosDe = (c) => [
   { rota: "treino-de-quimica", nome: "Química", areas: nomes("q-", daCarta(areasQuimica, c.id)) },
   ...(temBiologia(c) ? [{ rota: "treino-de-biologia", nome: "Biologia", areas: nomes("b-", areasBiologia) }] : []),
   ...(temTempo(c) ? [{ rota: "treino-de-historia", nome: "História", areas: nomes("h-", areasHistoria) }] : []),
+  ...(temGeografia(c) ? [{ rota: "treino-de-geografia", nome: "Geografia", areas: nomes("g-", areasGeografia) }] : []),
   { rota: "treino-de-portugues", nome: "Português", areas: nomes("p-", areasPortugues) },
   { rota: "treino-de-ingles", nome: "Inglês", areas: nomes("i-", areasIngles) },
 ];

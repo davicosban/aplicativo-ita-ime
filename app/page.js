@@ -117,8 +117,8 @@ export default function Escolha() {
       <section className="porque" aria-labelledby="t-treino">
         <div>
           <h2 id="t-treino">Depois da aula, a mão na conta</h2>
-          <p>São problemas curtos de Matemática, Física e Química, com números novos a cada vez. Se errar, você vê a equação base e a conta.</p>
-          <p>Todo dia sai um desafio com dez deles, igual para todo mundo: <Link href={`${enem.base}/aulas/desafio-do-dia`}>Enem</Link>, <Link href={`${fuvest.base}/aulas/desafio-do-dia`}>Fuvest</Link>, <Link href={`${ita.base}/aulas/desafio-do-dia`}>ITA–IME</Link> e <Link href={`${militares.base}/aulas/desafio-do-dia`}>Militares</Link>.</p>
+          <p>São treinos curtos de quase toda matéria, da Matemática ao Inglês. Nos de conta, os números mudam a cada vez. Se errar, você vê a equação base e a conta.</p>
+          <p>Todo dia sai um desafio com dez problemas, igual para todo mundo: <Link href={`${enem.base}/aulas/desafio-do-dia`}>Enem</Link>, <Link href={`${fuvest.base}/aulas/desafio-do-dia`}>Fuvest</Link>, <Link href={`${ita.base}/aulas/desafio-do-dia`}>ITA–IME</Link> e <Link href={`${militares.base}/aulas/desafio-do-dia`}>Militares</Link>.</p>
         </div>
         <Amostra />
       </section>

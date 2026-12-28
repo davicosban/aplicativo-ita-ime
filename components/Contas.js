@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areasBiologia } from "@/data/problemasbiologia";
 import { areas, daCarta } from "@/data/problemas";
+import { areasGeografia } from "@/data/problemasgeografia";
 import { areasHistoria, areasHistoriaMilitares } from "@/data/problemashistoria";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
@@ -35,6 +36,7 @@ const treinos = {
   portugues: { lista: areasPortugues, prefixo: "p-", um: "Frase", varios: "frases" },
   ingles: { lista: areasIngles, prefixo: "i-", um: "Frase", varios: "frases" },
   historia: { lista: areasHistoria, militares: areasHistoriaMilitares, prefixo: "h-", um: "Pergunta", varios: "perguntas" },
+  geografia: { lista: areasGeografia, prefixo: "g-", um: "Problema", varios: "problemas" },
   desafio: { lista: [], prefixo: "", um: "Problema", varios: "problemas" },
   biologia: { lista: areasBiologia, prefixo: "b-", um: "Problema", varios: "problemas" },
 };

@@ -1,5 +1,6 @@
 // o inglês do Enem fica junto com o espanhol
 export const materiaDoIngles = (carta) => carta.materias.find((m) => m.slug === "ingles" || m.slug === "linguas");
+export const temGeografia = (carta) => carta.materias.some((m) => m.slug === "geografia");
 export const temBiologia = (carta) => carta.materias.some((m) => m.slug === "biologia");
 
 // O que treinar em cada tópico: [matéria, trecho do endereço do tópico, nome, caminho dentro de /aulas]. Vale para todas as cartas.
@@ -44,6 +45,11 @@ const pares = [
   ["quimica", /(tabela|ligacoes-quimicas)/, "Fichas dos símbolos", "/fichas/elementos"],
   ["quimica", /(tabela)/, "Tabela periódica", "/formulas/tabela-periodica"],
   ["quimica", /^(acidos|funcoes-inorganicas)/, "Fichas dos íons", "/fichas/ions"],
+  ["geografia", /^cartografia/, "Problemas de escala", "/treino-de-geografia#escala"],
+  ["geografia", /^cartografia/, "Problemas de fusos horários", "/treino-de-geografia#fusos"],
+  ["geografia", /^(populacao|urbanizacao|cidades)/, "Problemas de população", "/treino-de-geografia#populacao"],
+  ["geografia", /^clima/, "Problemas de clima e água", "/treino-de-geografia#clima"],
+  ["geografia", /^(agropecuaria|campo)/, "Problemas de produção e área", "/treino-de-geografia#economia"],
   ["historia", /^(brasil|republica-velha|ditadura)/, "Perguntas: o que veio primeiro no Brasil", "/treino-de-historia#brasil"],
   ["historia", /^(antiguidade|idade|sociedade|renascimento|revolucoes|seculo|guerras)/, "Perguntas: o que veio primeiro no mundo", "/treino-de-historia#ordem"],
   ["portugues", /^(gramatica|sintaxe)/, "Treino de gramática", "/treino-de-portugues"],
