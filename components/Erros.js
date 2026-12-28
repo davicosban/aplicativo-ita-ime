@@ -32,6 +32,12 @@ export function Erros({ carta, base, materias }) {
   const [origem, setOrigem] = useState("");
   const campo = useRef(null);
   const recado = useRef(null);
+  // vindo da correção do simulado, a origem chega preenchida
+  useEffect(() => {
+    const de = new URLSearchParams(location.search).get("origem");
+    if (!de) return;
+    setOrigem(de.slice(0, limite.origem));
+  }, []);
   // a página pode ficar aberta de um dia para o outro
   useEffect(() => {
     const ver = () => setAgora(Date.now());
@@ -87,7 +93,7 @@ export function Erros({ carta, base, materias }) {
           </select>
         </label>
         <label className="inteira">O que você errou, e o certo
-          <textarea ref={campo} rows={4} required maxLength={limite.texto} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Esqueci que o empuxo usa o volume submerso, não o volume todo." />
+          <textarea ref={campo} autoFocus={!!origem} rows={4} required maxLength={limite.texto} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Esqueci que o empuxo usa o volume submerso, não o volume todo." />
         </label>
         <label className="inteira">De onde veio (opcional)
           <input type="text" maxLength={limite.origem} value={origem} onChange={(e) => setOrigem(e.target.value)} placeholder="Questão 14 do simulado" />

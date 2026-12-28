@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { cartaoValido, corrigir } from "@/data/cartao";
 import { simulados } from "@/data/simulados";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
+import { AbrirCartao, Cartao, Conferir, Correcao } from "./Cartao";
 import { LinkErros } from "./Erros";
 import { Resultados } from "./Resultados";
 
@@ -17,6 +19,15 @@ export function Simulado({ carta = "ita" }) {
   const salvar = (valor) => gravar(chave, valor);
   // fim: horário em que acaba; resta: segundos guardados na pausa. O relógio sobrevive a recarregar a página.
   const atual = useGuardado(chave, null);
+  const cartao = useMemo(() => cartaoValido(atual?.cartao), [atual]);
+  // lê na hora de gravar: dois toques seguidos não perdem o primeiro
+  const marcar = useCallback((i, letra) => {
+    const a = lerGuardado(chave), c = cartaoValido(a?.cartao);
+    if (!c) return;
+    if (letra) c.r[i] = letra;
+    else delete c.r[i];
+    gravar(chave, { ...a, cartao: c });
+  }, [chave]);
   const [vest, setVest] = useState(primeiro);
   const [ano, setAno] = useState(vestibulares[primeiro].anos[0].ano);
   const [id, setId] = useState("");
@@ -83,6 +94,17 @@ export function Simulado({ carta = "ita" }) {
   const resta = atual.encerrado ? 0 : pausado ? atual.resta : Math.max(0, Math.ceil((atual.fim - (agora || atual.fim)) / 1000));
   const acabou = atual.encerrado || (!pausado && agora > 0 && resta === 0);
 
+  const base = carta === "ita" ? "" : `/${carta}`;
+  const anotar = (acertos, total, mais) => {
+    const antes = lerGuardado("resultados");
+    const gasto = Number.isInteger(atual.gasto) ? Math.max(0, atual.gasto) : Math.round(prova.horas * 3600);
+    gravar("resultados", [{ carta, vest: escolhido, ano: edicao.ano, prova: prova.nome, dia: Date.now(), gasto, acertos, total }, ...(Array.isArray(antes) ? antes : [])]);
+    salvar({ ...atual, encerrado: true, anotado: `Anotado: ${acertos} de ${total}.`, ...mais });
+  };
+  const gabarito = cartao && typeof atual.gabarito === "string" && atual.gabarito.length === cartao.n ? atual.gabarito : null;
+  // tudo menos o relógio: o cartão continua na pausa
+  const { fim: _, resta: __, ...parado } = atual;
+
   return (
     <div className="simulado-ativo">
       <h2>{escolhido} {edicao.ano}, {prova.nome}</h2>
@@ -100,13 +122,16 @@ export function Simulado({ carta = "ita" }) {
         </ul>
       )}
       {acabou && (atual.anotado
-        ? <p role="status"><strong>{atual.anotado}</strong> Está em <Link href={`${carta === "ita" ? "" : `/${carta}`}/aulas/progresso`}>Meu progresso</Link>.</p>
-        : <Anotar aoAnotar={(acertos, total) => {
-          const antes = lerGuardado("resultados");
-          const gasto = Number.isInteger(atual.gasto) ? Math.max(0, atual.gasto) : Math.round(prova.horas * 3600);
-          gravar("resultados", [{ carta, vest: escolhido, ano: edicao.ano, prova: prova.nome, dia: Date.now(), gasto, acertos, total }, ...(Array.isArray(antes) ? antes : [])]);
-          salvar({ ...atual, encerrado: true, anotado: `Anotado: ${acertos} de ${total}.` });
-        }} />)}
+        ? <p role="status"><strong>{atual.anotado}</strong> Está em <Link href={`${base}/aulas/progresso`}>Meu progresso</Link>.</p>
+        : cartao
+          ? (
+            <>
+              <Conferir cartao={cartao} aoCorrigir={(g) => anotar(corrigir(cartao, [...g]).acertos, cartao.n, { gabarito: g })} />
+              <details className="nota"><summary>Anotar só o total</summary><Anotar aoAnotar={anotar} /></details>
+            </>
+          )
+          : <Anotar aoAnotar={anotar} />)}
+      {acabou && gabarito && <Correcao cartao={cartao} gabarito={gabarito} origem={`${escolhido} ${edicao.ano}, ${prova.nome}`} base={base} />}
       <div className="acoes">
         {!acabou && (
           <>
@@ -114,8 +139,8 @@ export function Simulado({ carta = "ita" }) {
               type="button"
               className="botao secundario"
               onClick={() => salvar(pausado
-                ? { vest: atual.vest, ano: atual.ano, id: atual.id, fim: Date.now() + atual.resta * 1000 }
-                : { vest: atual.vest, ano: atual.ano, id: atual.id, resta })}
+                ? { ...parado, fim: Date.now() + atual.resta * 1000 }
+                : { ...parado, resta })}
             >
               {pausado ? "Continuar" : "Pausar"}
             </button>
@@ -124,11 +149,12 @@ export function Simulado({ carta = "ita" }) {
             </button>
           </>
         )}
-        {acabou && <LinkErros carta={carta} base={carta === "ita" ? "" : `/${carta}`} />}
+        {acabou && <LinkErros carta={carta} base={base} />}
         <button type="button" className="botao secundario" onClick={() => salvar(null)}>
           {acabou ? "Novo simulado" : "Desistir"}
         </button>
       </div>
+      {!acabou && (cartao ? <Cartao cartao={cartao} marcar={marcar} /> : <AbrirCartao aoAbrir={(c) => salvar({ ...atual, cartao: c })} />)}
     </div>
   );
 }
