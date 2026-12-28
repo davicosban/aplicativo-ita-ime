@@ -3,43 +3,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { areas } from "@/data/problemas";
 import { areasMatematica } from "@/data/problemasmatematica";
 import { areasQuimica } from "@/data/problemasquimica";
-import { acertou, assuntos, contasValidas, escrever, lerResposta, melhor, quantas, rodada } from "@/data/contas";
+import { acertou, assuntos, contasValidas, lerResposta, melhor, quantas, resposta, rodada } from "@/data/contas";
+import { Como, Conta } from "./Conta";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
 const minutos = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const falar = (t) => t.replace(/log_\{(\d+)\} (\([^)]+\)|\d+)/g, "log de $2 na base $1").replace(/\^\{([^}]+)\}/g, " elevado a $1 ")
-  .replace(/√/g, "raiz de ").replace(/∛/g, "raiz cúbica de ").replace(/(?<=[a-zA-Z])\//g, " por ").replace(/\//g, " sobre ").replace(/−/g, "menos ").replace(/×|·/g, "vezes").replace(/÷/g, "dividido por").replace(/\s+/g, " ");
-
-// "3/4", "x^{2}" e "log_{2}" com cara de matemática; o leitor de tela ouve a versão por extenso
-function Conta({ t }) {
-  return (
-    <>
-      <span aria-hidden="true">
-        {t.split(/(√?\d+\/√?\d+|\^\{[^}]+\}|_\{[^}]+\})/).map((parte, i) => {
-          if (i % 2 === 0) return parte;
-          if (parte[0] === "^") return <sup key={i}>{parte.slice(2, -1)}</sup>;
-          if (parte[0] === "_") return <sub key={i}>{parte.slice(2, -1)}</sub>;
-          const [n, d] = parte.split("/");
-          return <span key={i} className="sobre"><span>{n}</span><span>{d}</span></span>;
-        })}
-      </span>
-      <span className="oculto">{falar(t)}</span>
-    </>
-  );
-}
 
 const Marca = ({ certa }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
     {certa ? <path d="m2 8.5 4 4 8-9" /> : <path d="m3.5 3.5 9 9m0-9-9 9" />}
   </svg>
 );
-
-// "preparo; equação base = conta" vira linhas, e a resposta fecha a última
-function Como({ q }) {
-  const partes = q.como.split("; ");
-  return <ul className="conta-como">{partes.map((t, i) => <li key={t}><Conta t={i < partes.length - 1 || t.endsWith(` = ${escrever(q.r)}`) ? t : `${t} = ${escrever(q.r)} ${q.u}`} /></li>)}</ul>;
-}
 
 const treinos = {
   contas: { lista: assuntos, prefixo: "", um: "Conta", varios: "contas" },
@@ -141,7 +116,7 @@ export function Contas({ tipo = "contas" }) {
           <>
             <h3>Para rever</h3>
             <ul className="contas-erradas">
-              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={escrever(r.q.r)} /> {r.q.u && <Conta t={r.q.u} />}</b>{r.q.como && <Como q={r.q} />}<small>Você respondeu <Conta t={r.dada.replace(/-/g, "−")} /></small></li>)}
+              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={resposta(r.q)} /> {r.q.u && <Conta t={r.q.u} />}</b>{r.q.como && <Como q={r.q} />}<small>Você respondeu <Conta t={r.dada.replace(/-/g, "−")} /></small></li>)}
             </ul>
           </>
         )}
@@ -167,7 +142,7 @@ export function Contas({ tipo = "contas" }) {
       <p className="conta" data-frase={q.como ? "" : undefined} id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
       {errada ? (
         <div className="conta-errada">
-          <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={escrever(q.r)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
+          <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={resposta(q)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
           {q.como && <Como q={q} />}
           <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < quantas ? "Próxima" : "Ver o resultado"}</button>
         </div>

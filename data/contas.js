@@ -106,6 +106,12 @@ export function rodada(id, todos = assuntos, sorte = Math.random) {
 export const escrever = (r) => (Array.isArray(r) ? neg(r[0]) + (r[1] > 1 ? `/${r[1]}` : "") : r);
 
 // "−3/4", "0,75" e "12" viram número; o que não é número vira null
+// resposta de uma pergunta: com unidade, em decimal quando a conta fecha (12,8 kcal); sem unidade, em fração (3/10)
+export const resposta = (q) => {
+  const n = q.u ? q.r[0] / q.r[1] : NaN;
+  return Math.abs(n * 1000 - Math.round(n * 1000)) < 1e-9 ? neg(n).replace(".", ",") : escrever(q.r);
+};
+
 export function lerResposta(texto) {
   const t = texto.trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/%$/, "");
   const f = t.match(/^(-?\d{1,9})\/(-?\d{1,9})$/);
