@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Cena } from "@/components/Cena";
 import { Feitas } from "@/components/Feitas";
 import { simulados } from "@/data/simulados";
+import { provaResolvida } from "@/data/provasresolvidas";
 import { provas, site, provasIme, siteIme } from "@/data/provas";
 
 const vestibulares = [
@@ -40,7 +41,10 @@ export default function Provas() {
                       ))}
                     </ul>
                   ))}
-                  {simulados.ita[v.nome].anos.some((s) => s.ano === a.ano) && <Link className="cronometrar" href={`/simulado#${v.nome}/${a.ano}`} aria-label={`Fazer com relógio: ${v.nome} ${a.ano}`}>Fazer com relógio</Link>}
+                  <p className="cronometrar">
+                    {simulados.ita[v.nome].anos.some((s) => s.ano === a.ano) && <Link href={`/simulado#${v.nome}/${a.ano}`} aria-label={`Fazer com relógio: ${v.nome} ${a.ano}`}>Fazer com relógio</Link>}
+                    {provaResolvida(v.nome, a.ano) && <Link href={`/resolucoes/${provaResolvida(v.nome, a.ano).id}`} aria-label={`Ver a resolução: ${v.nome} ${a.ano}, 1ª fase`}>Ver a resolução</Link>}
+                  </p>
                   <Feitas carta="ita" vest={v.nome} ano={a.ano} />
                 </li>
               ))}

@@ -10,10 +10,12 @@ import { contasValidas, juntarContas } from "@/data/contas";
 import { fichasValidas, juntarFichas } from "@/data/fichas";
 import { juntarRedacoes, redacoesValidas } from "@/data/redacao";
 import { diagnosticosValidos, juntarDiagnosticos } from "@/data/nivel";
+import { juntarRespostas, respostasValidas } from "@/data/provasresolvidas";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
 import { baixar as entregar } from "./baixar";
 import { LinkErros } from "./Erros";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
+import { ProvasFeitas } from "./ProvaResolvida";
 import { Resultados, useResultados } from "./Resultados";
 
 const nenhum = [];
@@ -96,6 +98,11 @@ export function MeuProgresso({ carta, base, materias, treinos, equacoes }) {
         <Treinos base={base} treinos={treinos} equacoes={equacoes} />
       </section>
 
+      {carta === "ita" && <section className="parte" aria-labelledby="t-provas">
+        <h2 id="t-provas">Provas resolvidas</h2>
+        <ProvasFeitas vazio={<p>Responda uma prova inteira no site e veja a nota por matéria. Comece pelo <Link href="/resolucoes/ita-2027">ITA 2027</Link>.</p>} />
+      </section>}
+
       <section className="parte" aria-labelledby="t-simulados">
         <h2 id="t-simulados">Simulados</h2>
         <Resultados carta={carta} vazio={<p>Faça uma prova com o relógio, confira o gabarito e anote quantas acertou.</p>} />
@@ -112,7 +119,7 @@ function Copia() {
   const [aviso, setAviso] = useState("");
 
   const baixar = () => {
-    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), desafio: desafiosValidos(lerGuardado("desafio")), fichas: fichasValidas(lerGuardado("fichas")), balanceadas: feitasValidas(lerGuardado("balanceadas")), diagnostico: diagnosticosValidos(lerGuardado("diagnostico")), ...planosDe(lerGuardado) };
+    const dados = { vistos: vistosValidos(vistos), resultados, erros: errosValidos(lerGuardado("erros")), estudo: estudosValidos(lerGuardado("estudo")), notas: notasValidas(lerGuardado("notas")), redacoes: redacoesValidas(lerGuardado("redacoes")), contas: contasValidas(lerGuardado("contas")), desafio: desafiosValidos(lerGuardado("desafio")), fichas: fichasValidas(lerGuardado("fichas")), balanceadas: feitasValidas(lerGuardado("balanceadas")), diagnostico: diagnosticosValidos(lerGuardado("diagnostico")), provas: respostasValidas(lerGuardado("provas")), ...planosDe(lerGuardado) };
     entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
@@ -136,6 +143,7 @@ function Copia() {
     gravar("fichas", juntarFichas(fichasValidas(lerGuardado("fichas")), copia.fichas));
     gravar("balanceadas", feitasValidas([...feitasValidas(lerGuardado("balanceadas")), ...copia.balanceadas]));
     gravar("diagnostico", juntarDiagnosticos(diagnosticosValidos(lerGuardado("diagnostico")), copia.diagnostico));
+    gravar("provas", juntarRespostas(respostasValidas(lerGuardado("provas")), copia.provas));
     const daqui = planosDe(lerGuardado);
     for (const [chave, plano] of Object.entries(copia.planos)) if (!daqui[chave]) gravar(chave, plano);
     setAviso(`Pronto: ${juntos.length} ${juntos.length === 1 ? "aula assistida" : "aulas assistidas"} neste aparelho, somando todas as cartas.`);

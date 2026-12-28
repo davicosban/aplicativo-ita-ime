@@ -28,7 +28,6 @@ export default function Inicio() {
             <Link href="/aulas" className="botao">Ver as aulas grátis</Link>
             <Link href="/resolucoes" className="botao secundario">Ver as resoluções</Link>
           </div>
-          <p className="nota">Resoluções de prova do ITA e do IME, em PDF e em vídeo.</p>
         </div>
       </section>
 
@@ -89,7 +88,7 @@ export default function Inicio() {
       <section className="parada" aria-labelledby="t-res">
         <div className="quadro">
         <h2 id="t-res">Resoluções de prova</h2>
-        <p>Escritas e em vídeo, publicadas só depois de conferidas.</p>
+        <p>Escritas passo a passo. Na prova inteira, você marca a alternativa e vê a sua nota.</p>
         <ul className="indice">
           <li><strong><Link href="/resolucoes/ita-2027">ITA 2027, 1ª fase: as 48 questões</Link></strong><span>publicada</span></li>
           {resolucoes.map((r) => (
@@ -99,7 +98,7 @@ export default function Inicio() {
             </li>
           ))}
         </ul>
-        <Link href="/resolucoes" className="botao">Ver as resoluções</Link>
+        <p className="acoes"><Link href="/resolucoes/ita-2027" className="botao">Responder o ITA 2027</Link><Link href="/resolucoes" className="botao secundario">Todas as resoluções</Link></p>
         </div>
       </section>
     </div>

@@ -8,6 +8,7 @@ import { estudosValidos } from "./estudo";
 import { notasValidas } from "./notas";
 import { diagnosticosValidos } from "./nivel";
 import { nomes } from "./nomes";
+import { respostasValidas } from "./provasresolvidas";
 import { redacoesValidas } from "./redacao";
 import { valido as planoValido } from "./plano";
 
@@ -36,7 +37,7 @@ export function abrirCopia(texto) {
     return null;
   }
   if (c?.site !== "cartas-de-estudo" || typeof c.dados !== "object" || !c.dados) return null;
-  return { vistos: vistosValidos(c.dados.vistos), resultados: conferidos(c.dados.resultados), erros: errosValidos(c.dados.erros), estudo: estudosValidos(c.dados.estudo), notas: notasValidas(c.dados.notas), redacoes: redacoesValidas(c.dados.redacoes), contas: contasValidas(c.dados.contas), desafio: desafiosValidos(c.dados.desafio), fichas: fichasValidas(c.dados.fichas), balanceadas: feitasValidas(c.dados.balanceadas), diagnostico: diagnosticosValidos(c.dados.diagnostico), planos: planosDe((k) => c.dados[k]) };
+  return { vistos: vistosValidos(c.dados.vistos), resultados: conferidos(c.dados.resultados), erros: errosValidos(c.dados.erros), estudo: estudosValidos(c.dados.estudo), notas: notasValidas(c.dados.notas), redacoes: redacoesValidas(c.dados.redacoes), contas: contasValidas(c.dados.contas), desafio: desafiosValidos(c.dados.desafio), fichas: fichasValidas(c.dados.fichas), balanceadas: feitasValidas(c.dados.balanceadas), diagnostico: diagnosticosValidos(c.dados.diagnostico), provas: respostasValidas(c.dados.provas), planos: planosDe((k) => c.dados[k]) };
 }
 
 export const juntar = (a, b) => conferidos([...new Map([...a, ...b].map((r) => [`${r.carta}|${r.dia}`, r])).values()]);

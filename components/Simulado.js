@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cartaoValido, corrigir } from "@/data/cartao";
+import { provaResolvida } from "@/data/provasresolvidas";
 import { simulados } from "@/data/simulados";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 import { AbrirCartao, Cartao, Conferir, Correcao } from "./Cartao";
@@ -54,6 +55,7 @@ export function Simulado({ carta = "ita" }) {
   const edicao = anos.find((a) => a.ano === (atual?.ano ?? ano)) ?? anos[0];
   const prova = edicao.provas.find((p) => p.id === (atual?.id ?? id)) ?? edicao.provas[0];
 
+  const resolvida = carta === "ita" ? provaResolvida(escolhido, edicao.ano, prova.id) : undefined;
   const gabaritos = edicao.gabaritos.filter((g) => !g.de || g.de === prova.id);
 
   if (!atual)
@@ -134,6 +136,7 @@ export function Simulado({ carta = "ita" }) {
       {acabou && (
         <ul>
           {!gabaritos.length && <li><a href={pagina} target="_blank" rel="noopener">Procurar o gabarito na página oficial</a></li>}
+          {resolvida && <li><Link href={`/resolucoes/${resolvida.id}`}>Ver a resolução de cada questão</Link></li>}
           {gabaritos.map((g) => (
             <li key={g.arquivo}><a href={g.arquivo} target="_blank" rel="noopener">{g.nome}</a></li>
           ))}
@@ -144,7 +147,7 @@ export function Simulado({ carta = "ita" }) {
         : cartao
           ? (
             <>
-              <Conferir cartao={cartao} aoCorrigir={(g) => anotar(corrigir(cartao, [...g]).acertos, cartao.n, { gabarito: g })} />
+              <Conferir cartao={cartao} oficial={resolvida?.gabarito.replaceAll("*", "X")} aoCorrigir={(g) => anotar(corrigir(cartao, [...g]).acertos, cartao.n, { gabarito: g })} />
               <details className="nota"><summary>Anotar só o total</summary><Anotar aoAnotar={anotar} /></details>
             </>
           )
@@ -172,7 +175,7 @@ export function Simulado({ carta = "ita" }) {
           {acabou ? "Novo simulado" : "Desistir"}
         </button>
       </div>
-      {!acabou && (cartao ? <Cartao cartao={cartao} marcar={marcar} /> : <AbrirCartao aoAbrir={(c) => salvar({ ...atual, cartao: c })} />)}
+      {!acabou && (cartao ? <Cartao cartao={cartao} marcar={marcar} /> : <AbrirCartao questoes={resolvida?.gabarito.length} aoAbrir={(c) => salvar({ ...atual, cartao: c })} />)}
     </div>
   );
 }

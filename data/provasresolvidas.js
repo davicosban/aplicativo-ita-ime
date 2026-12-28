@@ -1,0 +1,25 @@
+// Provas inteiras resolvidas no site, e as respostas que a pessoa marcou nelas. Arquivo leve: vai para o navegador.
+// gabarito: uma letra por questão, "*" para a anulada. A página confere com as resoluções na montagem do site.
+// prova: o id da prova em provas.js. partes: [matéria, nome, primeira questão, última].
+export const provasResolvidas = [
+  { id: "ita-2027", nome: "ITA 2027, 1ª fase", vest: "ITA", ano: 2027, prova: "fase1", gabarito: "EDCACCBDDEBBADEBCACDBBACA*CADCCBEBBCDBCDCBCDACBC", partes: [["matematica", "Matemática", 1, 12], ["fisica", "Física", 13, 24], ["quimica", "Química", 25, 36], ["ingles", "Inglês", 37, 48]] },
+];
+
+export const provaResolvida = (vest, ano, prova) => provasResolvidas.find((p) => p.vest === vest && p.ano === ano && (!prova || p.prova === prova));
+
+// { "ita-2027": { 5: "C" } }. Fica no navegador e pode ter sido mexido: confere antes de usar.
+export const respostasValidas = (tudo) => {
+  if (!tudo || typeof tudo !== "object") return {};
+  const boas = provasResolvidas.map(({ id, gabarito }) => {
+    const r = Object.hasOwn(tudo, id) && tudo[id] && typeof tudo[id] === "object" ? tudo[id] : {};
+    return [id, Object.fromEntries(Object.entries(r).filter(([n, l]) => /^[1-9]\d{0,2}$/.test(n) && n <= gabarito.length && /^[A-E]$/.test(l)))];
+  });
+  return Object.fromEntries(boas.filter(([, r]) => Object.keys(r).length));
+};
+// soma os dois aparelhos; na mesma questão, vale a resposta deste
+export const juntarRespostas = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, { ...b[id], ...a[id] }]));
+
+export const placar = ({ gabarito }, respostas = {}, de = 1, ate = gabarito.length) => {
+  const feitas = Object.entries(respostas).filter(([n]) => +n >= de && +n <= ate && gabarito[n - 1] !== "*");
+  return { feitas: feitas.length, acertos: feitas.filter(([n, l]) => gabarito[n - 1] === l).length };
+};

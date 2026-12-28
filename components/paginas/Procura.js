@@ -13,7 +13,10 @@ import { areasIngles, areasPortugues } from "@/data/problemaslinguas";
 import { areasQuimica } from "@/data/problemasquimica";
 import { temRedacao } from "@/data/redacao";
 import { temConicas } from "@/data/conicas";
+import { ita2027 } from "@/data/ita2027";
 import { temTempo } from "@/data/tempo";
+
+const provasDaBusca = [{ id: "ita-2027", nome: "ITA 2027", questoes: ita2027 }];
 
 export function Procura({ carta }) {
   const { base, auloes, materias } = carta;
@@ -39,6 +42,10 @@ export function Procura({ carta }) {
       aulas: [],
       extra: true,
     }))),
+    ...(carta.id === "ita" ? provasDaBusca.flatMap(({ id, nome: prova, questoes }) => [
+      { href: `/resolucoes/${id}`, titulo: `Prova resolvida: ${prova}`, materia: "", aulas: [], extra: true },
+      ...questoes.flatMap((g) => g.questoes.map((q) => ({ href: `/resolucoes/${id}#q${q.n}`, titulo: `Questão ${q.n} do ${prova}: ${q.assunto}`, materia: materias.find((m) => m.slug === g.materia).nome, aulas: [], extra: true }))),
+    ]) : []),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
     ...simulacoesDe(carta).flatMap((s) => s.novas.map((e) => ({ href: `${base}/aulas/simulacoes/${s.materia.slug}#${e.id}`, titulo: `Simulação: ${e.nome}`, materia: s.materia.nome, aulas: [], extra: true }))),
     { href: `${base}/aulas/simulacoes`, titulo: "Simulações de todas as matérias", materia: "", aulas: [], extra: true },

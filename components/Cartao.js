@@ -3,8 +3,8 @@ import Link from "next/link";
 import { memo, useState } from "react";
 import { corrigir, lerGabarito, letras, maximo } from "@/data/cartao";
 
-export function AbrirCartao({ aoAbrir }) {
-  const [n, setN] = useState("");
+export function AbrirCartao({ aoAbrir, questoes = "" }) {
+  const [n, setN] = useState(String(questoes));
   const [inicio, setInicio] = useState("1");
   return (
     <details className="nota">
@@ -44,10 +44,17 @@ export const Cartao = memo(function Cartao({ cartao, marcar }) {
   );
 });
 
-export function Conferir({ cartao, aoCorrigir }) {
+// oficial: o gabarito que o site já tem, quando a prova está resolvida aqui
+export function Conferir({ cartao, oficial, aoCorrigir }) {
   const [texto, setTexto] = useState("");
   const { letras: lidas, estranho } = lerGabarito(texto);
   const pronto = !estranho && lidas.length === cartao.n;
+  if (oficial?.length === cartao.n && cartao.inicio === 1) return (
+    <div className="gabarito">
+      <p>O site já tem o gabarito oficial desta prova. Questão anulada conta como acerto.</p>
+      <button type="button" className="botao" onClick={() => aoCorrigir(oficial)}>Corrigir</button>
+    </div>
+  );
   return (
     <form className="gabarito" onSubmit={(e) => {
       e.preventDefault();

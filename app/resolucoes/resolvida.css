@@ -5,6 +5,7 @@
 .resolvida .alternativas { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; counter-reset: letra; }
 .resolvida .alternativas li { display: flex; align-items: center; gap: .6rem; counter-increment: letra; }
 .resolvida .alternativas li::before { content: "(" counter(letra, upper-alpha) ")"; font-weight: 700; }
+.prova-resolvida .alternativas li::before { content: none; }
 .resolvida section .passo { overflow-x: auto; overflow-y: hidden; padding: .35rem 0; font-size: 1.2rem; }
 .resolvida section .resposta-final { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 1.1rem 1.3rem; border: 2px solid var(--tinta); font-size: 1.35rem; }
 .resolvida .acoes { margin-top: 2.5rem; }
@@ -61,8 +62,7 @@
 .questoes .itens[data-tipo="simples"] > li { display: block; }
 .questoes .itens[data-tipo="simples"] > li::before { content: none; }
 .resolvida .alternativas.longas { display: grid; gap: .6rem; line-height: 1.55; }
-.resolvida .alternativas.longas li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; }
-.resolvida .alternativas.longas li:has(.formula) { align-items: center; }
+.resolvida .alternativas.longas li { display: grid; }
 .questoes details { margin-top: 1.25rem; }
 .questoes summary { display: inline-block; min-height: 2.75rem; padding: .6rem 1.1rem; border: 2px solid var(--tinta); font-weight: 700; cursor: pointer; }
 .questoes summary:hover { border-color: var(--estrada); color: var(--estrada); }
@@ -73,8 +73,31 @@
 .resolvida .vereditos dd { margin: 0; }
 .resolvida .solucao .letra { margin-top: 1.25rem; font-size: 1.35rem; font-weight: 700; }
 .solucao .letra b { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: .25rem; background: var(--tinta); color: var(--folha); }
+.prova-resolvida .alternativas { gap: .6rem; }
+.prova-resolvida .alternativas :is(button, li:not(:has(button))) { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .45rem .9rem; border: 1px solid var(--borda); background: none; color: inherit; font: inherit; text-align: left; }
+.prova-resolvida .alternativas button { cursor: pointer; }
+.prova-resolvida .alternativas button > span { min-width: 0; }
+.prova-resolvida .alternativas button:not(:disabled):hover { border-color: var(--estrada); }
+.prova-resolvida .alternativas button[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.prova-resolvida .alternativas button:disabled { cursor: default; }
+.prova-resolvida .alternativas button[data-certa] { background: var(--tinta); color: var(--folha); }
+.prova-resolvida .alternativas button[data-errada] { border-color: var(--estrada); box-shadow: inset 0 0 0 1px var(--estrada); }
+.prova-resolvida .alternativas button[data-errada] > span { text-decoration: line-through; text-decoration-color: var(--estrada); }
+.conferir:focus { outline: 0; }
+.resolvida .conferir p { margin-top: .9rem; }
+.resolvida .responder .acoes { margin-top: .75rem; }
+.responder .visto { margin: 0; }
+.placar { margin-top: 1.5rem; }
+.placar > p[role="status"] { max-width: 46rem; line-height: 1.65; }
+.placar > .acoes { margin-top: 1.5rem; }
+.numeros > div > p { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.numeros a[data-r="certa"] { background: var(--tinta); color: var(--folha); }
+.numeros a[data-r="errada"] { border: 2px solid var(--estrada); color: var(--estrada); text-decoration: line-through; }
+.prova-resolvida:has([data-so-erradas]) .questoes > li:not(:has([data-r="errada"])), .prova-resolvida:has([data-so-erradas]) > section:not(:has([data-r="errada"])) { display: none; }
+.resolvida .solucao .depois { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
+.depois a { padding: .45rem 0; }
 @media print {
-  .numeros, .abas-resolucoes, .questoes summary, .questoes .visto { display: none; }
+  .placar, .abas-resolucoes, .questoes summary, .questoes .depois, .responder .acoes { display: none; }
   .questoes details::details-content { content-visibility: visible; block-size: auto; }
 }
 @media (max-width: 340px) { .prova-resolvida .alternativas .formula { font-size: .92em; } }

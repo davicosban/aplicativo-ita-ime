@@ -32,12 +32,14 @@ export function Erros({ carta, base, materias }) {
   const [origem, setOrigem] = useState("");
   const campo = useRef(null);
   const recado = useRef(null);
-  // vindo da correção do simulado, a origem chega preenchida
+  // vindo da correção do simulado ou de uma prova resolvida, os campos chegam preenchidos
   useEffect(() => {
-    const de = new URLSearchParams(location.search).get("origem");
+    const busca = new URLSearchParams(location.search), de = busca.get("origem");
     if (!de) return;
+    const m = materias.find((x) => x.slug === busca.get("materia"));
+    if (m) { setMateria(m.slug); setTopico(busca.get("topico") ?? ""); }
     setOrigem(de.slice(0, limite.origem));
-  }, []);
+  }, [materias]);
   // a página pode ficar aberta de um dia para o outro
   useEffect(() => {
     const ver = () => setAgora(Date.now());

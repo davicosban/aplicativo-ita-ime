@@ -69,6 +69,7 @@
 .cena[data-cena="caderno"] { background: linear-gradient(90deg, var(--folha) 45%, transparent 75%), repeating-linear-gradient(transparent 0 calc(2.4rem - 1px), color-mix(in srgb, var(--grade) 30%, transparent) calc(2.4rem - 1px) 2.4rem), var(--folha); border-bottom: 2px solid var(--borda); }
 [data-cena="caderno"] .cena-desenho { display: grid; gap: .3rem; justify-items: end; font: 700 min(3rem, 4.6cqw) / 1.6 var(--titulo, var(--fonte)); }
 [data-cena="caderno"] s { color: var(--suave); text-decoration-color: var(--estrada); text-decoration-thickness: .12em; }
+[data-cena="caderno"] .cena-desenho span { white-space: nowrap; }
 [data-cena="caderno"] b { margin-left: .3em; color: var(--estrada); }
 
 /* linha do tempo */
