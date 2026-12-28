@@ -27,7 +27,9 @@ function procurar(indice, palavras, serve) {
     .filter((t) => t.doTopico || t.batem.length)
     .sort((a, b) => b.doTopico - a.doTopico);
 }
-const exato = (t, p) => t.includes(p);
+// siglas e outro jeito de escrever: valem a palavra inteira ou o nome por extenso
+const siglas = { otica: "optica", pa: "progressao aritmetica", pg: "progressao geometrica", mhs: "harmonico", mcu: "circular", mru: "cinematica", mruv: "cinematica" };
+const exato = (t, p) => (Object.hasOwn(siglas, p) ? t.includes(siglas[p]) || t.split(/[^a-z0-9]+/).includes(p) : t.includes(p));
 const quase = (t, p) => t.includes(p) || (p.length > 4 && t.split(/[^a-z0-9]+/).some((q) => q.length > 3 && parecidas(p, q)));
 
 export function Busca({ indice }) {
