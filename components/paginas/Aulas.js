@@ -31,7 +31,7 @@ export function Aulas({ carta, children }) {
       ["Português", "/treino-de-portugues"],
       ["Inglês", "/treino-de-ingles"],
       ["Balanceamento", "/balanceamento"],
-      temRedacao(carta) && ["Treino de redação", "/treino-de-redacao"],
+      temRedacao(carta) && ["Redação", "/treino-de-redacao"],
     ]],
     ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
   ];
