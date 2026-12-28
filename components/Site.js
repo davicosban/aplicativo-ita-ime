@@ -84,7 +84,7 @@ export function Site({ children }) {
       if (!atual || !e.isTrusted || e.target.closest("a, button, summary, input, select")) return;
       const { clientX, clientY, ctrlKey, metaKey, shiftKey } = e;
       const t = atual;
-      t.skipTransition();
+      t.ready.then(() => t.skipTransition(), () => {}); // antes de estar pronta, o React registraria a interrupção como erro
       t.finished.finally(() => requestAnimationFrame(() => document.elementFromPoint(clientX, clientY)?.dispatchEvent(
         new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX, clientY, ctrlKey, metaKey, shiftKey }))));
     };
