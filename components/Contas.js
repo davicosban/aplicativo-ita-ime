@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areas } from "@/data/problemas";
+import { areasMatematica } from "@/data/problemasmatematica";
+import { areasQuimica } from "@/data/problemasquimica";
 import { acertou, assuntos, contasValidas, escrever, lerResposta, melhor, quantas, rodada } from "@/data/contas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
@@ -36,12 +38,14 @@ const Marca = ({ certa }) => (
 // "preparo; equação base = conta" vira linhas, e a resposta fecha a última
 function Como({ q }) {
   const partes = q.como.split("; ");
-  return <ul className="conta-como">{partes.map((t, i) => <li key={t}><Conta t={i < partes.length - 1 ? t : `${t} = ${escrever(q.r)} ${q.u}`} /></li>)}</ul>;
+  return <ul className="conta-como">{partes.map((t, i) => <li key={t}><Conta t={i < partes.length - 1 || t.endsWith(` = ${escrever(q.r)}`) ? t : `${t} = ${escrever(q.r)} ${q.u}`} /></li>)}</ul>;
 }
 
 const treinos = {
   contas: { lista: assuntos, prefixo: "", um: "Conta", varios: "contas" },
   fisica: { lista: areas, prefixo: "f-", um: "Problema", varios: "problemas" },
+  matematica: { lista: areasMatematica, prefixo: "m-", um: "Problema", varios: "problemas" },
+  quimica: { lista: areasQuimica, prefixo: "q-", um: "Problema", varios: "problemas" },
 };
 
 export function Contas({ tipo = "contas" }) {
@@ -150,7 +154,7 @@ export function Contas({ tipo = "contas" }) {
   }
 
   const q = errada ? errada.q : vez.perguntas[n];
-  const [conta, pergunta] = q.u ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
+  const [conta, pergunta] = q.como ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
@@ -160,7 +164,7 @@ export function Contas({ tipo = "contas" }) {
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}
         </ol>
       </div>
-      <p className="conta" data-frase={q.u ? "" : undefined} id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
+      <p className="conta" data-frase={q.como ? "" : undefined} id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
       {errada ? (
         <div className="conta-errada">
           <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={escrever(q.r)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>

@@ -2,9 +2,9 @@
 // p: enunciado; u: unidade da resposta; r: [numerador, denominador]; como: preparo; equação base = conta = resposta (^{n} é expoente e a/b com números vira fração).
 import { fr, inteiro, um } from "./contas";
 
-const q = (p, r, u, como) => ({ p, r, u, como });
-const de = (gera) => (s) => um(gera, s)(s);
-const v = (n) => String(n).replace(".", ",");
+export const q = (p, r, u, como) => ({ p, r, u, como });
+export const de = (gera) => (s) => um(gera, s)(s);
+export const v = (n) => String(n).replace(".", ",");
 
 export const areas = [
   { id: "cinematica", nome: "Cinemática", gera: de([
@@ -53,7 +53,7 @@ export const areas = [
     (s) => { const t = inteiro(1, 8, s); return q(`Uma pessoa grita e ouve o eco ${t} s depois. O som anda a 340 m/s. A que distância está a parede?`, fr(170 * t), "m", `v = 2 · d ÷ t; d = v · t ÷ 2 = 340 · ${t} ÷ 2`); },
     (s) => { const [f, p] = um([[10, 15], [10, 30], [20, 30], [12, 20], [6, 10], [20, 60], [10, 20], [12, 30], [15, 40], [15, 60]], s); return q(`Um objeto está a ${p} cm de uma lente convergente de distância focal ${f} cm. A que distância da lente se forma a imagem?`, fr(f * p, p - f), "cm", `1 ÷ f = 1 ÷ p + 1 ÷ p'; p' = f · p ÷ (p − f) = ${f} · ${p} ÷ (${p} − ${f})`); },
     (s) => { const R = inteiro(3, 40, s) * 2; return q(`Um espelho esférico côncavo tem raio de curvatura de ${R} cm. Qual é a distância focal?`, fr(R / 2), "cm", `f = R ÷ 2 = ${R} ÷ 2`); },
-    (s) => { const a = um([20, 30, 36, 40, 45, 60, 72, 90, 120], s), n = 360 / a; return q(`Dois espelhos planos formam um ângulo de ${a}°. Quantas imagens aparecem de um objeto que está no plano bissetor?`, fr(n - 1), "imagens", `N = 360° ÷ α − 1 = 360 ÷ ${a} − 1`); },
+    (s) => { const a = um([20, 30, 36, 40, 45, 60, 72, 90, 120], s), n = 360 / a; return q(`Dois espelhos planos formam um ângulo de ${a}°. Quantas imagens aparecem de um objeto que está no plano bissetor?`, fr(n - 1), "", `N = 360° ÷ α − 1 = 360 ÷ ${a} − 1`); },
     (s) => { const n = inteiro(2, 6, s), L = inteiro(1, 12, s) * n; return q(`Uma corda de ${L} m, presa nas pontas, vibra no ${n}º harmônico. Qual é o comprimento de onda?`, fr(2 * L, n), "m", `L = n · λ ÷ 2; λ = 2 · L ÷ n = 2 · ${L} ÷ ${n}`); },
   ]) },
 ];
