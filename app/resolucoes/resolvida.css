@@ -10,3 +10,32 @@
 .resolvida .acoes { margin-top: 2.5rem; }
 .resolvida .junto { white-space: nowrap; }
 .cena:has(+ .resolvida) .cena-desenho .formula { display: inline-block; padding-block: .25em; }
+.resolvida .itens { display: grid; gap: .5rem; margin: .9rem 0 0; padding: 0; list-style: none; counter-reset: item; font-size: 1.1rem; line-height: 1.7; }
+.resolvida .itens li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); counter-increment: item; }
+.resolvida .itens li > * { grid-column: 2; }
+.resolvida .itens li::before { content: counter(item, lower-alpha) ")"; font-weight: 700; }
+.resolvida dl.resposta-final { display: grid; gap: .9rem; margin: 1rem 0; padding: 1.1rem 1.3rem; border: 2px solid var(--tinta); font-size: 1.1rem; line-height: 1.7; }
+.resolvida dl.resposta-final > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .1rem 1rem; }
+.resolvida dl.resposta-final dt:only-child { grid-column: 1 / -1; font-size: 1.25rem; }
+.resolvida dl.resposta-final dd { margin: 0; }
+@media (max-width: 600px) { .resolvida dl.resposta-final > div { grid-template-columns: minmax(0, 1fr); } }
+.desenho { max-width: 36rem; margin: 1.1rem 0; }
+.desenho > svg { display: block; width: 100%; height: auto; overflow: visible; font: 600 15px var(--fonte); }
+.desenho path { fill: none; stroke: currentColor; stroke-width: 2; }
+.desenho text { fill: currentColor; }
+.desenho circle { fill: var(--estrada); }
+.desenho .fonte { fill: currentColor; }
+.desenho .eixo { stroke: var(--suave); stroke-width: 1.5; }
+.desenho .guia { stroke: var(--suave); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.desenho .curva { stroke-width: 4; }
+.desenho .reta-a { stroke-dasharray: 9 6; }
+.desenho :is(.reta-b, .seta) { stroke: var(--estrada); stroke-width: 3; }
+.desenho .reta-c { stroke-width: 3; stroke-dasharray: 2 6; }
+.desenho .parede { stroke-width: 7; }
+.desenho figcaption ul { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.desenho figcaption li { display: flex; align-items: center; gap: .5rem; }
+.desenho sub, .desenho sup { line-height: 0; }
+.desenho figcaption strong { display: block; }
+.tres-desenhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.5rem; margin: 1.1rem 0; }
+.tres-desenhos .desenho { width: 100%; max-width: 15rem; margin: 0 auto; text-align: center; }
+@media (max-width: 600px) { .desenho > .largo { font-size: 19px; } }
