@@ -1,6 +1,6 @@
 import { resposta } from "@/data/contas";
 
-const falar = (t) => t.replace(/log_\{(\d+)\} (\([^)]+\)|\d+)/g, "log de $2 na base $1").replace(/\^\{([^}]+)\}/g, " elevado a $1 ")
+const falar = (t) => t.replace(/log_\{([^}]+)\} (\([^)]+\)|\S+)/g, "log de $2 na base $1").replace(/\^\{([^}]+)\}/g, " elevado a $1 ")
   .replace(/_\{([^}]+)\}/g, " $1").replace(/_{3}/g, " espaço em branco ").replace(/√/g, "raiz de ").replace(/∛/g, "raiz cúbica de ").replace(/(?<=[a-zA-Z])\//g, " por ").replace(/\//g, " sobre ").replace(/−/g, "menos ").replace(/×|·/g, "vezes").replace(/÷/g, "dividido por").replace(/\s+/g, " ");
 
 // "3/4", "x^{2}" e "log_{2}" com cara de matemática; o leitor de tela ouve a versão por extenso

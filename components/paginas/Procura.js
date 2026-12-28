@@ -38,6 +38,7 @@ export function Procura({ carta }) {
       extra: true,
     }))),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
+    { href: `${base}/aulas/formulas/graficos`, titulo: "Gráficos de funções: parábola, reta, módulo, exponencial, logaritmo e seno", materia: "Matemática", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/unidades`, titulo: "Unidades e constantes: conversor, constantes e prefixos", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/fichas`, titulo: "Fichas de memória com revisão espaçada", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/desafio-do-dia`, titulo: "Desafio do dia: dez problemas misturados, iguais para todos", materia: "Treino", aulas: [], extra: true },

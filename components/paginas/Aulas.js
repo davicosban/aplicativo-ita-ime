@@ -35,7 +35,7 @@ export function Aulas({ carta, children }) {
       ["Balanceamento", "/balanceamento"],
       temRedacao(carta) && ["Redação", "/treino-de-redacao"],
     ]],
-    ["Consultar", [["Fórmulas", "/formulas"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
+    ["Consultar", [["Fórmulas", "/formulas"], ["Gráficos de funções", "/formulas/graficos"], ["Tabela periódica", "/formulas/tabela-periodica"], ["Unidades e constantes", "/formulas/unidades"], temTempo(carta) && ["Linha do tempo", "/linha-do-tempo"]]],
   ];
 
   return (
