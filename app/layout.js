@@ -33,11 +33,16 @@ export const metadata = {
 // ali ela fica desligada e "data-leve" faz o deslize com CSS comum
 const temaInicial = `try{var t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=/^(claro|escuro)$/.test(t)?t:(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro");document.documentElement.dataset.abertura="";if(/^Apple/.test(navigator.vendor)){document.startViewTransition=undefined;document.documentElement.dataset.leve=""}`;
 
+// Página guardada pelo navegador de antes de uma publicação pede arquivos que não existem mais e abriria sem estilo:
+// busca a versão nova e recarrega. Uma vez só: se já é uma recarga, não insiste.
+const versaoVelha = `(function(){var foi;function refaz(){var n=performance.getEntriesByType("navigation")[0];if(foi||!navigator.onLine||n&&n.type==="reload")return;foi=1;fetch(location.href,{cache:"reload"}).then(function(r){if(r.ok)location.reload()}).catch(function(){})}addEventListener("error",function(e){var t=e.target;if(document.readyState!=="complete"&&t&&t.matches&&t.matches('link[rel="stylesheet"],script[src]'))refaz()},true);addEventListener("load",function(){document.querySelectorAll('link[rel="stylesheet"]').forEach(function(l){if(!l.sheet)refaz()})})})()`;
+
 export default function Layout({ children }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
+        <script dangerouslySetInnerHTML={{ __html: versaoVelha }} />
       </head>
       <body>
         <Site>{children}</Site>
