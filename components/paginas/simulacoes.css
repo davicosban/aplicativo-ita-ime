@@ -1,0 +1,78 @@
+/* simulações por matéria. Três cores com o mesmo papel em todas: a azul, b laranja, c verde */
+.ens { --cor-a: #0a5fc2; --cor-b: #c23a08; --cor-c: #1d7038; }
+:root[data-tema="escuro"] .ens { --cor-a: #6db8ff; --cor-b: #ff9a5a; --cor-c: #7fd694; }
+.ens svg { cursor: default; }
+.ens svg path { fill: none; }
+.ens svg text { fill: var(--suave); font: 600 30px var(--fonte); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--folha); stroke-width: 8px; stroke-linejoin: round; }
+.ens .ens-a { fill: var(--cor-a); } .ens .ens-b { fill: var(--cor-b); } .ens .ens-c { fill: var(--cor-c); }
+.ens .ens-nome-a, .ens svg .ens-nome-a { fill: var(--cor-a); color: var(--cor-a); font-weight: 700; }
+.ens .ens-nome-b, .ens svg .ens-nome-b { fill: var(--cor-b); color: var(--cor-b); font-weight: 700; }
+.ens .ens-nome-c, .ens svg .ens-nome-c { fill: var(--cor-c); color: var(--cor-c); font-weight: 700; }
+.ens .opt-eixo { stroke: var(--suave); stroke-width: 3; }
+.ens .graf-lei output { min-height: 1.3em; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.ens.equil .graf-lei output { min-height: 2.6em; }
+.ens .graf-lado > p { margin: 0; }
+.ens .graf-lado .acoes { gap: .5rem; }
+.ens .graf-lado .botao { min-width: 0; padding-inline: 1rem; }
+.ens .graf-lado .graf-tipos legend { font-size: 1rem; }
+.ens .ens-esperado { stroke: var(--tinta); stroke-width: 6; }
+.ens .ens-chao { fill: color-mix(in srgb, var(--tinta) 12%, transparent); stroke: var(--suave); stroke-width: 4; stroke-linejoin: round; }
+.ens .ens-arco { stroke: var(--suave); stroke-width: 4; }
+.ens .ens-bloco { fill: var(--folha); stroke: var(--tinta); stroke-width: 5; }
+.ens .ens-forca path { stroke-width: 11; }
+.ens .ens-forca.ens-a path { stroke: var(--cor-a); } .ens .ens-forca.ens-b path { stroke: var(--cor-b); } .ens .ens-forca.ens-c path { stroke: var(--cor-c); }
+.ens svg .ens-forca .opt-ponta { stroke: none; }
+.ens svg .ens-forca.ens-a .opt-ponta { fill: var(--cor-a); } .ens svg .ens-forca.ens-b .opt-ponta { fill: var(--cor-b); } .ens svg .ens-forca.ens-c .opt-ponta { fill: var(--cor-c); }
+.ens .ens-gas { fill: var(--cor-b); }
+.ens .ens-parede { stroke: var(--tinta); stroke-width: 7; stroke-linejoin: round; }
+.ens .ens-embolo { stroke: var(--suave); stroke-width: 16; }
+.ens .ens-linha-a { stroke: var(--cor-a); stroke-width: 9; } .ens .ens-linha-b { stroke: var(--cor-b); stroke-width: 9; }
+.ens .ens-terra { fill: color-mix(in srgb, var(--cor-b) 14%, var(--folha)); stroke: var(--tinta); stroke-width: 4; }
+.ens svg .ens-noite { fill: color-mix(in srgb, var(--cor-a) 34%, var(--folha)); }
+.ens .ens-luz { stroke: var(--cor-b); stroke-width: 5; }
+.ens .ens-polo { stroke: var(--tinta); stroke-width: 4; }
+.ens .ens-equador { stroke: var(--suave); stroke-width: 3; }
+.ens .ens-circulo { fill-opacity: .16; stroke-width: 5; }
+.ens .ens-circulo.ens-a { stroke: var(--cor-a); } .ens .ens-circulo.ens-b { stroke: var(--cor-b); } .ens .ens-circulo.ens-c { stroke: var(--cor-c); }
+.ens .ens-agora { stroke: var(--tinta); stroke-width: 6; }
+.ens .ens-corte { stroke: var(--cor-a); stroke-width: 6; }
+.ens .ens-faixa { stroke: var(--cor-b); stroke-width: 26; stroke-linecap: round; }
+.ens .ens-incerto { stroke: var(--cor-b); stroke-width: 12; stroke-dasharray: 18 12; }
+.ens .ens-trilha { opacity: .28; }
+.ens .ens-trilha[data-viva] { opacity: 1; }
+.ens .ens-largo label { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.ens-agora-lista dd { text-align: right; }
+.ens-fatos h3 { font-size: 1.1rem; }
+.ens-fatos p { margin: .25rem 0 0; }
+.ens-premissas { margin: 0; padding-left: 1.4rem; font-size: 1.2rem; line-height: 1.6; min-height: 4.8em; }
+.ens-notas { display: grid; gap: 1.25rem; }
+.ens-notas fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ens-notas legend { padding: 0; font-weight: 700; }
+.ens-notas [data-longe] legend::after { content: " · longe"; color: var(--cor-b); }
+.ens-notas label { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: .75rem; }
+.ens-notas b { text-align: right; font-variant-numeric: tabular-nums; }
+.graf .ens-notas .ens-regua-a { accent-color: var(--cor-a); } .graf .ens-notas .ens-regua-b { accent-color: var(--cor-b); }
+.ens-motivo { min-height: 5rem; }
+/* as de língua: a frase é o desenho */
+.ens-palco { grid-column: 1 / -1; display: grid; gap: 1.25rem; align-content: center; padding: clamp(1.25rem, 4vw, 2.5rem); border: 2px solid var(--borda); }
+.ens-frase { min-height: 1.3em; font: 750 clamp(1.5rem, 5vw, 2.75rem)/1.3 var(--titulo, var(--fonte)); overflow-wrap: anywhere; }
+.ens-frase > span { display: block; }
+.ens-frase small { color: var(--suave); font: 500 1.1rem var(--fonte); }
+.ens-frase mark { background: none; color: var(--cor-b); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+.ens-soma { display: flex; flex-wrap: wrap; align-items: start; gap: .5rem 1.25rem; margin: 0; font-size: 1.5rem; font-weight: 700; }
+.ens-soma span { display: grid; }
+.ens-soma small { color: var(--suave); font-size: 1rem; font-weight: 500; }
+.ens-texto > .graf-lado { grid-column: 1 / -1; max-width: 46rem; }
+.ens-verso { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 0; margin: 0; max-width: none; }
+.ens-palavra { display: inline-flex; align-items: end; gap: .15rem; }
+.ens-silaba { display: grid; justify-items: center; font: 700 clamp(1.4rem, 4.4vw, 2.25rem)/1.2 var(--titulo, var(--fonte)); min-height: 2.75rem; align-content: end; }
+.ens-silaba small { color: var(--suave); font: 600 1rem var(--fonte); font-variant-numeric: tabular-nums; }
+.ens-silaba[data-tonica] { color: var(--cor-b); }
+.ens-silaba[data-tonica] > span { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+.ens-silaba[data-fora] { color: var(--suave); }
+.ens-junta { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 2px solid var(--borda); background: none; color: var(--cor-a); font: 700 1.5rem/1 var(--fonte); cursor: pointer; }
+.ens-junta[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
+.ens-espaco { width: .6rem; }
+.ens .ens-escolher { grid-column: 1 / -1; max-width: 30rem; }
+.ens-palco .sim-nota { padding: 0; }
+@media (max-width: 600px) { .ens-frase { min-height: 2.6em; } .ens svg text { font-size: 42px; } .ens-texto svg text { font-size: 48px; } }

@@ -1,3 +1,4 @@
+import { simulacoesDe } from "@/data/ensaios";
 import { Cena } from "@/components/Cena";
 import { Busca } from "@/components/Busca";
 import { baralhosDe } from "@/data/baralhos";
@@ -39,6 +40,8 @@ export function Procura({ carta }) {
       extra: true,
     }))),
     { href: `${base}/aulas/formulas/tabela-periodica`, titulo: "Tabela periódica: massas, eletronegatividade e famílias dos elementos", materia: "Química", aulas: [], extra: true },
+    ...simulacoesDe(carta).flatMap((s) => s.novas.map((e) => ({ href: `${base}/aulas/simulacoes/${s.materia.slug}#${e.id}`, titulo: `Simulação: ${e.nome}`, materia: s.materia.nome, aulas: [], extra: true }))),
+    { href: `${base}/aulas/simulacoes`, titulo: "Simulações de todas as matérias", materia: "", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#lancamento`, titulo: "Simulação de lançamento oblíquo", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#gases`, titulo: "Simulação de transformações gasosas: trabalho, calor e energia", materia: "Física", aulas: [], extra: true },
     { href: `${base}/aulas/formulas/simulacoes#ondas`, titulo: "Simulação de ondas estacionárias em cordas e tubos", materia: "Física", aulas: [], extra: true },

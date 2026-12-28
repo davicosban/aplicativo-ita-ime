@@ -1,5 +1,6 @@
 // o inglês do Enem fica junto com o espanhol
 import { temConicas } from "./conicas";
+import { ensaiosDoTopico } from "./ensaios";
 
 export const materiaDoIngles = (carta) => carta.materias.find((m) => m.slug === "ingles" || m.slug === "linguas");
 export const temGeografia = (carta) => carta.materias.some((m) => m.slug === "geografia");
@@ -96,7 +97,7 @@ const pares = [
   ["filosofia", /^(filosofia|classicos|etica|cultura)/, "Flashcards dos pensadores", "/fichas/pensadores"],
 ];
 
-export const praticaDo = (carta, materia, topico) => pares.filter(([m, t, , href]) => m === materia && t.test(topico) && (href !== "/formulas/conicas" || temConicas(carta))).map(([, , nome, href]) => ({ nome, href }));
+export const praticaDo = (carta, materia, topico) => [...ensaiosDoTopico(carta, materia, topico), ...pares.filter(([m, t, , href]) => m === materia && t.test(topico) && (href !== "/formulas/conicas" || temConicas(carta))).map(([, , nome, href]) => ({ nome, href }))];
 
 // na página da matéria, os baralhos que não são de fórmulas
 export const baralhosDaMateria = {

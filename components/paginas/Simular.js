@@ -42,7 +42,7 @@ export function Simular({ carta }) {
           <p>Leve o objeto para antes e para depois do foco e veja a imagem mudar.</p>
           <Optica />
         </section>
-        <p className="acoes"><Link href={`${base}/formulas/fisica`} className="botao secundario">Fórmulas de Física</Link><Link href={`${base}/treino-de-fisica`} className="botao secundario">Treino de Física</Link></p>
+        <p className="acoes"><Link href={`${base}/simulacoes/fisica#rampa`} className="botao secundario">Bloco na rampa</Link><Link href={`${base}/simulacoes`} className="botao secundario">Todas as simulações</Link><Link href={`${base}/formulas/fisica`} className="botao secundario">Fórmulas de Física</Link><Link href={`${base}/treino-de-fisica`} className="botao secundario">Treino de Física</Link></p>
       </div>
     </>
   );

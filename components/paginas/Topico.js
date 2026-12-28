@@ -32,7 +32,7 @@ export function Topico({ carta, slug, topico: alvo }) {
 
   const temas = temasDoTopico(carta, slug, topico.slug);
   const pratica = praticaDo(carta, slug, topico.slug);
-  const mexe = (x) => /^\/(cruzamentos|formulas\/(graficos|simulacoes|titulacao|circulo|conicas))/.test(x.href);
+  const mexe = (x) => /^\/(simulacoes|cruzamentos|formulas\/(graficos|simulacoes|titulacao|circulo|conicas))/.test(x.href);
   const simular = pratica.filter(mexe), treinar = pratica.filter((x) => !mexe(x));
   // a mesma cor que o nível tem na página da matéria
   const usados = graus.filter((g) => lista.some((t) => [...t.playlists, ...t.videos].some((v) => v.grau === g.id)));
