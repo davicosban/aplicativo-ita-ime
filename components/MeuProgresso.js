@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { abrirCopia, juntar, planosDe, vistosValidos } from "@/data/resultados";
+import { baixar as entregar } from "./baixar";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 import { Resultados, useResultados } from "./Resultados";
 
@@ -68,12 +69,7 @@ function Copia() {
 
   const baixar = () => {
     const dados = { vistos: vistosValidos(vistos), resultados, ...planosDe(lerGuardado) };
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados })], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "cartas-de-estudo.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    entregar("cartas-de-estudo.json", JSON.stringify({ site: "cartas-de-estudo", versao: 1, dados }), "application/json");
     setAviso("Arquivo salvo. Mande para o outro aparelho e abra nesta mesma página.");
   };
 

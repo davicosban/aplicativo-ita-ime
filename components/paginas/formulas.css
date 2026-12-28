@@ -11,6 +11,13 @@
 .formula { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.25rem; }
 .formula > span { max-width: 100%; overflow: auto hidden; padding: .15rem .25rem .15rem 0; }
 .formula .katex { font-size: 1.15em; }
+.treino { align-items: center; }
+.treino p { color: var(--suave); }
+.coberta { position: relative; }
+.coberta > div { outline: 0; }
+.coberta[data-coberta] { min-height: 2.75rem; }
+.coberta[data-coberta] > div { visibility: hidden; }
+.coberta > button { position: absolute; top: 50%; left: 0; translate: 0 -50%; margin: 0; }
 @media (max-width: 700px) {
   .formulario dl > div { grid-template-columns: minmax(0, 1fr); }
   .formula { gap: .6rem 1.75rem; }
@@ -18,6 +25,8 @@
 }
 
 @media print {
+  .coberta[data-coberta] > div { visibility: visible; }
+  .coberta > button { display: none; }
   @page { margin: 1.4cm; }
   .topo, .site footer, .formulario nav, .formulario .acoes, .formulario section > p, .formulario { padding: 0; }
   .faixa > :not(.placa), .faixa .volta { display: none; }

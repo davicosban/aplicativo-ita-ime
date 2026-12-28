@@ -4,8 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Faixa } from "@/components/Faixa";
 import { Formula } from "@/components/Formula";
-import { Imprimir } from "@/components/Imprimir";
 import { Seta } from "@/components/Seta";
+import { Coberta, Treino } from "@/components/Treino";
 import { formulasDe } from "@/data/formulas";
 
 export function Formulas({ carta }) {
@@ -47,7 +47,7 @@ export function FormulasDaMateria({ carta, slug }) {
             {parte.temas.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.titulo}</a></li>)}
           </ul>
         </nav>
-        <p className="acoes"><Imprimir /></p>
+        <Treino>
         {parte.temas.map((t) => (
           <section key={t.id} id={t.id}>
             <h2>{t.titulo}</h2>
@@ -56,12 +56,13 @@ export function FormulasDaMateria({ carta, slug }) {
               {t.formulas.map((f) => (
                 <div key={f.nome}>
                   <dt>{f.nome}</dt>
-                  <dd><Formula tex={f.tex} />{f.obs && <small>{f.obs}</small>}</dd>
+                  <dd><Coberta nome={f.nome}><Formula tex={f.tex} />{f.obs && <small>{f.obs}</small>}</Coberta></dd>
                 </div>
               ))}
             </dl>
           </section>
         ))}
+        </Treino>
       </div>
     </>
   );

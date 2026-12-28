@@ -1,7 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { agendaDoPlano } from "@/data/agenda";
+import { nomes } from "@/data/nomes";
 import { hojeIso, LIMITES, planejar, semanaDe, somar, valido } from "@/data/plano";
+import { baixar } from "./baixar";
 import { gravar, useGuardado } from "./guardado";
 import { Seta } from "./Seta";
 import { Videos } from "./Videos";
@@ -30,7 +33,7 @@ export function MeuPlano({ id, base, conteudo, niveis }) {
   };
 
   if (!plano || editando) return <Formulario {...{ conteudo, niveis, hoje, plano, salvar }} cancelar={plano && (() => setEditando(false))} />;
-  return <Semanas key={plano.inicio + plano.prova + plano.horas} {...{ base, conteudo, niveis, plano, hoje, vistos, salvar }} editar={() => setEditando(true)} apagar={() => confirm("Apagar este plano? As aulas marcadas como assistidas continuam marcadas.") && salvar(null)} />;
+  return <Semanas key={plano.inicio + plano.prova + plano.horas} {...{ id, base, conteudo, niveis, plano, hoje, vistos, salvar }} editar={() => setEditando(true)} apagar={() => confirm("Apagar este plano? As aulas marcadas como assistidas continuam marcadas.") && salvar(null)} />;
 }
 
 function Formulario({ conteudo, niveis, hoje, plano, salvar, cancelar }) {
@@ -83,7 +86,7 @@ function Formulario({ conteudo, niveis, hoje, plano, salvar, cancelar }) {
   );
 }
 
-function Semanas({ base, conteudo, niveis, plano, hoje, vistos, salvar, editar, apagar }) {
+function Semanas({ id, base, conteudo, niveis, plano, hoje, vistos, salvar, editar, apagar }) {
   const feito = useMemo(() => planejar(conteudo, plano), [conteudo, plano]);
   const { semanas, semAula } = feito;
   const acabou = hoje >= plano.prova;
@@ -113,6 +116,7 @@ function Semanas({ base, conteudo, niveis, plano, hoje, vistos, salvar, editar, 
           {plural(feito.aulas, "aula", "aulas")} de {plural(feito.topicos, "tópico", "tópicos")}, {plural(plano.horas, "hora", "horas")} por semana, a partir de {niveis[plano.nivel]}.{feitas > 0 && ` ${plural(feitas, "assistida", "assistidas")} até agora.`}
         </p>
         <div className="acoes">
+          {!acabou && <button type="button" className="botao secundario" onClick={() => baixar("plano-de-estudos.ics", agendaDoPlano({ carta: id, nome: nomes.find((c) => c.id === id).nome, plano, semanas, endereco: location.origin + location.pathname }), "text/calendar;charset=utf-8")}>Pôr na agenda</button>}
           <button type="button" className="botao secundario" onClick={editar}>Mudar o plano</button>
           <button type="button" className="botao secundario" onClick={apagar}>Apagar</button>
         </div>
