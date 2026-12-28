@@ -249,12 +249,6 @@
 .atalhos { margin: 1.75rem 0 0; }
 .atalhos dl { width: 100%; }
 .formulario .atalhos { margin: 1.25rem 0 1.5rem; }
-.de-prova li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); align-items: center; gap: .4rem; margin-top: .4rem; }
-.de-prova li:has(a:nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
-.de-prova li > span { font-size: .95rem; white-space: nowrap; }
-.de-prova li > div { display: flex; flex-wrap: wrap; gap: .4rem; }
-.apoio .de-prova a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid var(--borda); font-variant-numeric: tabular-nums; text-decoration: none; }
-.apoio .de-prova a:hover { border-color: var(--estrada); color: var(--estrada); }
 [data-carta="militares"] .faixa[data-porte="capa"] h1 { font-size: clamp(2.4rem, 6.2vw, 5rem); }
 [data-carta="militares"] .cena h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
 @media (max-width: 720px) { [data-carta="militares"] .site .cena h1, .site[data-carta="militares"] .cena h1 { font-size: clamp(2.1rem, 10.5vw, 3rem); } }
@@ -299,11 +293,9 @@
   .por-nivel .niveis .ir-ao-apoio a:hover { color: var(--estrada); }
   .apoio { margin-top: 3rem; padding-top: .75rem; border-top: 2px solid var(--borda); scroll-margin-top: 7.5rem; }
   .apoio:not(:has(.ao-formulario)) { padding-top: 0; border-top: 0; }
-  .apoio .ao-formulario { display: flex; align-items: baseline; gap: 0 1rem; padding-top: .5rem; }
-  .apoio .ao-formulario h2 { flex: none; }
+  .apoio .ao-formulario { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); align-items: start; gap: 0 1rem; padding-top: .5rem; }
+  .apoio .ao-formulario h2 { padding: .35rem 0; }
   .apoio .ao-formulario ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-  .apoio .de-prova { display: block; }
-  .apoio .de-prova ul { gap: 0 2rem; }
 }
 
 /* aulões: escolhe-se pela duração */
@@ -443,7 +435,6 @@
 }
 .pagina .voltar-assuntos { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; }
 .voltar-assuntos a { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 0; }
-.apoio .de-prova .juntas { display: inline-block; min-height: 0; margin-top: .75rem; padding: .45rem 0; border: 0; text-decoration: underline; }
 .ir-prova { display: grid; padding: .5rem .9rem; border: 1px solid var(--borda); font-weight: 700; text-decoration: none; }
 .ir-prova small { color: var(--suave); font-weight: 500; }
 .ir-prova:hover { border-color: var(--estrada); }
@@ -454,3 +445,6 @@
 .mais-caiu li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--borda); }
 .mais-caiu a { padding: .7rem 0; font-weight: 650; }
 .mais-caiu small { flex: none; color: var(--suave); font-size: 1rem; }
+.apoio .de-prova { display: block; }
+.de-prova p { margin-top: .5rem; }
+.apoio .de-prova .botao { padding: .7rem 1.1rem; white-space: nowrap; }
