@@ -37,3 +37,7 @@
 .contas-links { margin-top: 2.5rem; }
 .contas-erradas + .acoes { margin-top: 1.75rem; }
 @media (max-width: 600px) { .conta-opcoes { grid-template-columns: repeat(3, 1fr); } .conta { margin: 1.5rem 0 1.25rem; } }
+.conta[data-frase] { display: block; min-height: 7.5rem; font: 600 clamp(1.25rem, 3.2vw, 1.6rem)/1.45 var(--fonte); text-wrap: pretty; }
+.conta-como { margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: 1.15rem; line-height: 1.7; }
+.contas-erradas .conta-como { grid-column: 1 / -1; margin: .25rem 0; font-size: 1rem; }
+.conta-como sup, .conta-como sub, .conta-errada sup, .conta-resposta sup { font-size: .65em; line-height: 0; }

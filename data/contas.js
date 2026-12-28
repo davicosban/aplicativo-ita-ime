@@ -1,9 +1,9 @@
 // Treino de contas sem calculadora. As perguntas são sorteadas na hora e a resposta sai do próprio cálculo.
 // p: enunciado, com a/b para fração, ^{n} para expoente e _{n} para base; r: [numerador, denominador] ou, com opcoes, o texto certo.
 const mdc = (a, b) => (b ? mdc(b, a % b) : Math.abs(a));
-const fr = (n, d = 1) => { const g = mdc(n, d) * Math.sign(d); return [n / g, d / g]; };
-const inteiro = (min, max, sorte) => min + Math.floor(sorte() * (max - min + 1));
-const um = (lista, sorte) => lista[Math.floor(sorte() * lista.length)];
+export const fr = (n, d = 1) => { const g = mdc(n, d) * Math.sign(d); return [n / g, d / g]; };
+export const inteiro = (min, max, sorte) => min + Math.floor(sorte() * (max - min + 1));
+export const um = (lista, sorte) => lista[Math.floor(sorte() * lista.length)];
 const neg = (n) => String(n).replace("-", "−");
 
 const primosEntre = (d, sorte) => { let n; do n = inteiro(1, d + 2, sorte); while (mdc(n, d) > 1); return n; };
@@ -87,12 +87,13 @@ export const assuntos = [
 ];
 
 export const quantas = 10;
-const existe = (id) => id === "tudo" || assuntos.some((a) => a.id === id);
+// marcas dos dois treinos: as de Física levam "f-" na frente
+const existe = (id) => /^(f-)?[a-z]{1,20}$/.test(id) && (id.startsWith("f-") || id === "tudo" || assuntos.some((a) => a.id === id));
 
-// dez perguntas diferentes; em "tudo", os assuntos se revezam
-export function rodada(id, sorte = Math.random) {
+// dez perguntas diferentes de uma lista de assuntos; em "tudo", eles se revezam
+export function rodada(id, todos = assuntos, sorte = Math.random) {
   const lista = [], usados = new Set();
-  const fila = id === "tudo" ? [...assuntos].map((a) => [sorte(), a]).sort((x, y) => x[0] - y[0]).map(([, a]) => a) : [assuntos.find((a) => a.id === id)];
+  const fila = id === "tudo" ? todos.map((a) => [sorte(), a]).sort((x, y) => x[0] - y[0]).map(([, a]) => a) : [todos.find((a) => a.id === id)];
   while (lista.length < quantas) {
     const q = fila[lista.length % fila.length].gera(sorte);
     if (usados.has(q.p)) continue;

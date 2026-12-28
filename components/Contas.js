@@ -1,19 +1,20 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { areas } from "@/data/problemas";
 import { acertou, assuntos, contasValidas, escrever, lerResposta, melhor, quantas, rodada } from "@/data/contas";
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const vazio = {};
 const minutos = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const falar = (t) => t.replace(/log_\{(\d+)\} (\([^)]+\)|\d+)/g, "log de $2 na base $1").replace(/\^\{([^}]+)\}/g, " elevado a $1 ")
-  .replace(/√/g, "raiz de ").replace(/∛/g, "raiz cúbica de ").replace(/\//g, " sobre ").replace(/−/g, "menos ").replace(/×|·/g, "vezes").replace(/÷/g, "dividido por").replace(/\s+/g, " ");
+  .replace(/√/g, "raiz de ").replace(/∛/g, "raiz cúbica de ").replace(/(?<=[a-zA-Z])\//g, " por ").replace(/\//g, " sobre ").replace(/−/g, "menos ").replace(/×|·/g, "vezes").replace(/÷/g, "dividido por").replace(/\s+/g, " ");
 
 // "3/4", "x^{2}" e "log_{2}" com cara de matemática; o leitor de tela ouve a versão por extenso
 function Conta({ t }) {
   return (
     <>
       <span aria-hidden="true">
-        {t.split(/(√?\d+\/√?\d+|\^\{[^}]+\}|_\{\d+\})/).map((parte, i) => {
+        {t.split(/(√?\d+\/√?\d+|\^\{[^}]+\}|_\{[^}]+\})/).map((parte, i) => {
           if (i % 2 === 0) return parte;
           if (parte[0] === "^") return <sup key={i}>{parte.slice(2, -1)}</sup>;
           if (parte[0] === "_") return <sub key={i}>{parte.slice(2, -1)}</sub>;
@@ -32,7 +33,19 @@ const Marca = ({ certa }) => (
   </svg>
 );
 
-export function Contas() {
+// "preparo; equação base = conta" vira linhas, e a resposta fecha a última
+function Como({ q }) {
+  const partes = q.como.split("; ");
+  return <ul className="conta-como">{partes.map((t, i) => <li key={t}><Conta t={i < partes.length - 1 ? t : `${t} = ${escrever(q.r)} ${q.u}`} /></li>)}</ul>;
+}
+
+const treinos = {
+  contas: { lista: assuntos, prefixo: "", um: "Conta", varios: "contas" },
+  fisica: { lista: areas, prefixo: "f-", um: "Problema", varios: "problemas" },
+};
+
+export function Contas({ tipo = "contas" }) {
+  const { lista, prefixo, um, varios } = treinos[tipo];
   const guardado = useGuardado("contas", vazio);
   const marcas = useMemo(() => contasValidas(guardado), [guardado]);
   const [id, setId] = useState("tudo");
@@ -67,16 +80,16 @@ export function Contas() {
     setAgora(inicio);
     setTexto("");
     setAviso("");
-    setVez({ id: qual, perguntas: rodada(qual), respostas: [], inicio });
+    setVez({ id: qual, perguntas: rodada(qual, lista), respostas: [], inicio });
   };
   const seguir = (v) => {
     setTexto("");
     if (v.respostas.length < quantas) return setVez({ ...v, errada: null });
     const marca = { acertos: v.respostas.filter((r) => r.certa).length, tempo: Math.max(1, Math.round((Date.now() - v.inicio) / 1000)) };
     const antes = contasValidas(lerGuardado("contas"));
-    const recorde = marca.acertos > 0 && melhor(antes[v.id], marca) === marca;
-    if (recorde) gravar("contas", { ...antes, [v.id]: marca });
-    setVez({ ...v, errada: null, fim: marca, recorde: recorde && (antes[v.id] ? "melhor" : "primeira") });
+    const recorde = marca.acertos > 0 && melhor(antes[prefixo + v.id], marca) === marca;
+    if (recorde) gravar("contas", { ...antes, [prefixo + v.id]: marca });
+    setVez({ ...v, errada: null, fim: marca, recorde: recorde && (antes[prefixo + v.id] ? "melhor" : "primeira") });
   };
   const responder = (dada) => {
     const q = vez.perguntas[n];
@@ -96,15 +109,15 @@ export function Contas() {
       <form className="contas-inicio" onSubmit={(e) => { e.preventDefault(); comecar(id); }}>
         <fieldset className="contas-assuntos">
           <legend>O que treinar</legend>
-          {[{ id: "tudo", nome: "Tudo misturado" }, ...assuntos].map((a) => (
+          {[{ id: "tudo", nome: "Tudo misturado" }, ...lista].map((a) => (
             <label key={a.id}>
               <input type="radio" name="assunto" value={a.id} checked={id === a.id} onChange={() => setId(a.id)} />
               <span>{a.nome}</span>
-              {marcas[a.id] && <small>{marcas[a.id].acertos} de {quantas} em {minutos(marcas[a.id].tempo)}</small>}
+              {marcas[prefixo + a.id] && <small>{marcas[prefixo + a.id].acertos} de {quantas} em {minutos(marcas[prefixo + a.id].tempo)}</small>}
             </label>
           ))}
         </fieldset>
-        <button type="submit" className="botao">Começar {quantas} contas</button>
+        <button type="submit" className="botao">Começar {quantas} {varios}</button>
       </form>
     );
 
@@ -113,12 +126,12 @@ export function Contas() {
     return (
       <div className="contas-fim">
         <h2 ref={titulo} tabIndex={-1}>{vez.fim.acertos} de {quantas} em {minutos(vez.fim.tempo)}</h2>
-        <p>{vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[vez.id] ? `Sua melhor marca: ${marcas[vez.id].acertos} de ${quantas} em ${minutos(marcas[vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
+        <p>{vez.recorde ? (vez.recorde === "melhor" ? "É a sua melhor marca neste assunto." : "Primeira marca anotada neste assunto.") : marcas[prefixo + vez.id] ? `Sua melhor marca: ${marcas[prefixo + vez.id].acertos} de ${quantas} em ${minutos(marcas[prefixo + vez.id].tempo)}.` : "Refaça as que errou e tente de novo."}</p>
         {erradas.length > 0 && (
           <>
             <h3>Para rever</h3>
             <ul className="contas-erradas">
-              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={escrever(r.q.r)} /></b><small>Você respondeu <Conta t={r.dada.replace(/-/g, "−")} /></small></li>)}
+              {erradas.map((r) => <li key={r.q.p}><span><Conta t={r.q.p} /></span><b><Conta t={escrever(r.q.r)} /> {r.q.u && <Conta t={r.q.u} />}</b>{r.q.como && <Como q={r.q} />}<small>Você respondeu <Conta t={r.dada.replace(/-/g, "−")} /></small></li>)}
             </ul>
           </>
         )}
@@ -131,20 +144,21 @@ export function Contas() {
   }
 
   const q = errada ? errada.q : vez.perguntas[n];
-  const [conta, pergunta] = q.p.split(/\. (?=Quanto|Qual)/);
+  const [conta, pergunta] = q.u ? [q.p] : q.p.split(/\. (?=Quanto|Qual)/);
   return (
     <div className="contas-vez" ref={quadro}>
       <div className="contas-andamento">
-        <p>Conta {errada ? n : n + 1} de {quantas}</p>
+        <p>{um} {errada ? n : n + 1} de {quantas}</p>
         <p role="timer">{minutos(Math.max(0, Math.floor((agora - vez.inicio) / 1000)))}</p>
         <ol aria-hidden="true">
           {vez.perguntas.map((x, i) => <li key={x.p} data-certa={vez.respostas[i]?.certa}>{vez.respostas[i] && <Marca certa={vez.respostas[i].certa} />}</li>)}
         </ol>
       </div>
-      <p className="conta" id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
+      <p className="conta" data-frase={q.u ? "" : undefined} id="conta-da-vez" ref={titulo} tabIndex={-1}><Conta t={conta} /></p>
       {errada ? (
         <div className="conta-errada">
-          <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={escrever(q.r)} /></strong></p>
+          <p role="status">Você respondeu <Conta t={errada.dada.replace(/-/g, "−")} />. O certo é <strong><Conta t={escrever(q.r)} />{q.u && <> <Conta t={q.u} /></>}</strong></p>
+          {q.como && <Como q={q} />}
           <button type="button" className="botao" ref={campo} onClick={() => seguir(vez)}>{n < quantas ? "Próxima" : "Ver o resultado"}</button>
         </div>
       ) : q.opcoes ? (
@@ -153,7 +167,7 @@ export function Contas() {
         </div>
       ) : (
         <form className="conta-resposta" onSubmit={(e) => { e.preventDefault(); responder(texto); }}>
-          <label htmlFor="resposta-da-conta">{pergunta ?? "Resposta"}</label>
+          <label htmlFor="resposta-da-conta">{pergunta ?? "Resposta"}{q.u && <>, em <Conta t={q.u} /></>}</label>
           <input id="resposta-da-conta" ref={campo} value={texto} onChange={(e) => setTexto(e.target.value)} aria-describedby="conta-da-vez" autoComplete="off" autoCapitalize="off" spellCheck="false" maxLength={20} enterKeyHint="go" inputMode={q.r[1] === 1 && q.r[0] >= 0 ? "decimal" : "text"} />
           <button type="submit" className="botao">Responder</button>
         </form>
