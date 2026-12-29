@@ -8,6 +8,7 @@ import { Cena } from "@/components/Cena";
 import { Estacao } from "@/components/Estacao";
 import { Folha } from "@/components/Folha";
 import { linhas } from "@/components/linhas";
+import { cidade } from "@/components/relevos";
 import { Troca } from "@/components/Troca";
 import { baralhosDe } from "@/data/baralhos";
 import { temBiologia, temGeografia } from "@/data/pratica";
@@ -77,7 +78,7 @@ export function Aulas({ carta, children }) {
       <div className="pagina">
         <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
         {carta.id === "enem" ? (
-          <div className="folhas metro">
+          <div className="folhas metro" style={cidade}>
             {linhas.map((l) => (
               <section key={l.id} data-linha={l.id} aria-labelledby={`t-${l.id}`}>
                 <h2 id={`t-${l.id}`} className="dia">{l.nome}</h2>
