@@ -5,7 +5,10 @@ import { LinkFichas } from "@/components/Fichas";
 import { Hoje } from "@/components/Hoje";
 import { LinkPlano } from "@/components/LinkPlano";
 import { Cena } from "@/components/Cena";
+import { Estacao } from "@/components/Estacao";
 import { Folha } from "@/components/Folha";
+import { linhas } from "@/components/linhas";
+import { Troca } from "@/components/Troca";
 import { baralhosDe } from "@/data/baralhos";
 import { temBiologia, temGeografia } from "@/data/pratica";
 import { temRedacao } from "@/data/redacao";
@@ -13,7 +16,7 @@ import { temConicas } from "@/data/conicas";
 import { temTempo } from "@/data/tempo";
 
 // largura de cada folha no mosaico de seis colunas; as fileiras de duas alternam a maior de lado
-const fileiras = { 6: [2, 2, 2], 8: [3, 2, 3], 11: [3, 2, 3, 3], 12: [3, 2, 2, 2, 3] };
+const fileiras = { 6: [2, 2, 2], 8: [3, 2, 3], 11: [3, 2, 3, 3] };
 const vaosDe = (n) => {
   let par = 0;
   return (fileiras[n] ?? Array(Math.ceil(n / 3)).fill(3)).flatMap((f) => (f === 3 ? [2, 2, 2] : par++ % 2 ? [2, 4] : [4, 2]));
@@ -49,6 +52,22 @@ export function Aulas({ carta, children }) {
   ];
 
   const vaos = vaosDe(carta.materias.length + 1);
+  const resumo = (m) => {
+    const lista = carta.topicos(m.slug);
+    const n = lista.length;
+    return (
+      <>
+        <small>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</small>
+        <Progresso ids={[...new Set(lista.flatMap((t) => [...t.videos, ...t.playlists].map((v) => v.id)))]} />
+      </>
+    );
+  };
+  const auloes = (
+    <Link href={`${carta.base}/aulas/auloes`} className="trecho trecho-auloes">
+      <span className="horas" aria-hidden="true">2 h+</span>
+      <span className="rotulo"><span className="nome">Aulões</span><small>{todos.length} aulas de 2 horas ou mais</small><Progresso ids={todos.map((v) => v.id)} /></span>
+    </Link>
+  );
 
   return (
     <>
@@ -57,26 +76,35 @@ export function Aulas({ carta, children }) {
       </Cena>
       <div className="pagina">
         <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
-        <ul className="folhas">
-          {carta.materias.map((m, i) => {
-            const lista = carta.topicos(m.slug);
-            const n = lista.length;
-            return (
+        {carta.id === "enem" ? (
+          <div className="folhas metro">
+            {linhas.map((l) => (
+              <section key={l.id} data-linha={l.id} aria-labelledby={`t-${l.id}`}>
+                <h2 id={`t-${l.id}`} className="dia">{l.nome}</h2>
+                <ul>
+                  {l.paradas.map((s) => carta.materias.find((m) => m.slug === s)).map((m) => (
+                    <li key={m.slug}>
+                      <Link href={`${carta.base}/aulas/${m.slug}`}>
+                        <Troca nome={`enem-${m.slug}`}><Estacao materia={m.slug} /></Troca>
+                        <span className="nome-estacao"><Troca nome={`titulo-enem-${m.slug}`} tipo="titulo"><span className="nome">{m.nome}</span></Troca>{resumo(m)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            {auloes}
+          </div>
+        ) : (
+          <ul className="folhas">
+            {carta.materias.map((m, i) => (
               <li key={m.slug} style={{ "--vao": vaos[i] }}>
-                <Folha carta={carta} materia={m} href={`${carta.base}/aulas/${m.slug}`}>
-                  <small>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</small>
-                  <Progresso ids={[...new Set(lista.flatMap((t) => [...t.videos, ...t.playlists].map((v) => v.id)))]} />
-                </Folha>
+                <Folha carta={carta} materia={m} href={`${carta.base}/aulas/${m.slug}`}>{resumo(m)}</Folha>
               </li>
-            );
-          })}
-          <li style={{ "--vao": vaos.at(-1) }}>
-            <Link href={`${carta.base}/aulas/auloes`} className="trecho trecho-auloes">
-              <span className="horas" aria-hidden="true">2 h+</span>
-              <span className="rotulo"><span className="nome">Aulões</span><small>{todos.length} aulas de 2 horas ou mais</small><Progresso ids={todos.map((v) => v.id)} /></span>
-            </Link>
-          </li>
-        </ul>
+            ))}
+            <li style={{ "--vao": vaos.at(-1) }}>{auloes}</li>
+          </ul>
+        )}
         <div className="estojo">
           <LinkPlano carta={carta.id} base={carta.base} />
           <details>

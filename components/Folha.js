@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Constelacao } from "./Constelacao";
-import { Estacao } from "./Estacao";
 import { Farol } from "./Farol";
 import { Pico } from "./Pico";
-import { Linhas, Rota } from "./Rota";
+import { Rota } from "./Rota";
 import { Terreno } from "./Terreno";
 import { Troca } from "./Troca";
-import { ceu, cidade, mar } from "./relevos";
+import { ceu, mar } from "./relevos";
 
 // Uma folha do mapa: o pedaço da carta onde fica a matéria.
 export function Folha({ carta, materia, href, children }) {
@@ -16,7 +15,6 @@ export function Folha({ carta, materia, href, children }) {
   const fundo = {
     ita: () => <div className="recorte" style={{ "--x": x, "--y": y }}><Terreno de={y - 700} ate={y + 900} /><Rota carta="ita" />{marco(<Pico />)}</div>,
     militares: () => <div className="recorte" style={{ ...mar, "--x": x, "--y": y }}><Rota carta="militares" />{marco(<Farol />)}</div>,
-    enem: () => <div className="recorte" style={{ ...cidade, "--x": x, "--y": y }}><Linhas />{marco(<Estacao materia={slug} />)}</div>,
     fuvest: () => <Troca nome={id}><Constelacao figura={slug} /></Troca>,
   }[carta.id];
   return (
