@@ -53,12 +53,12 @@ export function Aulas({ carta, children }) {
   ];
 
   const vaos = vaosDe(carta.materias.length + 1);
-  const resumo = (m) => {
+  const resumo = (m, antes = "") => {
     const lista = carta.topicos(m.slug);
     const n = lista.length;
     return (
       <>
-        <small>{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</small>
+        <small>{antes}{n ? `${n} ${n > 1 ? "tópicos" : "tópico"}` : "playlists em escolha"}</small>
         <Progresso ids={[...new Set(lista.flatMap((t) => [...t.videos, ...t.playlists].map((v) => v.id)))]} />
       </>
     );
@@ -78,24 +78,17 @@ export function Aulas({ carta, children }) {
       <div className="pagina">
         <Hoje carta={carta.id} base={carta.base} prontos={prontos} />
         {carta.id === "enem" ? (
-          <div className="folhas metro" style={cidade}>
-            {linhas.map((l) => (
-              <section key={l.id} data-linha={l.id} aria-labelledby={`t-${l.id}`}>
-                <h2 id={`t-${l.id}`} className="dia">{l.nome}</h2>
-                <ul>
-                  {l.paradas.map((s) => carta.materias.find((m) => m.slug === s)).map((m) => (
-                    <li key={m.slug}>
-                      <Link href={`${carta.base}/aulas/${m.slug}`}>
-                        <Troca nome={`enem-${m.slug}`}><Estacao materia={m.slug} /></Troca>
-                        <span className="nome-estacao"><Troca nome={`titulo-enem-${m.slug}`} tipo="titulo"><span className="nome">{m.nome}</span></Troca>{resumo(m)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+          <ul className="folhas metro" style={cidade}>
+            {linhas.flatMap((l) => l.paradas.map((s) => [l, carta.materias.find((m) => m.slug === s)])).map(([l, m], i) => (
+              <li key={m.slug} data-linha={l.id} data-ponta={{ [l.paradas[0]]: "comeco", [l.paradas.at(-1)]: "fim" }[m.slug]} style={{ "--i": i }}>
+                <Link href={`${carta.base}/aulas/${m.slug}`}>
+                  <span className="quadra" aria-hidden="true"><Troca nome={`enem-${m.slug}`}><Estacao materia={m.slug} /></Troca></span>
+                  <span className="nome-estacao"><Troca nome={`titulo-enem-${m.slug}`} tipo="titulo"><span className="nome">{m.nome}</span></Troca>{resumo(m, `${l.nome}, `)}</span>
+                </Link>
+              </li>
             ))}
-            {auloes}
-          </div>
+            <li>{auloes}</li>
+          </ul>
         ) : (
           <ul className="folhas">
             {carta.materias.map((m, i) => (

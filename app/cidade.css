@@ -87,24 +87,27 @@
   & .percurso-do-dia a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   & .percurso-do-dia a::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 3px solid #1a1f1c; }
 
-  /* aulas: uma linha por dia, as matérias são as estações; os aulões fecham a coluna mais curta */
-  & .metro { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 4vw, 3rem); border: 2px solid var(--borda); border-radius: 1.25rem; --veu: color-mix(in srgb, var(--folha) 35%, transparent); background: linear-gradient(var(--veu), var(--veu)), var(--mapa-claro) 50% 50% / cover; }
-  & .metro > [data-linha="dia1"] { grid-row: span 2; }
-  & .metro .dia { margin: 0 0 1.25rem; font-size: 1.35rem; }
-  & .metro li { position: relative; }
-  & .metro li:not(:last-child)::before { content: ""; position: absolute; z-index: -1; left: calc(2rem - 9px); top: 50%; width: 14px; height: 100%; background: var(--linha); border-inline: 2px solid var(--contorno); }
-  & .metro ul { position: relative; isolation: isolate; }
-  & .metro li a { display: flex; align-items: center; gap: 1.25rem; min-height: 6rem; color: var(--tinta); text-decoration: none; }
-  & .metro .estacao { width: 4rem; height: 4rem; transition: scale .22s var(--solta); }
-  & .metro li a:is(:hover, :focus-visible) .estacao { scale: 1.12; }
-  & .metro li a:hover .nome { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
-  & .metro .nome-estacao { display: grid; gap: .2rem; min-width: 0; }
-  & .metro .nome-estacao .nome { font: 750 clamp(1.45rem, 2.4vw, 2rem) / 1.1 var(--titulo); letter-spacing: -.02em; -webkit-text-stroke: 7px var(--folha); }
-  & .metro .nome-estacao > * { justify-self: start; paint-order: stroke; }
-  & .metro .nome-estacao :is(small, .progresso) { color: var(--tinta); font-size: .95rem; font-weight: 600; -webkit-text-stroke: 5px var(--folha); }
+  /* aulas: um botão por matéria; o mapa e a linha continuam de um botão para o outro */
+  & .metro { --cols: 3; --vao: .75rem; --alto: 9.5rem; --disco: 3.25rem; gap: var(--vao); grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  & .metro li { grid-column: auto; container-type: inline-size; display: grid; }
+  & .metro li:nth-child(3n+1) { --c: 0; } & .metro li:nth-child(3n+2) { --c: 1; } & .metro li:nth-child(3n) { --c: 2; }
+  & .metro li > a { overflow: hidden; border: 2px solid var(--borda); border-radius: 1rem; }
+  & .metro li > a:not(.trecho) { display: grid; grid-template-rows: var(--alto) 1fr; background: var(--folha); color: var(--tinta); text-decoration: none; }
+  & .metro .quadra { position: relative; isolation: isolate; overflow: hidden; border-bottom: 2px solid var(--borda); }
+  & .metro .quadra::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--mapa-claro) calc(-26rem - var(--c) * (100cqw + var(--vao))) calc(-6rem - (var(--i) - var(--c)) / var(--cols) * var(--alto)) / 1500px auto; }
+  & .metro .quadra::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(50% - 9px); height: 14px; background: var(--linha); border-block: 2px solid var(--contorno); }
+  & .metro [data-ponta="comeco"] .quadra::after { left: var(--disco); }
+  & .metro [data-ponta="fim"] .quadra::after { right: calc(100% - var(--disco)); }
+  & .metro .estacao { position: absolute; left: var(--disco); top: 50%; translate: -50% -50%; width: 4.25rem; height: 4.25rem; transition: scale .22s var(--solta); }
+  & .metro a:is(:hover, :focus-visible) .estacao { scale: 1.12; }
+  & .metro a:hover .nome { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+  & .metro .nome-estacao { display: grid; align-content: start; gap: .35rem; padding: 1rem 1.15rem 1.1rem; }
+  & .metro .nome-estacao .nome { font: 750 clamp(1.2rem, 2.3vw, 1.75rem) / 1.1 var(--titulo); letter-spacing: -.02em; }
+  & .metro .nome-estacao small { color: var(--suave); font-size: .95rem; }
   & .metro .trecho { height: auto; min-height: 11rem; background: var(--placa); border-color: var(--placa); color: #fff; box-shadow: inset 0 0 0 3px var(--placa), inset 0 0 0 5px #fff; }
-  & .metro .trecho .rotulo { padding: 1.25rem 1.5rem; }
-  & .metro .trecho .horas { top: .2em; right: .25em; opacity: 1; }
+  & .metro .trecho .rotulo { padding: 1.1rem 1.15rem; }
+  & .metro .trecho .nome { font-size: clamp(1.2rem, 2.3vw, 1.75rem); }
+  & .metro .trecho .horas { top: .3em; right: auto; left: 1.15rem; opacity: 1; font-size: min(5.5rem, 30cqw); }
 
   & .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 20rem), 34%), 1fr)); gap: 3rem; max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); }
   & .dupla h2 { font-size: 1.9rem; margin-bottom: .5rem; }
@@ -126,7 +129,7 @@
   & .legenda dt, & .vizinhos strong { font-family: var(--titulo); font-stretch: 100%; }
 }
 :root[data-tema="escuro"] [data-carta="enem"] :is(.planta, .rua .recorte) { background-image: var(--mapa-escuro); }
-:root[data-tema="escuro"] [data-carta="enem"] .metro { background-image: linear-gradient(var(--veu), var(--veu)), var(--mapa-escuro); }
+:root[data-tema="escuro"] [data-carta="enem"] .metro .quadra::before { background-image: var(--mapa-escuro); }
 /* a estação cresce a partir do disco, que não sai da linha */
 .paradas a { transition: scale .22s var(--solta), color .18s; transform-origin: 1.65rem 50%; }
 .paradas li:has(a:is(:hover, :focus-visible, [data-dedo])) { z-index: 2; }
@@ -135,11 +138,13 @@
 
 @media (max-width: 720px) {
   [data-carta="enem"] {
-    & .metro { grid-template: none / minmax(0, 1fr); padding: 1.25rem 1rem; }
-    & .metro > [data-linha="dia1"] { grid-row: auto; }
-    & .metro li a { min-height: 5rem; gap: 1rem; }
-    & .metro .estacao { width: 3.5rem; height: 3.5rem; }
-    & .metro li:not(:last-child)::before { left: calc(1.75rem - 9px); }
+    & .metro { --cols: 2; --vao: .6rem; --alto: 6.5rem; --disco: 2.6rem; }
+    & .metro li:nth-child(odd) { --c: 0; } & .metro li:nth-child(even) { --c: 1; }
+    & .metro .estacao { width: 3.25rem; height: 3.25rem; }
+    & .metro .nome-estacao { padding: .75rem .8rem .85rem; }
+    & .metro .nome-estacao small, & .metro .trecho small { font-size: .85rem; }
+    & .metro .trecho .rotulo { padding: .85rem .8rem; }
+    & .metro .trecho .horas { left: .8rem; }
   }
 }
 @media (max-width: 860px) {
