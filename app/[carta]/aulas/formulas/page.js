@@ -7,5 +7,5 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Pagina({ params }) {
-  return <Formulas carta={cartas[(await params).carta]} />;
+  return <Formulas carta={cartas[(await params).carta ?? "ita"]} />;
 }

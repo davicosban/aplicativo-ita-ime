@@ -6,11 +6,11 @@ export const dynamicParams = false;
 export const generateStaticParams = () => novas.flatMap((c) => c.materias.map((m) => ({ carta: c.id, materia: m.slug })));
 
 export async function generateMetadata({ params }) {
-  const { carta, materia } = await params;
+  const { carta = "ita", materia } = await params;
   return daMateria(cartas[carta], cartas[carta]?.materias.find((m) => m.slug === materia)) ?? {};
 }
 
 export default async function Pagina({ params }) {
-  const { carta, materia } = await params;
+  const { carta = "ita", materia } = await params;
   return <Materia carta={cartas[carta]} slug={materia} />;
 }

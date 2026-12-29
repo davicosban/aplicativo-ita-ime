@@ -1,15 +1,6 @@
-import { FormulasDaMateria } from "@/components/paginas/Formulas";
+import { formulasDe } from "@/data/formulas";
 import { cartas } from "@/data/cartas";
-import { descricaoDasFormulas, formulasDe } from "@/data/formulas";
 
-const carta = cartas.ita;
+export { default, generateMetadata } from "@/app/[carta]/aulas/formulas/[materia]/page";
 export const dynamicParams = false;
-export const generateStaticParams = () => formulasDe(carta).map((m) => ({ materia: m.slug }));
-
-export async function generateMetadata({ params }) {
-  return descricaoDasFormulas(carta, (await params).materia);
-}
-
-export default async function Pagina({ params }) {
-  return <FormulasDaMateria carta={carta} slug={(await params).materia} />;
-}
+export const generateStaticParams = () => formulasDe(cartas.ita).map((m) => ({ materia: m.slug }));

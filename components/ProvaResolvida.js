@@ -10,7 +10,7 @@ import { ComecarProva, Desistir, rascunhar, useFazendo } from "./ModoProva";
 
 const vazio = {};
 const letras = ["A", "B", "C", "D", "E"];
-export function useRespostas() {
+function useRespostas() {
   const guardadas = useGuardado("provas", vazio);
   return useMemo(() => respostasValidas(guardadas), [guardadas]);
 }

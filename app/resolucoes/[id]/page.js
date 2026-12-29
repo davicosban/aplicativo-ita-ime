@@ -6,24 +6,31 @@ import { Cena } from "@/components/Cena";
 import { Formula } from "@/components/Formula";
 import { Imprimir } from "@/components/Imprimir";
 import { Bloco, Figura, Texto } from "@/components/Resolucao";
+import { descricaoDaProva, ProvaInteira } from "@/components/paginas/ProvaInteira";
 import { Seta } from "@/components/Seta";
 import { materias } from "@/data/materias";
+import { provasResolvidas } from "@/data/provasresolvidas";
 import { resolucoes } from "@/data/resolucoes";
 import { resolvidas } from "@/data/resolvidas";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => resolucoes.filter((r) => r.publicada && r.gratis && resolvidas[r.id]).map(({ id }) => ({ id }));
+export const generateStaticParams = () => [...provasResolvidas, ...resolucoes.filter((r) => r.publicada && r.gratis && resolvidas[r.id])].map(({ id }) => ({ id }));
 
+const provaDe = (id) => provasResolvidas.find((p) => p.id === id);
 const achar = (id) => resolucoes.find((r) => r.id === id);
 const nomeDe = (r) => `${r.questao.replace(" ", "\u00a0")} do ${r.vestibular} ${r.ano}`;
 
 export async function generateMetadata({ params }) {
-  const r = achar((await params).id);
+  const { id } = await params;
+  if (provaDe(id)) return descricaoDaProva(provaDe(id));
+  const r = achar(id);
   return { title: `Resolução: ${nomeDe(r)}`, description: `Resolução passo a passo da ${r.questao.toLowerCase()} de ${materias.find((m) => m.slug === r.materia).nome}, ${r.vestibular} ${r.ano}, ${r.fase}.` };
 }
 
 export default async function Resolucao({ params }) {
-  const r = achar((await params).id), q = resolvidas[r.id];
+  const { id } = await params;
+  if (provaDe(id)) return <ProvaInteira prova={provaDe(id)} />;
+  const r = achar(id), q = resolvidas[r.id];
   const materia = materias.find((m) => m.slug === r.materia);
   return (
     <>

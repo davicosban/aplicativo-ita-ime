@@ -5,7 +5,7 @@ import { aprendido, diasAte, errosValidos, limite, novoErro, paraRever, revisto 
 import { gravar, lerGuardado, useGuardado } from "./guardado";
 
 const nenhum = [];
-export function useErros(carta) {
+function useErros(carta) {
   const guardados = useGuardado("erros", nenhum);
   return useMemo(() => errosValidos(guardados).filter((e) => e.carta === carta), [guardados, carta]);
 }

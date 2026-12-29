@@ -10,7 +10,7 @@ const texto = (v, max) => typeof v === "string" && v.trim() !== "" && v.length <
 const objeto = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 export const idValido = (id) => typeof id === "string" && /^[\w-]{11}$/.test(id);
 export const listaValida = (id) => typeof id === "string" && /^[A-Z]{2}[\w-]{10,60}$/.test(id);
-export const ehLista = (chave) => chave.endsWith("/playlists");
+const ehLista = (chave) => chave.endsWith("/playlists");
 
 // chaves: { "ita/fisica/optica": ["base", "vestibular", "ita"] }, o que existe e os níveis de cada um:
 // "carta/matéria/tópico" (aulas), "carta/matéria/tópico/playlists" e "carta/matéria/auloes"

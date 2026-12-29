@@ -20,7 +20,7 @@ const grupos = [
 ];
 
 // "Ca3(PO4)2" vira { Ca: 3, P: 2, O: 8, carga: 0 }
-export function atomos(f) {
+function atomos(f) {
   const [corpo, c] = f.split("^");
   const conta = {};
   const soma = (t, k) => { for (const [, el, n, dentro, m] of t.matchAll(/([A-Z][a-z]?)(\d*)|\(([^)]+)\)(\d*)/g)) el ? (conta[el] = (conta[el] ?? 0) + k * (Number(n) || 1)) : soma(dentro, k * (Number(m) || 1)); };

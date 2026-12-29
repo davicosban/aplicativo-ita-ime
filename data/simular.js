@@ -11,7 +11,7 @@ export function lancar({ v, a, h }) {
 }
 
 // régua do quadro: [largura em metros, distância entre os números], a menor em que a trajetória inteira cabe
-export const reguas = [[10, 2], [20, 5], [40, 10], [60, 10], [80, 20], [100, 20], [120, 20], [140, 20]];
+const reguas = [[10, 2], [20, 5], [40, 10], [60, 10], [80, 20], [100, 20], [120, 20], [140, 20]];
 export const reguaDe = (alcance, altura) => reguas.find(([e]) => alcance <= e * 0.97 && altura <= e * 0.56) ?? reguas.at(-1);
 
 // convenção de Gauss: p > 0 na frente; f > 0 em lente convergente e espelho côncavo

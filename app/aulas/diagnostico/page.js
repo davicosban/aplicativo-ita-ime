@@ -1,8 +1,1 @@
-import { Diagnostico } from "@/components/paginas/Diagnostico";
-import { cartas } from "@/data/cartas";
-
-export const metadata = { title: "Diagnóstico" };
-
-export default function Pagina() {
-  return <Diagnostico carta={cartas.ita} />;
-}
+export { default, metadata } from "@/app/[carta]/aulas/diagnostico/page";

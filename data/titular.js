@@ -24,7 +24,7 @@ export function ph({ Ca, Va, Cb, Ka }, Vb) {
   return (de + ate) / 2;
 }
 export const equivalencia = ({ Ca, Va, Cb }) => (Ca * Va) / Cb;
-export const larguras = [10, 20, 50, 100, 200, 500];
+const larguras = [10, 20, 50, 100, 200, 500];
 export const larguraDe = (veq) => larguras.find((l) => l >= 1.6 * veq) ?? 500;
 export const cor = (i, valor) => (valor < i.de ? i.antes : valor > i.ate ? i.depois : "na viragem");
 export { igual, numero };

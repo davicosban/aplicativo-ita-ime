@@ -8,7 +8,7 @@ export function radianos(g) {
   return `${n === 1 ? "" : n}π${b === 1 ? "" : `/${b}`}`;
 }
 // ângulo do primeiro quadrante com os mesmos valores, a menos do sinal
-export const reduzir = (g) => (g <= 90 ? g : g <= 180 ? 180 - g : g <= 270 ? g - 180 : 360 - g);
+const reduzir = (g) => (g <= 90 ? g : g <= 180 ? 180 - g : g <= 270 ? g - 180 : 360 - g);
 const exatos = { sen: { 0: "0", 30: "1/2", 45: "√2/2", 60: "√3/2", 90: "1" }, tg: { 0: "0", 30: "√3/3", 45: "1", 60: "√3" } };
 const comSinal = (t, negativo) => (negativo && t !== "0" ? `−${t}` : t);
 const redondo = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 3 }).replace("-", "−");
