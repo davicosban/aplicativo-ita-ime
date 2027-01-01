@@ -10,7 +10,7 @@
     "lint:design": ".claude/skills/impeccable/scripts/impeccable detect app components"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource-variable/besley": "^6.0.0",
     "@fontsource-variable/jost": "^6.0.0",
     "@fontsource-variable/overpass": "^6.0.1",
